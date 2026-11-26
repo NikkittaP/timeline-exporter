@@ -3,6 +3,7 @@
      One string per release, one line per item. Edit, then keep the
      other locales in step; or rerun the tool. -->
 <resources>
+    <string name="whats_new_1_12_0">Yeni: Seyahatler\'de her seyahat artık baştan işaretli. Dışa aktarmak istemediklerinizin işaretini kaldırın; Tümünü seç hepsini yeniden işaretler.\nYeni: Telefona kaydettikten sonra uygulama, dosyanın hangi klasöre gittiğini gösteriyor.\nDüzeltildi: Bir dosyayı açmaya yetecek boş bellek olmadığında uygulama artık bunu söylüyor, dosyaya Timeline dosyası değil demiyor. Bir yer adındaki gizli bir karakter artık GPX ve KML dosyalarını bozmuyor.</string>
     <string name="whats_new_1_11_1">Yeni: Harita görüntüsü için Özel boyut. Genişliği ve yüksekliği piksel olarak, kenar başına 400 ile 8192 arasında girin; görüntü tam o boyutta oluşsun.</string>
     <string name="whats_new_1_11_0">Yeni: Harita görüntüsü için Koyu harita. Rotanızı koyu istatistik kartıyla koyu bir haritada görmek için açın. Başlangıçta telefonunuzun temasını izler.\nDüzeltildi: Android 12 ve öncesinde tarihler ve sayılar, destek ekranından sonra artık sistem diline geçmiyor.</string>
     <string name="whats_new_1_10_2">Yeni: Harita görüntüsü. Rotanızı kaydetmek veya paylaşmak için bir resme dönüştürün: dikey, gönderi, kare veya yatay; tarihleriniz, mesafeniz ve yerlerinizle. Haritada ve 4. adımda bulunur.\nGüncellemeden sonra uygulama artık yenilikleri gösteriyor. Önceki tüm değişiklikleri görmek için alttaki sürüm numarasına dokunun.</string>

@@ -3,6 +3,7 @@
      One string per release, one line per item. Edit, then keep the
      other locales in step; or rerun the tool. -->
 <resources>
+    <string name="whats_new_1_12_0">Neu: Unter „Reisen“ ist jetzt jede Reise von Anfang an angehakt. Entferne den Haken bei Reisen, die nicht in den Export sollen; „Alle auswählen“ hakt sie wieder an.\nNeu: Nach dem Speichern auf dem Handy zeigt die App, in welchem Ordner die Datei liegt.\nBehoben: Reicht der Arbeitsspeicher zum Öffnen einer Datei nicht, sagt die App das jetzt, statt sie für keine Timeline-Datei zu halten. Ein verstecktes Zeichen in einem Ortsnamen beschädigt keine GPX- und KML-Dateien mehr.</string>
     <string name="whats_new_1_11_1">Neu: Eigene Größe für das Kartenbild. Gib Breite und Höhe in Pixeln ein, 400 bis 8192 pro Seite, und erhalte das Bild genau in dieser Größe.</string>
     <string name="whats_new_1_11_0">Neu: Dunkle Karte für das Kartenbild. Schalte sie ein, um deine Route auf einer dunklen Karte mit dunkler Statistikkarte zu bekommen. Sie startet im Design deines Handys.\nBehoben: Unter Android 12 und älter wechseln Datum und Zahlen nach dem Unterstützen-Bildschirm nicht mehr in die Systemsprache.</string>
     <string name="whats_new_1_10_2">Neu: Kartenbild. Mach aus deiner Route ein Bild zum Speichern oder Teilen – hoch, als Post, quadratisch oder quer, mit Zeitraum, Strecke und Orten. Du findest es auf der Karte und in Schritt 4.\nNach einem Update zeigt die App jetzt, was neu ist. Tippe unten auf die Versionsnummer, um alle früheren Änderungen zu sehen.</string>

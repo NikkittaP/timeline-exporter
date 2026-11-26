@@ -455,8 +455,16 @@ android {
         //       note naming the one rule that is broken (for a too narrow
         //       size, how long the long side may be). Same versionName: 1.11.1
         //       has not reached a store reader. changelogs/32.txt is 31.txt.
-        versionCode = 32
-        versionName = "1.11.1"
+        //   versionCode=32, versionName="1.11.1" is released.
+        //   versionCode=33, versionName="1.12.0" -> every trip starts ticked
+        //       (a tick means "exported", Select all beside Clear, none
+        //       ticked exports nothing), the folder named after Save, its own
+        //       message for running out of memory, XML-invalid characters
+        //       left out of GPX/KML, and the copy of the iOS review passes
+        //       (privacy note, Help, distance note). Minor: the trip ticks
+        //       change meaning. changelogs/33.txt covers everything since 32.
+        versionCode = 33
+        versionName = "1.12.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

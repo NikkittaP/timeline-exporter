@@ -3,6 +3,7 @@
      One string per release, one line per item. Edit, then keep the
      other locales in step; or rerun the tool. -->
 <resources>
+    <string name="whats_new_1_12_0">Nowość: w Podróżach każda podróż jest teraz od razu zaznaczona. Odznacz te, których nie chcesz eksportować; Zaznacz wszystko zaznaczy je ponownie.\nNowość: po zapisaniu na telefonie aplikacja pokazuje, do jakiego folderu trafił plik.\nNaprawiono: gdy do otwarcia pliku brakuje wolnej pamięci, aplikacja mówi to wprost, zamiast twierdzić, że to nie jest plik Timeline. Ukryty znak w nazwie miejsca nie psuje już plików GPX i KML.</string>
     <string name="whats_new_1_11_1">Nowość: Własny rozmiar Obrazu mapy. Wpisz szerokość i wysokość w pikselach, od 400 do 8192 na bok, i otrzymaj obraz dokładnie w tym rozmiarze.</string>
     <string name="whats_new_1_11_0">Nowość: Ciemna mapa dla Obrazu mapy. Włącz ją, aby mieć trasę na ciemnej mapie z ciemną kartą statystyk. Domyślnie zgodnie z motywem telefonu.\nNaprawiono: na Androidzie 12 i starszych daty i liczby nie przełączają się już na język systemu po ekranie wsparcia.</string>
     <string name="whats_new_1_10_2">Nowość: Obraz mapy. Zamień trasę w obraz do zapisania lub udostępnienia – pionowy, do posta, kwadratowy lub poziomy, z datami, dystansem i miejscami. Znajdziesz go na mapie i w kroku 4.\nPo aktualizacji aplikacja pokazuje teraz, co nowego. Stuknij numer wersji na dole, aby zobaczyć wszystkie wcześniejsze zmiany.</string>

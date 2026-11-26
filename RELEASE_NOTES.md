@@ -23,9 +23,78 @@ Where things go at release time:
 
 ---
 
-# Unreleased — everything since v1.11.0
+# Unreleased — everything since v1.11.1
 
-To ship as **1.11.1 (versionCode 32)**: a custom size on Map image.
+To ship as **1.12.0 (versionCode 33)**: trip ticks that mean "exported",
+the folder named after Save, and the fixes of the pre-release review.
+Minor rather than patch because the trip ticks change meaning: a 1.11.1
+user who ticked nothing and expected every trip now starts with all of
+them ticked, and unticking the last one exports nothing.
+Store text, three items: `fastlane/metadata/android/<locale>/changelogs/33.txt`
+and `F:\Timeline\Whats_New_v1.12.0_tagged.txt`, 18 locales, 150–481
+characters each (Play's limit is 500); the same text is the app's own
+1.12.0 notes (`tools/whats_new.py`). The copy changes below are left out
+of the store text.
+
+## Trip ticks mean "exported"
+
+- Every trip starts ticked, as in any checkbox list. Before, nothing
+  ticked meant "export all", so unticking the last trip silently widened
+  the export to every trip. The selection is kept as the set of unticked
+  trips (`excludedTripKeys`), so a trip the date range brings back comes
+  back as it was left; `markedTripKeys()` is a pure rule with a test.
+- None ticked exports nothing: step 4 is off and "No trips marked for
+  export" says why. **Select all** sits beside Clear; the map keeps every
+  trip in view when none is ticked rather than going blank.
+
+## Folder named after Save
+
+- After Save, "Folder: …" under the success line when the returned
+  location names one: read from the document id of the external-storage
+  provider and from the Downloads provider's raw paths. Other providers
+  (Drive and the like) give nothing and the line is left out
+  (`savedFolderName`, with a test).
+
+## Fixes
+
+- **Out of memory.** A file that ran the app out of memory was reported
+  as "This doesn't look like a Google Timeline file", sending the user to
+  look for another file. It now has its own message, `error_out_of_memory`
+  in all 18 languages: the file is probably fine, close other apps and try
+  again. Shared `OpenResult.outOfMemory`, Android
+  `TimelineUiState.Error.outOfMemory`.
+- **XML-invalid characters.** A control character in a place name or a
+  user's label (pasted text brings backspaces, NULs, form feeds) went into
+  GPX and KML as is and made the whole file invalid. Characters XML 1.0
+  cannot hold are left out; emoji and other surrogate pairs stay
+  (`escapeXml`, `XmlTest`).
+- **Map image buttons.** Side by side, Share and Save split the bar in
+  halves and a long Save label was cut short; the two now stack, Save on
+  top, when the wider label does not fit in half the bar
+  (`actionsSideBySide`, with a test).
+
+## Copy from the iOS review passes
+
+- A privacy line on the idle screen (`privacy_note`): the file is read on
+  the device and never uploaded, no location recording, no Google
+  sign-in, only the map background comes from the internet.
+- Map image's "Show statistics" gains a note on Tracked distance: the
+  length of the drawn line, without flights and GPS gaps, so it can differ
+  either way from the travelled figure, which is Google's.
+- The 7/30/90-day chips say they count back from the last day in the
+  file; the movement breakdown counts "segments" rather than "trips".
+- Help: the intro no longer says Timeline lives "only" on the device
+  (Google offers an encrypted backup); the EU-CSV and CSV local-time notes
+  are gone; a new note on missing days points at Auto-delete in Google
+  Maps.
+
+---
+
+# Released
+
+## v1.11.1 (versionCode 32) — released by 26 November 2026
+
+A custom size on Map image.
 Patch rather than minor: one small addition to an existing screen. 31 was
 built with the first version of the custom-size note; 32 adds the note
 naming the broken rule and carries the same store text.
@@ -48,10 +117,6 @@ characters each; the same text is the app's own 1.11.1 notes
 - The layout is the nearest preset shape's, scaled by the short side, so
   a custom 1080×1920 is exactly Portrait. The preview is a scaled-down
   render with the same framing; the file is rendered at full size.
-
----
-
-# Released
 
 ## v1.11.0 (versionCode 30) — released by 19 November 2026
 
