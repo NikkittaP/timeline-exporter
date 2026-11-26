@@ -451,13 +451,27 @@ extension CoreTimeline {
     }
 
     /// LocalDate.toEpochDays() as that date's midnight on this device.
-    static func localDay(_ epochDay: Int64) -> Date {
+    static func localDay(_ epochDay: Int64, timeZone: TimeZone = .current) -> Date {
         var c = DateComponents()
         c.year = 1970
         c.month = 1
         c.day = 1
-        let cal = Calendar.current
+        let cal = Calendar.gregorian(in: timeZone)
         let epoch = cal.date(from: c) ?? Date(timeIntervalSince1970: 0)
         return cal.date(byAdding: .day, value: Int(epochDay), to: epoch) ?? epoch
+    }
+}
+
+extension Calendar {
+    /// The Gregorian calendar on this device's clock. The shared module's days
+    /// (LocalDate, epoch days) are Gregorian whatever calendar the user chose
+    /// in Settings, so anything built from or read as a year, month and day
+    /// goes through this, not Calendar.current: with the Buddhist calendar
+    /// (Thailand's default) year 1970 is 543 Gregorian years earlier, and the
+    /// Japanese one counts years from the current era.
+    static func gregorian(in timeZone: TimeZone = .current) -> Calendar {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = timeZone
+        return cal
     }
 }

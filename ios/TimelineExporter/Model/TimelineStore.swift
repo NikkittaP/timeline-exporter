@@ -467,6 +467,10 @@ final class TimelineStore {
             return
         }
         exportState = .working
+        // A file opened or the screen closed while this one writes: its
+        // result belongs to a file no longer shown, so it is dropped rather
+        // than putting the old file's save dialog over the new one.
+        let generation = loadGeneration
         let f = filter
         let name = trackName
         let color = colorByDay
@@ -498,6 +502,10 @@ final class TimelineStore {
             }
         }.value
 
+        guard generation == loadGeneration else {
+            if case .success(let (url, _)) = result { try? FileManager.default.removeItem(at: url) }
+            return
+        }
         switch result {
         case .failure(let error):
             exportState = .failed(formatName: format.displayName, detail: Self.describe(error))
@@ -558,8 +566,9 @@ final class TimelineStore {
         }
     }
 
-    private static func isoDay(_ d: Date) -> String {
-        let c = Calendar.current.dateComponents([.year, .month, .day], from: d)
+    /// "2026-11-26": a Gregorian date whatever the device calendar, as on Android.
+    nonisolated static func isoDay(_ d: Date, timeZone: TimeZone = .current) -> String {
+        let c = Calendar.gregorian(in: timeZone).dateComponents([.year, .month, .day], from: d)
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 

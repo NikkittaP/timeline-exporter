@@ -82,6 +82,18 @@ def ipa_errors(ipa_path: str, bundle_id: str, version: str, build: str) -> list[
         if f"{PAYLOAD}/Assets.car" not in names:
             errors.append("Assets.car is missing (the compiled asset catalog with the app icon)")
 
+        # Without it App Store Connect answers the upload with ITMS-91053
+        # (UserDefaults and the other required-reason APIs undeclared).
+        try:
+            privacy = plistlib.loads(zf.read(f"{PAYLOAD}/PrivacyInfo.xcprivacy"))
+            declared = {t.get("NSPrivacyAccessedAPIType") for t in privacy.get("NSPrivacyAccessedAPITypes", [])}
+            if "NSPrivacyAccessedAPICategoryUserDefaults" not in declared:
+                errors.append("PrivacyInfo.xcprivacy does not declare NSPrivacyAccessedAPICategoryUserDefaults")
+        except KeyError:
+            errors.append("PrivacyInfo.xcprivacy is missing (the privacy manifest, ITMS-91053)")
+        except Exception as e:
+            errors.append(f"PrivacyInfo.xcprivacy is unreadable: {e!r}")
+
         if any(n.startswith(f"{PAYLOAD}/Frameworks/Shared.framework/") for n in names):
             errors.append("Frameworks/Shared.framework is embedded; Shared is static and must not be")
         return errors

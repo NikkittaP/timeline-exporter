@@ -103,7 +103,9 @@ struct TripYear: Identifiable, Equatable {
     var id: Int { year }
 
     /// [trips] are newest first; so are the years, and the trips inside each.
-    static func group(_ trips: [TripItem], calendar: Calendar = .current) -> [TripYear] {
+    /// Gregorian years, as the trips' own dates and Android's list are: the
+    /// device calendar would title them 2569 (Buddhist) or 8 (Japanese).
+    static func group(_ trips: [TripItem], calendar: Calendar = .gregorian()) -> [TripYear] {
         var years: [TripYear] = []
         for trip in trips {
             let year = calendar.component(.year, from: trip.startDay)

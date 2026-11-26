@@ -15,6 +15,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_ipa  # noqa: E402
 
 APP = "Payload/TimelineExporter.app"
+# The app's own manifest, so the fixture also proves the committed file parses.
+MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "..", "..", "ios", "TimelineExporter", "Resources", "PrivacyInfo.xcprivacy")
 BUNDLE, VERSION, BUILD = "com.example.timeline", "1.0.0", "261106.93012.1"
 
 
@@ -40,6 +43,7 @@ class CheckIpaTest(unittest.TestCase):
             f"{app}/Info.plist": plistlib.dumps(good_info() if info is None else info),
             f"{app}/embedded.mobileprovision": b"x",
             f"{app}/Assets.car": b"x",
+            f"{app}/PrivacyInfo.xcprivacy": open(MANIFEST, "rb").read(),
         }
         for d in drop:
             del files[f"{app}/{d}"]
@@ -76,6 +80,14 @@ class CheckIpaTest(unittest.TestCase):
 
     def test_missing_assets_car(self):
         self.one_error(self.make(drop=("Assets.car",)), "Assets.car")
+
+    def test_missing_privacy_manifest(self):
+        self.one_error(self.make(drop=("PrivacyInfo.xcprivacy",)), "PrivacyInfo.xcprivacy is missing")
+
+    def test_privacy_manifest_without_user_defaults(self):
+        manifest = plistlib.dumps({"NSPrivacyTracking": False, "NSPrivacyAccessedAPITypes": []})
+        path = self.make(extra={f"{APP}/PrivacyInfo.xcprivacy": manifest})
+        self.one_error(path, "NSPrivacyAccessedAPICategoryUserDefaults")
 
     def test_embedded_shared_framework(self):
         path = self.make(extra={f"{APP}/Frameworks/Shared.framework/Shared": b"x"})

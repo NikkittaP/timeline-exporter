@@ -42,6 +42,25 @@ final class MainScreenModelTests: XCTestCase {
         XCTAssertEqual(years[2].trips.map(\.key), [1])
     }
 
+    /// The shared module's days are Gregorian. Built or read through the
+    /// device calendar they were 543 years off in Thailand (Buddhist calendar)
+    /// and in era years in Japan: trips fell outside every date range.
+    func testDaysAreGregorianWhateverTheDeviceCalendar() throws {
+        let utc = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        let day20000 = Date(timeIntervalSince1970: 20_000 * 86_400)
+        XCTAssertEqual(CoreTimeline.localDay(0, timeZone: utc), Date(timeIntervalSince1970: 0))
+        XCTAssertEqual(CoreTimeline.localDay(20_000, timeZone: utc), day20000)
+        XCTAssertEqual(TimelineStore.isoDay(day20000, timeZone: utc), "2024-10-04")
+
+        var buddhist = Calendar(identifier: .buddhist)
+        buddhist.timeZone = utc
+        XCTAssertEqual(buddhist.component(.year, from: day20000), 2567, "what Calendar.current read in Thailand")
+
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = utc
+        XCTAssertEqual(TripYear.group([try trip(1, 2024, 10, calendar: gregorian)]).map(\.year), [2024])
+    }
+
     func testTheMapGoesBesideThePageOnlyWhereBothHaveRoom() {
         XCTAssertTrue(PageLayout.isSplit(width: 1376, sizeClass: .regular), "13-inch iPad, landscape")
         XCTAssertTrue(PageLayout.isSplit(width: 1133, sizeClass: .regular), "iPad mini, landscape")
