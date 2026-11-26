@@ -22,7 +22,7 @@ NELER YAPABİLİRSİNİZ
 • Tarih seçin: son 7, 30 veya 90 gün ya da tümü
 • GPX (Strava, Garmin, Komoot ve çoğu GPS uygulaması), KML (Google Earth), GeoJSON (QGIS, web haritaları) veya CSV (Excel, Numbers) olarak dışa aktarın
 • Dosyalar'a kaydedin veya paylaşım menüsüyle gönderin
-• Eski Google dosyalarını da açar: Android Timeline.json, Semantic Location History, Records.json
+• Eski Google dosyalarını da açar: Timeline.json, Semantic Location History, Records.json
 
 GİZLİ
 Her şey iPhone veya iPad'inizde gerçekleşir. Konum geçmişiniz asla yüklenmez: hesap yok, sunucu yok, analiz yok, reklam yok. İnternet yalnızca haritayı yüklemek için kullanılır. Açık kaynak.

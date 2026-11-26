@@ -2148,6 +2148,119 @@
         }
       }
     },
+    "error_out_of_memory" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد ذاكرة متاحة كافية لفتح هذا الملف. الملف سليم على الأرجح، لكنه كبير جدًا على هذا الجهاز حاليًا: أغلق التطبيقات الأخرى وحاول مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht genug freier Speicher, um diese Datei zu öffnen. Die Datei ist wahrscheinlich in Ordnung, nur gerade zu groß für dieses Gerät: Schließe andere Apps und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough free memory to open this file. The file is probably fine, just too large for this device right now: close other apps and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay suficiente memoria libre para abrir este archivo. Probablemente el archivo esté bien, pero ahora es demasiado grande para este dispositivo: cierra otras apps e inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas assez de mémoire libre pour ouvrir ce fichier. Le fichier est sans doute correct, mais trop volumineux pour cet appareil pour le moment : fermez d’autres applications et réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़ाइल को खोलने के लिए पर्याप्त खाली मेमोरी नहीं है। फ़ाइल शायद ठीक है, बस अभी इस डिवाइस के लिए बहुत बड़ी है: दूसरे ऐप बंद करें और फिर से कोशिश करें।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memoria libera insufficiente per aprire questo file. Il file probabilmente è a posto, ma ora è troppo grande per questo dispositivo: chiudi le altre app e riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このファイルを開くための空きメモリが足りません。ファイル自体はおそらく問題ありませんが、今のこの端末には大きすぎます。ほかのアプリを閉じてから、もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 파일을 열 여유 메모리가 부족합니다. 파일 자체는 아마 문제없지만 지금 이 기기에서 열기에는 너무 큽니다. 다른 앱을 닫고 다시 시도하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet genoeg vrij geheugen om dit bestand te openen. Het bestand is waarschijnlijk in orde, maar nu te groot voor dit apparaat: sluit andere apps en probeer het opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za mało wolnej pamięci, by otworzyć ten plik. Plik jest zapewne w porządku, tylko teraz jest za duży dla tego urządzenia: zamknij inne aplikacje i spróbuj ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há memória livre suficiente para abrir este arquivo. O arquivo provavelmente está correto, só é grande demais para este dispositivo agora: feche outros apps e tente de novo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не хватает свободной памяти, чтобы открыть этот файл. С файлом, скорее всего, всё в порядке, просто сейчас он слишком велик для этого устройства: закройте другие приложения и попробуйте снова."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inte tillräckligt med ledigt minne för att öppna filen. Filen är troligen hel, bara för stor för den här enheten just nu: stäng andra appar och försök igen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu dosyayı açmak için yeterli boş bellek yok. Dosya büyük olasılıkla sorunsuz, yalnızca şu an bu cihaz için fazla büyük: diğer uygulamaları kapatıp yeniden deneyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бракує вільної пам’яті, щоб відкрити цей файл. Із файлом, найімовірніше, усе гаразд, просто зараз він завеликий для цього пристрою: закрийте інші застосунки й спробуйте знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可用内存不足，无法打开此文件。文件本身很可能没有问题，只是目前对这台设备来说太大：请关闭其他应用后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可用記憶體不足，無法開啟此檔案。檔案本身很可能沒有問題，只是目前對這部裝置來說太大：請關閉其他應用程式後再試一次。"
+          }
+        }
+      }
+    },
     "export_action_save" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19217,109 +19330,109 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**السجل على هاتف Android؟** احفظه هناك: الإعدادات ← الموقع ← خدمات الموقع ← المخطط الزمني ← تصدير بيانات المخطط الزمني. أرسل الملف إلى هذا الـ iPhone (Google Drive أو البريد أو تطبيق مراسلة) واحفظه في الملفات."
+            "value" : "**السجل على هاتف آخر؟** احفظه هناك: الإعدادات ← الموقع ← خدمات الموقع ← المخطط الزمني ← تصدير بيانات المخطط الزمني. أرسل الملف إلى هذا الـ iPhone (Google Drive أو البريد أو تطبيق مراسلة) واحفظه في الملفات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Verlauf auf einem Android-Telefon?** Sichere ihn dort: Einstellungen → Standort → Standortdienste → Zeitachse → Timeline-Daten exportieren. Schicke die Datei an dieses iPhone (Google Drive, E-Mail oder Messenger) und sichere sie in „Dateien“."
+            "value" : "**Verlauf auf einem anderen Telefon?** Sichere ihn dort: Einstellungen → Standort → Standortdienste → Zeitachse → Timeline-Daten exportieren. Schicke die Datei an dieses iPhone (Google Drive, E-Mail oder Messenger) und sichere sie in „Dateien“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**History on an Android phone?** Save it there: Settings → Location → Location services → Timeline → Export Timeline data. Send the file to this iPhone (Google Drive, email or a messenger) and save it to Files."
+            "value" : "**History on another phone?** Save it there: Settings → Location → Location services → Timeline → Export Timeline data. Send the file to this iPhone (Google Drive, email or a messenger) and save it to Files."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**¿Historial en un teléfono Android?** Guárdalo allí: Ajustes → Ubicación → Servicios de ubicación → Cronología → Exportar datos de Timeline. Envía el archivo a este iPhone (Google Drive, correo o un mensajero) y guárdalo en Archivos."
+            "value" : "**¿Historial en otro teléfono?** Guárdalo allí: Ajustes → Ubicación → Servicios de ubicación → Cronología → Exportar datos de Timeline. Envía el archivo a este iPhone (Google Drive, correo o un mensajero) y guárdalo en Archivos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Historique sur un téléphone Android ?** Enregistrez-le là-bas : Paramètres → Localisation → Services de localisation → Timeline → Exporter les données Timeline. Envoyez le fichier sur cet iPhone (Google Drive, e-mail ou messagerie) et enregistrez-le dans Fichiers."
+            "value" : "**Historique sur un autre téléphone ?** Enregistrez-le là-bas : Paramètres → Localisation → Services de localisation → Timeline → Exporter les données Timeline. Envoyez le fichier sur cet iPhone (Google Drive, e-mail ou messagerie) et enregistrez-le dans Fichiers."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**हिस्ट्री Android फ़ोन पर है?** वहीं सहेजें: सेटिंग्स → लोकेशन → लोकेशन सेवाएँ → Timeline → Timeline डेटा एक्सपोर्ट करें। फ़ाइल को इस iPhone पर भेजें (Google Drive, ईमेल या मैसेंजर) और फ़ाइलें में सहेजें।"
+            "value" : "**हिस्ट्री किसी दूसरे फ़ोन पर है?** वहीं सहेजें: सेटिंग्स → लोकेशन → लोकेशन सेवाएँ → Timeline → Timeline डेटा एक्सपोर्ट करें। फ़ाइल को इस iPhone पर भेजें (Google Drive, ईमेल या मैसेंजर) और फ़ाइलें में सहेजें।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Cronologia su un telefono Android?** Salvala lì: Impostazioni → Posizione → Servizi di localizzazione → Timeline → Esporta dati Timeline. Invia il file a questo iPhone (Google Drive, email o un messenger) e salvalo in File."
+            "value" : "**Cronologia su un altro telefono?** Salvala lì: Impostazioni → Posizione → Servizi di localizzazione → Timeline → Esporta dati Timeline. Invia il file a questo iPhone (Google Drive, email o un messenger) e salvalo in File."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**履歴が Android スマートフォンにある？** そちらで保存してください：設定 → 位置情報 → 位置情報サービス → タイムライン → タイムラインデータをエクスポート。ファイルをこの iPhone に送り（Google ドライブ、メール、メッセージアプリ）、「ファイル」に保存します。"
+            "value" : "**履歴が別のスマートフォンにある？** そちらで保存してください：設定 → 位置情報 → 位置情報サービス → タイムライン → タイムラインデータをエクスポート。ファイルをこの iPhone に送り（Google ドライブ、メール、メッセージアプリ）、「ファイル」に保存します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**기록이 Android 휴대폰에 있나요?** 거기서 저장하세요: 설정 → 위치 → 위치 서비스 → 타임라인 → 타임라인 데이터 내보내기. 파일을 이 iPhone으로 보낸 뒤(Google Drive, 이메일, 메신저) 파일 앱에 저장하세요."
+            "value" : "**기록이 다른 휴대폰에 있나요?** 거기서 저장하세요: 설정 → 위치 → 위치 서비스 → 타임라인 → 타임라인 데이터 내보내기. 파일을 이 iPhone으로 보낸 뒤(Google Drive, 이메일, 메신저) 파일 앱에 저장하세요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Geschiedenis op een Android-telefoon?** Bewaar hem daar: Instellingen → Locatie → Locatieservices → Tijdlijn → Timeline-gegevens exporteren. Stuur het bestand naar deze iPhone (Google Drive, e-mail of een messenger) en bewaar het in Bestanden."
+            "value" : "**Geschiedenis op een andere telefoon?** Bewaar hem daar: Instellingen → Locatie → Locatieservices → Tijdlijn → Timeline-gegevens exporteren. Stuur het bestand naar deze iPhone (Google Drive, e-mail of een messenger) en bewaar het in Bestanden."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Historia na telefonie z Androidem?** Zapisz ją tam: Ustawienia → Lokalizacja → Usługi lokalizacyjne → Oś czasu → Eksportuj dane Timeline. Wyślij plik na tego iPhone'a (Dysk Google, e-mail lub komunikator) i zapisz go w Plikach."
+            "value" : "**Historia na innym telefonie?** Zapisz ją tam: Ustawienia → Lokalizacja → Usługi lokalizacyjne → Oś czasu → Eksportuj dane Timeline. Wyślij plik na tego iPhone'a (Dysk Google, e-mail lub komunikator) i zapisz go w Plikach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Histórico em um celular Android?** Salve-o lá: Configurações → Localização → Serviços de localização → Linha do tempo → Exportar dados da Linha do tempo. Envie o arquivo para este iPhone (Google Drive, e-mail ou um mensageiro) e salve-o em Arquivos."
+            "value" : "**Histórico em outro celular?** Salve-o lá: Configurações → Localização → Serviços de localização → Linha do tempo → Exportar dados da Linha do tempo. Envie o arquivo para este iPhone (Google Drive, e-mail ou um mensageiro) e salve-o em Arquivos."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**История на Android-телефоне?** Сохраните её там: Настройки → Местоположение → Геолокация → Хронология → «Экспортировать данные Хронологии». Перешлите файл на этот iPhone (Google Диск, почта или мессенджер) и сохраните в «Файлы»."
+            "value" : "**История на другом телефоне?** Сохраните её там: Настройки → Местоположение → Геолокация → Хронология → «Экспортировать данные Хронологии». Перешлите файл на этот iPhone (Google Диск, почта или мессенджер) и сохраните в «Файлы»."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Historik på en Android-telefon?** Spara den där: Inställningar → Plats → Platstjänster → Tidslinje → Exportera Timeline-data. Skicka filen till den här iPhonen (Google Drive, e-post eller en meddelandeapp) och spara den i Filer."
+            "value" : "**Historik på en annan telefon?** Spara den där: Inställningar → Plats → Platstjänster → Tidslinje → Exportera Timeline-data. Skicka filen till den här iPhonen (Google Drive, e-post eller en meddelandeapp) och spara den i Filer."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Geçmiş bir Android telefonda mı?** Orada kaydedin: Ayarlar → Konum → Konum hizmetleri → Zaman çizelgesi → Timeline verilerini dışa aktar. Dosyayı bu iPhone'a gönderin (Google Drive, e-posta veya bir mesajlaşma uygulaması) ve Dosyalar'a kaydedin."
+            "value" : "**Geçmiş başka bir telefonda mı?** Orada kaydedin: Ayarlar → Konum → Konum hizmetleri → Zaman çizelgesi → Timeline verilerini dışa aktar. Dosyayı bu iPhone'a gönderin (Google Drive, e-posta veya bir mesajlaşma uygulaması) ve Dosyalar'a kaydedin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Історія на Android-телефоні?** Збережіть її там: Налаштування → Місцезнаходження → Служби локації → Хронологія → «Експортувати дані Timeline». Надішліть файл на цей iPhone (Google Диск, пошта або месенджер) і збережіть у «Файли»."
+            "value" : "**Історія на іншому телефоні?** Збережіть її там: Налаштування → Місцезнаходження → Служби локації → Хронологія → «Експортувати дані Timeline». Надішліть файл на цей iPhone (Google Диск, пошта або месенджер) і збережіть у «Файли»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**记录在 Android 手机上？** 在那部手机上保存：设置 → 位置信息 → 位置信息服务 → 时间轴 → 导出时间轴数据。把文件发送到这部 iPhone（Google 云端硬盘、电子邮件或聊天应用），并存储到“文件”。"
+            "value" : "**记录在另一部手机上？** 在那部手机上保存：设置 → 位置信息 → 位置信息服务 → 时间轴 → 导出时间轴数据。把文件发送到这部 iPhone（Google 云端硬盘、电子邮件或聊天应用），并存储到“文件”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**記錄在 Android 手機上？** 在那支手機上儲存：設定 → 位置 → 定位服務 → 時間軸 → 匯出時間軸資料。把檔案傳到這支 iPhone（Google 雲端硬碟、電子郵件或通訊應用程式），並儲存到「檔案」。"
+            "value" : "**記錄在另一支手機上？** 在那支手機上儲存：設定 → 位置 → 定位服務 → 時間軸 → 匯出時間軸資料。把檔案傳到這支 iPhone（Google 雲端硬碟、電子郵件或通訊應用程式），並儲存到「檔案」。"
           }
         }
       }

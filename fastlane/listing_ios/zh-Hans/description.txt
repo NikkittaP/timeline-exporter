@@ -22,7 +22,7 @@ Google 地图可以记住你去过的地方——这就是你的时间轴。本�
 • 选择日期：最近 7、30 或 90 天，或全部
 • 导出为 GPX（Strava、Garmin、Komoot 及大多数 GPS 应用）、KML（Google 地球）、GeoJSON（QGIS、网页地图）或 CSV（Excel、Numbers）
 • 存储到“文件”或通过共享菜单发送
-• 也能打开旧版 Google 文件：Android 的 Timeline.json、Semantic Location History、Records.json
+• 也能打开旧版 Google 文件：Timeline.json、Semantic Location History、Records.json
 
 隐私
 一切都在你的 iPhone 或 iPad 上完成。位置记录绝不会被上传：无账号、无服务器、无统计、无广告。仅在加载地图时使用网络。开源。

@@ -5,6 +5,7 @@
     <string name="app_logo_desc">Timeline Exporter のロゴ</string>
     <string name="action_more">その他</string>
     <string name="error_not_timeline">これは Google タイムラインのファイルではないようです。Google マップからエクスポートした Timeline.json を選択してください。手順は「ヘルプ」をご覧ください。</string>
+    <string name="error_out_of_memory">このファイルを開くための空きメモリが足りません。ファイル自体はおそらく問題ありませんが、今のこの端末には大きすぎます。ほかのアプリを閉じてから、もう一度お試しください。</string>
 
     <string name="step_choose_file">ファイルを選択</string>
     <string name="step_filter">データを絞り込み</string>

@@ -867,7 +867,9 @@ fun MainScreen(
                     is TimelineUiState.Error -> {
                         PickFileButton(onClick = pickFile)
                         Text(
-                            text = if (state.wrongFile) {
+                            text = if (state.outOfMemory) {
+                                stringResource(R.string.error_out_of_memory)
+                            } else if (state.wrongFile) {
                                 stringResource(R.string.error_not_timeline)
                             } else {
                                 stringResource(

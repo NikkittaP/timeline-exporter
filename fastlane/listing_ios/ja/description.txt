@@ -22,7 +22,7 @@ Google マップは行った場所を記録できます。これがあなたの�
 • 期間を選択：過去 7・30・90 日、またはすべて
 • GPX（Strava、Garmin、Komoot など多くの GPS アプリ）、KML（Google Earth）、GeoJSON（QGIS、Web 地図）、CSV（Excel、Numbers）にエクスポート
 • 「ファイル」に保存、または共有メニューで送信
-• 以前の Google ファイルも開けます：Android の Timeline.json、Semantic Location History、Records.json
+• 以前の Google ファイルも開けます：Timeline.json、Semantic Location History、Records.json
 
 プライバシー
 すべて iPhone・iPad 内で処理されます。位置情報の履歴がアップロードされることはありません。アカウント、サーバー、解析、広告なし。インターネットは地図の表示にだけ使います。オープンソースです。

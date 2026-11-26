@@ -34,7 +34,7 @@
     <string name="ios_trouble_no_export">**Inget ”Exportera Timeline-data”?** Kontrollera att du är inloggad i Google Maps och att tidslinjen är på. Alternativet visas när tidslinjen har sparat något.</string>
     <string name="ios_trouble_alt_path">**Hittar du inte menyn?** Prova: profilbild → **Din tidslinje** → ⋯ → **Inställningar för plats och integritet** → **Exportera Timeline-data**.</string>
     <string name="ios_trouble_few_days">**Saknas dagar?** Filen innehåller bara det som Google Maps sparade på den här telefonen medan tidslinjen var på. Kontrollera automatisk radering av tidslinjen (Din tidslinje → ⋯ → Inställningar för plats och integritet). Molnikonen i Din tidslinje är säkerhetskopian, en separat inställning.</string>
-    <string name="ios_trouble_android">**Historik på en Android-telefon?** Spara den där: Inställningar → Plats → Platstjänster → Tidslinje → Exportera Timeline-data. Skicka filen till den här iPhonen (Google Drive, e-post eller en meddelandeapp) och spara den i Filer.</string>
+    <string name="ios_trouble_android">**Historik på en annan telefon?** Spara den där: Inställningar → Plats → Platstjänster → Tidslinje → Exportera Timeline-data. Skicka filen till den här iPhonen (Google Drive, e-post eller en meddelandeapp) och spara den i Filer.</string>
     <string name="help_note_file_location">• Filen heter oftast Timeline.json; vissa iPhone kallar den location-history.json. Båda öppnas här.</string>
     <string name="pick_file_button">Välj tidslinjefil</string>
     <string name="error_not_timeline">Det här ser inte ut som en tidslinjefil från Google Maps. Välj filen du sparade från Google Maps (oftast Timeline.json) – stegen finns i Hjälp.</string>

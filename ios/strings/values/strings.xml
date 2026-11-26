@@ -34,7 +34,7 @@
     <string name="ios_trouble_no_export">**No “Export Timeline data”?** Check that you are signed in to Google Maps and that Timeline is on. The option appears once Timeline has saved something.</string>
     <string name="ios_trouble_alt_path">**Cannot find the menu?** Try: profile picture → **Your Timeline** → ⋯ → **Location &amp; privacy settings** → **Export Timeline data**.</string>
     <string name="ios_trouble_few_days">**Some days missing?** The file holds only what Google Maps saved on this phone while Timeline was on. Check **Auto-delete Timeline data** (Your Timeline → ⋯ → Location &amp; privacy settings). The cloud icon in Your Timeline is the backup, a separate setting.</string>
-    <string name="ios_trouble_android">**History on an Android phone?** Save it there: Settings → Location → Location services → Timeline → Export Timeline data. Send the file to this iPhone (Google Drive, email or a messenger) and save it to Files.</string>
+    <string name="ios_trouble_android">**History on another phone?** Save it there: Settings → Location → Location services → Timeline → Export Timeline data. Send the file to this iPhone (Google Drive, email or a messenger) and save it to Files.</string>
     <string name="help_note_file_location">• The file is usually called Timeline.json; some iPhones name it location-history.json. Both open here.</string>
     <string name="pick_file_button">Choose Timeline file</string>
     <string name="error_not_timeline">This does not look like a Google Maps Timeline file. Choose the file you saved from Google Maps (usually Timeline.json) — Help shows the steps.</string>

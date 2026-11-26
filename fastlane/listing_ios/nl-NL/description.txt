@@ -22,7 +22,7 @@ WAT JE KUNT DOEN
 • Data kiezen: laatste 7, 30 of 90 dagen, of alles
 • Exporteren naar GPX (Strava, Garmin, Komoot en de meeste gps-apps), KML (Google Earth), GeoJSON (QGIS, webkaarten) of CSV (Excel, Numbers)
 • Bewaren in Bestanden of versturen via het deelmenu
-• Opent ook oudere Google-bestanden: Android-Timeline.json, Semantic Location History, Records.json
+• Opent ook oudere Google-bestanden: Timeline.json, Semantic Location History, Records.json
 
 PRIVÉ
 Alles gebeurt op je iPhone of iPad. Je locatiegeschiedenis wordt nooit geüpload: geen account, geen servers, geen analyses, geen advertenties. Internet wordt alleen gebruikt voor de kaart. Open source.

@@ -34,7 +34,7 @@
     <string name="ios_trouble_no_export">**“Timeline डेटा एक्सपोर्ट करें” नहीं दिख रहा?** जाँचें कि आप Google Maps में साइन इन हैं और Timeline चालू है। Timeline में कुछ सहेजे जाने के बाद यह विकल्प दिखता है।</string>
     <string name="ios_trouble_alt_path">**मेन्यू नहीं मिल रहा?** यह आज़माएँ: प्रोफ़ाइल फ़ोटो → **आपकी Timeline** → ⋯ → **स्थान और गोपनीयता सेटिंग** → **Timeline डेटा एक्सपोर्ट करें**।</string>
     <string name="ios_trouble_few_days">**कुछ दिन ग़ायब हैं?** फ़ाइल में सिर्फ़ वही है जो Timeline चालू रहते Google Maps ने इस फ़ोन पर सहेजा। Timeline का अपने-आप मिटना जाँचें (आपकी Timeline → ⋯ → स्थान और गोपनीयता सेटिंग)। आपकी Timeline में बादल वाला आइकन बैकअप है, एक अलग सेटिंग।</string>
-    <string name="ios_trouble_android">**हिस्ट्री Android फ़ोन पर है?** वहीं सहेजें: सेटिंग्स → लोकेशन → लोकेशन सेवाएँ → Timeline → Timeline डेटा एक्सपोर्ट करें। फ़ाइल को इस iPhone पर भेजें (Google Drive, ईमेल या मैसेंजर) और फ़ाइलें में सहेजें।</string>
+    <string name="ios_trouble_android">**हिस्ट्री किसी दूसरे फ़ोन पर है?** वहीं सहेजें: सेटिंग्स → लोकेशन → लोकेशन सेवाएँ → Timeline → Timeline डेटा एक्सपोर्ट करें। फ़ाइल को इस iPhone पर भेजें (Google Drive, ईमेल या मैसेंजर) और फ़ाइलें में सहेजें।</string>
     <string name="help_note_file_location">• फ़ाइल का नाम आमतौर पर Timeline.json होता है; कुछ iPhone पर location-history.json। दोनों यहाँ खुलती हैं।</string>
     <string name="pick_file_button">Timeline फ़ाइल चुनें</string>
     <string name="error_not_timeline">यह Google Maps की Timeline फ़ाइल नहीं लगती। Google Maps से सहेजी गई फ़ाइल चुनें (आमतौर पर Timeline.json) — चरण सहायता में हैं।</string>

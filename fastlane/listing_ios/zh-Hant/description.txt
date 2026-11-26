@@ -22,7 +22,7 @@ App 內的「說明」用簡單的話解說每個步驟，包括如何開啟時�
 • 選擇日期：最近 7、30 或 90 天，或全部
 • 匯出為 GPX（Strava、Garmin、Komoot 及大多數 GPS App）、KML（Google 地球）、GeoJSON（QGIS、網頁地圖）或 CSV（Excel、Numbers）
 • 儲存到「檔案」或透過分享選單傳送
-• 也能開啟舊版 Google 檔案：Android 的 Timeline.json、Semantic Location History、Records.json
+• 也能開啟舊版 Google 檔案：Timeline.json、Semantic Location History、Records.json
 
 隱私
 一切都在你的 iPhone 或 iPad 上完成。位置記錄絕不會被上傳：無帳戶、無伺服器、無統計、無廣告。僅在載入地圖時使用網路。開源。

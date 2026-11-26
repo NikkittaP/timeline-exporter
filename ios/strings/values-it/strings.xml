@@ -34,7 +34,7 @@
     <string name="ios_trouble_no_export">**Manca «Esporta dati Timeline»?** Controlla di aver effettuato l'accesso a Google Maps e che la Timeline sia attiva. L'opzione compare quando la Timeline ha salvato qualcosa.</string>
     <string name="ios_trouble_alt_path">**Non trovi il menu?** Prova: foto profilo → **La tua Timeline** → ⋯ → **Impostazioni su posizione e privacy** → **Esporta dati Timeline**.</string>
     <string name="ios_trouble_few_days">**Mancano dei giorni?** Il file contiene solo ciò che Google Maps ha salvato su questo telefono mentre Timeline era attiva. Controlla l’eliminazione automatica di Timeline (La tua Timeline → ⋯ → Impostazioni su posizione e privacy). L’icona della nuvola in La tua Timeline è il backup, un’impostazione separata.</string>
-    <string name="ios_trouble_android">**Cronologia su un telefono Android?** Salvala lì: Impostazioni → Posizione → Servizi di localizzazione → Timeline → Esporta dati Timeline. Invia il file a questo iPhone (Google Drive, email o un messenger) e salvalo in File.</string>
+    <string name="ios_trouble_android">**Cronologia su un altro telefono?** Salvala lì: Impostazioni → Posizione → Servizi di localizzazione → Timeline → Esporta dati Timeline. Invia il file a questo iPhone (Google Drive, email o un messenger) e salvalo in File.</string>
     <string name="help_note_file_location">• Il file di solito si chiama Timeline.json; alcuni iPhone lo chiamano location-history.json. Si aprono entrambi qui.</string>
     <string name="pick_file_button">Scegli file Timeline</string>
     <string name="error_not_timeline">Questo non sembra un file Timeline di Google Maps. Scegli il file salvato da Google Maps (di solito Timeline.json): la Guida mostra i passaggi.</string>

@@ -22,7 +22,7 @@
 • اختيار التواريخ: آخر 7 أو 30 أو 90 يومًا، أو الكل
 • التصدير إلى GPX (Strava وGarmin وKomoot ومعظم تطبيقات GPS) أو KML (Google Earth) أو GeoJSON (QGIS وخرائط الويب) أو CSV (Excel وNumbers)
 • الحفظ في الملفات أو الإرسال عبر قائمة المشاركة
-• يفتح أيضًا ملفات Google الأقدم: Timeline.json من Android وSemantic Location History وRecords.json
+• يفتح أيضًا ملفات Google الأقدم: Timeline.json وSemantic Location History وRecords.json
 
 خصوصية
 كل شيء يحدث على الـ iPhone أو الـ iPad. لا يُرفع سجل مواقعك أبدًا: لا حساب، لا خوادم، لا تحليلات، لا إعلانات. يُستخدم الإنترنت فقط لتحميل الخريطة. مفتوح المصدر.

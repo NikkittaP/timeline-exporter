@@ -22,7 +22,7 @@ CE QUE VOUS POUVEZ FAIRE
 • Choisir les dates : 7, 30 ou 90 derniers jours, ou tout
 • Exporter en GPX (Strava, Garmin, Komoot et la plupart des apps GPS), KML (Google Earth), GeoJSON (QGIS, cartes web) ou CSV (Excel, Numbers)
 • Enregistrer dans Fichiers ou partager
-• Ouvre aussi les anciens fichiers Google : Timeline.json d’Android, Semantic Location History, Records.json
+• Ouvre aussi les anciens fichiers Google : Timeline.json, Semantic Location History, Records.json
 
 CONFIDENTIEL
 Tout se passe sur votre iPhone ou iPad. Votre historique n’est jamais envoyé : pas de compte, pas de serveur, pas de statistiques, pas de pub. Internet sert uniquement à charger la carte. Open source.

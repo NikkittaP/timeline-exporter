@@ -28,6 +28,18 @@ final class TimelineStoreTests: XCTestCase {
         XCTAssertEqual(store.totalDistance, 0)
     }
 
+    /// The map image's folder, as the text exports': each new file clears
+    /// out the one before, so shared images do not pile up in tmp.
+    func testAFreshTemporaryDirectoryIsEmptied() throws {
+        let first = try TimelineStore.freshTemporaryDirectory("FreshDirectoryTest")
+        let old = first.appendingPathComponent("old.png")
+        try Data([1, 2, 3]).write(to: old)
+        let again = try TimelineStore.freshTemporaryDirectory("FreshDirectoryTest")
+        XCTAssertEqual(again, first)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: old.path(percentEncoded: false)))
+        try? FileManager.default.removeItem(at: again)
+    }
+
     func testNotATimelineFileIsReportedAsSuch() async throws {
         let url = sampleURL.deletingLastPathComponent().appendingPathComponent("other.json")
         try Data(#"{"hello": "world"}"#.utf8).write(to: url)

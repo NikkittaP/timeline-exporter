@@ -11,8 +11,9 @@ final class TimelineStore {
         case idle
         case loading(LoadProgressInfo?)
         case loaded
-        /// [wrongFile]: the friendly "not a Timeline file" message, no detail.
-        case failed(wrongFile: Bool, errorClass: String, message: String?)
+        /// [wrongFile]: the friendly "not a Timeline file" message, no detail;
+        /// [outOfMemory]: "not enough memory", for a file that is likely fine.
+        case failed(wrongFile: Bool, outOfMemory: Bool = false, errorClass: String, message: String?)
     }
 
     enum ExportState: Equatable {
@@ -162,6 +163,9 @@ final class TimelineStore {
         case .wrongFile:
             fileName = nil
             phase = .failed(wrongFile: true, errorClass: "", message: nil)
+        case .outOfMemory:
+            fileName = nil
+            phase = .failed(wrongFile: false, outOfMemory: true, errorClass: "OutOfMemoryError", message: nil)
         case .failed(let errorClass, let message):
             fileName = nil
             phase = .failed(wrongFile: false, errorClass: errorClass, message: message)
@@ -575,7 +579,14 @@ final class TimelineStore {
     /// One export pending at a time: the previous one is cleared out first,
     /// since a whole Timeline export can be tens of megabytes.
     nonisolated static func exportDirectory() throws -> URL {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Export", isDirectory: true)
+        try freshTemporaryDirectory("Export")
+    }
+
+    /// [name] in the temporary directory, emptied of what an earlier export
+    /// left there: iOS clears tmp only when it likes, and until then every
+    /// file counts against the app's storage.
+    nonisolated static func freshTemporaryDirectory(_ name: String) throws -> URL {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(name, isDirectory: true)
         if FileManager.default.fileExists(atPath: dir.path(percentEncoded: false)) {
             try FileManager.default.removeItem(at: dir)
         }

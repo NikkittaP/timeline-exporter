@@ -4,6 +4,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
@@ -15,7 +16,23 @@ import kotlinx.io.readString
 import kotlinx.io.writeString
 
 /** The iOS facade: files in, files out, plain values across. */
+/** Stands in for the platform's: [openFailure] knows it by name. */
+private class OutOfMemoryError : Throwable("Java heap space")
+
 class TimelineSessionTest {
+    @Test
+    fun runningOutOfMemoryIsNotReportedAsAWrongFile() {
+        val oom = openFailure(OutOfMemoryError())
+        assertTrue(oom.outOfMemory)
+        assertFalse(oom.wrongFile)
+
+        val other = openFailure(IllegalStateException("boom"))
+        assertFalse(other.outOfMemory)
+        assertFalse(other.wrongFile)
+        assertEquals("IllegalStateException", other.errorClass)
+        assertEquals("boom", other.errorMessage)
+    }
+
 
     private val created = ArrayList<Path>()
 

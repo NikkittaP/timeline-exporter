@@ -22,7 +22,7 @@ WAS DU TUN KANNST
 • Zeitraum wählen: letzte 7, 30 oder 90 Tage oder alles
 • Export als GPX (Strava, Garmin, Komoot und die meisten GPS-Apps), KML (Google Earth), GeoJSON (QGIS, Webkarten) oder CSV (Excel, Numbers)
 • In „Dateien“ sichern oder über das Teilen-Menü senden
-• Öffnet auch ältere Google-Dateien: Android-Timeline.json, Semantic Location History, Records.json
+• Öffnet auch ältere Google-Dateien: Timeline.json, Semantic Location History, Records.json
 
 PRIVAT
 Alles passiert auf deinem iPhone oder iPad. Dein Standortverlauf wird nie hochgeladen: kein Konto, keine Server, keine Analyse, keine Werbung. Das Internet wird nur für die Karte genutzt. Open Source.

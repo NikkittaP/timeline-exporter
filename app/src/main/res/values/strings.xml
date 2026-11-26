@@ -120,6 +120,7 @@
     <string name="parse_error_no_message">(no message)</string>
     <!-- Shown when the picked file clearly isn't a Timeline export. -->
     <string name="error_not_timeline">This doesn\'t look like a Google Timeline file. Pick the Timeline.json you exported from Google Maps — tap \"Help\" for the steps.</string>
+    <string name="error_out_of_memory">Not enough free memory to open this file. The file is probably fine, just too large for this device right now: close other apps and try again.</string>
 
     <!-- Track-name metadata embedded inside exported GPX/KML/GeoJSON files.
          %1$s = the date-range portion below. -->

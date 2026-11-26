@@ -5,6 +5,7 @@
     <string name="app_logo_desc">Logo di Timeline Exporter</string>
     <string name="action_more">Altre opzioni</string>
     <string name="error_not_timeline">Questo non sembra un file di Google Timeline. Scegli il file Timeline.json esportato da Google Maps — tocca «Aiuto» per i passaggi.</string>
+    <string name="error_out_of_memory">Memoria libera insufficiente per aprire questo file. Il file probabilmente è a posto, ma ora è troppo grande per questo dispositivo: chiudi le altre app e riprova.</string>
 
     <string name="step_choose_file">Scegli file</string>
     <string name="step_filter">Filtra i dati</string>

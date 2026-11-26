@@ -5,6 +5,7 @@
     <string name="app_logo_desc">Timeline Exporter 標誌</string>
     <string name="action_more">更多選項</string>
     <string name="error_not_timeline">這看起來不是 Google 時間軸檔案。請選擇你從 Google 地圖匯出的 Timeline.json — 輕觸「說明」查看步驟。</string>
+    <string name="error_out_of_memory">可用記憶體不足，無法開啟此檔案。檔案本身很可能沒有問題，只是目前對這部裝置來說太大：請關閉其他應用程式後再試一次。</string>
 
     <string name="step_choose_file">選擇檔案</string>
     <string name="step_filter">篩選資料</string>

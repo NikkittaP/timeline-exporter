@@ -5,6 +5,7 @@
     <string name="app_logo_desc">Timeline Exporter logosu</string>
     <string name="action_more">Diğer seçenekler</string>
     <string name="error_not_timeline">Bu, bir Google Timeline dosyası gibi görünmüyor. Google Haritalar\'dan dışa aktardığınız Timeline.json dosyasını seçin — adımlar için «Yardım»a dokunun.</string>
+    <string name="error_out_of_memory">Bu dosyayı açmak için yeterli boş bellek yok. Dosya büyük olasılıkla sorunsuz, yalnızca şu an bu cihaz için fazla büyük: diğer uygulamaları kapatıp yeniden deneyin.</string>
 
     <string name="step_choose_file">Dosya seç</string>
     <string name="step_filter">Verileri filtrele</string>

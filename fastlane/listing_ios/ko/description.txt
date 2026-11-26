@@ -22,7 +22,7 @@ Google 지도는 다녀온 장소를 기억할 수 있습니다. 이것이 타�
 • 기간 선택: 최근 7일, 30일, 90일 또는 전체
 • GPX(Strava, Garmin, Komoot 등 대부분의 GPS 앱), KML(Google Earth), GeoJSON(QGIS, 웹 지도), CSV(Excel, Numbers)로 내보내기
 • 파일 앱에 저장하거나 공유 메뉴로 보내기
-• 이전 Google 파일도 열기: Android Timeline.json, Semantic Location History, Records.json
+• 이전 Google 파일도 열기: Timeline.json, Semantic Location History, Records.json
 
 개인정보 보호
 모든 작업은 iPhone 또는 iPad에서 이루어집니다. 위치 기록은 절대 업로드되지 않습니다. 계정, 서버, 분석, 광고가 없습니다. 인터넷은 지도를 불러올 때만 사용합니다. 오픈 소스입니다.

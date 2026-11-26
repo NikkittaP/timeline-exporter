@@ -444,14 +444,19 @@ struct MapImageSheet: View {
         busy = L.s("map_image_saving")
         let name = MapImageText.filename(firstDay: content?.stats?.firstDay, lastDay: content?.stats?.lastDay,
                                          format: format)
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
         let format = self.format
-        let written = await Task.detached(priority: .userInitiated) { () -> Bool in
-            guard let data = encodeMapImage(image, format: format) else { return false }
-            return (try? data.write(to: url, options: .atomic)) != nil
+        // In a folder of its own, cleared each time: straight in tmp, every
+        // image saved or shared stayed there, several megabytes apiece. The
+        // one just written stays until the next, as the share sheet may still
+        // be handing it to another app after it closes.
+        let written = await Task.detached(priority: .userInitiated) { () -> URL? in
+            guard let data = encodeMapImage(image, format: format),
+                  let dir = try? TimelineStore.freshTemporaryDirectory("MapImage") else { return nil }
+            let url = dir.appendingPathComponent(name)
+            return (try? data.write(to: url, options: .atomic)) != nil ? url : nil
         }.value
         busy = nil
-        guard written else {
+        guard let url = written else {
             fail(share ? "map_image_share_error" : "map_image_save_error")
             return
         }

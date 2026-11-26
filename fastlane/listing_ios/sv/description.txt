@@ -22,7 +22,7 @@ DET HÄR KAN DU GÖRA
 • Välja datum: senaste 7, 30 eller 90 dagarna, eller allt
 • Exportera till GPX (Strava, Garmin, Komoot och de flesta GPS-appar), KML (Google Earth), GeoJSON (QGIS, webbkartor) eller CSV (Excel, Numbers)
 • Spara i Filer eller skicka via delningsmenyn
-• Öppnar även äldre Google-filer: Timeline.json från Android, Semantic Location History, Records.json
+• Öppnar även äldre Google-filer: Timeline.json, Semantic Location History, Records.json
 
 PRIVAT
 Allt sker på din iPhone eller iPad. Din platshistorik laddas aldrig upp: inget konto, inga servrar, ingen analys, ingen reklam. Internet används bara för kartan. Öppen källkod.

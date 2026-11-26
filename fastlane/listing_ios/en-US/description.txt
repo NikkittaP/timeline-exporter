@@ -22,7 +22,7 @@ WHAT YOU CAN DO
 • Pick dates: last 7, 30 or 90 days, or everything
 • Export to GPX (Strava, Garmin, Komoot and most GPS apps), KML (Google Earth), GeoJSON (QGIS, web maps) or CSV (Excel, Numbers)
 • Save to Files or send with the share sheet
-• Also opens older Google files: Android Timeline.json, Semantic Location History, Records.json
+• Also opens older Google files: Timeline.json, Semantic Location History, Records.json
 
 PRIVATE
 Everything happens on your iPhone or iPad. Your location history is never uploaded: no account, no servers, no analytics, no ads. The internet is used only to load the map. Open source.

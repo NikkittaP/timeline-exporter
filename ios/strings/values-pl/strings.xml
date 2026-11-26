@@ -34,7 +34,7 @@
     <string name="ios_trouble_no_export">**Brak opcji „Eksportuj dane Timeline”?** Sprawdź, czy jesteś zalogowany w Mapach Google i czy oś czasu jest włączona. Opcja pojawi się, gdy oś czasu coś zapisze.</string>
     <string name="ios_trouble_alt_path">**Nie możesz znaleźć menu?** Spróbuj: zdjęcie profilowe → **Twoja oś czasu** → ⋯ → **Ustawienia lokalizacji i prywatności** → **Eksportuj dane Timeline**.</string>
     <string name="ios_trouble_few_days">**Brakuje dni?** Plik zawiera tylko to, co Mapy Google zapisały na tym telefonie, gdy oś czasu była włączona. Sprawdź automatyczne usuwanie osi czasu (Twoja oś czasu → ⋯ → Ustawienia lokalizacji i prywatności). Ikona chmury w Twojej osi czasu to kopia zapasowa, osobne ustawienie.</string>
-    <string name="ios_trouble_android">**Historia na telefonie z Androidem?** Zapisz ją tam: Ustawienia → Lokalizacja → Usługi lokalizacyjne → Oś czasu → Eksportuj dane Timeline. Wyślij plik na tego iPhone'a (Dysk Google, e-mail lub komunikator) i zapisz go w Plikach.</string>
+    <string name="ios_trouble_android">**Historia na innym telefonie?** Zapisz ją tam: Ustawienia → Lokalizacja → Usługi lokalizacyjne → Oś czasu → Eksportuj dane Timeline. Wyślij plik na tego iPhone'a (Dysk Google, e-mail lub komunikator) i zapisz go w Plikach.</string>
     <string name="help_note_file_location">• Plik zwykle nazywa się Timeline.json; niektóre iPhone’y nazywają go location-history.json. Oba otworzą się tutaj.</string>
     <string name="pick_file_button">Wybierz plik osi czasu</string>
     <string name="error_not_timeline">To nie wygląda na plik osi czasu Map Google. Wybierz plik zapisany z Map Google (zwykle Timeline.json) — kroki są w Pomocy.</string>

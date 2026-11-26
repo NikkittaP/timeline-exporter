@@ -5,6 +5,7 @@
     <string name="app_logo_desc">Timeline Exporter 徽标</string>
     <string name="action_more">更多选项</string>
     <string name="error_not_timeline">这看起来不是 Google 时间线文件。请选择你从 Google 地图导出的 Timeline.json — 点按“帮助”查看步骤。</string>
+    <string name="error_out_of_memory">可用内存不足，无法打开此文件。文件本身很可能没有问题，只是目前对这台设备来说太大：请关闭其他应用后重试。</string>
 
     <string name="step_choose_file">选择文件</string>
     <string name="step_filter">筛选数据</string>

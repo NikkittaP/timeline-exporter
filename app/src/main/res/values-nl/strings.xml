@@ -5,6 +5,7 @@
     <string name="app_logo_desc">Timeline Exporter-logo</string>
     <string name="action_more">Meer opties</string>
     <string name="error_not_timeline">Dit lijkt geen Google Timeline-bestand. Kies het Timeline.json-bestand dat je uit Google Maps hebt geëxporteerd — tik op „Help“ voor de stappen.</string>
+    <string name="error_out_of_memory">Niet genoeg vrij geheugen om dit bestand te openen. Het bestand is waarschijnlijk in orde, maar nu te groot voor dit apparaat: sluit andere apps en probeer het opnieuw.</string>
 
     <string name="step_choose_file">Bestand kiezen</string>
     <string name="step_filter">Gegevens filteren</string>

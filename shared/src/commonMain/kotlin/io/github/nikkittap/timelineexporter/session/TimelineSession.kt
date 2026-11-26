@@ -128,14 +128,16 @@ fun filterSpec(
  * What [openTimelineFile] produced: a session, or why there is none. A value
  * rather than an exception, so nothing depends on how Kotlin exceptions
  * reach Swift. [wrongFile] is the "not a Timeline export" case, shown
- * without technical detail; otherwise [errorClass] and [errorMessage] are
- * shown for bug reports.
+ * without technical detail; [outOfMemory] is a file that ran the device out
+ * of memory, most likely a valid one, too large for the memory free now;
+ * otherwise [errorClass] and [errorMessage] are shown for bug reports.
  */
 class OpenResult(
     val session: TimelineSession?,
     val wrongFile: Boolean,
     val errorClass: String?,
     val errorMessage: String?,
+    val outOfMemory: Boolean = false,
 )
 
 /** Open [path] for the iOS app; never throws. See [TimelineSession.open]. */
@@ -144,8 +146,24 @@ fun openTimelineFile(path: String, onProgress: (LoadProgress) -> Unit): OpenResu
 } catch (e: WrongFileException) {
     OpenResult(null, true, e.cause?.let { it::class.simpleName } ?: "WrongFileException", e.message)
 } catch (e: Throwable) {
-    // Out of memory included: a huge or binary file must not crash the app.
-    OpenResult(null, e::class.simpleName == "OutOfMemoryError", e::class.simpleName ?: "Throwable", e.message)
+    openFailure(e)
+}
+
+/**
+ * [openTimelineFile]'s result for anything but a wrong file. Out of memory
+ * included, so a huge file never crashes the app; it is told apart, since
+ * "not a Timeline file" sent the user looking for another file when theirs
+ * was fine. By name: common code has no OutOfMemoryError type to catch.
+ */
+internal fun openFailure(e: Throwable): OpenResult {
+    val name = e::class.simpleName ?: "Throwable"
+    return OpenResult(
+        session = null,
+        wrongFile = false,
+        errorClass = name,
+        errorMessage = e.message,
+        outOfMemory = name == "OutOfMemoryError",
+    )
 }
 
 /** What an export wrote: [count] items, or the error that stopped it. */

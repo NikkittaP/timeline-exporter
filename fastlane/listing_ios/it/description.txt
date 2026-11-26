@@ -22,7 +22,7 @@ COSA PUOI FARE
 • Scegliere le date: ultimi 7, 30 o 90 giorni, o tutto
 • Esportare in GPX (Strava, Garmin, Komoot e la maggior parte delle app GPS), KML (Google Earth), GeoJSON (QGIS, mappe web) o CSV (Excel, Numbers)
 • Salvare in File o inviare con il menu Condividi
-• Apre anche i vecchi file di Google: Timeline.json di Android, Semantic Location History, Records.json
+• Apre anche i vecchi file di Google: Timeline.json, Semantic Location History, Records.json
 
 PRIVATO
 Tutto avviene sul tuo iPhone o iPad. La cronologia non viene mai caricata: niente account, server, statistiche o pubblicità. Internet serve solo per la mappa. Open source.

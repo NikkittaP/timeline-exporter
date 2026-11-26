@@ -22,7 +22,7 @@ Google Карты умеют запоминать, где вы бывали, —
 • Выбрать даты: последние 7, 30 или 90 дней или всё время
 • Экспортировать в GPX (Strava, Garmin, Komoot и большинство GPS-приложений), KML (Google Earth), GeoJSON (QGIS, веб-карты) или CSV (Excel, Numbers)
 • Сохранить в «Файлы» или отправить через меню «Поделиться»
-• Открываются и старые файлы Google: Timeline.json с Android, Semantic Location History, Records.json
+• Открываются и старые файлы Google: Timeline.json, Semantic Location History, Records.json
 
 ПРИВАТНО
 Всё происходит на вашем iPhone или iPad. История местоположений никуда не загружается: нет аккаунта, серверов, аналитики и рекламы. Интернет нужен только для загрузки карты. Открытый исходный код.

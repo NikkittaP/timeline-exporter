@@ -81,11 +81,14 @@ sealed interface TimelineUiState {
      * a short friendly message and hides the technical detail. When false it's
      * an unexpected error and [exceptionClass]/[exceptionMessage] are shown to
      * aid bug reports. exceptionMessage is null when the exception had none.
+     * [outOfMemory]: the file ran the app out of memory, most likely a valid
+     * one too large for the memory free now, so it is not called a wrong file.
      */
     data class Error(
         val wrongFile: Boolean,
         val exceptionClass: String,
         val exceptionMessage: String?,
+        val outOfMemory: Boolean = false,
     ) : TimelineUiState
 }
 
@@ -329,16 +332,17 @@ class TimelineViewModel(
                     )
                 } catch (e: Throwable) {
                     // Catch-all incl. OutOfMemoryError so a huge/binary file can
-                    // never crash the app. Malformed JSON (decode failures),
-                    // out-of-memory, and read errors all land here and are shown
-                    // as the friendly "wrong file" message rather than a stack
-                    // trace. Anything truly unexpected keeps the technical detail.
-                    val wrong = e is OutOfMemoryError ||
-                        e is java.io.IOException
+                    // never crash the app. Malformed JSON (decode failures) and
+                    // read errors land here and are shown as the friendly "wrong
+                    // file" message rather than a stack trace. Out of memory has
+                    // its own: "not a Timeline file" sent people looking for
+                    // another file when theirs was fine, only too large. Anything
+                    // truly unexpected keeps the technical detail.
                     TimelineUiState.Error(
-                        wrongFile = wrong,
+                        wrongFile = e is java.io.IOException,
                         exceptionClass = e::class.simpleName ?: "Throwable",
                         exceptionMessage = e.message,
+                        outOfMemory = e is OutOfMemoryError,
                     )
                 }
             }

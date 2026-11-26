@@ -5,6 +5,7 @@
     <string name="app_logo_desc">Логотип Timeline Exporter</string>
     <string name="action_more">Ще</string>
     <string name="error_not_timeline">Це не схоже на файл Google Timeline. Виберіть файл Timeline.json, експортований із Google Карт — натисніть «Довідка», щоб побачити кроки.</string>
+    <string name="error_out_of_memory">Бракує вільної пам’яті, щоб відкрити цей файл. Із файлом, найімовірніше, усе гаразд, просто зараз він завеликий для цього пристрою: закрийте інші застосунки й спробуйте знову.</string>
 
     <string name="step_choose_file">Вибір файлу</string>
     <string name="step_filter">Фільтрація даних</string>

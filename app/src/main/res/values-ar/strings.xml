@@ -5,6 +5,7 @@
     <string name="app_logo_desc">شعار Timeline Exporter</string>
     <string name="action_more">خيارات أخرى</string>
     <string name="error_not_timeline">لا يبدو أن هذا ملف Google Timeline. اختر ملف Timeline.json الذي صدّرته من خرائط Google — اضغط على «مساعدة» لمعرفة الخطوات.</string>
+    <string name="error_out_of_memory">لا توجد ذاكرة متاحة كافية لفتح هذا الملف. الملف سليم على الأرجح، لكنه كبير جدًا على هذا الجهاز حاليًا: أغلق التطبيقات الأخرى وحاول مرة أخرى.</string>
 
     <string name="step_choose_file">اختيار ملف</string>
     <string name="step_filter">تصفية البيانات</string>

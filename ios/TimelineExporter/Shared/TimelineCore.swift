@@ -16,8 +16,10 @@ struct LoadProgressInfo: Equatable {
 
 enum OpenOutcome {
     case opened(CoreTimeline)
-    /// Not a Timeline export, not JSON, or too large to read.
+    /// Not a Timeline export, or not JSON.
     case wrongFile
+    /// Ran out of memory: most likely a valid file, too large for now.
+    case outOfMemory
     case failed(errorClass: String, message: String?)
 }
 
@@ -137,6 +139,9 @@ final class CoreTimeline: @unchecked Sendable {
         }
         if let session = result.session {
             return .opened(CoreTimeline(session))
+        }
+        if result.outOfMemory {
+            return .outOfMemory
         }
         if result.wrongFile {
             return .wrongFile

@@ -78,7 +78,8 @@ struct WelcomeSections: View {
 
     /// Why the last file did not open: the screen stays, it is needed most then.
     private var failure: String? {
-        guard case .failed(let wrongFile, let errorClass, let message) = store.phase else { return nil }
+        guard case .failed(let wrongFile, let outOfMemory, let errorClass, let message) = store.phase else { return nil }
+        if outOfMemory { return L.s("error_out_of_memory") }
         if wrongFile { return L.s("error_not_timeline") }
         return L.f("parse_error", errorClass, message ?? L.s("parse_error_no_message"))
     }

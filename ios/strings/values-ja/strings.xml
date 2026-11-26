@@ -34,7 +34,7 @@
     <string name="ios_trouble_no_export">**「タイムラインデータをエクスポート」がない？** Google マップにログインしていて、タイムラインがオンか確認してください。タイムラインに何か保存されると表示されます。</string>
     <string name="ios_trouble_alt_path">**メニューが見つからない？** プロフィール写真 → **タイムライン** → ⋯ → **位置情報とプライバシーの設定** → **タイムラインデータをエクスポート** を試してください。</string>
     <string name="ios_trouble_few_days">**日が抜けている？** ファイルには、タイムラインがオンの間に Google マップがこのスマートフォンで保存したものしか入っていません。タイムラインの自動削除を確認してください（タイムライン → ⋯ → 位置情報とプライバシーの設定）。タイムラインの雲のアイコンはバックアップで、別の設定です。</string>
-    <string name="ios_trouble_android">**履歴が Android スマートフォンにある？** そちらで保存してください：設定 → 位置情報 → 位置情報サービス → タイムライン → タイムラインデータをエクスポート。ファイルをこの iPhone に送り（Google ドライブ、メール、メッセージアプリ）、「ファイル」に保存します。</string>
+    <string name="ios_trouble_android">**履歴が別のスマートフォンにある？** そちらで保存してください：設定 → 位置情報 → 位置情報サービス → タイムライン → タイムラインデータをエクスポート。ファイルをこの iPhone に送り（Google ドライブ、メール、メッセージアプリ）、「ファイル」に保存します。</string>
     <string name="help_note_file_location">• ファイル名は通常 Timeline.json です。iPhone によっては location-history.json になります。どちらもここで開けます。</string>
     <string name="pick_file_button">タイムラインファイルを選択</string>
     <string name="error_not_timeline">Google マップのタイムラインファイルではないようです。Google マップから保存したファイル（通常は Timeline.json）を選んでください。手順はヘルプにあります。</string>
