@@ -1,1 +1,1 @@
-Standortverlauf als GPX & KML
+Erfordert Zeitachsen-Daten

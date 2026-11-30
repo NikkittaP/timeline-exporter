@@ -1,1 +1,1 @@
-gpx,kml,geojson,csv,platshistorik,tidslinje,timeline,exportera,konverterare,gps spår,resa,karta
+platshistorik,geojson,csv,konverterare,gps spår,resa,karta,rutt,koordinater,json,offline

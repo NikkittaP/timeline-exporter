@@ -1,1 +1,1 @@
-gpx,kml,geojson,csv,standortverlauf,zeitachse,timeline,export,konverter,gps track,reise,karte
+standortverlauf,geojson,csv,konverter,gps track,reise,karte,route,koordinaten,json,offline

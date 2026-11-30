@@ -1,30 +1,28 @@
-Google Maps kan komma ihåg platser du besöker – det är din tidslinje (Timeline). Den här appen öppnar din tidslinjefil, visar dina resor på en karta och sparar dem som GPX-, KML-, GeoJSON- eller CSV-filer för andra appar (Strava, Garmin, Google Earth, Excel …).
+VIKTIGT – INNAN DU KÖPER
+Timeline Exporter kräver befintlig platshistorik från tidslinjen (Timeline) i Google Maps. Öppna Google Maps → Din tidslinje och kontrollera att dina tidigare resor finns där, eller se till att du redan har en exporterad tidslinjefil. Om tidslinjen är tom finns det ingen personlig historik att exportera. Att slå på tidslinjen nu återställer inte tidigare resor.
 
-Filen läses på den här enheten och laddas aldrig upp. Appen registrerar inte din plats och loggar inte in på Google; bara kartbakgrunden hämtas från internet.
+Timeline Exporter konverterar din sparade platshistorik till GPX, KML, GeoJSON eller CSV. Se dina resor på en karta och spara dem för andra appar, privat på din iPhone eller iPad.
 
-INNAN DU BÖRJAR
-• TIDSLINJEN REGISTRERAS AV GOOGLE MAPS, i appen som är inloggad med ditt Google-konto. Den här appen läser en fil du sparar därifrån; själv registrerar den ingenting.
-• TIDSLINJEN MÅSTE VARA PÅ. Google sparar bara dagarna sedan den slogs på, och ingen app kan lägga till dagarna innan dess.
-• Google Maps behöver din plats. Googles inställning ber om platsåtkomst ”Alltid” (appen Inställningar → Google Maps → Plats); med mindre kan tidslinjen registrera bara en del av din dag.
-• Varje telefon har sin egen tidslinje. Historik från en annan telefon finns inte på den här iPhonen: exportera den på den telefonen, eller importera Googles säkerhetskopia här (Din tidslinje → molnikonen).
+SÅ FUNGERAR TIDSLINJEN
+• Google Maps registrerar din tidslinje när funktionen är påslagen. Den här appen läser bara exporterade filer; den spårar inte din plats, loggar inte in på Google och återställer inte saknad historik.
+• För att registrera framtida resor slår du på tidslinjen i Google Maps och tillåter platsåtkomst ”Alltid” i iPhonens inställningar. Med begränsad behörighet kan historiken bli ofullständig.
+• Tidslinjedata lagras separat på varje enhet. Om dina resor registrerades på en annan telefon exporterar du dem där eller importerar en tillgänglig säkerhetskopia av Googles tidslinje.
 
 DIN FIL I 3 STEG
 1. I Google Maps trycker du på din profilbild → Inställningar → Plats och integritet → Exportera Timeline-data.
-2. Tryck på Timeline Exporter i delningsbladet. Filen öppnas direkt.
-3. Finns den inte i listan? Tryck på Spara i Filer och sedan på Välj tidslinjefil på huvudskärmen.
+2. Tryck på Timeline Exporter i delningsbladet för att öppna filen.
+3. Om Timeline Exporter inte finns i listan trycker du på Spara i Filer och sedan på Välj tidslinjefil i Timeline Exporter.
 
-Osäker? Tryck på ”Prova med exempeldata”. Påhittade resor: se vad appen gör innan du exporterar dina egna.
-
-Hjälpen i appen förklarar varje steg med enkla ord, även hur du aktiverar tidslinjen.
+Appen har exempeldata och en hjälpskärm med steg-för-steg-instruktioner. Exempelresorna är bara en demonstration och är inte din personliga platshistorik.
 
 DET HÄR KAN DU GÖRA
 • Se dina resor på en karta
 • Välja datum: senaste 7, 30 eller 90 dagarna, eller allt
-• Exportera till GPX (Strava, Garmin, Komoot och de flesta GPS-appar), KML (Google Earth), GeoJSON (QGIS, webbkartor) eller CSV (Excel, Numbers)
+• Exportera till GPX (Strava, Garmin, Komoot och kompatibla GPS-appar), KML (Google Earth), GeoJSON (QGIS, webbkartor) eller CSV (Excel, Numbers)
 • Spara i Filer eller skicka via delningsmenyn
-• Öppnar även äldre Google-filer: Timeline.json, Semantic Location History, Records.json
+• Öppna äldre Google-filer: Timeline.json, Semantic Location History, Records.json
 
-PRIVAT
-Allt sker på din iPhone eller iPad. Din platshistorik laddas aldrig upp: inget konto, inga servrar, ingen analys, ingen reklam. Internet används bara för kartan. Öppen källkod.
+PRIVAT FRÅN GRUNDEN
+Din tidslinjefil bearbetas på din iPhone eller iPad och laddas aldrig upp. Inget konto, ingen analys, ingen reklam. Internet används bara för att läsa in kartan. Öppen källkod.
 
-Timeline Exporter är en oberoende app och är inte knuten till Google.
+Timeline Exporter är en fristående app utan koppling till Google.

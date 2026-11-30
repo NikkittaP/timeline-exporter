@@ -1,1 +1,1 @@
-把 Google 地图时间轴中的位置记录转换为 GPX、KML、GeoJSON 或 CSV 文件——在 iPhone 上本地完成，保护隐私。
+购买前，请在 Google 地图 → 你的时间轴 中确认过往行程。需要已保存的时间轴数据。可导出为 GPX、KML、GeoJSON 或 CSV。不追踪位置。

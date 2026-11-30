@@ -1,30 +1,28 @@
-Google Maps can remember the places you go — that is your Timeline. This app opens your Timeline file, shows your trips on a map and saves them as GPX, KML, GeoJSON or CSV files for other apps (Strava, Garmin, Google Earth, Excel…).
+IMPORTANT — BEFORE YOU BUY
+Timeline Exporter requires existing location history from Google Maps Timeline. Open Google Maps → Your Timeline and check that your past trips are there, or make sure you already have an exported Timeline file. If your Timeline is empty, there is no personal history to export. Turning Timeline on now will not recover past trips.
 
-Your Timeline file is read on this device and never uploaded. The app does not record your location or sign in to Google; only the map background is loaded from the internet.
+Timeline Exporter converts your saved location history to GPX, KML, GeoJSON or CSV. View your trips on a map and save them for use in other apps, privately on your iPhone or iPad.
 
-BEFORE YOU START
-• TIMELINE IS RECORDED BY GOOGLE MAPS, in the app signed in to your Google account. This app reads a file you save from it; it records nothing itself.
-• TIMELINE HAS TO BE ON. Google saves only the days since it was turned on, and no app can add the days before that.
-• Google Maps needs your location. Google’s setup asks for location access “Always” (Settings app → Google Maps → Location); with less, Timeline may record only part of your day.
-• Each phone keeps its own Timeline. History recorded on another phone is not on this iPhone: export it on that phone, or import Google’s backup here (Your Timeline → cloud icon).
+HOW TIMELINE WORKS
+• Google Maps records your Timeline when the feature is enabled. This app only reads exported files; it does not track your location, sign in to Google or retrieve missing history.
+• To record future trips, enable Timeline in Google Maps and allow location access “Always” in your iPhone settings. Limited permissions may result in incomplete history.
+• Timeline data is stored separately on each device. If your trips were recorded on another phone, export them there or import an available Google Timeline backup.
 
 GET YOUR FILE IN 3 STEPS
-1. In Google Maps tap your profile picture → Settings → Location & Privacy → Export Timeline data.
-2. In the share sheet tap Timeline Exporter. The file opens right away.
-3. Not in the list? Tap Save to Files, then Choose Timeline file on the main screen.
+1. In Google Maps, tap your profile picture → Settings → Location & Privacy → Export Timeline data.
+2. In the share sheet, tap Timeline Exporter to open your file.
+3. If Timeline Exporter is not listed, tap Save to Files, then Choose Timeline file in Timeline Exporter.
 
-Not sure yet? Tap “Try it with sample data”. Made-up trips: see what the app does before exporting your own.
-
-The Help screen in the app explains every step in simple words, including how to turn Timeline on.
+The app includes sample data and a Help screen with step-by-step instructions. Sample trips are for demonstration only and are not your personal location history.
 
 WHAT YOU CAN DO
 • See your trips on a map
 • Pick dates: last 7, 30 or 90 days, or everything
-• Export to GPX (Strava, Garmin, Komoot and most GPS apps), KML (Google Earth), GeoJSON (QGIS, web maps) or CSV (Excel, Numbers)
+• Export to GPX (Strava, Garmin, Komoot and compatible GPS apps), KML (Google Earth), GeoJSON (QGIS, web maps) or CSV (Excel, Numbers)
 • Save to Files or send with the share sheet
-• Also opens older Google files: Timeline.json, Semantic Location History, Records.json
+• Open older Google files: Timeline.json, Semantic Location History, Records.json
 
-PRIVATE
-Everything happens on your iPhone or iPad. Your location history is never uploaded: no account, no servers, no analytics, no ads. The internet is used only to load the map. Open source.
+PRIVATE BY DESIGN
+Your Timeline file is processed on your iPhone or iPad and never uploaded. No account, no analytics, no ads. The internet is used only to load the map. Open source.
 
 Timeline Exporter is an independent app, not affiliated with Google.

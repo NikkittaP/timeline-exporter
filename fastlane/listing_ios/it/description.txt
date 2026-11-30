@@ -1,30 +1,28 @@
-Google Maps può ricordare i luoghi in cui vai: è la tua Timeline. Questa app apre il file della Timeline, mostra i tuoi spostamenti su una mappa e li salva come file GPX, KML, GeoJSON o CSV per altre app (Strava, Garmin, Google Earth, Excel…).
+IMPORTANTE — PRIMA DI ACQUISTARE
+Timeline Exporter richiede una cronologia delle posizioni già esistente nella Timeline di Google Maps. Apri Google Maps → La tua Timeline e verifica che i tuoi spostamenti passati siano presenti, oppure assicurati di avere già un file della Timeline esportato. Se la tua Timeline è vuota, non c’è alcuna cronologia personale da esportare. Attivare la Timeline ora non recupererà gli spostamenti passati.
 
-Il tuo file viene letto su questo dispositivo e non viene mai caricato. L'app non registra la tua posizione e non accede a Google; da internet si carica solo lo sfondo della mappa.
+Timeline Exporter converte la cronologia delle posizioni salvata in GPX, KML, GeoJSON o CSV. Visualizza i tuoi spostamenti su una mappa e salvali per usarli in altre app, in privato sul tuo iPhone o iPad.
 
-PRIMA DI INIZIARE
-• LA TIMELINE VIENE REGISTRATA DA GOOGLE MAPS, nell'app con l'accesso al tuo account Google. Questa app legge un file che salvi da lì; da sola non registra nulla.
-• LA TIMELINE DEVE ESSERE ATTIVA. Google salva solo i giorni da quando è stata attivata, e nessuna app può aggiungere quelli precedenti.
-• Google Maps ha bisogno della tua posizione. La configurazione di Google chiede l'accesso alla posizione «Sempre» (app Impostazioni → Google Maps → Posizione); con meno, la Timeline può registrare solo una parte della giornata.
-• Ogni telefono ha la sua Timeline. La cronologia registrata su un altro telefono non è su questo iPhone: esportala da quel telefono o importa qui il backup di Google (La tua Timeline → icona della nuvola).
+COME FUNZIONA LA TIMELINE
+• Google Maps registra la tua Timeline quando la funzione è attiva. Questa app legge solo i file esportati: non traccia la tua posizione, non accede a Google e non recupera la cronologia mancante.
+• Per registrare gli spostamenti futuri, attiva la Timeline in Google Maps e consenti l’accesso alla posizione «Sempre» nelle impostazioni dell’iPhone. Con autorizzazioni limitate la cronologia potrebbe essere incompleta.
+• I dati della Timeline sono salvati separatamente su ogni dispositivo. Se i tuoi spostamenti sono stati registrati su un altro telefono, esportali da lì o importa un backup della Timeline di Google disponibile.
 
 IL TUO FILE IN 3 PASSAGGI
-1. In Google Maps tocca la tua foto profilo → Impostazioni → Posizione e privacy → Esporta dati Timeline.
-2. Nel menu di condivisione tocca Timeline Exporter. Il file si apre subito.
-3. Non è nell’elenco? Tocca Salva su File, poi Scegli file Timeline nella schermata principale.
+1. In Google Maps, tocca la tua foto profilo → Impostazioni → Posizione e privacy → Esporta dati Timeline.
+2. Nel menu di condivisione, tocca Timeline Exporter per aprire il file.
+3. Se Timeline Exporter non è nell’elenco, tocca Salva su File, poi Scegli file Timeline in Timeline Exporter.
 
-Non sei sicuro? Tocca «Prova con dati di esempio». Viaggi inventati: guarda cosa fa l'app prima di esportare i tuoi.
-
-La Guida dell’app spiega ogni passaggio in modo semplice, anche come attivare la Cronologia.
+L’app include dati di esempio e una schermata di Guida con istruzioni passo passo. Gli spostamenti di esempio servono solo come dimostrazione e non sono la tua cronologia delle posizioni personale.
 
 COSA PUOI FARE
 • Vedere i tuoi spostamenti su una mappa
 • Scegliere le date: ultimi 7, 30 o 90 giorni, o tutto
-• Esportare in GPX (Strava, Garmin, Komoot e la maggior parte delle app GPS), KML (Google Earth), GeoJSON (QGIS, mappe web) o CSV (Excel, Numbers)
+• Esportare in GPX (Strava, Garmin, Komoot e app GPS compatibili), KML (Google Earth), GeoJSON (QGIS, mappe web) o CSV (Excel, Numbers)
 • Salvare in File o inviare con il menu Condividi
-• Apre anche i vecchi file di Google: Timeline.json, Semantic Location History, Records.json
+• Aprire i vecchi file di Google: Timeline.json, Semantic Location History, Records.json
 
-PRIVATO
-Tutto avviene sul tuo iPhone o iPad. La cronologia non viene mai caricata: niente account, server, statistiche o pubblicità. Internet serve solo per la mappa. Open source.
+PRIVATA PER SCELTA
+Il file della Timeline viene elaborato sul tuo iPhone o iPad e non viene mai caricato. Nessun account, nessuna analisi, nessuna pubblicità. Internet serve solo per caricare la mappa. Open source.
 
 Timeline Exporter è un’app indipendente, non affiliata a Google.

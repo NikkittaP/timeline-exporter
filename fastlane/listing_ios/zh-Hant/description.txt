@@ -1,30 +1,28 @@
-Google 地圖可以記住你去過的地方——這就是你的時間軸。本應用程式會開啟你的時間軸檔案，在地圖上顯示你的行程，並儲存為 GPX、KML、GeoJSON 或 CSV 檔案，供其他應用程式使用（Strava、Garmin、Google 地球、Excel 等）。
+重要——購買前請確認
+Timeline Exporter 需要 Google 地圖時間軸中已有的位置記錄。請開啟 Google 地圖 → 你的時間軸，確認過往行程都在，或確定你已經有匯出的時間軸檔案。如果時間軸是空的，就沒有可匯出的個人記錄。現在開啟時間軸也無法找回過去的行程。
 
-檔案只在這部裝置上讀取，絕不會上傳。本應用程式不會記錄你的位置，也不會登入 Google；只有地圖底圖需要從網路載入。
+Timeline Exporter 可將已儲存的位置記錄轉換為 GPX、KML、GeoJSON 或 CSV。在地圖上查看行程，並儲存供其他 App 使用，全部在你的 iPhone 或 iPad 上私密完成。
 
-開始之前
-• 時間軸由 GOOGLE 地圖記錄，也就是登入你 Google 帳戶的那個應用程式。本應用程式只讀取你從那裡儲存的檔案，自己不記錄任何內容。
-• 時間軸必須處於開啟狀態。 Google 只儲存開啟之後的日子，任何應用程式都無法補上之前的日子。
-• Google 地圖需要你的位置。 Google 的設定會要求將位置存取權設為「永遠」（「設定」App → Google Maps → 位置）；權限較低時，時間軸可能只記錄一天中的一部分。
-• 每支手機都有自己的時間軸。 在另一支手機上記錄的歷史不在這支 iPhone 上：請在那支手機上匯出，或在這裡匯入 Google 備份（你的時間軸 → 雲朵圖示）。
+時間軸如何運作
+• 時間軸功能開啟時，由 Google 地圖進行記錄。本應用程式只讀取匯出的檔案，不會追蹤你的位置、不會登入 Google，也無法找回缺少的記錄。
+• 若要記錄日後的行程，請在 Google 地圖中開啟時間軸，並在 iPhone 設定中將位置存取權設為「永遠」。權限受限時，記錄可能不完整。
+• 時間軸資料分別儲存在每部裝置上。如果行程記錄在另一支手機上，請在那支手機上匯出，或匯入可用的 Google 時間軸備份。
 
 3 個步驟取得檔案
 1. 在 Google 地圖 中輕觸你的個人資料相片 → 設定 → 位置與隱私 → 匯出時間軸資料。
-2. 在分享表單中輕觸 Timeline Exporter。檔案會立即開啟。
-3. 清單裡沒有？輕觸 儲存到「檔案」，然後在主畫面輕觸 選擇時間軸檔案。
+2. 在分享表單中輕觸 Timeline Exporter，即可開啟檔案。
+3. 如果清單中沒有 Timeline Exporter，請輕觸 儲存到「檔案」，然後在 Timeline Exporter 中輕觸 選擇時間軸檔案。
 
-還不確定？輕觸「用範例資料試試看」。虛構的行程：在匯出你自己的資料之前，先看看本應用程式能做什麼。
-
-App 內的「說明」用簡單的話解說每個步驟，包括如何開啟時間軸。
+App 內附有範例資料和逐步說明的「說明」畫面。範例行程僅供示範，並非你的個人位置記錄。
 
 你可以
 • 在地圖上查看行程
 • 選擇日期：最近 7、30 或 90 天，或全部
-• 匯出為 GPX（Strava、Garmin、Komoot 及大多數 GPS App）、KML（Google 地球）、GeoJSON（QGIS、網頁地圖）或 CSV（Excel、Numbers）
+• 匯出為 GPX（Strava、Garmin、Komoot 及相容的 GPS App）、KML（Google 地球）、GeoJSON（QGIS、網頁地圖）或 CSV（Excel、Numbers）
 • 儲存到「檔案」或透過分享選單傳送
-• 也能開啟舊版 Google 檔案：Timeline.json、Semantic Location History、Records.json
+• 開啟舊版 Google 檔案：Timeline.json、Semantic Location History、Records.json
 
-隱私
-一切都在你的 iPhone 或 iPad 上完成。位置記錄絕不會被上傳：無帳戶、無伺服器、無統計、無廣告。僅在載入地圖時使用網路。開源。
+隱私至上
+你的時間軸檔案在 iPhone 或 iPad 上處理，絕不上傳。無需帳號，無分析，無廣告。連網僅用於載入地圖。開放原始碼。
 
-Timeline Exporter 是獨立 App，與 Google 無關。
+Timeline Exporter 是一款獨立 App，與 Google 無關聯。

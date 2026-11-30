@@ -1,1 +1,1 @@
-Zamień historię lokalizacji z osi czasu Map Google na pliki GPX, KML, GeoJSON lub CSV — prywatnie, prosto na iPhonie.
+Przed zakupem sprawdź swoje podróże w Mapach Google → Twoja oś czasu. Wymaga zapisanych danych osi czasu. Eksport do GPX, KML, GeoJSON lub CSV. Bez śledzenia lokalizacji.

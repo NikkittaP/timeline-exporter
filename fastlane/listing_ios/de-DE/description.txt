@@ -1,30 +1,28 @@
-Google Maps kann sich merken, wo du warst — das ist deine Zeitachse (Timeline). Diese App öffnet deine Zeitachsen-Datei, zeigt deine Wege auf einer Karte und speichert sie als GPX-, KML-, GeoJSON- oder CSV-Dateien für andere Apps (Strava, Garmin, Google Earth, Excel …).
+WICHTIG — VOR DEM KAUF
+Timeline Exporter benötigt einen bereits vorhandenen Standortverlauf aus der Google Maps Zeitachse (Timeline). Öffne Google Maps → Deine Zeitachse und prüfe, ob deine vergangenen Wege dort zu sehen sind, oder stelle sicher, dass du schon eine exportierte Zeitachsen-Datei hast. Ist deine Zeitachse leer, gibt es keinen persönlichen Verlauf zum Exportieren. Wenn du die Zeitachse jetzt einschaltest, werden vergangene Wege nicht wiederhergestellt.
 
-Deine Datei wird auf diesem Gerät gelesen und nie hochgeladen. Die App zeichnet deinen Standort nicht auf und meldet sich nicht bei Google an; nur der Kartenhintergrund wird aus dem Internet geladen.
+Timeline Exporter wandelt deinen gespeicherten Standortverlauf in GPX, KML, GeoJSON oder CSV um. Sieh dir deine Wege auf einer Karte an und speichere sie für andere Apps — privat auf deinem iPhone oder iPad.
 
-BEVOR DU ANFÄNGST
-• DIE ZEITACHSE ZEICHNET GOOGLE MAPS AUF, in der App, die mit deinem Google-Konto angemeldet ist. Diese App liest eine Datei, die du daraus sicherst; sie selbst zeichnet nichts auf.
-• DIE ZEITACHSE MUSS EINGESCHALTET SEIN. Google speichert nur die Tage seit der Aktivierung, und keine App kann die Tage davor ergänzen.
-• Google Maps braucht deinen Standort. Die Einrichtung von Google fragt nach Standortzugriff „Immer“ (App „Einstellungen“ → Google Maps → Standort); mit weniger zeichnet die Zeitachse eventuell nur einen Teil deines Tages auf.
-• Jedes Telefon hat seine eigene Zeitachse. Was ein anderes Telefon aufgezeichnet hat, ist nicht auf diesem iPhone: Exportiere es dort oder importiere hier die Sicherung von Google (Deine Zeitachse → Wolkensymbol).
+SO FUNKTIONIERT DIE ZEITACHSE
+• Google Maps zeichnet deine Zeitachse auf, wenn die Funktion aktiviert ist. Diese App liest nur exportierte Dateien; sie verfolgt nicht deinen Standort, meldet sich nicht bei Google an und stellt keinen fehlenden Verlauf wieder her.
+• Damit künftige Wege aufgezeichnet werden, aktiviere die Zeitachse in Google Maps und erlaube in den iPhone-Einstellungen den Standortzugriff „Immer“. Mit eingeschränkten Berechtigungen kann der Verlauf unvollständig sein.
+• Zeitachsen-Daten werden auf jedem Gerät getrennt gespeichert. Wurden deine Wege auf einem anderen Telefon aufgezeichnet, exportiere sie dort oder importiere eine vorhandene Google-Sicherung der Zeitachse.
 
 DEINE DATEI IN 3 SCHRITTEN
 1. Tippe in Google Maps auf dein Profilbild → Einstellungen → Standort und Datenschutz → Timeline-Daten exportieren.
-2. Tippe im Teilen-Menü auf Timeline Exporter. Die Datei öffnet sich sofort.
-3. Nicht in der Liste? Tippe auf In „Dateien“ sichern, dann auf dem Hauptbildschirm auf Zeitachsen-Datei wählen.
+2. Tippe im Teilen-Menü auf Timeline Exporter, um deine Datei zu öffnen.
+3. Ist Timeline Exporter nicht aufgeführt, tippe auf In „Dateien“ sichern und dann in Timeline Exporter auf Zeitachsen-Datei wählen.
 
-Noch unsicher? Tippe auf „Mit Beispieldaten ausprobieren“. Ausgedachte Reisen: sieh dir die App an, bevor du deine eigenen exportierst.
-
-Die Hilfe in der App erklärt jeden Schritt in einfachen Worten, auch wie du die Zeitachse aktivierst.
+Die App enthält Beispieldaten und eine Hilfe mit Schritt-für-Schritt-Anleitungen. Die Beispielwege dienen nur zur Vorführung und sind nicht dein persönlicher Standortverlauf.
 
 WAS DU TUN KANNST
 • Deine Wege auf einer Karte sehen
 • Zeitraum wählen: letzte 7, 30 oder 90 Tage oder alles
-• Export als GPX (Strava, Garmin, Komoot und die meisten GPS-Apps), KML (Google Earth), GeoJSON (QGIS, Webkarten) oder CSV (Excel, Numbers)
+• Export als GPX (Strava, Garmin, Komoot und kompatible GPS-Apps), KML (Google Earth), GeoJSON (QGIS, Webkarten) oder CSV (Excel, Numbers)
 • In „Dateien“ sichern oder über das Teilen-Menü senden
-• Öffnet auch ältere Google-Dateien: Timeline.json, Semantic Location History, Records.json
+• Ältere Google-Dateien öffnen: Timeline.json, Semantic Location History, Records.json
 
-PRIVAT
-Alles passiert auf deinem iPhone oder iPad. Dein Standortverlauf wird nie hochgeladen: kein Konto, keine Server, keine Analyse, keine Werbung. Das Internet wird nur für die Karte genutzt. Open Source.
+PRIVAT VON GRUND AUF
+Deine Zeitachsen-Datei wird auf deinem iPhone oder iPad verarbeitet und nie hochgeladen. Kein Konto, keine Analyse, keine Werbung. Das Internet wird nur zum Laden der Karte genutzt. Open Source.
 
 Timeline Exporter ist eine unabhängige App und steht in keiner Verbindung zu Google.

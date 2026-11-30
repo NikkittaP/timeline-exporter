@@ -1,30 +1,28 @@
-O Google Maps pode lembrar os lugares por onde você passa: é a sua Linha do tempo (Timeline). Este app abre o arquivo da Linha do tempo, mostra suas viagens no mapa e as salva como arquivos GPX, KML, GeoJSON ou CSV para outros apps (Strava, Garmin, Google Earth, Excel…).
+IMPORTANTE — ANTES DE COMPRAR
+O Timeline Exporter exige um histórico de localização já existente na Linha do tempo (Timeline) do Google Maps. Abra o Google Maps → Sua linha do tempo e confira se suas viagens anteriores estão lá, ou verifique se você já tem um arquivo da Linha do tempo exportado. Se a sua Linha do tempo estiver vazia, não há histórico pessoal para exportar. Ativar a Linha do tempo agora não recupera viagens anteriores.
 
-Seu arquivo é lido neste aparelho e nunca é enviado. O app não registra sua localização nem entra na sua conta do Google; só o fundo do mapa é carregado da internet.
+O Timeline Exporter converte seu histórico de localização salvo para GPX, KML, GeoJSON ou CSV. Veja suas viagens no mapa e salve-as para usar em outros apps, com privacidade, no seu iPhone ou iPad.
 
-ANTES DE COMEÇAR
-• A LINHA DO TEMPO É REGISTRADA PELO GOOGLE MAPS, no app conectado à sua Conta do Google. Este app lê um arquivo que você salva de lá; ele mesmo não registra nada.
-• A LINHA DO TEMPO PRECISA ESTAR ATIVADA. O Google só salva os dias desde a ativação, e nenhum app consegue adicionar os dias anteriores.
-• O Google Maps precisa da sua localização. A configuração do Google pede acesso à localização “Sempre” (app Ajustes → Google Maps → Localização); com menos, a Linha do tempo pode registrar só parte do seu dia.
-• Cada celular tem a própria Linha do tempo. O histórico registrado em outro celular não está neste iPhone: exporte-o naquele celular ou importe aqui o backup do Google (Sua linha do tempo → ícone de nuvem).
+COMO A LINHA DO TEMPO FUNCIONA
+• O Google Maps registra sua Linha do tempo quando o recurso está ativado. Este app só lê arquivos exportados; ele não rastreia sua localização, não entra na sua conta do Google e não recupera histórico ausente.
+• Para registrar viagens futuras, ative a Linha do tempo no Google Maps e permita o acesso à localização “Sempre” nos ajustes do iPhone. Com permissões limitadas, o histórico pode ficar incompleto.
+• Os dados da Linha do tempo ficam armazenados separadamente em cada dispositivo. Se suas viagens foram registradas em outro celular, exporte-as nele ou importe um backup disponível da Linha do tempo do Google.
 
 SEU ARQUIVO EM 3 PASSOS
 1. No Google Maps, toque na sua foto de perfil → Configurações → Localização e privacidade → Exportar dados da Linha do tempo.
-2. Na planilha de compartilhamento, toque em Timeline Exporter. O arquivo abre na hora.
-3. Não está na lista? Toque em Salvar em Arquivos e depois em Escolher arquivo da Linha do tempo na tela principal.
+2. Na planilha de compartilhamento, toque em Timeline Exporter para abrir seu arquivo.
+3. Se o Timeline Exporter não aparecer, toque em Salvar em Arquivos e depois em Escolher arquivo da Linha do tempo no Timeline Exporter.
 
-Ainda em dúvida? Toque em “Testar com dados de exemplo”. Viagens inventadas: veja o que o app faz antes de exportar as suas.
-
-A Ajuda do app explica cada passo com palavras simples, inclusive como ativar a Linha do tempo.
+O app inclui dados de exemplo e uma tela de Ajuda com instruções passo a passo. As viagens de exemplo servem apenas para demonstração e não são o seu histórico de localização pessoal.
 
 O QUE VOCÊ PODE FAZER
 • Ver suas viagens em um mapa
 • Escolher datas: últimos 7, 30 ou 90 dias, ou tudo
-• Exportar para GPX (Strava, Garmin, Komoot e a maioria dos apps de GPS), KML (Google Earth), GeoJSON (QGIS, mapas web) ou CSV (Excel, Numbers)
+• Exportar para GPX (Strava, Garmin, Komoot e apps de GPS compatíveis), KML (Google Earth), GeoJSON (QGIS, mapas web) ou CSV (Excel, Numbers)
 • Salvar no app Arquivos ou enviar pelo menu Compartilhar
-• Também abre arquivos antigos do Google: Timeline.json, Semantic Location History, Records.json
+• Abrir arquivos antigos do Google: Timeline.json, Semantic Location History, Records.json
 
-PRIVADO
-Tudo acontece no seu iPhone ou iPad. Seu histórico nunca é enviado: sem conta, sem servidores, sem análises, sem anúncios. A internet só é usada para carregar o mapa. De código aberto.
+PRIVADO POR PADRÃO
+Seu arquivo da Linha do tempo é processado no seu iPhone ou iPad e nunca é enviado. Sem conta, sem análises, sem anúncios. A internet é usada só para carregar o mapa. Código aberto.
 
-O Timeline Exporter é um app independente, sem vínculo com o Google.
+O Timeline Exporter é um app independente, sem afiliação com o Google.

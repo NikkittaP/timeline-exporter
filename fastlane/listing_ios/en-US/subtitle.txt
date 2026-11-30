@@ -1,1 +1,1 @@
-Location history to GPX & KML
+Requires saved Timeline data

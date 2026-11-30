@@ -1,1 +1,1 @@
-Turn the location history from your Google Maps Timeline into GPX, KML, GeoJSON or CSV files — privately, right on your iPhone.
+Before buying, check your trips in Google Maps → Your Timeline. Requires saved Timeline data. Export to GPX, KML, GeoJSON or CSV. No location tracking.

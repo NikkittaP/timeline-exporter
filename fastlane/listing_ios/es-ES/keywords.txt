@@ -1,1 +1,1 @@
-gpx,kml,geojson,csv,historial de ubicaciones,cronología,timeline,exportar,convertidor,ruta gps,mapa
+historial de ubicaciones,geojson,csv,convertidor,ruta gps,viaje,mapa,coordenadas,json,sin conexión

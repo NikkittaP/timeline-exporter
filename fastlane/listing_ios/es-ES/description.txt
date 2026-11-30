@@ -1,30 +1,28 @@
-Google Maps puede recordar los lugares a los que vas: es tu cronología (Timeline). Esta app abre tu archivo de cronología, muestra tus viajes en un mapa y los guarda como archivos GPX, KML, GeoJSON o CSV para otras apps (Strava, Garmin, Google Earth, Excel…).
+IMPORTANTE — ANTES DE COMPRAR
+Timeline Exporter necesita un historial de ubicaciones ya existente en la cronología (Timeline) de Google Maps. Abre Google Maps → Tu cronología y comprueba que tus viajes anteriores están ahí, o asegúrate de que ya tienes un archivo de cronología exportado. Si tu cronología está vacía, no hay historial personal que exportar. Activar la cronología ahora no recuperará los viajes anteriores.
 
-Tu archivo se lee en este dispositivo y nunca se sube. La app no registra tu ubicación ni inicia sesión en Google; solo el fondo del mapa se carga desde internet.
+Timeline Exporter convierte tu historial de ubicaciones guardado a GPX, KML, GeoJSON o CSV. Ve tus viajes en un mapa y guárdalos para usarlos en otras apps, de forma privada en tu iPhone o iPad.
 
-ANTES DE EMPEZAR
-• LA CRONOLOGÍA LA REGISTRA GOOGLE MAPS, en la app con tu cuenta de Google iniciada. Esta app lee un archivo que guardas desde allí; ella misma no registra nada.
-• LA CRONOLOGÍA TIENE QUE ESTAR ACTIVADA. Google solo guarda los días desde que se activó, y ninguna app puede añadir los días anteriores.
-• Google Maps necesita tu ubicación. La configuración de Google pide acceso a la ubicación «Siempre» (app Ajustes → Google Maps → Ubicación); con menos, la cronología puede registrar solo parte del día.
-• Cada teléfono guarda su propia cronología. El historial registrado en otro teléfono no está en este iPhone: expórtalo en ese teléfono o importa aquí la copia de seguridad de Google (Tu cronología → icono de nube).
+CÓMO FUNCIONA LA CRONOLOGÍA
+• Google Maps registra tu cronología cuando la función está activada. Esta app solo lee archivos exportados; no rastrea tu ubicación, no inicia sesión en Google ni recupera historial que falte.
+• Para registrar viajes futuros, activa la cronología en Google Maps y permite el acceso a la ubicación «Siempre» en los ajustes del iPhone. Con permisos limitados, el historial puede quedar incompleto.
+• Los datos de la cronología se guardan por separado en cada dispositivo. Si tus viajes se registraron en otro teléfono, expórtalos allí o importa una copia de seguridad disponible de la cronología de Google.
 
 TU ARCHIVO EN 3 PASOS
 1. En Google Maps, toca tu foto de perfil → Configuración → Ubicación y privacidad → Exportar datos de Timeline.
-2. En el menú Compartir toca Timeline Exporter. El archivo se abre al momento.
-3. ¿No está en la lista? Toca Guardar en Archivos y luego Elegir archivo de cronología en la pantalla principal.
+2. En el menú Compartir, toca Timeline Exporter para abrir tu archivo.
+3. Si Timeline Exporter no aparece, toca Guardar en Archivos y luego Elegir archivo de cronología en Timeline Exporter.
 
-¿Aún dudas? Toca «Probar con datos de ejemplo». Viajes inventados: mira lo que hace la app antes de exportar los tuyos.
-
-La Ayuda de la app explica cada paso con palabras sencillas, incluido cómo activar la Cronología.
+La app incluye datos de ejemplo y una pantalla de Ayuda con instrucciones paso a paso. Los viajes de ejemplo son solo una demostración y no son tu historial de ubicaciones personal.
 
 QUÉ PUEDES HACER
 • Ver tus viajes en un mapa
 • Elegir fechas: últimos 7, 30 o 90 días, o todo
-• Exportar a GPX (Strava, Garmin, Komoot y la mayoría de apps GPS), KML (Google Earth), GeoJSON (QGIS, mapas web) o CSV (Excel, Numbers)
+• Exportar a GPX (Strava, Garmin, Komoot y apps GPS compatibles), KML (Google Earth), GeoJSON (QGIS, mapas web) o CSV (Excel, Numbers)
 • Guardar en Archivos o enviar con el menú Compartir
-• También abre archivos antiguos de Google: Timeline.json, Semantic Location History, Records.json
+• Abrir archivos antiguos de Google: Timeline.json, Semantic Location History, Records.json
 
-PRIVADO
-Todo ocurre en tu iPhone o iPad. Tu historial nunca se sube: sin cuenta, sin servidores, sin analíticas, sin anuncios. Internet solo se usa para cargar el mapa. De código abierto.
+PRIVADA POR DISEÑO
+Tu archivo de cronología se procesa en tu iPhone o iPad y nunca se sube. Sin cuenta, sin analíticas, sin anuncios. Internet solo se usa para cargar el mapa. Código abierto.
 
 Timeline Exporter es una app independiente, sin relación con Google.

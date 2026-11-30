@@ -1,1 +1,1 @@
-Google 지도 타임라인의 위치 기록을 GPX, KML, GeoJSON, CSV 파일로 바꾸세요. iPhone 안에서 안전하게 처리됩니다.
+구매 전에 Google 지도 → 내 타임라인에서 지난 이동 기록을 확인하세요. 저장된 타임라인 데이터가 필요합니다. GPX, KML, GeoJSON, CSV로 내보내기. 위치 추적 없음.

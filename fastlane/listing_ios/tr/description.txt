@@ -1,30 +1,28 @@
-Google Haritalar gittiğiniz yerleri hatırlayabilir: bu sizin Zaman çizelgeniz (Timeline). Bu uygulama Zaman çizelgesi dosyanızı açar, yolculuklarınızı haritada gösterir ve bunları diğer uygulamalar için GPX, KML, GeoJSON veya CSV dosyası olarak kaydeder (Strava, Garmin, Google Earth, Excel…).
+ÖNEMLİ — SATIN ALMADAN ÖNCE
+Timeline Exporter, Google Haritalar Zaman çizelgesinde (Timeline) mevcut bir konum geçmişi gerektirir. Google Haritalar → Zaman çizelgeniz'i açıp geçmiş yolculuklarınızın orada olduğunu kontrol edin veya dışa aktarılmış bir Zaman çizelgesi dosyanız olduğundan emin olun. Zaman çizelgeniz boşsa dışa aktarılacak kişisel bir geçmiş yoktur. Zaman çizelgesini şimdi açmak geçmiş yolculukları geri getirmez.
 
-Dosyanız bu cihazda okunur ve hiçbir yere yüklenmez. Uygulama konumunuzu kaydetmez ve Google'da oturum açmaz; internetten yalnızca harita arka planı yüklenir.
+Timeline Exporter kayıtlı konum geçmişinizi GPX, KML, GeoJSON veya CSV'ye dönüştürür. Yolculuklarınızı haritada görün ve diğer uygulamalarda kullanmak üzere kaydedin; hepsi gizli şekilde iPhone veya iPad'inizde.
 
-BAŞLAMADAN ÖNCE
-• ZAMAN ÇIZELGESINI GOOGLE HARITALAR KAYDEDER, Google hesabınızla oturum açılmış uygulamada. Bu uygulama oradan kaydettiğiniz dosyayı okur; kendisi hiçbir şey kaydetmez.
-• ZAMAN ÇIZELGESI AÇIK OLMALIDIR. Google yalnızca açıldığı günden sonraki günleri kaydeder ve hiçbir uygulama önceki günleri ekleyemez.
-• Google Haritalar'ın konumunuza ihtiyacı var. Google'ın kurulumu konum erişimini “Her Zaman” olarak ister (Ayarlar uygulaması → Google Maps → Konum); daha azıyla Zaman çizelgesi gününüzün yalnızca bir kısmını kaydedebilir.
-• Her telefonun kendi Zaman çizelgesi vardır. Başka bir telefonda kaydedilen geçmiş bu iPhone'da yoktur: onu o telefonda dışa aktarın veya Google yedeğini buraya içe aktarın (Zaman çizelgeniz → bulut simgesi).
+ZAMAN ÇİZELGESİ NASIL ÇALIŞIR
+• Google Haritalar, özellik açıkken Zaman çizelgenizi kaydeder. Bu uygulama yalnızca dışa aktarılmış dosyaları okur; konumunuzu izlemez, Google'da oturum açmaz ve eksik geçmişi geri getirmez.
+• Gelecekteki yolculukları kaydetmek için Google Haritalar'da Zaman çizelgesini açın ve iPhone ayarlarında konum erişimine “Her Zaman” izni verin. Sınırlı izinlerle geçmiş eksik olabilir.
+• Zaman çizelgesi verileri her cihazda ayrı saklanır. Yolculuklarınız başka bir telefonda kaydedildiyse onları orada dışa aktarın veya mevcut bir Google Zaman çizelgesi yedeğini içe aktarın.
 
 3 ADIMDA DOSYANIZ
 1. Google Haritalar'da profil fotoğrafınıza dokunun → Ayarlar → Konum ve Gizlilik → Timeline verilerini dışa aktar.
-2. Paylaşım sayfasında Timeline Exporter'a dokunun. Dosya hemen açılır.
-3. Listede yok mu? Dosyalar'a Kaydet'e, ardından ana ekranda Zaman çizelgesi dosyası seç'e dokunun.
+2. Dosyanızı açmak için paylaşım sayfasında Timeline Exporter'a dokunun.
+3. Timeline Exporter listede yoksa Dosyalar'a Kaydet'e, ardından Timeline Exporter'da Zaman çizelgesi dosyası seç'e dokunun.
 
-Emin değil misiniz? “Örnek verilerle dene” düğmesine dokunun. Uydurma yolculuklar: kendinizinkini dışa aktarmadan önce uygulamanın ne yaptığını görün.
-
-Uygulamadaki Yardım, Zaman Çizelgesi'ni açmak dahil her adımı basit bir dille anlatır.
+Uygulamada örnek veriler ve adım adım talimatlar içeren bir Yardım ekranı bulunur. Örnek yolculuklar yalnızca tanıtım amaçlıdır ve sizin kişisel konum geçmişiniz değildir.
 
 NELER YAPABİLİRSİNİZ
-• Gezilerinizi haritada görün
+• Yolculuklarınızı haritada görün
 • Tarih seçin: son 7, 30 veya 90 gün ya da tümü
-• GPX (Strava, Garmin, Komoot ve çoğu GPS uygulaması), KML (Google Earth), GeoJSON (QGIS, web haritaları) veya CSV (Excel, Numbers) olarak dışa aktarın
+• GPX (Strava, Garmin, Komoot ve uyumlu GPS uygulamaları), KML (Google Earth), GeoJSON (QGIS, web haritaları) veya CSV (Excel, Numbers) olarak dışa aktarın
 • Dosyalar'a kaydedin veya paylaşım menüsüyle gönderin
-• Eski Google dosyalarını da açar: Timeline.json, Semantic Location History, Records.json
+• Eski Google dosyalarını açın: Timeline.json, Semantic Location History, Records.json
 
-GİZLİ
-Her şey iPhone veya iPad'inizde gerçekleşir. Konum geçmişiniz asla yüklenmez: hesap yok, sunucu yok, analiz yok, reklam yok. İnternet yalnızca haritayı yüklemek için kullanılır. Açık kaynak.
+TASARIMI GEREĞİ GİZLİ
+Zaman çizelgesi dosyanız iPhone veya iPad'inizde işlenir ve asla yüklenmez. Hesap yok, analiz yok, reklam yok. İnternet yalnızca haritayı yüklemek için kullanılır. Açık kaynak.
 
-Timeline Exporter bağımsız bir uygulamadır ve Google ile bağlantılı değildir.
+Timeline Exporter bağımsız bir uygulamadır, Google ile bağlantılı değildir.

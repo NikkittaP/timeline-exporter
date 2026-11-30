@@ -1,1 +1,1 @@
-gpx,kml,geojson,csv,locatiegeschiedenis,tijdlijn,timeline,exporteren,converter,gps route,kaart
+locatiegeschiedenis,geojson,csv,converter,gps track,reis,kaart,route,coördinaten,json,offline

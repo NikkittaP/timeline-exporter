@@ -1,1 +1,1 @@
-Google Haritalar Zaman Çizelgesi'ndeki konum geçmişinizi GPX, KML, GeoJSON veya CSV dosyalarına dönüştürün — gizli, doğrudan iPhone'da.
+Satın almadan önce yolculuklarınızı Google Haritalar → Zaman çizelgeniz'de kontrol edin. Kayıtlı veri gerekir. GPX, KML, GeoJSON veya CSV'ye aktarın. Konum takibi yok.

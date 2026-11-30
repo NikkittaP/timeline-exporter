@@ -1,1 +1,1 @@
-gpx,kml,geojson,csv,konum geçmişi,zaman çizelgesi,timeline,dışa aktar,dönüştürücü,gps izi,harita
+konum geçmişi,geojson,csv,dönüştürücü,gps izi,seyahat,harita,rota,koordinat,json,çevrimdışı

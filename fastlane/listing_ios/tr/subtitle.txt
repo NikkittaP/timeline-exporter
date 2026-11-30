@@ -1,1 +1,1 @@
-Konum geçmişini GPX'e aktar
+Zaman çizelgesi verisi gerekir

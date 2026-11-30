@@ -1,30 +1,28 @@
-Google Maps kan onthouden waar je bent geweest: dat is je tijdlijn (Timeline). Deze app opent je tijdlijnbestand, toont je ritten op een kaart en bewaart ze als GPX-, KML-, GeoJSON- of CSV-bestanden voor andere apps (Strava, Garmin, Google Earth, Excel…).
+BELANGRIJK — VOORDAT JE KOOPT
+Timeline Exporter heeft bestaande locatiegeschiedenis uit de tijdlijn (Timeline) van Google Maps nodig. Open Google Maps → Je tijdlijn en controleer of je eerdere ritten daar staan, of zorg dat je al een geëxporteerd tijdlijnbestand hebt. Is je tijdlijn leeg, dan is er geen persoonlijke geschiedenis om te exporteren. De tijdlijn nu aanzetten haalt eerdere ritten niet terug.
 
-Je bestand wordt op dit apparaat gelezen en nooit geüpload. De app legt je locatie niet vast en logt niet in bij Google; alleen de kaartachtergrond wordt van internet geladen.
+Timeline Exporter zet je opgeslagen locatiegeschiedenis om naar GPX, KML, GeoJSON of CSV. Bekijk je ritten op een kaart en bewaar ze voor gebruik in andere apps, privé op je iPhone of iPad.
 
-VOORDAT JE BEGINT
-• DE TIJDLIJN WORDT VASTGELEGD DOOR GOOGLE MAPS, in de app die is ingelogd met je Google-account. Deze app leest een bestand dat je daaruit bewaart; zelf legt hij niets vast.
-• DE TIJDLIJN MOET AANSTAAN. Google bewaart alleen de dagen sinds hij aan is gezet, en geen app kan de dagen daarvoor toevoegen.
-• Google Maps heeft je locatie nodig. De instelling van Google vraagt om locatietoegang ‘Altijd’ (app Instellingen → Google Maps → Locatie); met minder legt de tijdlijn mogelijk maar een deel van je dag vast.
-• Elke telefoon heeft zijn eigen tijdlijn. Geschiedenis van een andere telefoon staat niet op deze iPhone: exporteer hem op die telefoon, of importeer hier de back-up van Google (Je tijdlijn → wolkpictogram).
+ZO WERKT DE TIJDLIJN
+• Google Maps legt je tijdlijn vast als de functie aanstaat. Deze app leest alleen geëxporteerde bestanden; hij volgt je locatie niet, logt niet in bij Google en haalt geen ontbrekende geschiedenis terug.
+• Wil je toekomstige ritten vastleggen, zet dan de tijdlijn aan in Google Maps en sta locatietoegang ‘Altijd’ toe in de iPhone-instellingen. Met beperkte toestemmingen kan de geschiedenis onvolledig zijn.
+• Tijdlijngegevens worden op elk apparaat apart bewaard. Zijn je ritten op een andere telefoon vastgelegd, exporteer ze dan daar of importeer een beschikbare back-up van de Google-tijdlijn.
 
 JE BESTAND IN 3 STAPPEN
 1. Tik in Google Maps op je profielfoto → Instellingen → Locatie en privacy → Timeline-gegevens exporteren.
-2. Tik in het deelmenu op Timeline Exporter. Het bestand opent meteen.
-3. Staat hij er niet bij? Tik op Bewaar in Bestanden en daarna op het hoofdscherm op Kies tijdlijnbestand.
+2. Tik in het deelmenu op Timeline Exporter om je bestand te openen.
+3. Staat Timeline Exporter er niet bij, tik dan op Bewaar in Bestanden en daarna in Timeline Exporter op Kies tijdlijnbestand.
 
-Twijfel je nog? Tik op ‘Probeer met voorbeeldgegevens’. Verzonnen reizen: zie wat de app doet voordat je die van jezelf exporteert.
-
-De Help in de app legt elke stap eenvoudig uit, ook hoe je de tijdlijn aanzet.
+De app bevat voorbeeldgegevens en een Help-scherm met stapsgewijze uitleg. De voorbeeldritten zijn alleen een demonstratie en zijn niet je persoonlijke locatiegeschiedenis.
 
 WAT JE KUNT DOEN
 • Je ritten op een kaart zien
 • Data kiezen: laatste 7, 30 of 90 dagen, of alles
-• Exporteren naar GPX (Strava, Garmin, Komoot en de meeste gps-apps), KML (Google Earth), GeoJSON (QGIS, webkaarten) of CSV (Excel, Numbers)
+• Exporteren naar GPX (Strava, Garmin, Komoot en compatibele gps-apps), KML (Google Earth), GeoJSON (QGIS, webkaarten) of CSV (Excel, Numbers)
 • Bewaren in Bestanden of versturen via het deelmenu
-• Opent ook oudere Google-bestanden: Timeline.json, Semantic Location History, Records.json
+• Oudere Google-bestanden openen: Timeline.json, Semantic Location History, Records.json
 
-PRIVÉ
-Alles gebeurt op je iPhone of iPad. Je locatiegeschiedenis wordt nooit geüpload: geen account, geen servers, geen analyses, geen advertenties. Internet wordt alleen gebruikt voor de kaart. Open source.
+PRIVÉ VAN ONTWERP
+Je tijdlijnbestand wordt op je iPhone of iPad verwerkt en nooit geüpload. Geen account, geen analyse, geen advertenties. Internet wordt alleen gebruikt om de kaart te laden. Open source.
 
-Timeline Exporter is een onafhankelijke app en is niet verbonden aan Google.
+Timeline Exporter is een onafhankelijke app, niet verbonden aan Google.

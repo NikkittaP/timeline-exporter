@@ -1,1 +1,1 @@
-Gör om platshistoriken från din tidslinje i Google Maps till GPX-, KML-, GeoJSON- eller CSV-filer – privat, direkt på din iPhone.
+Kontrollera dina resor i Google Maps → Din tidslinje innan du köper. Kräver sparad tidslinjedata. Exportera till GPX, KML, GeoJSON eller CSV. Ingen platsspårning.
