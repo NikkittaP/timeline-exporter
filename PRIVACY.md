@@ -3,35 +3,99 @@ layout: privacy
 ---
 # Privacy Policy — Timeline Exporter
 
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-30
 
 This policy covers Timeline Exporter for Android and for iPhone / iPad.
 
 ## Summary
 
-Timeline Exporter does not collect, transmit, or store any personal data on
-remote servers, and the developer receives nothing from the app. Your
-Timeline file is read and converted on your device. The only network
-requests the app makes are for map tiles and, on Android, the Google Play
-services described below.
+Your Timeline is processed on your device. Your original Timeline files are
+processed locally and never uploaded to our servers — the developer runs no
+servers for the app and receives nothing from it automatically. There are no
+accounts, no analytics, no ads and no tracking.
+
+The app does use the internet in a few specific ways, described below:
+
+- **Map tiles** for the in-app map, loaded from OpenFreeMap. This happens
+  automatically whenever a map is on screen.
+- **Things you choose to do**: saving or sharing an export, opening a place in
+  Google Maps, or sending the developer a feedback email.
+- **Google Play (Android only)**, for tips and update checks.
+
+These services receive the requests the app sends them and may keep logs under
+their own privacy policies, summarized below.
 
 ## What the app processes
 
 - **The Timeline file you choose** (usually `Timeline.json`; some iPhones name
   it `location-history.json`). The app reads it locally to extract
-  GPS points. The file is never uploaded anywhere.
+  GPS points, trips and places. Filtering, the map overlay (routes, markers,
+  places) and exporting all happen on your device. The file and its contents
+  are never uploaded anywhere by the app.
 - **The exported file you save.** Saved through the system file picker
   (Android's Storage Access Framework, the Files app on iOS) to the location
   you pick (local storage, iCloud Drive, Google Drive, Dropbox, etc.), or
   handed to the system share sheet. The app writes the file there and
-  forgets about it.
-- **Map tile requests.** To render the in-app map preview, the app fetches
-  map tiles over HTTPS from `tiles.openfreemap.org` (a free, donation-funded
-  OpenStreetMap tile service). These requests are standard web requests
-  containing only the tile coordinates and the device's IP address as
-  visible to any HTTPS server. No user account, no device ID, no Timeline
-  data is sent. See [OpenFreeMap's policy](https://openfreemap.org/) for
-  what they log on their end.
+  forgets about it. Where it goes after that — a cloud drive, a messaging app,
+  another person — is your choice and is governed by that destination's own
+  policy.
+- **Map tile requests.** To draw the in-app map and map images, the app's map
+  library (MapLibre) fetches map data over HTTPS from `tiles.openfreemap.org`,
+  a free, donation-funded OpenStreetMap tile service. The map style itself is
+  built into the app; what is downloaded is the tile index, vector tiles and
+  label fonts.
+  - Each tile request contains only the tile's zoom level and grid position
+    (for example `/14/8796/5374.pbf`), plus standard HTTP headers such as the
+    app's name and version, the map library version and the OS version. As
+    with any internet connection, the server also sees your IP address.
+  - No Timeline file, GPS points, routes, timestamps, user account or device ID
+    is sent. Your routes and places are drawn on top of the map on your device
+    and cause no extra requests.
+  - Tiles are requested for whatever area the map shows. Because the map
+    centers on the trips and places you select, the tiles requested correspond
+    to the areas you view, at the resolution of a map tile (the most detailed
+    tiles cover roughly 1–2.5 km; closer zoom levels reuse those tiles).
+  - OpenFreeMap delivers its tiles through **Cloudflare**'s content delivery
+    network, so requests pass through Cloudflare under
+    [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+  - According to [OpenFreeMap's privacy policy](https://openfreemap.org/privacy/):
+    its regular **access logs are anonymized and do not contain IP
+    addresses**; **error logs may include the IP address and the requested URL**
+    and, like all its server logs, are deleted automatically after **7 days**;
+    when abuse or an attack is detected, **IP logging may be enabled
+    temporarily**, with those logs deleted once the issue is resolved or after
+    at most **30 days**. OpenFreeMap states that it uses no cookies or tracking
+    technologies and has no user accounts. Please refer to its policy for the
+    current details.
+  - Map tiles already viewed may be cached on your device. Without an internet
+    connection, import, filtering and export still work; the map shows only
+    tiles that are already cached.
+- **Opening a place in Google Maps.** If you tap the option to open a visited
+  place in Google Maps, the app opens a Google Maps link containing that
+  place's coordinates (and Google's place ID, if the Timeline has one). The
+  link is handled by the Google Maps app or your browser, so **those
+  coordinates are sent to Google** under Google's
+  [privacy policy](https://policies.google.com/privacy). Nothing is sent
+  unless you tap it, and only for that one place.
+- **Feedback emails.** If you use the app's feedback option, the app prepares
+  an email in your own mail app, addressed to the developer. Nothing is sent
+  until you send it yourself, and you can read and edit everything first. Besides
+  what you write, the email can include:
+  - the app version and build number, and the platform (Android or iOS);
+  - the device model (for example `iPhone17,2` or `Pixel 7`), the Android or
+    iOS version, and the device's language/region setting;
+  - if a Timeline file is loaded: its format and the number of points in it
+    (not the points themselves).
+
+  On iOS, a feature request carries only the app version; the device details
+  are added to problem reports and can be switched off before writing the
+  email. On Android, the details are shown in an editable field in the
+  feedback dialog, and you can also choose to file the feedback as a public
+  GitHub issue in your browser instead, under
+  [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+  The developer receives your email address (or GitHub username) as the
+  sender and uses the message only to reply to you and to fix problems or plan
+  features.
 - **Google Play (Android only).** Tips are bought through Google Play
   Billing, and the app asks Google Play whether a newer version is
   available. Both go through the Google Play app on your device under
@@ -39,15 +103,23 @@ services described below.
   app receives only whether a purchase went through and whether an update
   exists, and no Timeline data is part of either request.
 
-## What the app does NOT collect
+## What the app does NOT do
 
 - No analytics
 - No telemetry
-- No advertising IDs
+- No advertising or advertising IDs
 - No user accounts
+- No tracking, and no selling or sharing of data with data brokers
 - No location tracking (the app reads your existing Timeline; it does not
-  collect new location data)
+  read your device's current location or collect new location data)
 - No crash reporting beyond what you may have enabled at the OS level
+  (crash reports Apple or Google share with developers only if you opted in
+  to that in your device settings)
+- No uploading of your Timeline files to the developer or anyone else
+
+The third-party services above (OpenFreeMap, Cloudflare, Google) may log the
+requests they receive as described in their own policies; the developer has
+no access to those logs.
 
 ## Permissions
 

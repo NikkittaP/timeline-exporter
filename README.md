@@ -18,8 +18,9 @@ slice that data by date and feed it to anything that reads GPS tracks
 - Export to **GPX**, **KML**, **GeoJSON**, or **CSV**
 - Receives shared `.json` files from the Android share sheet — no need to
   use the in-app file picker every time
-- 100% on-device: no analytics, no telemetry, no ads, no servers other than
-  map-tile fetches to OpenFreeMap
+- On-device Timeline processing: no analytics, no telemetry, no ads; the
+  only automatic network traffic is map tiles from OpenFreeMap. Import and
+  export work offline.
 
 ## Requirements
 
