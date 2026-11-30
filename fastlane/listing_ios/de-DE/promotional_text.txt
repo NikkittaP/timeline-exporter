@@ -1,1 +1,1 @@
-Prüfe vor dem Kauf deine Wege in Google Maps → Deine Zeitachse. Erfordert gespeicherte Zeitachsen-Daten. Export als GPX, KML, GeoJSON oder CSV. Kein Standort-Tracking.
+Prüfe vor dem Kauf deine Wege unter „Deine Zeitachse“ in Google Maps. Erfordert gespeicherte Zeitachsen-Daten. Export als GPX, KML, GeoJSON oder CSV. Kein Tracking.

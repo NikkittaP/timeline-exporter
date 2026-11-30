@@ -1,1 +1,1 @@
-Satın almadan önce yolculuklarınızı Google Haritalar → Zaman çizelgeniz'de kontrol edin. Kayıtlı veri gerekir. GPX, KML, GeoJSON veya CSV'ye aktarın. Konum takibi yok.
+Satın almadan önce Google Haritalar'daki Zaman çizelgeniz'de yolculuklarınızı kontrol edin. Kayıtlı veri gerekir. GPX, KML, GeoJSON veya CSV'ye aktarın. Konum takibi yok.

@@ -1,1 +1,1 @@
-Przed zakupem sprawdź swoje podróże w Mapach Google → Twoja oś czasu. Wymaga zapisanych danych osi czasu. Eksport do GPX, KML, GeoJSON lub CSV. Bez śledzenia lokalizacji.
+Przed zakupem sprawdź podróże w sekcji „Twoja oś czasu” w Mapach Google. Wymaga zapisanych danych osi czasu. Eksport do GPX, KML, GeoJSON lub CSV. Bez śledzenia.

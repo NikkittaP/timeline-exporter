@@ -1,1 +1,1 @@
-Kontrollera dina resor i Google Maps → Din tidslinje innan du köper. Kräver sparad tidslinjedata. Exportera till GPX, KML, GeoJSON eller CSV. Ingen platsspårning.
+Kontrollera dina resor under ”Din tidslinje” i Google Maps innan du köper. Kräver sparad tidslinjedata. Exportera till GPX, KML, GeoJSON eller CSV. Ingen platsspårning.

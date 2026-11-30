@@ -1,1 +1,1 @@
-Antes de comprar, revisa tus viajes en Google Maps → Tu cronología. Requiere datos de cronología guardados. Exporta a GPX, KML, GeoJSON o CSV. Sin rastreo de ubicación.
+Antes de comprar, revisa tus viajes en «Tu cronología» de Google Maps. Requiere datos de cronología guardados. Exporta a GPX, KML, GeoJSON o CSV. Sin rastreo.

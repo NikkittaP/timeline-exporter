@@ -1,1 +1,1 @@
-Before buying, check your trips in Google Maps → Your Timeline. Requires saved Timeline data. Export to GPX, KML, GeoJSON or CSV. No location tracking.
+Before buying, check your trips in Your Timeline in Google Maps. Requires saved Timeline data. Export to GPX, KML, GeoJSON or CSV. No location tracking.
