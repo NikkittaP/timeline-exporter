@@ -57,6 +57,12 @@ final class StoreScreenshots: XCTestCase {
     /// picked trip or place is on a page of its own, which has one.
     private var listOnly = false
 
+    /// What went wrong in the scene being taken. A scene that fails is taken
+    /// once more from a fresh launch before it fails the run: one 11_trip that
+    /// never opened its page, on a cold simulator, threw away an hour of shots.
+    private var problems: [String] = []
+    private static let attempts = 2
+
     override func setUp() {
         continueAfterFailure = true
     }
@@ -86,8 +92,17 @@ final class StoreScreenshots: XCTestCase {
             let dir = "\(root)/\(locale)/\(kind)"
             try FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
             for (scene, name) in scenes where only?.contains(scene) ?? true {
-                XCTContext.runActivity(named: "\(locale) \(name)") { _ in
-                    capture(scene: scene, name: name, locale: locale, language: language, dir: dir)
+                for attempt in 1...Self.attempts {
+                    problems = []
+                    XCTContext.runActivity(named: "\(locale) \(name) #\(attempt)") { _ in
+                        capture(scene: scene, name: name, locale: locale, language: language, dir: dir)
+                    }
+                    if problems.isEmpty { break }
+                    if attempt < Self.attempts {
+                        print("[\(locale)] \(name): \(problems.joined(separator: "; ")); trying again")
+                    } else {
+                        problems.forEach { XCTFail($0) }
+                    }
                 }
             }
         }
@@ -114,13 +129,13 @@ final class StoreScreenshots: XCTestCase {
         case "empty":
             // The welcome text fills the first screen; the toolbar is always there.
             ok = app.buttons["moreMenu"].waitForExistence(timeout: 20)
-            XCTAssertTrue(ok, "\(tag): no start screen")
+            if !ok { problems.append("\(tag): no start screen") }
             sleep(1)
         case "overview":
             // The loaded file on its Track: the header, the map, the Export bar.
             // Any element type: the file button is a menu.
             ok = app.descendants(matching: .any)["pickFile"].waitForExistence(timeout: 30)
-            XCTAssertTrue(ok, "\(tag): the file never loaded")
+            if !ok { problems.append("\(tag): the file never loaded") }
             sleep(3)
             if ok, app.descendants(matching: .any)["map"].exists {
                 _ = waitForIdleMap(app, fullScreen: false)
@@ -129,11 +144,11 @@ final class StoreScreenshots: XCTestCase {
         case "formats":
             // The app opens the Export sheet itself (ScreenshotMode.opensExport).
             ok = app.buttons["exportRun"].waitForExistence(timeout: 30)
-            XCTAssertTrue(ok, "\(tag): the Export sheet never opened")
+            if !ok { problems.append("\(tag): the Export sheet never opened") }
             sleep(2)
         case "trips" where listOnly, "places" where listOnly:
             ok = app.descendants(matching: .any)["modeTitle"].waitForExistence(timeout: 30)
-            XCTAssertTrue(ok, "\(tag): the list never appeared")
+            if !ok { problems.append("\(tag): the list never appeared") }
             sleep(2)
         case "mapimage", "mapimageLandscape":
             // The row is in the Export sheet, which the app opens itself.
@@ -141,21 +156,22 @@ final class StoreScreenshots: XCTestCase {
             if ok {
                 // Any element type: with its overlay the picture is not always an "image".
                 ok = app.descendants(matching: .any)["mapImagePreview"].waitForExistence(timeout: 60)
-                XCTAssertTrue(ok, "\(tag): the preview never rendered")
+                if !ok { problems.append("\(tag): the preview never rendered") }
                 sleep(1)
             }
         default:
             let map = app.descendants(matching: .any)["map"]
             ok = map.waitForExistence(timeout: 30)
-            XCTAssertTrue(ok, "\(tag): the map never appeared")
+            if !ok { problems.append("\(tag): the map never appeared") }
             let fullScreen = scene == "map" || scene == "days"
             if ok, !fullScreen, expectsSplit {
                 // By area, which a turn cannot swap: the pane is about 60% of
                 // the screen, the map in the page about a quarter.
                 let screen = app.windows.firstMatch.frame
                 let share = (map.frame.width * map.frame.height) / max(1, screen.width * screen.height)
-                XCTAssertGreaterThan(share, 0.4,
-                                     "\(tag): the map is in the page, not beside it (\(map.frame) in \(screen))")
+                if share <= 0.4 {
+                    problems.append("\(tag): the map is in the page, not beside it (\(map.frame) in \(screen))")
+                }
             }
             if ok, fullScreen {
                 ok = tap(app, "mapExpand", tag: tag)
@@ -169,9 +185,9 @@ final class StoreScreenshots: XCTestCase {
         }
 
         let shot = XCUIScreen.main.screenshot()
-        if !ok {
+        if !ok || !problems.isEmpty {
             let attachment = XCTAttachment(screenshot: shot)
-            attachment.name = "\(locale)-\(name)"
+            attachment.name = "\(locale)-\(name)-failed"
             attachment.lifetime = .keepAlways
             add(attachment)
         }
@@ -179,7 +195,7 @@ final class StoreScreenshots: XCTestCase {
         do {
             try Self.upright(shot.pngRepresentation, turned: turned).write(to: url)
         } catch {
-            XCTFail("\(tag): could not write \(url.path): \(error)")
+            problems.append("\(tag): could not write \(url.path): \(error)")
         }
     }
 
@@ -189,13 +205,13 @@ final class StoreScreenshots: XCTestCase {
     private func tap(_ app: XCUIApplication, _ id: String, tag: String) -> Bool {
         let button = app.buttons[id]
         guard button.waitForExistence(timeout: 30) else {
-            XCTFail("\(tag): the button \(id) never appeared")
+            problems.append("\(tag): the button \(id) never appeared")
             return false
         }
         let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true AND isHittable == true"),
                                                 object: button)
         guard XCTWaiter().wait(for: [enabled], timeout: 20) == .completed else {
-            XCTFail("\(tag): the button \(id) never became tappable")
+            problems.append("\(tag): the button \(id) never became tappable")
             return false
         }
         sleep(2)
