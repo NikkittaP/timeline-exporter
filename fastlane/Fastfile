@@ -213,6 +213,22 @@ platform :ios do
     if Dir.glob(File.join(listing, "*", "description.txt")).empty?
       UI.user_error!("No listing in #{listing}/<locale>/description.txt")
     end
+    # Once the App Review detail exists, App Store Connect refuses to change
+    # the notes unless the same request carries all four contact fields.
+    # Name and e-mail are public and live in review_information/; the phone
+    # number comes only from the APPSTORE_REVIEW_PHONE secret, never the repo.
+    phone = ENV["APPSTORE_REVIEW_PHONE"].to_s.strip
+    unless phone.start_with?("+")
+      UI.user_error!("Set the APPSTORE_REVIEW_PHONE secret: the App Review "                      "contact phone with + and the country code")
+    end
+    review_file = ->(name) { File.read(File.join(listing, "review_information", "#{name}.txt")).strip }
+    review = {
+      first_name: review_file.("first_name"),
+      last_name: review_file.("last_name"),
+      email_address: review_file.("email_address"),
+      phone_number: phone,
+      notes: review_file.("notes")
+    }
     api_key = app_store_connect_api_key(
       key_id: ENV.fetch("APPSTORE_KEY_ID"),
       issuer_id: ENV.fetch("APPSTORE_ISSUER_ID"),
@@ -223,6 +239,7 @@ platform :ios do
       api_key: api_key,
       app_identifier: ENV["IOS_BUNDLE_ID"] || "com.nikitapetrovapps.timelineexporter",
       metadata_path: listing,
+      app_review_information: review,
       skip_binary_upload: true,
       skip_screenshots: true,
       skip_app_version_update: true,

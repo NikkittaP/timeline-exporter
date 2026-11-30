@@ -216,7 +216,10 @@ neither showed, not even after a tap.
 The listing text lives in `fastlane/listing_ios/<App Store locale>/`
 (`name`, `subtitle`, `description`, `keywords`, `promotional_text`,
 `support_url`, `privacy_url`, `marketing_url`), 18 languages, plus
-`copyright.txt` (one for all languages) and `review_information/notes.txt` for App Review (it points the reviewer to
+`copyright.txt` (one for all languages) and `review_information/`
+(`notes.txt` and the reviewer contact name and e-mail; the contact phone is the
+`APPSTORE_REVIEW_PHONE` secret, `+` and country code, because App Store
+Connect rejects notes sent without all four contact fields) for App Review (it points the reviewer to
 "Try it with sample data", since a real export needs a Google account with
 Timeline history).
 
