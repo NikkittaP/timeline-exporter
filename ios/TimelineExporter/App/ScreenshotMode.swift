@@ -72,7 +72,8 @@ enum ScreenshotMode {
     /// A taller screen than the box shows more north and south of it.
     static var mapRegion: (south: Double, west: Double, north: Double, east: Double)? {
         switch scene {
-        case .map, .overview: (45.5, 4.0, 64.5, 21.0)
+        // Places too: the iPad shows their dots beside the list, a few specks at world scale.
+        case .map, .overview, .places: (45.5, 4.0, 64.5, 21.0)
         default: nil
         }
     }

@@ -76,14 +76,10 @@ private struct TripDetailView: View {
         if trip.placeCount > 0 {
             Label(L.plural("places_count", trip.placeCount), systemImage: "mappin.and.ellipse")
         }
-        if !trip.transport.isEmpty {
-            HStack(spacing: 14) {
-                ForEach(trip.transport, id: \.self) { mode in
-                    Image(systemName: TransportIcons.symbol(mode))
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .accessibilityHidden(true)
+        // Named, not icons alone: one car in a row of its own read as an
+        // empty line. The names are the Movement filter's, nothing new to translate.
+        if let first = trip.transport.first {
+            Label(TransportIcons.names(trip.transport), systemImage: TransportIcons.symbol(first))
         }
         if !flags.isEmpty {
             Label(flags, systemImage: "exclamationmark.circle")

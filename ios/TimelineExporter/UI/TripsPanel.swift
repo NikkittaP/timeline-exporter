@@ -248,6 +248,23 @@ struct TransportIcons: View {
         .accessibilityHidden(true)
     }
 
+    /// "Driving, Public transport": the Movement names, as Android's content
+    /// descriptions (train, bus and boat are all public transport), each once.
+    static func names(_ modes: [String]) -> String {
+        var seen: [String] = []
+        for mode in modes {
+            let name = switch mode {
+            case "FLIGHT": Movement.flying.label
+            case "CAR": Movement.driving.label
+            case "TRAIN", "BUS", "BOAT": Movement.transit.label
+            case "BICYCLE": Movement.cycling.label
+            default: Movement.walking.label
+            }
+            if !seen.contains(name) { seen.append(name) }
+        }
+        return ListFormatter.localizedString(byJoining: seen)
+    }
+
     static func symbol(_ mode: String) -> String {
         switch mode {
         case "FLIGHT": "airplane"

@@ -54,7 +54,8 @@ esac
 # The status bar every store screenshot shows. The iPad's carries the date as
 # well: an ISO time sets both, the last day of the demo history (a plain "9:41"
 # left the runner's own date there).
-[[ "$kind" == ipad ]] && clock="2026-07-01T09:41:00Z" || clock="9:41"
+clocks=("9:41")
+[[ "$kind" == ipad ]] && clocks=("2026-07-01T09:41:00+00:00" "2026-07-01T09:41:00.000Z" "2026-07-01T09:41:00" "9:41")
 
 [[ -f "$config" ]] || fail "run from the repository root ($config not found)"
 [[ -d ios/TimelineExporter.xcodeproj ]] || fail "ios/TimelineExporter.xcodeproj is missing: run xcodegen first"
@@ -105,10 +106,17 @@ boot_simulator() {
   # simctl knows only charging, charged and discharging.
   local bar=(--dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4
     --batteryState discharging --batteryLevel 100)
-  out="$(xcrun simctl status_bar "$udid" override --time "$clock" "${bar[@]}" 2>&1)" && return 0
-  # An ISO time simctl does not take: the plain clock, the date left as it is.
-  [[ "$clock" != "9:41" ]] && xcrun simctl status_bar "$udid" override --time "9:41" "${bar[@]}" >/dev/null 2>&1 &&
-    { echo "::warning title=Screenshots ($kind)::status bar time '$clock' refused, '9:41' used: $out" >&2; return 0; }
+  # Xcode 27.1 refused "...T09:41:00Z" (EINVAL); the spellings are tried in
+  # turn, and the first one taken is reported. Plain "9:41" leaves the date.
+  local tried=() time
+  for time in "${clocks[@]}"; do
+    if out="$(xcrun simctl status_bar "$udid" override --time "$time" "${bar[@]}" 2>&1)"; then
+      ((${#tried[@]})) &&
+        echo "::warning title=Screenshots ($kind)::status bar time refused as ${tried[*]}; '$time' used" >&2
+      return 0
+    fi
+    tried+=("'$time'")
+  done
   echo "status_bar: $out"
   return 1
 }
