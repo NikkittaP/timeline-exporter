@@ -7,7 +7,7 @@
   "prereq": {
     "eyebrow": "Before you buy",
     "title": "Requires existing {Google Maps Timeline} data",
-    "sub": "Check Google Maps → Your Timeline first",
+    "sub": "Check that your past trips appear in Google Maps → Your Timeline.",
     "note": "An existing Timeline export also works. Turning Timeline on now won’t restore past trips."
   },
   "formats": {
@@ -16,9 +16,9 @@
     "sub": "Export your history to files or other apps"
   },
   "trips": {
-    "eyebrow": "Trips",
-    "title": "All your {trips} in one place",
-    "sub": "Browse your travels and export selected trips"
+    "eyebrow": "Trip details",
+    "title": "Every trip, {every detail}",
+    "sub": "Routes, distance, duration and visited places"
   },
   "mapimage": {
     "eyebrow": "Map images",

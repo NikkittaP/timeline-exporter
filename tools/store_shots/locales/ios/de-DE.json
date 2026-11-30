@@ -7,7 +7,7 @@
   "prereq": {
     "eyebrow": "Vor dem Kauf",
     "title": "Erfordert vorhandene Daten aus der {Google Maps-Zeitachse}",
-    "sub": "Prüfe zuerst in Google Maps → Deine Zeitachse",
+    "sub": "Prüfe, ob deine bisherigen Reisen in Google Maps → Deine Zeitachse erscheinen.",
     "note": "Ein vorhandener Zeitachsen-Export funktioniert auch. Die Zeitachse jetzt einzuschalten, stellt keine früheren Reisen wieder her."
   },
   "formats": {
@@ -16,9 +16,9 @@
     "sub": "Exportiere deinen Verlauf als Datei oder in andere Apps"
   },
   "trips": {
-    "eyebrow": "Reisen",
-    "title": "Alle {Reisen} an einem Ort",
-    "sub": "Durchstöbere deine Reisen und exportiere ausgewählte"
+    "eyebrow": "Reisedetails",
+    "title": "Jede Reise, {jedes Detail}",
+    "sub": "Routen, Strecke, Dauer und besuchte Orte"
   },
   "mapimage": {
     "eyebrow": "Kartenbilder",

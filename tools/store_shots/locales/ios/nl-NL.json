@@ -7,7 +7,7 @@
   "prereq": {
     "eyebrow": "Voor je koopt",
     "title": "Vereist bestaande gegevens uit je {Google Maps-tijdlijn}",
-    "sub": "Kijk eerst in Google Maps → Je tijdlijn",
+    "sub": "Controleer of je eerdere reizen in Google Maps → Je tijdlijn staan.",
     "note": "Een bestaande export van je tijdlijn werkt ook. De tijdlijn nu aanzetten haalt eerdere reizen niet terug."
   },
   "formats": {
@@ -16,9 +16,9 @@
     "sub": "Exporteer je geschiedenis naar bestanden of andere apps"
   },
   "trips": {
-    "eyebrow": "Reizen",
-    "title": "Al je {reizen} op één plek",
-    "sub": "Blader door je reizen en exporteer de gekozen"
+    "eyebrow": "Reisdetails",
+    "title": "Elke reis, {elk detail}",
+    "sub": "Routes, afstand, duur en bezochte plaatsen"
   },
   "mapimage": {
     "eyebrow": "Kaartafbeeldingen",

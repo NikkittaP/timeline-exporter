@@ -7,7 +7,7 @@
   "prereq": {
     "eyebrow": "Innan du köper",
     "title": "Kräver befintliga data från {Google Maps tidslinje}",
-    "sub": "Kolla först i Google Maps → Din tidslinje",
+    "sub": "Kontrollera att dina tidigare resor syns i Google Maps → Din tidslinje.",
     "note": "En befintlig export av tidslinjen fungerar också. Att slå på tidslinjen nu återställer inte tidigare resor."
   },
   "formats": {
@@ -16,9 +16,9 @@
     "sub": "Exportera historiken till filer eller andra appar"
   },
   "trips": {
-    "eyebrow": "Resor",
-    "title": "Alla dina {resor} på ett ställe",
-    "sub": "Bläddra bland resorna och exportera de du väljer"
+    "eyebrow": "Resedetaljer",
+    "title": "Varje resa, {varje detalj}",
+    "sub": "Rutter, sträcka, tid och besökta platser"
   },
   "mapimage": {
     "eyebrow": "Kartbilder",

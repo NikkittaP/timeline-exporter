@@ -7,7 +7,7 @@
   "prereq": {
     "eyebrow": "Antes de comprar",
     "title": "Requiere datos existentes de la {cronología de Google Maps}",
-    "sub": "Comprueba primero Google Maps → Tu cronología",
+    "sub": "Comprueba que tus viajes anteriores aparecen en Google Maps → Tu cronología.",
     "note": "También sirve una exportación de la cronología que ya tengas. Activarla ahora no recupera viajes pasados."
   },
   "formats": {
@@ -16,9 +16,9 @@
     "sub": "Exporta tu historial a archivos o a otras apps"
   },
   "trips": {
-    "eyebrow": "Viajes",
-    "title": "Todos tus {viajes} en un lugar",
-    "sub": "Recorre tus viajes y exporta los que elijas"
+    "eyebrow": "Detalles del viaje",
+    "title": "Cada viaje, {cada detalle}",
+    "sub": "Rutas, distancia, duración y lugares visitados"
   },
   "mapimage": {
     "eyebrow": "Imágenes de mapa",

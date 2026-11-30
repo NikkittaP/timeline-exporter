@@ -7,7 +7,7 @@
   "prereq": {
     "eyebrow": "Satın almadan önce",
     "title": "Mevcut {Google Haritalar Zaman çizelgesi} verisi gerekir",
-    "sub": "Önce Google Haritalar → Zaman çizelgeniz’i kontrol edin",
+    "sub": "Geçmiş seyahatlerinizin Google Haritalar → Zaman çizelgeniz’de göründüğünü kontrol edin.",
     "note": "Mevcut bir Zaman çizelgesi dışa aktarımı da olur. Zaman çizelgesini şimdi açmak geçmiş seyahatleri geri getirmez."
   },
   "formats": {
@@ -16,9 +16,9 @@
     "sub": "Geçmişinizi dosyalara veya diğer uygulamalara aktarın"
   },
   "trips": {
-    "eyebrow": "Seyahatler",
-    "title": "Tüm {seyahatleriniz} tek yerde",
-    "sub": "Seyahatlerinize göz atın, seçtiklerinizi dışa aktarın"
+    "eyebrow": "Seyahat ayrıntıları",
+    "title": "Her seyahat, {her ayrıntı}",
+    "sub": "Rotalar, mesafe, süre ve ziyaret edilen yerler"
   },
   "mapimage": {
     "eyebrow": "Harita görüntüleri",

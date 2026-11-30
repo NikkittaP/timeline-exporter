@@ -170,7 +170,8 @@
           { "out": "03_trips",     "src": "11_trip",           "key": "ipad_trips"    },
           { "out": "04_formats",   "src": "05_formats",        "key": "ipad_export"   },
           { "out": "05_map_image", "src": "13_map_image",      "key": "ipad_mapimage" },
-          { "out": "06_places",    "src": "08_places",         "key": "ipad_places"   }
+          { "out": "06_places",    "src": "08_places",         "key": "ipad_places"   },
+          { "out": "07_privacy",   "src": "10_days",           "key": "privacy"       }
         ] }
     ],
     "locales": {

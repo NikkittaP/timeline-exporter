@@ -38,6 +38,7 @@ extension TimelineStore {
 struct ExportSheet: View {
     @Environment(TimelineStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("export_format") private var formatRaw = ExportFormatChoice.gpx.rawValue
     @State private var mapImage = false
     /// The size for the Map image sheet on a wide window.
@@ -105,6 +106,10 @@ struct ExportSheet: View {
                 }
             }
         }
+        // On a phone the sheet is two short sections: at full height half of it
+        // was empty, and the map it exports was hidden. It opens at half
+        // height, the map above it, and drags up like the filter sheets.
+        .presentationDetents(filterSheetDetents(sizeClass))
     }
 
     private var mapImageRow: some View {

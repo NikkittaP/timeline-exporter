@@ -7,7 +7,7 @@
   "prereq": {
     "eyebrow": "Antes de comprar",
     "title": "Requer dados existentes da {Linha do tempo do Google Maps}",
-    "sub": "Confira antes no Google Maps → Sua linha do tempo",
+    "sub": "Confira se suas viagens anteriores aparecem no Google Maps → Sua linha do tempo.",
     "note": "Uma exportação da Linha do tempo que você já tenha também funciona. Ativá-la agora não recupera viagens passadas."
   },
   "formats": {
@@ -16,9 +16,9 @@
     "sub": "Exporte seu histórico para arquivos ou outros apps"
   },
   "trips": {
-    "eyebrow": "Viagens",
-    "title": "Todas as suas {viagens} em um lugar",
-    "sub": "Navegue pelas viagens e exporte as que escolher"
+    "eyebrow": "Detalhes da viagem",
+    "title": "Cada viagem, {cada detalhe}",
+    "sub": "Rotas, distância, duração e lugares visitados"
   },
   "mapimage": {
     "eyebrow": "Imagens de mapa",

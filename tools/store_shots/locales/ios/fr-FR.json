@@ -7,7 +7,7 @@
   "prereq": {
     "eyebrow": "Avant l’achat",
     "title": "Nécessite des données {Google Maps Timeline} existantes",
-    "sub": "Vérifiez d’abord Google Maps → Vos trajets",
+    "sub": "Vérifiez que vos trajets passés apparaissent dans Google Maps → Vos trajets.",
     "note": "Un export Timeline existant fonctionne aussi. Activer Timeline maintenant ne récupère pas les trajets passés."
   },
   "formats": {
@@ -16,9 +16,9 @@
     "sub": "Exportez votre historique en fichiers ou vers d’autres apps"
   },
   "trips": {
-    "eyebrow": "Voyages",
-    "title": "Tous vos {voyages} au même endroit",
-    "sub": "Parcourez vos voyages et exportez ceux de votre choix"
+    "eyebrow": "Détails du voyage",
+    "title": "Chaque voyage, {chaque détail}",
+    "sub": "Itinéraires, distance, durée et lieux visités"
   },
   "mapimage": {
     "eyebrow": "Images de carte",

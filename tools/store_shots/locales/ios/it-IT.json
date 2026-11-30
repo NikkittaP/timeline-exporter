@@ -7,7 +7,7 @@
   "prereq": {
     "eyebrow": "Prima di acquistare",
     "title": "Richiede dati esistenti di {Google Maps Timeline}",
-    "sub": "Controlla prima Google Maps → I tuoi spostamenti",
+    "sub": "Verifica che i tuoi viaggi passati compaiano in Google Maps → I tuoi spostamenti.",
     "note": "Va bene anche un’esportazione di Timeline già fatta. Attivare Timeline ora non recupera i viaggi passati."
   },
   "formats": {
@@ -16,9 +16,9 @@
     "sub": "Esporta la cronologia in file o in altre app"
   },
   "trips": {
-    "eyebrow": "Viaggi",
-    "title": "Tutti i tuoi {viaggi} in un posto",
-    "sub": "Sfoglia i tuoi viaggi ed esporta quelli scelti"
+    "eyebrow": "Dettagli del viaggio",
+    "title": "Ogni viaggio, {ogni dettaglio}",
+    "sub": "Percorsi, distanza, durata e luoghi visitati"
   },
   "mapimage": {
     "eyebrow": "Immagini mappa",

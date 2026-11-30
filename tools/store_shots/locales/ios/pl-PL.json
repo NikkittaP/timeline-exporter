@@ -7,7 +7,7 @@
   "prereq": {
     "eyebrow": "Zanim kupisz",
     "title": "Wymaga istniejących danych z {osi czasu Map Google}",
-    "sub": "Sprawdź najpierw: Mapy Google → Twoja oś czasu",
+    "sub": "Sprawdź, czy Twoje dawne podróże widać w Mapach Google → Twoja oś czasu.",
     "note": "Wystarczy też wcześniejszy eksport osi czasu. Włączenie jej teraz nie przywróci dawnych podróży."
   },
   "formats": {
@@ -16,9 +16,9 @@
     "sub": "Eksportuj historię do plików lub innych aplikacji"
   },
   "trips": {
-    "eyebrow": "Podróże",
-    "title": "Wszystkie {podróże} w jednym miejscu",
-    "sub": "Przeglądaj podróże i eksportuj wybrane"
+    "eyebrow": "Szczegóły podróży",
+    "title": "Każda podróż, {każdy szczegół}",
+    "sub": "Trasy, dystans, czas trwania i odwiedzone miejsca"
   },
   "mapimage": {
     "eyebrow": "Obrazy mapy",
