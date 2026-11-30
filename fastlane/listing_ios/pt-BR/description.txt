@@ -17,12 +17,14 @@ O app inclui dados de exemplo e uma tela de Ajuda com instruções passo a passo
 
 O QUE VOCÊ PODE FAZER
 • Ver suas viagens em um mapa
+• Navegar por viagens individuais e lugares visitados
 • Escolher datas: últimos 7, 30 ou 90 dias, ou tudo
 • Exportar para GPX (Strava, Garmin, Komoot e apps de GPS compatíveis), KML (Google Earth), GeoJSON (QGIS, mapas web) ou CSV (Excel, Numbers)
+• Exportar suas rotas como imagens de mapa
 • Salvar no app Arquivos ou enviar pelo menu Compartilhar
 • Abrir arquivos antigos do Google: Timeline.json, Semantic Location History, Records.json
 
 PRIVADO POR PADRÃO
-Seu arquivo da Linha do tempo é processado no seu iPhone ou iPad e nunca é enviado. Sem conta, sem análises, sem anúncios. A internet é usada só para carregar o mapa. Código aberto.
+Seus arquivos originais da Linha do tempo são processados localmente no seu iPhone ou iPad e nunca são enviados para nossos servidores. Sem conta, sem análises, sem anúncios, sem rastreamento de localização. A internet é usada para carregar o conteúdo do mapa. A importação e a exportação funcionam offline. Código aberto.
 
 O Timeline Exporter é um app independente, sem afiliação com o Google.

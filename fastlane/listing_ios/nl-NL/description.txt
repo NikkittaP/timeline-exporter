@@ -17,12 +17,14 @@ De app bevat voorbeeldgegevens en een Help-scherm met stapsgewijze uitleg. De vo
 
 WAT JE KUNT DOEN
 • Je ritten op een kaart zien
+• Afzonderlijke ritten en bezochte plaatsen bekijken
 • Data kiezen: laatste 7, 30 of 90 dagen, of alles
 • Exporteren naar GPX (Strava, Garmin, Komoot en compatibele gps-apps), KML (Google Earth), GeoJSON (QGIS, webkaarten) of CSV (Excel, Numbers)
+• Je routes exporteren als kaartafbeeldingen
 • Bewaren in Bestanden of versturen via het deelmenu
 • Oudere Google-bestanden openen: Timeline.json, Semantic Location History, Records.json
 
 PRIVÉ VAN ONTWERP
-Je tijdlijnbestand wordt op je iPhone of iPad verwerkt en nooit geüpload. Geen account, geen analyse, geen advertenties. Internet wordt alleen gebruikt om de kaart te laden. Open source.
+Je originele tijdlijnbestanden worden lokaal op je iPhone of iPad verwerkt en nooit naar onze servers geüpload. Geen account, geen analyse, geen advertenties, geen locatietracking. Internet wordt gebruikt om kaartinhoud te laden. Importeren en exporteren werken offline. Open source.
 
 Timeline Exporter is een onafhankelijke app, niet verbonden aan Google.

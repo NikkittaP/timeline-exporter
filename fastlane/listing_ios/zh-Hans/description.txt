@@ -17,12 +17,14 @@ Timeline Exporter 可将已保存的位置记录转换为 GPX、KML、GeoJSON �
 
 你可以
 • 在地图上查看行程
+• 浏览单次行程和到访过的地点
 • 选择日期：最近 7、30 或 90 天，或全部
 • 导出为 GPX（Strava、Garmin、Komoot 及兼容的 GPS 应用）、KML（Google 地球）、GeoJSON（QGIS、网页地图）或 CSV（Excel、Numbers）
+• 将路线导出为地图图片
 • 存储到“文件”或通过共享菜单发送
 • 打开旧版 Google 文件：Timeline.json、Semantic Location History、Records.json
 
 隐私至上
-你的时间轴文件在 iPhone 或 iPad 上处理，绝不上传。无需账户，无分析，无广告。联网仅用于加载地图。开源。
+你的原始时间轴文件在 iPhone 或 iPad 上本地处理，绝不会上传到我们的服务器。无需账户，无分析，无广告，不追踪位置。联网用于加载地图内容。导入和导出可离线使用。开源。
 
 Timeline Exporter 是一款独立应用，与 Google 无关联。

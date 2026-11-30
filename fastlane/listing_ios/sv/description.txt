@@ -17,12 +17,14 @@ Appen har exempeldata och en hjälpskärm med steg-för-steg-instruktioner. Exem
 
 DET HÄR KAN DU GÖRA
 • Se dina resor på en karta
+• Bläddra bland enskilda resor och besökta platser
 • Välja datum: senaste 7, 30 eller 90 dagarna, eller allt
 • Exportera till GPX (Strava, Garmin, Komoot och kompatibla GPS-appar), KML (Google Earth), GeoJSON (QGIS, webbkartor) eller CSV (Excel, Numbers)
+• Exportera dina rutter som kartbilder
 • Spara i Filer eller skicka via delningsmenyn
 • Öppna äldre Google-filer: Timeline.json, Semantic Location History, Records.json
 
 PRIVAT FRÅN GRUNDEN
-Din tidslinjefil bearbetas på din iPhone eller iPad och laddas aldrig upp. Inget konto, ingen analys, ingen reklam. Internet används bara för att läsa in kartan. Öppen källkod.
+Dina ursprungliga tidslinjefiler bearbetas lokalt på din iPhone eller iPad och laddas aldrig upp till våra servrar. Inget konto, ingen analys, ingen reklam, ingen platsspårning. Internet används för att läsa in kartinnehåll. Import och export fungerar offline. Öppen källkod.
 
 Timeline Exporter är en fristående app utan koppling till Google.

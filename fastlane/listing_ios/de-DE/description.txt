@@ -17,12 +17,14 @@ Die App enthält Beispieldaten und eine Hilfe mit Schritt-für-Schritt-Anleitung
 
 WAS DU TUN KANNST
 • Deine Wege auf einer Karte sehen
+• Einzelne Wege und besuchte Orte durchsehen
 • Zeitraum wählen: letzte 7, 30 oder 90 Tage oder alles
 • Export als GPX (Strava, Garmin, Komoot und kompatible GPS-Apps), KML (Google Earth), GeoJSON (QGIS, Webkarten) oder CSV (Excel, Numbers)
+• Deine Routen als Kartenbilder exportieren
 • In „Dateien“ sichern oder über das Teilen-Menü senden
 • Ältere Google-Dateien öffnen: Timeline.json, Semantic Location History, Records.json
 
 PRIVAT VON GRUND AUF
-Deine Zeitachsen-Datei wird auf deinem iPhone oder iPad verarbeitet und nie hochgeladen. Kein Konto, keine Analyse, keine Werbung. Das Internet wird nur zum Laden der Karte genutzt. Open Source.
+Deine originalen Zeitachsen-Dateien werden lokal auf deinem iPhone oder iPad verarbeitet und nie auf unsere Server hochgeladen. Kein Konto, keine Analyse, keine Werbung, kein Standort-Tracking. Die Internetverbindung wird zum Laden der Karteninhalte genutzt. Import und Export funktionieren offline. Open Source.
 
 Timeline Exporter ist eine unabhängige App und steht in keiner Verbindung zu Google.

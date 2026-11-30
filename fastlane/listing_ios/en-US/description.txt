@@ -17,12 +17,14 @@ The app includes sample data and a Help screen with step-by-step instructions. S
 
 WHAT YOU CAN DO
 • See your trips on a map
+• Browse individual trips and visited places
 • Pick dates: last 7, 30 or 90 days, or everything
 • Export to GPX (Strava, Garmin, Komoot and compatible GPS apps), KML (Google Earth), GeoJSON (QGIS, web maps) or CSV (Excel, Numbers)
+• Export your routes as map images
 • Save to Files or send with the share sheet
 • Open older Google files: Timeline.json, Semantic Location History, Records.json
 
 PRIVATE BY DESIGN
-Your Timeline file is processed on your iPhone or iPad and never uploaded. No account, no analytics, no ads. The internet is used only to load the map. Open source.
+Your original Timeline files are processed locally on your iPhone or iPad and never uploaded to our servers. No account, no analytics, no ads, no location tracking. Internet access is used to load map content. Import and export work offline. Open source.
 
 Timeline Exporter is an independent app, not affiliated with Google.

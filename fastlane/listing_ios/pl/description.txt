@@ -17,12 +17,14 @@ Aplikacja zawiera przykładowe dane i ekran Pomocy z instrukcjami krok po kroku.
 
 CO MOŻESZ ZROBIĆ
 • Zobaczyć swoje podróże na mapie
+• Przeglądać pojedyncze podróże i odwiedzone miejsca
 • Wybrać daty: ostatnie 7, 30 lub 90 dni albo wszystko
 • Eksportować do GPX (Strava, Garmin, Komoot i zgodne aplikacje GPS), KML (Google Earth), GeoJSON (QGIS, mapy internetowe) lub CSV (Excel, Numbers)
+• Eksportować trasy jako obrazy mapy
 • Zapisać w Plikach lub wysłać przez menu Udostępnij
 • Otworzyć starsze pliki Google: Timeline.json, Semantic Location History, Records.json
 
 PRYWATNOŚĆ OD PODSTAW
-Plik osi czasu jest przetwarzany na Twoim iPhonie lub iPadzie i nigdy nie jest wysyłany. Bez konta, bez analityki, bez reklam. Internet służy tylko do wczytania mapy. Otwarty kod źródłowy.
+Oryginalne pliki osi czasu są przetwarzane lokalnie na Twoim iPhonie lub iPadzie i nigdy nie są wysyłane na nasze serwery. Bez konta, bez analityki, bez reklam, bez śledzenia lokalizacji. Internet służy do wczytywania treści mapy. Import i eksport działają offline. Otwarty kod źródłowy.
 
 Timeline Exporter to niezależna aplikacja, niepowiązana z Google.

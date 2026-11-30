@@ -17,12 +17,14 @@ L’app comprend des données d’exemple et un écran d’aide avec des instruc
 
 CE QUE VOUS POUVEZ FAIRE
 • Voir vos trajets sur une carte
+• Parcourir chaque trajet et les lieux visités
 • Choisir les dates : 7, 30 ou 90 derniers jours, ou tout
 • Exporter en GPX (Strava, Garmin, Komoot et apps GPS compatibles), KML (Google Earth), GeoJSON (QGIS, cartes web) ou CSV (Excel, Numbers)
+• Exporter vos itinéraires en images de carte
 • Enregistrer dans Fichiers ou partager
 • Ouvrir les anciens fichiers Google : Timeline.json, Semantic Location History, Records.json
 
 CONFIDENTIEL PAR CONCEPTION
-Votre fichier Timeline est traité sur votre iPhone ou iPad et n’est jamais envoyé. Pas de compte, pas d’analyses, pas de publicité. Internet sert uniquement à charger la carte. Open source.
+Vos fichiers Timeline d’origine sont traités localement sur votre iPhone ou iPad et ne sont jamais envoyés sur nos serveurs. Pas de compte, pas d’analyses, pas de publicité, pas de suivi de localisation. La connexion Internet sert à charger le contenu de la carte. L’import et l’export fonctionnent hors ligne. Open source.
 
 Timeline Exporter est une app indépendante, non affiliée à Google.

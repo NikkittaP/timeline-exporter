@@ -17,12 +17,14 @@ App 內附有範例資料和逐步說明的「說明」畫面。範例行程僅�
 
 你可以
 • 在地圖上查看行程
+• 瀏覽單次行程和造訪過的地點
 • 選擇日期：最近 7、30 或 90 天，或全部
 • 匯出為 GPX（Strava、Garmin、Komoot 及相容的 GPS App）、KML（Google 地球）、GeoJSON（QGIS、網頁地圖）或 CSV（Excel、Numbers）
+• 將路線匯出為地圖圖片
 • 儲存到「檔案」或透過分享選單傳送
 • 開啟舊版 Google 檔案：Timeline.json、Semantic Location History、Records.json
 
 隱私至上
-你的時間軸檔案在 iPhone 或 iPad 上處理，絕不上傳。無需帳號，無分析，無廣告。連網僅用於載入地圖。開放原始碼。
+你的原始時間軸檔案在 iPhone 或 iPad 上本機處理，絕不會上傳到我們的伺服器。無需帳號，無分析，無廣告，不追蹤位置。連網用於載入地圖內容。匯入和匯出可離線使用。開放原始碼。
 
 Timeline Exporter 是一款獨立 App，與 Google 無關聯。

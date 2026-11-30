@@ -17,12 +17,14 @@ Uygulamada örnek veriler ve adım adım talimatlar içeren bir Yardım ekranı 
 
 NELER YAPABİLİRSİNİZ
 • Yolculuklarınızı haritada görün
+• Tek tek yolculuklara ve ziyaret edilen yerlere göz atın
 • Tarih seçin: son 7, 30 veya 90 gün ya da tümü
 • GPX (Strava, Garmin, Komoot ve uyumlu GPS uygulamaları), KML (Google Earth), GeoJSON (QGIS, web haritaları) veya CSV (Excel, Numbers) olarak dışa aktarın
+• Rotalarınızı harita görüntüsü olarak dışa aktarın
 • Dosyalar'a kaydedin veya paylaşım menüsüyle gönderin
 • Eski Google dosyalarını açın: Timeline.json, Semantic Location History, Records.json
 
 TASARIMI GEREĞİ GİZLİ
-Zaman çizelgesi dosyanız iPhone veya iPad'inizde işlenir ve asla yüklenmez. Hesap yok, analiz yok, reklam yok. İnternet yalnızca haritayı yüklemek için kullanılır. Açık kaynak.
+Orijinal zaman çizelgesi dosyalarınız iPhone veya iPad'inizde yerel olarak işlenir ve sunucularımıza asla yüklenmez. Hesap yok, analiz yok, reklam yok, konum takibi yok. İnternet bağlantısı harita içeriğini yüklemek için kullanılır. İçe ve dışa aktarma çevrimdışı çalışır. Açık kaynak.
 
 Timeline Exporter bağımsız bir uygulamadır, Google ile bağlantılı değildir.

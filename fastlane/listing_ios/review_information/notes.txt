@@ -1,5 +1,25 @@
-Timeline Exporter converts the location history that Google Maps keeps on the phone ("Timeline") into GPX, KML, GeoJSON or CSV files. It has no account, no sign-in and no server: it only reads a file the user exports from the Google Maps app (Google Maps → profile picture → Settings → Location & Privacy → Export Timeline data → Save to Files; the file is Timeline.json).
+Timeline Exporter is a paid, standalone utility that converts existing Google Maps Timeline files into GPX, KML, GeoJSON and CSV. There are no subscriptions, in-app purchases, advertisements or accounts.
 
-To review without a Google account: on the first screen tap "Try it with sample data". The app opens a bundled, made-up history (no real person's data) and every feature can be tried: map preview, date filter, export to each format, Save to Files and the share sheet.
+HOW TO TEST WITHOUT A GOOGLE ACCOUNT
+1. Launch the app.
+2. Tap "Try it with sample data" on the initial screen.
+3. The app loads bundled synthetic location history containing no real personal data.
+4. Explore the map, trips, visited places and date filters.
+5. Export the data in any supported format and save the file using Save to Files or the system share sheet.
+6. Try exporting a map image.
 
-The only permission is add-only Photos access, asked by iOS when the user picks Save Image for a map picture in the share sheet. The internet is used only to load map tiles from tiles.openfreemap.org.
+No Google account or personal Timeline history is required to review the app using the included sample data.
+
+IMPORTING REAL TIMELINE DATA
+Google Maps → Profile picture → Settings → Location & Privacy → Export Timeline data.
+Users can open the exported file directly in Timeline Exporter through the share sheet or save it to Files and import it manually.
+
+PRIVACY AND PERMISSIONS
+Timeline files are processed locally. The app does not request device location access or track the user's location.
+Map content is downloaded from OpenFreeMap (tiles.openfreemap.org). The map provider may retain limited technical logs, as described in our privacy policy.
+Add-only Photos access may be requested when the user chooses to save an exported map image.
+
+Privacy policy:
+https://nikitapetrovapps.com/timeline-exporter/PRIVACY.html
+
+Timeline Exporter is an independent application and is not affiliated with Google.
