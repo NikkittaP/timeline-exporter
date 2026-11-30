@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Twoja oś czasu {na jednej mapie}",
+    "sub": "Przeglądaj i eksportuj historię lokalizacji z Map Google"
+  },
+  "prereq": {
+    "eyebrow": "Zanim kupisz",
+    "title": "Wymaga istniejących danych z {osi czasu Map Google}",
+    "sub": "Sprawdź najpierw: Mapy Google → Twoja oś czasu",
+    "note": "Wystarczy też wcześniejszy eksport osi czasu. Włączenie jej teraz nie przywróci dawnych podróży."
+  },
+  "formats": {
+    "eyebrow": "Cztery formaty",
+    "title": "GPX · KML · {GeoJSON} · CSV",
+    "sub": "Eksportuj historię do plików lub innych aplikacji"
+  },
+  "trips": {
+    "eyebrow": "Podróże",
+    "title": "Wszystkie {podróże} w jednym miejscu",
+    "sub": "Przeglądaj podróże i eksportuj wybrane"
+  },
+  "mapimage": {
+    "eyebrow": "Obrazy mapy",
+    "title": "Twoja trasa {jako obraz}",
+    "sub": "Zapisz lub udostępnij mapę z datami, dystansem i miejscami"
+  },
+  "days": {
+    "eyebrow": "Kolor dnia",
+    "title": "Każdy dzień {w swoim kolorze}",
+    "sub": "Stuknij trasę, by zobaczyć, kiedy to było"
+  },
+  "places": {
+    "eyebrow": "Odwiedzone miejsca",
+    "title": "{Miejsca}, nie tylko ślady",
+    "sub": "Wizyty, czas pobytu i lokalizacje"
+  },
+  "privacy": {
+    "eyebrow": "Prywatność od podstaw",
+    "title": "Twoja historia {zostaje u Ciebie}",
+    "sub": "Przetwarzanie na urządzeniu. Bez kont, reklam i analityki."
+  },
+  "ipad_hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Twoja oś czasu {na dużym ekranie}",
+    "sub": "Przeglądaj historię lokalizacji na iPadzie"
+  },
+  "ipad_trips": {
+    "eyebrow": "Podróże",
+    "title": "Przeglądaj i wybieraj {podróże}",
+    "sub": "Trasy i szczegóły podróży obok siebie"
+  },
+  "ipad_export": {
+    "eyebrow": "Cztery formaty",
+    "title": "Eksportuj {swoją historię}",
+    "sub": "GPX · KML · GeoJSON · CSV"
+  },
+  "ipad_mapimage": {
+    "eyebrow": "Obrazy mapy",
+    "title": "Twoja trasa {jako obraz}",
+    "sub": "Zapisz lub udostępnij mapę ze statystykami podróży"
+  },
+  "ipad_places": {
+    "eyebrow": "Odwiedzone miejsca",
+    "title": "Odkryj {odwiedzone miejsca}",
+    "sub": "Wizyty, czas pobytu i lokalizacje"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Deine Zeitachse {auf einer Karte}",
+    "sub": "Google Maps-Standortverlauf ansehen und exportieren"
+  },
+  "prereq": {
+    "eyebrow": "Vor dem Kauf",
+    "title": "Erfordert vorhandene Daten aus der {Google Maps-Zeitachse}",
+    "sub": "Prüfe zuerst in Google Maps → Deine Zeitachse",
+    "note": "Ein vorhandener Zeitachsen-Export funktioniert auch. Die Zeitachse jetzt einzuschalten, stellt keine früheren Reisen wieder her."
+  },
+  "formats": {
+    "eyebrow": "Vier Formate",
+    "title": "GPX · KML · {GeoJSON} · CSV",
+    "sub": "Exportiere deinen Verlauf als Datei oder in andere Apps"
+  },
+  "trips": {
+    "eyebrow": "Reisen",
+    "title": "Alle {Reisen} an einem Ort",
+    "sub": "Durchstöbere deine Reisen und exportiere ausgewählte"
+  },
+  "mapimage": {
+    "eyebrow": "Kartenbilder",
+    "title": "Deine Route {als Bild}",
+    "sub": "Karte mit Daten, Strecke und Orten sichern oder teilen"
+  },
+  "days": {
+    "eyebrow": "Farbe pro Tag",
+    "title": "Jeder Tag {in eigener Farbe}",
+    "sub": "Tippe auf eine Route, um zu sehen, wann du unterwegs warst"
+  },
+  "places": {
+    "eyebrow": "Besuchte Orte",
+    "title": "{Orte}, nicht nur Tracks",
+    "sub": "Besuche, Dauer und Standorte entdecken"
+  },
+  "privacy": {
+    "eyebrow": "Privat von Grund auf",
+    "title": "Dein Verlauf {bleibt deiner}",
+    "sub": "Verarbeitung auf dem Gerät. Kein Konto, keine Werbung, keine Analyse."
+  },
+  "ipad_hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Deine Zeitachse, {ganz groß}",
+    "sub": "Entdecke deinen Standortverlauf auf dem iPad"
+  },
+  "ipad_trips": {
+    "eyebrow": "Reisen",
+    "title": "Reisen {ansehen und auswählen}",
+    "sub": "Routen und Reisedetails nebeneinander"
+  },
+  "ipad_export": {
+    "eyebrow": "Vier Formate",
+    "title": "Exportiere {deinen Verlauf}",
+    "sub": "GPX · KML · GeoJSON · CSV"
+  },
+  "ipad_mapimage": {
+    "eyebrow": "Kartenbilder",
+    "title": "Deine Route {als Bild}",
+    "sub": "Karte mit Reisestatistik sichern oder teilen"
+  },
+  "ipad_places": {
+    "eyebrow": "Besuchte Orte",
+    "title": "Entdecke, {wo du warst}",
+    "sub": "Besuche, Dauer und Standorte entdecken"
+  }
+}

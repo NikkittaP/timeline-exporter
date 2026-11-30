@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Din tidslinje {på en karta}",
+    "sub": "Utforska och exportera din platshistorik från Google Maps"
+  },
+  "prereq": {
+    "eyebrow": "Innan du köper",
+    "title": "Kräver befintliga data från {Google Maps tidslinje}",
+    "sub": "Kolla först i Google Maps → Din tidslinje",
+    "note": "En befintlig export av tidslinjen fungerar också. Att slå på tidslinjen nu återställer inte tidigare resor."
+  },
+  "formats": {
+    "eyebrow": "Fyra format",
+    "title": "GPX · KML · {GeoJSON} · CSV",
+    "sub": "Exportera historiken till filer eller andra appar"
+  },
+  "trips": {
+    "eyebrow": "Resor",
+    "title": "Alla dina {resor} på ett ställe",
+    "sub": "Bläddra bland resorna och exportera de du väljer"
+  },
+  "mapimage": {
+    "eyebrow": "Kartbilder",
+    "title": "Din rutt {som en bild}",
+    "sub": "Spara eller dela en karta med datum, sträcka och platser"
+  },
+  "days": {
+    "eyebrow": "Färg per dag",
+    "title": "Varje dag {i egen färg}",
+    "sub": "Tryck på en rutt för att se när du reste"
+  },
+  "places": {
+    "eyebrow": "Besökta platser",
+    "title": "{Platser}, inte bara spår",
+    "sub": "Utforska besök, tid och platser"
+  },
+  "privacy": {
+    "eyebrow": "Privat från grunden",
+    "title": "Din historik {förblir din}",
+    "sub": "Behandlas på enheten. Inget konto, ingen reklam eller analys."
+  },
+  "ipad_hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Din tidslinje {i stort format}",
+    "sub": "Utforska din platshistorik på iPad"
+  },
+  "ipad_trips": {
+    "eyebrow": "Resor",
+    "title": "Utforska och välj {dina resor}",
+    "sub": "Rutter och resedetaljer sida vid sida"
+  },
+  "ipad_export": {
+    "eyebrow": "Fyra format",
+    "title": "Exportera {din historik}",
+    "sub": "GPX · KML · GeoJSON · CSV"
+  },
+  "ipad_mapimage": {
+    "eyebrow": "Kartbilder",
+    "title": "Din rutt {som en bild}",
+    "sub": "Spara eller dela en karta med resestatistik"
+  },
+  "ipad_places": {
+    "eyebrow": "Besökta platser",
+    "title": "Upptäck {var du har varit}",
+    "sub": "Utforska besök, tid och platser"
+  }
+}

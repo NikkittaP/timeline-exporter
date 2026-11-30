@@ -1,6 +1,29 @@
 // Aurora template — layout + styles for Play Store screenshots.
 // Pure HTML/CSS: tweak here without touching the renderer.
 
+/* The App Store look (palette "calm": true): one smooth blue-to-white
+   gradient with a single soft light, no grain, no peach glow; a thin
+   graphite frame with a light metal edge and a short, soft shadow; and the
+   note card the purchase prerequisite carries. The Play set never sets it. */
+function calmCss(pal, d) {
+  return `
+.frame{background:linear-gradient(180deg,${pal.bgTop} 0%,${pal.bg} 46%,${pal.bgBottom} 100%)}
+.g1{opacity:${pal.glow1o}}
+.g2,.g3,.grain{display:none}
+.eyebrow{letter-spacing:.16em}
+/* Japanese and Korean break between phrases and words, not inside them. */
+.frame:lang(ja) :is(.title,.sub,.note){word-break:auto-phrase}
+.frame:lang(ko) :is(.title,.sub,.note){word-break:keep-all}
+.phone{box-shadow:0 0 0 ${d.edge ?? 3}px ${d.edgeColor ?? '#C9CED6'},
+  0 40px 90px -40px rgba(14,26,43,.30),0 12px 30px -14px rgba(14,26,43,.18)}
+.phone::after{border-color:rgba(255,255,255,.10)}
+.note{display:inline-flex;align-items:flex-start;gap:.55em;text-align:start;font-weight:500;color:${pal.ink};
+  background:rgba(255,255,255,.82);border:1px solid ${pal.noteEdge};border-radius:.9em;padding:.62em .95em;
+  box-shadow:0 6px 18px -10px rgba(14,26,43,.25);text-wrap:pretty;max-width:100%}
+.note svg{flex:none;width:1.15em;height:1.15em;margin-top:.12em;color:${pal.accent}}
+`;
+}
+
 export function css(cfg, pal, fontCss) {
   const dark = !!pal.dark;
   return `
@@ -9,7 +32,7 @@ ${fontCss}
 html,body{background:#0c0c10}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
-.frame{position:relative;overflow:hidden;background:${pal.bg};isolation:isolate}
+.frame{position:relative;overflow:hidden;background:${pal.bg};isolation:isolate}${pal.calm ? calmCss(pal, cfg.device) : ''}
 .glow{position:absolute;border-radius:50%;filter:blur(120px)}
 .g1{width:120%;height:57%;left:-33%;top:-22%;background:radial-gradient(closest-side,${pal.glow1},transparent 70%);opacity:${pal.glow1o ?? .85}}
 .g2{width:111%;height:52%;right:-35%;top:3%;background:radial-gradient(closest-side,${pal.glow2},transparent 70%);opacity:${pal.glow2o ?? .45}}
@@ -79,13 +102,15 @@ export function sysbarHtml(cfg, cap) {
          `<span class="sb-icons">${icons}</span></div>`;
 }
 
+const INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.4" r=".6" fill="currentColor"/></svg>';
+
 const accent = (s) => String(s).replace(/\{(.+?)\}/g, '<em>$1</em>');
 
 export function frameHtml(cfg, slot, t, cap, ctx) {
   const w = slot.w, h = slot.h;
   const d = { ...cfg.device, ...(slot.device || {}) };
   const k = slot.typeScale ?? (Math.min(w, h) / 1080);
-  const ty = cfg.type;
+  const ty = { ...cfg.type, ...(slot.type || {}) };
   const sc = ctx.script;
   const landscape = cap.aspect < 1;
 
@@ -99,16 +124,19 @@ export function frameHtml(cfg, slot, t, cap, ctx) {
     bezelRatio: d.bezel / 676,
     radiusRatio: d.radius / 676,
     bleed: Math.round(d.bleedBottom * k),
+    // set: the whole device stays on screen, this far above the bottom edge
+    margin: d.bottomMargin == null ? null : Math.round(h * d.bottomMargin),
     gap: Math.round(h * 0.030)
   };
 
   return `
-<div class="frame ${ctx.scriptClass}" dir="${ctx.dir}" style="width:${w}px;height:${h}px">
+<div class="frame ${ctx.scriptClass}" dir="${ctx.dir}"${ctx.lang ? ` lang="${ctx.lang}"` : ''} style="width:${w}px;height:${h}px">
   <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="grain"></div>
-  <div class="head" style="left:${Math.round(w * .072)}px;right:${Math.round(w * .072)}px;top:${Math.round(h * .058)}px">
+  <div class="head" style="left:${Math.round(w * (d.side ?? .072))}px;right:${Math.round(w * (d.side ?? .072))}px;top:${Math.round(h * (d.top ?? .058))}px">
     ${t.eyebrow ? `<div class="eyebrow" style="font-size:${Math.round(ty.eyebrow * k)}px;margin-bottom:${Math.round(h * .0115)}px">${t.eyebrow}</div>` : ''}
     <div class="title" style="font-size:${Math.round(ty.titleMax * k)}px;line-height:${sc?.titleLh ?? 1.02}">${accent(t.title)}</div>
     ${t.sub ? `<div class="sub" style="font-size:${Math.round(ty.subMax * k)}px;line-height:${sc?.subLh ?? 1.35};margin-top:${Math.round(h * .0125)}px">${accent(t.sub)}</div>` : ''}
+    ${t.note ? `<div class="note-wrap" style="margin-top:${Math.round(h * (landscape ? .022 : .016))}px"><div class="note" style="font-size:${Math.round(ty.noteMax * k)}px;line-height:${sc?.subLh ?? 1.35}">${INFO}<span>${t.note}</span></div></div>` : ''}
   </div>
   <div class="dev" data-geo='${JSON.stringify(geo)}' style="bottom:${-geo.bleed}px">
     <div class="phone"><div class="screen"><img src="${cap.src}" style="transform:translateY(-${cap.cropPct}%)">${sysbarHtml(cfg, cap)}</div></div>

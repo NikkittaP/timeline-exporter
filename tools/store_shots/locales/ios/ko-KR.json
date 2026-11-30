@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "내 타임라인을 {한 지도에}",
+    "sub": "Google 지도 위치 기록을 살펴보고 내보내세요"
+  },
+  "prereq": {
+    "eyebrow": "구매 전 확인",
+    "title": "기존 {Google 지도 타임라인} 데이터가 필요합니다",
+    "sub": "먼저 Google 지도 → 내 타임라인을 확인하세요",
+    "note": "이미 내보낸 타임라인 파일도 사용할 수 있습니다. 지금 타임라인을 켜도 지난 여행은 복원되지 않습니다."
+  },
+  "formats": {
+    "eyebrow": "4가지 형식",
+    "title": "GPX · KML · {GeoJSON} · CSV",
+    "sub": "기록을 파일이나 다른 앱으로 내보내기"
+  },
+  "trips": {
+    "eyebrow": "여행",
+    "title": "모든 {여행}을 한곳에",
+    "sub": "여행을 둘러보고 선택한 여행만 내보내기"
+  },
+  "mapimage": {
+    "eyebrow": "지도 이미지",
+    "title": "경로를 {한 장의 그림으로}",
+    "sub": "날짜, 거리, 장소가 담긴 지도를 저장하거나 공유"
+  },
+  "days": {
+    "eyebrow": "날짜별 색상",
+    "title": "하루하루 {다른 색으로}",
+    "sub": "경로를 탭하면 언제 이동했는지 보여요"
+  },
+  "places": {
+    "eyebrow": "방문한 장소",
+    "title": "경로만이 아닌 {장소}까지",
+    "sub": "방문 횟수, 머문 시간, 위치 살펴보기"
+  },
+  "privacy": {
+    "eyebrow": "설계부터 비공개",
+    "title": "내 기록은 {나만의 것}",
+    "sub": "기기에서 처리합니다. 계정, 광고, 분석 없음."
+  },
+  "ipad_hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "내 타임라인을 {더 큰 화면에}",
+    "sub": "iPad에서 위치 기록 살펴보기"
+  },
+  "ipad_trips": {
+    "eyebrow": "여행",
+    "title": "{여행}을 살펴보고 선택",
+    "sub": "경로와 여행 정보를 함께"
+  },
+  "ipad_export": {
+    "eyebrow": "4가지 형식",
+    "title": "{기록} 내보내기",
+    "sub": "GPX · KML · GeoJSON · CSV"
+  },
+  "ipad_mapimage": {
+    "eyebrow": "지도 이미지",
+    "title": "경로를 {한 장의 그림으로}",
+    "sub": "여행 통계가 담긴 지도를 저장하거나 공유"
+  },
+  "ipad_places": {
+    "eyebrow": "방문한 장소",
+    "title": "{다녀온 장소} 둘러보기",
+    "sub": "방문 횟수, 머문 시간, 위치 살펴보기"
+  }
+}

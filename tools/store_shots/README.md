@@ -170,6 +170,16 @@ AVD — эти два числа стоит перемерить. `statusBar.ena
 `config.json → palette`: `blue` (по умолчанию, под иконку), `orange`,
 `midnight`. Добавить свою — дописать блок в `palettes`.
 
+### App Store (`--platform ios`)
+
+Свой вид, Android-кадры он не трогает: палитра `ios` (`calm`: спокойный
+градиент без пятен и зерна, тонкая рамка, устройство целиком в кадре —
+`ios.device.bottomMargin`), свои тексты `locales/ios/<locale>.json` и
+кадры `ios.slots` (8 iPhone 1320×2868, 6 iPad 2752×2064 альбомных).
+У строки может быть `note` — карточка с иконкой под подписью (кадр
+«Before you buy»). Японский и корейский переносятся по словам
+(`word-break: auto-phrase` / `keep-all` по `lang` кадра).
+
 ---
 
 ## Локализация и длинные строки

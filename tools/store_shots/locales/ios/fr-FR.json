@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Votre Timeline, {sur une carte}",
+    "sub": "Explorez et exportez l’historique de vos positions Google Maps"
+  },
+  "prereq": {
+    "eyebrow": "Avant l’achat",
+    "title": "Nécessite des données {Google Maps Timeline} existantes",
+    "sub": "Vérifiez d’abord Google Maps → Vos trajets",
+    "note": "Un export Timeline existant fonctionne aussi. Activer Timeline maintenant ne récupère pas les trajets passés."
+  },
+  "formats": {
+    "eyebrow": "Quatre formats",
+    "title": "GPX · KML · {GeoJSON} · CSV",
+    "sub": "Exportez votre historique en fichiers ou vers d’autres apps"
+  },
+  "trips": {
+    "eyebrow": "Voyages",
+    "title": "Tous vos {voyages} au même endroit",
+    "sub": "Parcourez vos voyages et exportez ceux de votre choix"
+  },
+  "mapimage": {
+    "eyebrow": "Images de carte",
+    "title": "Votre trajet {en image}",
+    "sub": "Enregistrez ou partagez une carte avec dates, distance et lieux"
+  },
+  "days": {
+    "eyebrow": "Une couleur par jour",
+    "title": "Chaque jour {a sa couleur}",
+    "sub": "Touchez un trajet pour savoir quand vous l’avez fait"
+  },
+  "places": {
+    "eyebrow": "Lieux visités",
+    "title": "Des {lieux}, pas que des traces",
+    "sub": "Visites, durées et emplacements à explorer"
+  },
+  "privacy": {
+    "eyebrow": "Confidentiel par principe",
+    "title": "Votre historique {reste à vous}",
+    "sub": "Traitement sur l’appareil. Ni compte, ni pub, ni analyse."
+  },
+  "ipad_hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Votre Timeline, {en grand}",
+    "sub": "Explorez l’historique de vos positions sur iPad"
+  },
+  "ipad_trips": {
+    "eyebrow": "Voyages",
+    "title": "Explorez et choisissez {vos voyages}",
+    "sub": "Trajets et détails du voyage côte à côte"
+  },
+  "ipad_export": {
+    "eyebrow": "Quatre formats",
+    "title": "Exportez {votre historique}",
+    "sub": "GPX · KML · GeoJSON · CSV"
+  },
+  "ipad_mapimage": {
+    "eyebrow": "Images de carte",
+    "title": "Votre trajet {en image}",
+    "sub": "Enregistrez ou partagez une carte avec les statistiques du voyage"
+  },
+  "ipad_places": {
+    "eyebrow": "Lieux visités",
+    "title": "Retrouvez {les lieux visités}",
+    "sub": "Visites, durées et emplacements à explorer"
+  }
+}

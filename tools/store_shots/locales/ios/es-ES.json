@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Tu cronología, {en un mapa}",
+    "sub": "Explora y exporta tu historial de ubicaciones de Google Maps"
+  },
+  "prereq": {
+    "eyebrow": "Antes de comprar",
+    "title": "Requiere datos existentes de la {cronología de Google Maps}",
+    "sub": "Comprueba primero Google Maps → Tu cronología",
+    "note": "También sirve una exportación de la cronología que ya tengas. Activarla ahora no recupera viajes pasados."
+  },
+  "formats": {
+    "eyebrow": "Cuatro formatos",
+    "title": "GPX · KML · {GeoJSON} · CSV",
+    "sub": "Exporta tu historial a archivos o a otras apps"
+  },
+  "trips": {
+    "eyebrow": "Viajes",
+    "title": "Todos tus {viajes} en un lugar",
+    "sub": "Recorre tus viajes y exporta los que elijas"
+  },
+  "mapimage": {
+    "eyebrow": "Imágenes de mapa",
+    "title": "Tu ruta {en una imagen}",
+    "sub": "Guarda o comparte un mapa con fechas, distancia y lugares"
+  },
+  "days": {
+    "eyebrow": "Color por día",
+    "title": "Cada día {con su color}",
+    "sub": "Toca una ruta para ver cuándo viajaste"
+  },
+  "places": {
+    "eyebrow": "Lugares visitados",
+    "title": "{Lugares}, no solo recorridos",
+    "sub": "Explora visitas, duración y ubicaciones"
+  },
+  "privacy": {
+    "eyebrow": "Privada por diseño",
+    "title": "Tu historial {es solo tuyo}",
+    "sub": "Procesado en el dispositivo. Sin cuentas, anuncios ni analíticas."
+  },
+  "ipad_hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Tu cronología, {a lo grande}",
+    "sub": "Explora tu historial de ubicaciones en el iPad"
+  },
+  "ipad_trips": {
+    "eyebrow": "Viajes",
+    "title": "Explora y elige {tus viajes}",
+    "sub": "Rutas y detalles del viaje, juntos"
+  },
+  "ipad_export": {
+    "eyebrow": "Cuatro formatos",
+    "title": "Exporta {tu historial}",
+    "sub": "GPX · KML · GeoJSON · CSV"
+  },
+  "ipad_mapimage": {
+    "eyebrow": "Imágenes de mapa",
+    "title": "Tu ruta {en una imagen}",
+    "sub": "Guarda o comparte un mapa con estadísticas del viaje"
+  },
+  "ipad_places": {
+    "eyebrow": "Lugares visitados",
+    "title": "Descubre {dónde has estado}",
+    "sub": "Explora visitas, duración y ubicaciones"
+  }
+}

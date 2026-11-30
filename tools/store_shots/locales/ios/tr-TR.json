@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Zaman çizelgeniz {tek haritada}",
+    "sub": "Google Haritalar konum geçmişinizi keşfedin ve dışa aktarın"
+  },
+  "prereq": {
+    "eyebrow": "Satın almadan önce",
+    "title": "Mevcut {Google Haritalar Zaman çizelgesi} verisi gerekir",
+    "sub": "Önce Google Haritalar → Zaman çizelgeniz’i kontrol edin",
+    "note": "Mevcut bir Zaman çizelgesi dışa aktarımı da olur. Zaman çizelgesini şimdi açmak geçmiş seyahatleri geri getirmez."
+  },
+  "formats": {
+    "eyebrow": "Dört biçim",
+    "title": "GPX · KML · {GeoJSON} · CSV",
+    "sub": "Geçmişinizi dosyalara veya diğer uygulamalara aktarın"
+  },
+  "trips": {
+    "eyebrow": "Seyahatler",
+    "title": "Tüm {seyahatleriniz} tek yerde",
+    "sub": "Seyahatlerinize göz atın, seçtiklerinizi dışa aktarın"
+  },
+  "mapimage": {
+    "eyebrow": "Harita görüntüleri",
+    "title": "Rotanız {bir resim olarak}",
+    "sub": "Tarih, mesafe ve yerlerle bir haritayı kaydedin veya paylaşın"
+  },
+  "days": {
+    "eyebrow": "Güne göre renk",
+    "title": "Her gün {kendi renginde}",
+    "sub": "Ne zaman yolculuk ettiğinizi görmek için rotaya dokunun"
+  },
+  "places": {
+    "eyebrow": "Ziyaret edilen yerler",
+    "title": "Sadece iz değil, {yerler}",
+    "sub": "Ziyaretleri, süreleri ve konumları keşfedin"
+  },
+  "privacy": {
+    "eyebrow": "Tasarımdan gizli",
+    "title": "Geçmişiniz {sizde kalır}",
+    "sub": "Cihazda işlenir. Hesap, reklam veya analiz yok."
+  },
+  "ipad_hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Zaman çizelgeniz, {büyük ekranda}",
+    "sub": "Konum geçmişinizi iPad’de keşfedin"
+  },
+  "ipad_trips": {
+    "eyebrow": "Seyahatler",
+    "title": "Seyahatlerinizi {keşfedin ve seçin}",
+    "sub": "Rotalar ve seyahat ayrıntıları bir arada"
+  },
+  "ipad_export": {
+    "eyebrow": "Dört biçim",
+    "title": "Geçmişinizi {dışa aktarın}",
+    "sub": "GPX · KML · GeoJSON · CSV"
+  },
+  "ipad_mapimage": {
+    "eyebrow": "Harita görüntüleri",
+    "title": "Rotanız {bir resim olarak}",
+    "sub": "Seyahat istatistikleriyle bir haritayı kaydedin veya paylaşın"
+  },
+  "ipad_places": {
+    "eyebrow": "Ziyaret edilen yerler",
+    "title": "{Gittiğiniz yerleri} keşfedin",
+    "sub": "Ziyaretleri, süreleri ve konumları keşfedin"
+  }
+}

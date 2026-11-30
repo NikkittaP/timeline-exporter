@@ -63,6 +63,15 @@
       "glow1": "#FF9E63", "glow2": "#FF6A2B", "glow3": "#9FB4FF",
       "glow1o": 0.9, "glow2o": 0.5, "glow3o": 0.65
     },
+    "ios": {
+      "calm": true,
+      "bgTop": "#E4EEFD", "bg": "#F2F6FC", "bgBottom": "#FBFCFE",
+      "ink": "#0E1A2B", "muted": "#506078",
+      "accent": "#1668E3", "eyebrow": "#2B62C4",
+      "glow1": "#C3D8FF", "glow1o": 0.55,
+      "glow2": "#000", "glow3": "#000",
+      "noteEdge": "rgba(22,104,227,.16)"
+    },
     "midnight": {
       "bg": "#0A1120", "ink": "#FFFFFF", "muted": "#93A4C4",
       "accent": "#5AA0FF", "eyebrow": "#7FB4FF",
@@ -123,9 +132,46 @@
   "$ios": "--platform ios: the App Store set. Raw captures come from the StoreScreenshots UI test (tools/ios/store_screenshots.sh) into paths.raw/<locale>/<slot id>/, named like the Android ones. The framed art goes to ios.metadata/<App Store locale>/<slot id>_<frame>.png, the layout fastlane deliver uploads (it tells the iPhone from the iPad by the pixel size). The iOS status bar is kept, the simulator's set to 9:41, so nothing is cropped. language is what the app is launched in (-AppleLanguages).",
   "ios": {
     "metadata": "../../fastlane/screenshots_ios",
+    "strings": "locales/ios",
+    "palette": "ios",
+    "$device": "The whole device stays on screen (bottomMargin, a fraction of the height) in a thin graphite frame with a light edge, not the Play set's thick black body cut off at the bottom.",
+    "device": {
+      "widthRatio": 0.75, "maxWidthRatio": 0.80, "minWidthRatio": 0.46,
+      "bottomMargin": 0.032, "top": 0.05,
+      "bodyColor": "#1E2024", "edge": 3, "edgeColor": "#CDD3DC"
+    },
+    "type": {
+      "titleMax": 96, "titleMin": 62, "titleLines": 3,
+      "subMax": 36, "subMin": 27, "subLines": 2,
+      "noteMax": 31, "noteMin": 24, "noteLines": 3,
+      "eyebrow": 25
+    },
+    "$slots": "iPhone 6.9-inch and iPad 13-inch, the sizes App Store Connect scales the smaller displays from. The iPad set is landscape: its captures are, so its frame is the landscape box. Each slot has its own frames: the prerequisite second, export third on the iPhone.",
     "slots": [
-      { "id": "iphone", "w": 1320, "h": 2868, "statusBarPx": 0, "bottomCropPx": 0, "device": { "radius": 64, "bezel": 12 } },
-      { "id": "ipad",   "w": 2064, "h": 2752, "statusBarPx": 0, "bottomCropPx": 0, "device": { "radius": 30, "bezel": 12 } }
+      { "id": "iphone", "w": 1320, "h": 2868, "statusBarPx": 0, "bottomCropPx": 0,
+        "device": { "radius": 76, "bezel": 8 },
+        "frames": [
+          { "out": "01_map",       "src": "03_map_fullscreen", "key": "hero"      },
+          { "out": "02_before",    "src": "06_start_empty",    "key": "prereq"    },
+          { "out": "03_formats",   "src": "05_formats",        "key": "formats"   },
+          { "out": "04_trips",     "src": "11_trip",           "key": "trips"     },
+          { "out": "05_map_image", "src": "13_map_image",      "key": "mapimage"  },
+          { "out": "06_days",      "src": "10_days",           "key": "days"      },
+          { "out": "07_places",    "src": "08_places",         "key": "places"    },
+          { "out": "08_privacy",   "src": "02_overview",       "key": "privacy"   }
+        ] },
+      { "id": "ipad",   "w": 2064, "h": 2752, "statusBarPx": 0, "bottomCropPx": 0,
+        "landscape": { "w": 2752, "h": 2064 }, "typeScale": 1.32,
+        "type": { "titleLines": 2, "subLines": 1, "noteLines": 2 },
+        "device": { "radius": 18, "bezel": 6, "maxWidthRatioLandscape": 0.84, "side": 0.1, "top": 0.042, "bottomMargin": 0.026 },
+        "frames": [
+          { "out": "01_map",       "src": "02_overview",       "key": "ipad_hero"     },
+          { "out": "02_before",    "src": "06_start_empty",    "key": "prereq"        },
+          { "out": "03_trips",     "src": "11_trip",           "key": "ipad_trips"    },
+          { "out": "04_formats",   "src": "05_formats",        "key": "ipad_export"   },
+          { "out": "05_map_image", "src": "13_map_image",      "key": "ipad_mapimage" },
+          { "out": "06_places",    "src": "08_places",         "key": "ipad_places"   }
+        ] }
     ],
     "locales": {
       "en-US": { "language": "en",      "appStore": "en-US" },

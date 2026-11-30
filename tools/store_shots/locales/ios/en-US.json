@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Your Timeline, {on one map}",
+    "sub": "Explore and export your Google Maps location history"
+  },
+  "prereq": {
+    "eyebrow": "Before you buy",
+    "title": "Requires existing {Google Maps Timeline} data",
+    "sub": "Check Google Maps → Your Timeline first",
+    "note": "An existing Timeline export also works. Turning Timeline on now won’t restore past trips."
+  },
+  "formats": {
+    "eyebrow": "Four formats",
+    "title": "GPX · KML · {GeoJSON} · CSV",
+    "sub": "Export your history to files or other apps"
+  },
+  "trips": {
+    "eyebrow": "Trips",
+    "title": "All your {trips} in one place",
+    "sub": "Browse your travels and export selected trips"
+  },
+  "mapimage": {
+    "eyebrow": "Map images",
+    "title": "Your route {as a picture}",
+    "sub": "Save or share a map with dates, distance and places"
+  },
+  "days": {
+    "eyebrow": "Color by day",
+    "title": "Every day {in its own color}",
+    "sub": "Tap a route to see when you traveled"
+  },
+  "places": {
+    "eyebrow": "Visited places",
+    "title": "{Places}, not just tracks",
+    "sub": "Explore visits, duration and locations"
+  },
+  "privacy": {
+    "eyebrow": "Private by design",
+    "title": "Your history {stays yours}",
+    "sub": "On-device processing. No accounts, ads or analytics."
+  },
+  "ipad_hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Your Timeline, {on a bigger canvas}",
+    "sub": "Explore your location history on iPad"
+  },
+  "ipad_trips": {
+    "eyebrow": "Trips",
+    "title": "Explore and select {your trips}",
+    "sub": "See routes and trip details together"
+  },
+  "ipad_export": {
+    "eyebrow": "Four formats",
+    "title": "Export {your history}",
+    "sub": "GPX · KML · GeoJSON · CSV"
+  },
+  "ipad_mapimage": {
+    "eyebrow": "Map images",
+    "title": "Your route {as a picture}",
+    "sub": "Save or share a map with trip statistics"
+  },
+  "ipad_places": {
+    "eyebrow": "Visited places",
+    "title": "Discover the places {you’ve visited}",
+    "sub": "Explore visits, duration and locations"
+  }
+}

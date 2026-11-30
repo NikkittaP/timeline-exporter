@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Je tijdlijn {op één kaart}",
+    "sub": "Bekijk en exporteer je locatiegeschiedenis uit Google Maps"
+  },
+  "prereq": {
+    "eyebrow": "Voor je koopt",
+    "title": "Vereist bestaande gegevens uit je {Google Maps-tijdlijn}",
+    "sub": "Kijk eerst in Google Maps → Je tijdlijn",
+    "note": "Een bestaande export van je tijdlijn werkt ook. De tijdlijn nu aanzetten haalt eerdere reizen niet terug."
+  },
+  "formats": {
+    "eyebrow": "Vier formaten",
+    "title": "GPX · KML · {GeoJSON} · CSV",
+    "sub": "Exporteer je geschiedenis naar bestanden of andere apps"
+  },
+  "trips": {
+    "eyebrow": "Reizen",
+    "title": "Al je {reizen} op één plek",
+    "sub": "Blader door je reizen en exporteer de gekozen"
+  },
+  "mapimage": {
+    "eyebrow": "Kaartafbeeldingen",
+    "title": "Je route {als afbeelding}",
+    "sub": "Bewaar of deel een kaart met data, afstand en plaatsen"
+  },
+  "days": {
+    "eyebrow": "Kleur per dag",
+    "title": "Elke dag {een eigen kleur}",
+    "sub": "Tik op een route om te zien wanneer je reisde"
+  },
+  "places": {
+    "eyebrow": "Bezochte plaatsen",
+    "title": "{Plaatsen}, niet alleen tracks",
+    "sub": "Bekijk bezoeken, duur en locaties"
+  },
+  "privacy": {
+    "eyebrow": "Privé vanaf het begin",
+    "title": "Je geschiedenis {blijft van jou}",
+    "sub": "Verwerking op het apparaat. Geen account, advertenties of analytics."
+  },
+  "ipad_hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "Je tijdlijn, {extra groot}",
+    "sub": "Bekijk je locatiegeschiedenis op de iPad"
+  },
+  "ipad_trips": {
+    "eyebrow": "Reizen",
+    "title": "Bekijk en kies {je reizen}",
+    "sub": "Routes en reisdetails naast elkaar"
+  },
+  "ipad_export": {
+    "eyebrow": "Vier formaten",
+    "title": "Exporteer {je geschiedenis}",
+    "sub": "GPX · KML · GeoJSON · CSV"
+  },
+  "ipad_mapimage": {
+    "eyebrow": "Kaartafbeeldingen",
+    "title": "Je route {als afbeelding}",
+    "sub": "Bewaar of deel een kaart met reisstatistieken"
+  },
+  "ipad_places": {
+    "eyebrow": "Bezochte plaatsen",
+    "title": "Ontdek {waar je bent geweest}",
+    "sub": "Bekijk bezoeken, duur en locaties"
+  }
+}

@@ -29,15 +29,21 @@ const argv = process.argv.slice(2);
 const flag = (n) => argv.includes('--' + n);
 const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i > -1 && argv[i + 1] ? argv[i + 1] : d; };
 
-// iOS: its own slots and output folder, the same frames, strings and raw
-// layout. deliver wants one folder per App Store locale holding every device's
+// iOS: its own slots, output folder, look (palette, device, type), copy
+// (ios.strings) and per-slot frames; the same raw layout and template.
+// deliver wants one folder per App Store locale holding every device's
 // shots, so the slot goes into the file name instead of a folder.
 const ios = opt('platform', 'android') === 'ios';
 if (ios) {
   if (!cfg.ios) { console.error('config.json has no "ios" block'); process.exit(2); }
   cfg.slots = cfg.ios.slots;
   cfg.featureGraphic = { ...cfg.featureGraphic, enabled: false };
+  // The App Store set has its own look, copy and order (config.json "ios").
+  cfg.device = { ...cfg.device, ...(cfg.ios.device || {}) };
+  cfg.type = { ...cfg.type, ...(cfg.ios.type || {}) };
+  if (cfg.ios.palette) cfg.palette = cfg.ios.palette;
 }
+const stringsDir = path.join(HERE, (ios && cfg.ios.strings) || 'locales');
 const outDirFor = (locale, slot) => ios
   ? path.join(abs(cfg.ios.metadata), cfg.ios.locales[locale]?.appStore || locale)
   : path.join(abs(cfg.paths.metadata), locale, 'images', slot.dir);
@@ -50,7 +56,8 @@ if (!pal) { console.error(`unknown palette "${paletteName}" — have: ${Object.k
 
 const slots = cfg.slots.filter(s => !opt('slot') || opt('slot').split(',').includes(s.id));
 const locales = (opt('locales') || cfg.locales.join(',')).split(',').map(s => s.trim()).filter(Boolean);
-const frames = cfg.frames.filter(f => !opt('frames') || opt('frames').split(',').includes(f.out));
+// A slot may carry its own frames (the iPhone and iPad sets differ).
+const framesFor = (slot) => (slot.frames || cfg.frames).filter(f => !opt('frames') || opt('frames').split(',').includes(f.out));
 const previewOnly = flag('preview-only');
 const noFeature = flag('no-feature');
 
@@ -178,7 +185,8 @@ function localeCtx(locale) {
     if (s.locales.includes(locale) || s.locales.includes(lang)) { scriptClass = 's-' + name; script = s; break; }
   }
   const stack = cfg.fonts.stacks[locale] || cfg.fonts.stacks[lang] || cfg.fonts.stacks.default;
-  return { dir, scriptClass, script, stack };
+  // iOS only: the frame's language, for CJK phrase-aware line breaks (theme.js).
+  return { dir, scriptClass, script, stack, lang: ios ? (cfg.ios.locales[locale]?.language || lang) : null };
 }
 
 const AUTOFIT = `(sel, max, min, maxLines) => {
@@ -214,14 +222,19 @@ const FIT_DEVICE = `({frameW, frameH, titleMin}) => {
 
   const fit = () => {
     const top = head.getBoundingClientRect().bottom + g.gap;
-    const avail = (frameH + g.bleed) - top;                  // vertical room for the device
+    const avail = (g.margin != null ? frameH - g.margin : frameH + g.bleed) - top;   // vertical room for the device
     let w = Math.round((avail - 2 * g.bezelRatio * g.prefW) / g.aspect + 2 * g.bezelRatio * g.prefW);
     w = Math.min(g.maxW, Math.max(g.minW, w));
-    const hgt = apply(w);
+    let hgt = apply(w);
+    // The estimate takes the bezel at prefW; a whole device must not overshoot
+    // the room by the difference, or the loop below shrinks the title for nothing.
+    while (g.margin != null && hgt > avail && w > g.minW) hgt = apply(--w);
     // a device that does not fill the space below the headline is centred there
     // instead of hanging off the bottom edge (landscape tablet captures)
     const room = frameH - top;
-    const bottom = hgt < room - g.gap ? Math.round((room - hgt) / 2) : -g.bleed;
+    const bottom = g.margin != null
+      ? g.margin + Math.max(0, Math.round((room - g.margin - hgt) / 2))
+      : hgt < room - g.gap ? Math.round((room - hgt) / 2) : -g.bleed;
     dev.style.bottom = bottom + 'px';
     return { top, hgt, deviceTop: frameH - bottom - hgt };
   };
@@ -287,7 +300,7 @@ const warn = [];
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let total = 0;
 
-async function shoot(page, html, w, h, sel, outFile, ctx, autofit, cap) {
+async function shoot(page, html, w, h, sel, outFile, ctx, autofit, cap, titleMinPx = null) {
   const file = path.join(TMP, 'page.html');
   fs.writeFileSync(file, `<!doctype html><html dir="${ctx.dir}"><head><meta charset="utf-8"><style>${STYLES}
     body{font-family:${ctx.stack.map(f => `'${f}'`).join(',')},system-ui,sans-serif}</style></head><body>${html}</body></html>`);
@@ -296,7 +309,7 @@ async function shoot(page, html, w, h, sel, outFile, ctx, autofit, cap) {
   await page.evaluate(() => document.fonts.ready);
   for (const a of autofit) await page.evaluate(a);
   const fix = autofit.length > 1
-    ? await page.evaluate(`(${FIT_DEVICE})({frameW:${w}, frameH:${h}, titleMin:${Math.round((cfg.type.titleMin - 10) * (Math.min(w,h)/1080))}})`)
+    ? await page.evaluate(`(${FIT_DEVICE})({frameW:${w}, frameH:${h}, titleMin:${titleMinPx ?? Math.round((cfg.type.titleMin - 10) * (Math.min(w,h)/1080))}})`)
     : { width: 0, shrunk: 0, overlap: 0 };
   // after fitDevice: the bar is sized from the device's final on-frame width
   if (cap && cap.crop) {
@@ -314,8 +327,8 @@ async function shoot(page, html, w, h, sel, outFile, ctx, autofit, cap) {
 
 for (const slot of slots) {
   for (const locale of locales) {
-    const strFile = path.join(HERE, 'locales', `${locale}.json`);
-    if (!fs.existsSync(strFile)) { warn.push(`${locale}: no locales/${locale}.json`); continue; }
+    const strFile = path.join(stringsDir, `${locale}.json`);
+    if (!fs.existsSync(strFile)) { warn.push(`${locale}: no ${path.relative(HERE, strFile)}`); continue; }
     const str = JSON.parse(fs.readFileSync(strFile, 'utf8'));
     const ctx = localeCtx(locale);
     const outDir = previewOnly
@@ -325,7 +338,7 @@ for (const slot of slots) {
     const page = await browser.newPage({ deviceScaleFactor: 1 });
     const made = [];
 
-    for (const f of frames) {
+    for (const f of framesFor(slot)) {
       const t = str[f.key];
       if (!t) { warn.push(`${locale}: missing key "${f.key}"`); continue; }
       const cap = capture(locale, slot, f.src);
@@ -336,12 +349,14 @@ for (const slot of slots) {
       const box = cap.aspect < 1 ? (slot.landscape || { w: slot.h, h: slot.w }) : slot;
       const view = { ...slot, w: box.w, h: box.h };
       const k2 = view.typeScale ?? (Math.min(box.w, box.h) / 1080);
+      const ty = { ...cfg.type, ...(slot.type || {}) };
 
       const outFile = path.join(outDir, outName(slot, f));
       const fix = await shoot(page, frameHtml(cfg, view, t, cap, ctx), box.w, box.h, '.frame', outFile, ctx, [
-        `(${AUTOFIT})('.title', ${Math.round(cfg.type.titleMax * k2)}, ${Math.round(cfg.type.titleMin * k2)}, ${cfg.type.titleLines})`,
-        `(${AUTOFIT})('.sub', ${Math.round(cfg.type.subMax * k2)}, ${Math.round(cfg.type.subMin * k2)}, ${cfg.type.subLines})`,
-      ], cap);
+        `(${AUTOFIT})('.title', ${Math.round(ty.titleMax * k2)}, ${Math.round(ty.titleMin * k2)}, ${ty.titleLines})`,
+        `(${AUTOFIT})('.sub', ${Math.round(ty.subMax * k2)}, ${Math.round(ty.subMin * k2)}, ${ty.subLines})`,
+        ...(t.note ? [`(${AUTOFIT})('.note', ${Math.round(ty.noteMax * k2)}, ${Math.round(ty.noteMin * k2)}, ${ty.noteLines})`] : []),
+      ], cap, Math.round((ty.titleMin - 10) * k2));
       if (fix.overlap > 0) warn.push(`${locale}/${slot.id}/${f.out}: headline overlaps the device by ${fix.overlap}px — shorten the string`);
       else if (fix.shrunk) warn.push(`${locale}/${slot.id}/${f.out}: tight — title shrunk ${fix.shrunk}px`);
       made.push(outFile); total++;

@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "你的时间轴，{尽在一张地图}",
+    "sub": "浏览并导出你的 Google 地图位置记录"
+  },
+  "prereq": {
+    "eyebrow": "购买前须知",
+    "title": "需要已有的 {Google 地图时间轴}数据",
+    "sub": "请先查看：Google 地图 → 你的时间轴",
+    "note": "已导出的时间轴文件同样可用。现在才开启时间轴，无法恢复过去的行程。"
+  },
+  "formats": {
+    "eyebrow": "四种格式",
+    "title": "GPX · KML · {GeoJSON} · CSV",
+    "sub": "将记录导出为文件或发送到其他应用"
+  },
+  "trips": {
+    "eyebrow": "行程",
+    "title": "所有{行程}，一处尽览",
+    "sub": "浏览行程，导出选中的那些"
+  },
+  "mapimage": {
+    "eyebrow": "地图图片",
+    "title": "把路线{变成一张图片}",
+    "sub": "保存或分享带日期、距离和地点的地图"
+  },
+  "days": {
+    "eyebrow": "按天着色",
+    "title": "每一天{都有自己的颜色}",
+    "sub": "轻点路线，查看是哪天走的"
+  },
+  "places": {
+    "eyebrow": "到访地点",
+    "title": "不只轨迹，还有{地点}",
+    "sub": "查看到访次数、停留时长和位置"
+  },
+  "privacy": {
+    "eyebrow": "隐私至上",
+    "title": "你的记录{只属于你}",
+    "sub": "在设备上处理。无需账号，无广告，无分析。"
+  },
+  "ipad_hero": {
+    "eyebrow": "Timeline Exporter",
+    "title": "你的时间轴，{大屏呈现}",
+    "sub": "在 iPad 上浏览你的位置记录"
+  },
+  "ipad_trips": {
+    "eyebrow": "行程",
+    "title": "浏览并选择{你的行程}",
+    "sub": "路线与行程详情并排显示"
+  },
+  "ipad_export": {
+    "eyebrow": "四种格式",
+    "title": "导出{你的记录}",
+    "sub": "GPX · KML · GeoJSON · CSV"
+  },
+  "ipad_mapimage": {
+    "eyebrow": "地图图片",
+    "title": "把路线{变成一张图片}",
+    "sub": "保存或分享带行程统计的地图"
+  },
+  "ipad_places": {
+    "eyebrow": "到访地点",
+    "title": "发现{你去过的地方}",
+    "sub": "查看到访次数、停留时长和位置"
+  }
+}
