@@ -7,8 +7,11 @@
 # SCENES   comma list of ScreenshotMode scenes (map,days,...); empty = all
 # SHARD    environment, optional "i/n": take every n-th locale from the i-th
 #          (1-based), so n runners share the languages
-# ORIENTATION  environment, optional "landscape": turns the simulator and writes
-#          to <locale>/<kind>-landscape, apart from the store set
+# ORIENTATION  environment, optional: empty is the store set, the iPhone upright
+#          and the iPad turned (its landscape layout, the map beside the lists,
+#          is what the iPad set shows), in <locale>/<kind>. "portrait" or
+#          "landscape" is a layout check the other way, written to
+#          <locale>/<kind>-<orientation>, apart from the store set
 # APPEARANCE  environment, optional "dark": the simulator in dark mode, to
 #          check the dark theme; writes to <locale>/<kind>[-landscape]-dark
 #
@@ -30,14 +33,28 @@ logs="${LOGS:-$root/build/ios/logs}"
 mkdir -p "$logs"
 appearance="${APPEARANCE:-light}"
 [[ "$appearance" == light || "$appearance" == dark ]] || { echo "APPEARANCE must be light or dark, got '$appearance'"; exit 1; }
-# Dark shots check the dark theme; like landscape, they are kept apart from the store set.
-shots="$kind${ORIENTATION:+-$ORIENTATION}"
-[[ "$appearance" == dark ]] && shots="$shots-dark"
-
 fail() {
   echo "::error title=Screenshots ($kind)::$1"
   exit 1
 }
+
+case "${ORIENTATION:-}" in
+  "")
+    shots="$kind"
+    [[ "$kind" == ipad ]] && turn=landscape || turn=""
+    ;;
+  portrait | landscape)
+    shots="$kind-$ORIENTATION"
+    [[ "$ORIENTATION" == landscape ]] && turn=landscape || turn=""
+    ;;
+  *) fail "ORIENTATION must be empty, portrait or landscape, got '$ORIENTATION'" ;;
+esac
+# Dark shots check the dark theme; like the layout checks, they are kept apart from the store set.
+[[ "$appearance" == dark ]] && shots="$shots-dark"
+# The status bar every store screenshot shows. The iPad's carries the date as
+# well: an ISO time sets both, the last day of the demo history (a plain "9:41"
+# left the runner's own date there).
+[[ "$kind" == ipad ]] && clock="2026-07-01T09:41:00Z" || clock="9:41"
 
 [[ -f "$config" ]] || fail "run from the repository root ($config not found)"
 [[ -d ios/TimelineExporter.xcodeproj ]] || fail "ios/TimelineExporter.xcodeproj is missing: run xcodegen first"
@@ -82,9 +99,9 @@ boot_simulator() {
   xcrun simctl boot "$udid" &&
     xcrun simctl bootstatus "$udid" -b >/dev/null &&
     xcrun simctl ui "$udid" appearance "$appearance" &&
-    # The status bar every store screenshot shows.
-    xcrun simctl status_bar "$udid" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
-      --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+    # Unplugged, not "charged": a charged battery is drawn green with a bolt.
+    xcrun simctl status_bar "$udid" override --time "$clock" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+      --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
 }
 boot_simulator || fail "the simulator $udid did not boot"
 
@@ -114,7 +131,7 @@ bundle="$root/build/ios/screens-$kind$suffix.xcresult"
 attempts=3
 for ((attempt = 1; ; attempt++)); do
   status=0
-  (cd ios && TEST_RUNNER_SCREENSHOT_DIR="$root/fastlane/screenshots_raw" TEST_RUNNER_SCREENSHOT_KIND="$shots"     TEST_RUNNER_SCREENSHOT_ORIENTATION="${ORIENTATION:-}" \
+  (cd ios && TEST_RUNNER_SCREENSHOT_DIR="$root/fastlane/screenshots_raw" TEST_RUNNER_SCREENSHOT_KIND="$shots"     TEST_RUNNER_SCREENSHOT_ORIENTATION="$turn" \
       TEST_RUNNER_SCREENSHOT_LOCALES="$pairs" TEST_RUNNER_SCREENSHOT_SCENES="$scenes" \
       xcodebuild test-without-building -project TimelineExporter.xcodeproj -scheme StoreScreenshots \
       -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \

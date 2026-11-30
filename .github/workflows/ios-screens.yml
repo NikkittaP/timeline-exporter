@@ -12,8 +12,10 @@
 #            Secrets: APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_PRIVATE_KEY,
 #            IOS_BUNDLE_ID. Never touches the listing text or the binary, never
 #            submits for review. Runs only from master.
-# Orientation landscape is for looking at the layout: raw PNGs only, in
-# <locale>/<kind>-landscape, no framing and no upload.
+# Orientation "store" is the App Store set: the iPhone upright, the iPad
+# turned (its landscape layout is what the iPad set shows). "portrait" and
+# "landscape" are for looking at the layout the other way: raw PNGs only, in
+# <locale>/<kind>-<orientation>, no framing and no upload.
 # Failures are annotations (readable through the public check-runs API).
 name: iOS screenshots
 
@@ -26,10 +28,10 @@ on:
         options: [both, iphone, ipad]
         default: both
       orientation:
-        description: "Landscape gives raw layout shots only: no framing, no upload"
+        description: "store: iPhone portrait + iPad landscape. portrait/landscape give raw layout shots only: no framing, no upload"
         type: choice
-        options: [portrait, landscape]
-        default: portrait
+        options: [store, portrait, landscape]
+        default: store
       appearance:
         description: "Dark gives raw shots in dark mode only, to check the dark theme: no framing, no upload"
         type: choice
@@ -77,8 +79,8 @@ jobs:
             *) echo 'devices=["iphone","ipad"]' ;;
           esac >> "$GITHUB_OUTPUT"
           if [[ "$UPLOAD" == true ]]; then
-            if [[ "$ORIENTATION" == landscape ]]; then
-              echo "::error title=upload::landscape shots are not a store set"
+            if [[ "$ORIENTATION" != store ]]; then
+              echo "::error title=upload::$ORIENTATION layout shots are not a store set"
               exit 1
             fi
             if [[ "$APPEARANCE" == dark ]]; then
@@ -148,7 +150,7 @@ jobs:
         env:
           LOCALES: ${{ inputs.locales }}
           SHARD: ${{ matrix.shard }}/2
-          ORIENTATION: ${{ inputs.orientation == 'landscape' && 'landscape' || '' }}
+          ORIENTATION: ${{ inputs.orientation != 'store' && inputs.orientation || '' }}
           APPEARANCE: ${{ inputs.appearance }}
         run: bash tools/ios/store_screenshots.sh "${{ matrix.device }}" "$LOCALES"
 
@@ -176,7 +178,7 @@ jobs:
   frame:
     name: Frame
     needs: [plan, capture]
-    if: inputs.orientation != 'landscape' && inputs.appearance != 'dark'
+    if: inputs.orientation == 'store' && inputs.appearance != 'dark'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

@@ -505,6 +505,10 @@ struct TimelineMapView: UIViewRepresentable {
                     lons = ranges.flatMap { range in range.map { line.longitudes[$0] } }
                 }
             }
+            if wanted.selectedDay == nil, let region = ScreenshotMode.mapRegion {
+                lats = [region.south, region.north]
+                lons = [region.west, region.east]
+            }
             if lats.isEmpty {
                 lats = wanted.places.map(\.latitude)
                 lons = wanted.places.map(\.longitude)

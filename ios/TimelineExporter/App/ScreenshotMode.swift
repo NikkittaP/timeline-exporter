@@ -64,6 +64,19 @@ enum ScreenshotMode {
         }
     }
 
+    /// What the whole-history scenes frame instead of everything: the demo's
+    /// flights to New York, Dubai and Tokyo made that a world map with the
+    /// roads too small to see. Scandinavia to the Alps holds the home, the
+    /// Norway loop, the road trips and the city breaks; the flights still
+    /// leave the frame, so the shot reads as the whole history, not one trip.
+    /// A taller screen than the box shows more north and south of it.
+    static var mapRegion: (south: Double, west: Double, north: Double, east: Double)? {
+        switch scene {
+        case .map, .overview: (45.5, 4.0, 64.5, 21.0)
+        default: nil
+        }
+    }
+
     /// The first day of the Norway holiday in tools/generate_demo_timeline.py
     /// (VACATIONS), the trip the Android 11_trip shot picks too.
     private static let focusTrip = DateComponents(year: 2026, month: 5, day: 12)

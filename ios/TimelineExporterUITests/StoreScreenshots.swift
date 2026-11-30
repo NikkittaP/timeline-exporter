@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 /// The raw App Store screenshots, one fresh launch per scene and language. The
@@ -33,8 +34,9 @@ final class StoreScreenshots: XCTestCase {
         ("overview", "02_overview"),
     ]
 
-    /// Layout checks for the iPad's two panes, never framed for the store:
-    /// taken only when named in SCREENSHOT_SCENES or on a turned device.
+    /// The iPad's two panes: layout checks, and the 16:9 picture the turned
+    /// iPad's store set frames. Taken only when named in SCREENSHOT_SCENES or
+    /// on a turned device.
     private static let layoutScenes: [(scene: String, name: String)] = [
         ("tripPreview", "20_trip_previewed"),
         ("placeSelected", "21_place_selected"),
@@ -44,6 +46,9 @@ final class StoreScreenshots: XCTestCase {
     /// The map draws OpenFreeMap tiles off the network; the app reports
     /// "idle" once they are in (TimelineMapView), this is the most it waits.
     private static let mapIdleWait: TimeInterval = 20
+
+    /// The device is turned to landscape: the iPad's store set, or a layout check.
+    private var turned = false
 
     /// A turned iPad: the loaded page has its map in a pane beside the lists.
     private var expectsSplit = false
@@ -69,7 +74,7 @@ final class StoreScreenshots: XCTestCase {
             }
         XCTAssertFalse(locales.isEmpty, "SCREENSHOT_LOCALES has no locale=language pair")
         let only = Self.list(env["SCREENSHOT_SCENES"])
-        let turned = env["SCREENSHOT_ORIENTATION"] == "landscape"
+        turned = env["SCREENSHOT_ORIENTATION"] == "landscape"
         if turned {
             XCUIDevice.shared.orientation = .landscapeLeft
         }
@@ -172,7 +177,7 @@ final class StoreScreenshots: XCTestCase {
         }
         let url = URL(fileURLWithPath: dir).appendingPathComponent("\(name).png")
         do {
-            try shot.pngRepresentation.write(to: url)
+            try Self.upright(shot.pngRepresentation, turned: turned).write(to: url)
         } catch {
             XCTFail("\(tag): could not write \(url.path): \(error)")
         }
@@ -216,6 +221,25 @@ final class StoreScreenshots: XCTestCase {
             Thread.sleep(forTimeInterval: 0.5)
         }
         return false
+    }
+
+    /// XCUIScreen hands back the panel as it is built, portrait, however the
+    /// device is turned: a landscapeLeft capture came out on its side, the top
+    /// of the app along the right edge. Turned a quarter anticlockwise here,
+    /// so the PNG is the screen as it is seen.
+    private static func upright(_ png: Data, turned: Bool) -> Data {
+        guard turned, let cg = UIImage(data: png)?.cgImage, cg.height > cg.width else { return png }
+        let w = CGFloat(cg.width), h = CGFloat(cg.height)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: h, height: w), format: format)
+        return renderer.pngData { context in
+            // (x, y) -> (y, w - x): the right edge becomes the top.
+            context.cgContext.translateBy(x: 0, y: w)
+            context.cgContext.rotate(by: -.pi / 2)
+            UIImage(cgImage: cg).draw(in: CGRect(x: 0, y: 0, width: w, height: h))
+        }
     }
 
     private static func list(_ value: String?) -> Set<String>? {
