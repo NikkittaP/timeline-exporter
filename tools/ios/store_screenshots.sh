@@ -95,15 +95,24 @@ udid="$(xcrun simctl create "$name" "$devtype" "$runtime")" || fail "simctl crea
 echo "Simulator: $udid ($devtype, $runtime)"
 trap 'xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true; xcrun simctl delete "$udid" >/dev/null 2>&1 || true' EXIT
 
+# Each step says what failed: the logs need a sign-in, the annotation does not.
 boot_simulator() {
-  xcrun simctl boot "$udid" &&
-    xcrun simctl bootstatus "$udid" -b >/dev/null &&
-    xcrun simctl ui "$udid" appearance "$appearance" &&
-    # Unplugged, not "charged": a charged battery is drawn green with a bolt.
-    xcrun simctl status_bar "$udid" override --time "$clock" --dataNetwork wifi --wifiMode active --wifiBars 3 \
-      --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+  local out
+  out="$(xcrun simctl boot "$udid" 2>&1)" || { echo "boot: $out"; return 1; }
+  out="$(xcrun simctl bootstatus "$udid" -b 2>&1 >/dev/null)" || { echo "bootstatus: $out"; return 1; }
+  out="$(xcrun simctl ui "$udid" appearance "$appearance" 2>&1)" || { echo "appearance: $out"; return 1; }
+  # Discharging, not "charged": a charged battery is drawn green with a bolt.
+  # simctl knows only charging, charged and discharging.
+  local bar=(--dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4
+    --batteryState discharging --batteryLevel 100)
+  out="$(xcrun simctl status_bar "$udid" override --time "$clock" "${bar[@]}" 2>&1)" && return 0
+  # An ISO time simctl does not take: the plain clock, the date left as it is.
+  [[ "$clock" != "9:41" ]] && xcrun simctl status_bar "$udid" override --time "9:41" "${bar[@]}" >/dev/null 2>&1 &&
+    { echo "::warning title=Screenshots ($kind)::status bar time '$clock' refused, '9:41' used: $out" >&2; return 0; }
+  echo "status_bar: $out"
+  return 1
 }
-boot_simulator || fail "the simulator $udid did not boot"
+why="$(boot_simulator)" || fail "the simulator $udid did not boot: $(echo "$why" | tr '\n' ' ' | cut -c1-300)"
 
 # --- build once.
 derived="$root/build/ios/screens-$kind"
@@ -146,7 +155,8 @@ for ((attempt = 1; ; attempt++)); do
   xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true
   # CoreSimulatorService needs about 20 s to reconnect to a new SimLaunchHost.
   sleep 30
-  boot_simulator || fail "the simulator $udid did not boot again after attempt $attempt"
+  why="$(boot_simulator)" ||
+    fail "the simulator $udid did not boot again after attempt $attempt: $(echo "$why" | tr '\n' ' ' | cut -c1-300)"
 done
 
 for locale in "${list[@]}"; do
