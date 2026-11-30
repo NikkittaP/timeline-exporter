@@ -3,8 +3,7 @@
 # master once a version is in "Prepare for Submission". Never touches the
 # screenshots or the binary, never submits for review.
 # Secrets: APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_PRIVATE_KEY,
-# IOS_BUNDLE_ID (the same ones as ios-screens.yml), plus APPSTORE_REVIEW_PHONE
-# (App Review contact phone, +country code; kept out of the repo).
+# IOS_BUNDLE_ID (the same ones as ios-screens.yml).
 name: iOS listing
 
 on:
@@ -59,7 +58,6 @@ jobs:
           APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
           APPSTORE_PRIVATE_KEY: ${{ secrets.APPSTORE_PRIVATE_KEY }}
           IOS_BUNDLE_ID: ${{ secrets.IOS_BUNDLE_ID }}
-          APPSTORE_REVIEW_PHONE: ${{ secrets.APPSTORE_REVIEW_PHONE }}
         run: |
           set -euo pipefail
           if ! bundle exec fastlane ios upload_metadata 2>&1 | tee upload.log; then
