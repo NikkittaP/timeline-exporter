@@ -9,7 +9,7 @@ import XCTest
 /// (xcodebuild passes TEST_RUNNER_<NAME> to the runner as <NAME>):
 ///   SCREENSHOT_DIR       the raw root: <dir>/<locale>/<kind>/<name>.png (a
 ///                        host path: the simulator shares the Mac's file system)
-///   SCREENSHOT_KIND      iphone or ipad
+///   SCREENSHOT_KIND      iphone, ipad or iphone-small
 ///   SCREENSHOT_LOCALES   comma list of locale=language, e.g. en-US=en,zh-CN=zh-Hans
 ///   SCREENSHOT_SCENES    optional, a comma list of scenes to take
 ///   SCREENSHOT_ORIENTATION  optional, "landscape" to turn the device first
@@ -79,7 +79,7 @@ final class StoreScreenshots: XCTestCase {
             XCUIDevice.shared.orientation = .landscapeLeft
         }
         expectsSplit = turned && kind == "ipad"
-        listOnly = kind == "iphone"
+        listOnly = kind == "iphone" || kind == "iphone-small"
         let scenes = only != nil || turned ? Self.scenes + Self.layoutScenes : Self.scenes
 
         for (locale, language) in locales {

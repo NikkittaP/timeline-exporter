@@ -108,8 +108,13 @@ struct ExportSheet: View {
         }
         // On a phone the sheet is two short sections: at full height half of it
         // was empty, and the map it exports was hidden. It opens at half
-        // height, the map above it, and drags up like the filter sheets.
+        // height, the map above it, and drags up like the filter sheets. On a
+        // small iPhone or with large text the form is taller than half: a
+        // swipe up first takes the sheet to full height, then scrolls it,
+        // and the grabber says it can be pulled up.
         .presentationDetents(filterSheetDetents(sizeClass))
+        .presentationDragIndicator(sizeClass == .regular ? .hidden : .visible)
+        .presentationContentInteraction(.resizes)
     }
 
     private var mapImageRow: some View {

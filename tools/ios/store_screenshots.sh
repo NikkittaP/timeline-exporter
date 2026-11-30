@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Raw App Store screenshots from one simulator, every language.
 #
-#   tools/ios/store_screenshots.sh iphone|ipad [LOCALES] [SCENES]
+#   tools/ios/store_screenshots.sh iphone|ipad|iphone-small [LOCALES] [SCENES]
 #
 # LOCALES  comma list of tools/store_shots locales (en-US,ru-RU,...); empty = all
 # SCENES   comma list of ScreenshotMode scenes (map,days,...); empty = all
@@ -24,7 +24,7 @@
 # repository root, on macOS. Failures are annotated for GitHub Actions.
 set -euo pipefail
 
-kind="${1:?usage: store_screenshots.sh iphone|ipad [LOCALES] [SCENES]}"
+kind="${1:?usage: store_screenshots.sh iphone|ipad|iphone-small [LOCALES] [SCENES]}"
 locales="${2:-}"
 scenes="${3:-}"
 root="$(pwd)"
@@ -55,7 +55,15 @@ esac
 # well: an ISO time sets both, the last day of the demo history (a plain "9:41"
 # left the runner's own date there).
 clocks=("9:41")
-[[ "$kind" == ipad ]] && clocks=("2026-07-01T09:41:00+00:00" "2026-07-01T09:41:00.000Z" "2026-07-01T09:41:00" "9:41")
+# Xcode 27.1 took "...T09:41:00.000Z" and drew "Sat Jul 1": the iPad's date is
+# read back from a screenshot (tools/ios/status_bar_text.swift) and the next
+# spelling tried until the bar says what the date is.
+expect_date=""
+if [[ "$kind" == ipad ]]; then
+  clocks=("2026-07-01T09:41:00+00:00" "2026-07-01T09:41:00" "2026-07-01T09:41:00.000+00:00"
+    "2026-07-01T09:41:00+0000" "2026-07-01 09:41:00 +0000" "2026-07-01T09:41:00.000Z" "9:41")
+  expect_date="$(python3 -c 'import datetime; print(datetime.date(2026, 7, 1).strftime("%a %b %-d"))')"
+fi
 
 [[ -f "$config" ]] || fail "run from the repository root ($config not found)"
 [[ -d ios/TimelineExporter.xcodeproj ]] || fail "ios/TimelineExporter.xcodeproj is missing: run xcodegen first"
@@ -108,17 +116,37 @@ boot_simulator() {
     --batteryState discharging --batteryLevel 100)
   # Xcode 27.1 refused "...T09:41:00Z" (EINVAL); the spellings are tried in
   # turn, and the first one taken is reported. Plain "9:41" leaves the date.
-  local tried=() time
+  local tried=() time fallback="" seen
   for time in "${clocks[@]}"; do
-    if out="$(xcrun simctl status_bar "$udid" override --time "$time" "${bar[@]}" 2>&1)"; then
+    if ! out="$(xcrun simctl status_bar "$udid" override --time "$time" "${bar[@]}" 2>&1)"; then
+      tried+=("'$time' (refused)")
+      continue
+    fi
+    [[ -z "$expect_date" ]] && return 0
+    [[ -z "$fallback" ]] && fallback="$time"
+    sleep 3
+    seen="$(bar_text)"
+    if grep -qF "$expect_date" <<< "$seen"; then
       ((${#tried[@]})) &&
-        echo "::warning title=Screenshots ($kind)::status bar time refused as ${tried[*]}; '$time' used" >&2
+        echo "::notice title=Screenshots ($kind)::status bar: '$time' shows $expect_date; before it ${tried[*]}" >&2
       return 0
     fi
-    tried+=("'$time'")
+    tried+=("'$time' (drew: $(tr '\n' ' ' <<< "$seen" | cut -c1-60))")
   done
+  if [[ -n "$fallback" ]]; then
+    xcrun simctl status_bar "$udid" override --time "$fallback" "${bar[@]}" >/dev/null 2>&1 || true
+    echo "::warning title=Screenshots ($kind)::status bar never showed '$expect_date': ${tried[*]}; '$fallback' used" >&2
+    return 0
+  fi
   echo "status_bar: $out"
   return 1
+}
+
+# The status bar's text as the simulator draws it, read from a screenshot.
+bar_text() {
+  local shot="$logs/status-bar-$kind.png"
+  xcrun simctl io "$udid" screenshot "$shot" >/dev/null 2>&1 || return 0
+  xcrun swift "$root/tools/ios/status_bar_text.swift" "$shot" 2>/dev/null || true
 }
 why="$(boot_simulator)" || fail "the simulator $udid did not boot: $(echo "$why" | tr '\n' ' ' | cut -c1-300)"
 

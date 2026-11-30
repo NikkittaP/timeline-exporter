@@ -16,6 +16,9 @@
 # turned (its landscape layout is what the iPad set shows). "portrait" and
 # "landscape" are for looking at the layout the other way: raw PNGs only, in
 # <locale>/<kind>-<orientation>, no framing and no upload.
+# Devices "iphone-small" is a layout check too: the newest "iPhone Ne", raw
+# PNGs in <locale>/iphone-small, to see the half-height sheets on a smaller
+# screen. Never framed or uploaded.
 # Failures are annotations (readable through the public check-runs API).
 name: iOS screenshots
 
@@ -25,7 +28,7 @@ on:
       devices:
         description: "Which simulators"
         type: choice
-        options: [both, iphone, ipad]
+        options: [both, iphone, ipad, iphone-small]
         default: both
       orientation:
         description: "store: iPhone portrait + iPad landscape. portrait/landscape give raw layout shots only: no framing, no upload"
@@ -76,9 +79,14 @@ jobs:
           case "$DEVICES" in
             iphone) echo 'devices=["iphone"]' ;;
             ipad) echo 'devices=["ipad"]' ;;
+            iphone-small) echo 'devices=["iphone-small"]' ;;
             *) echo 'devices=["iphone","ipad"]' ;;
           esac >> "$GITHUB_OUTPUT"
           if [[ "$UPLOAD" == true ]]; then
+            if [[ "$DEVICES" == iphone-small ]]; then
+              echo "::error title=upload::iphone-small is a layout check, not a store size"
+              exit 1
+            fi
             if [[ "$ORIENTATION" != store ]]; then
               echo "::error title=upload::$ORIENTATION layout shots are not a store set"
               exit 1
@@ -178,7 +186,7 @@ jobs:
   frame:
     name: Frame
     needs: [plan, capture]
-    if: inputs.orientation == 'store' && inputs.appearance != 'dark'
+    if: inputs.orientation == 'store' && inputs.appearance != 'dark' && inputs.devices != 'iphone-small'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
