@@ -13,6 +13,9 @@ import XCTest
 ///   SCREENSHOT_LOCALES   comma list of locale=language, e.g. en-US=en,zh-CN=zh-Hans
 ///   SCREENSHOT_SCENES    optional, a comma list of scenes to take
 ///   SCREENSHOT_ORIENTATION  optional, "landscape" to turn the device first
+///   SCREENSHOT_RESUME    optional, "1": keep the PNGs already there and take
+///                        only the missing ones (the script's rerun after a
+///                        failed or interrupted run)
 ///
 /// Every language runs in this one test: a test run per language cost about
 /// a minute and a half of xcodebuild start-up each. Failures name the locale
@@ -80,6 +83,7 @@ final class StoreScreenshots: XCTestCase {
             }
         XCTAssertFalse(locales.isEmpty, "SCREENSHOT_LOCALES has no locale=language pair")
         let only = Self.list(env["SCREENSHOT_SCENES"])
+        let resume = env["SCREENSHOT_RESUME"] == "1"
         turned = env["SCREENSHOT_ORIENTATION"] == "landscape"
         if turned {
             XCUIDevice.shared.orientation = .landscapeLeft
@@ -92,10 +96,13 @@ final class StoreScreenshots: XCTestCase {
             let dir = "\(root)/\(locale)/\(kind)"
             try FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
             for (scene, name) in scenes where only?.contains(scene) ?? true {
+                // Only good shots are written to the set, so one that is there is done.
+                if resume, FileManager.default.fileExists(atPath: "\(dir)/\(name).png") { continue }
                 for attempt in 1...Self.attempts {
                     problems = []
                     XCTContext.runActivity(named: "\(locale) \(name) #\(attempt)") { _ in
-                        capture(scene: scene, name: name, locale: locale, language: language, dir: dir)
+                        capture(scene: scene, name: name, locale: locale, language: language, dir: dir,
+                                failedDir: "\(root)/_failed")
                     }
                     if problems.isEmpty { break }
                     if attempt < Self.attempts {
@@ -109,7 +116,8 @@ final class StoreScreenshots: XCTestCase {
     }
 
     @MainActor
-    private func capture(scene: String, name: String, locale: String, language: String, dir: String) {
+    private func capture(scene: String, name: String, locale: String, language: String, dir: String,
+                         failedDir: String) {
         let tag = "[\(locale)] \(name)"
         let app = XCUIApplication()
         app.launchArguments = [
@@ -191,8 +199,16 @@ final class StoreScreenshots: XCTestCase {
             attachment.lifetime = .keepAlways
             add(attachment)
         }
-        let url = URL(fileURLWithPath: dir).appendingPathComponent("\(name).png")
+        // A failed shot is kept apart, not in the set: a resumed run takes
+        // again whatever is missing there.
+        let failed = !ok || !problems.isEmpty
+        let url = failed
+            ? URL(fileURLWithPath: failedDir).appendingPathComponent("\(locale)-\(name).png")
+            : URL(fileURLWithPath: dir).appendingPathComponent("\(name).png")
         do {
+            if failed {
+                try FileManager.default.createDirectory(atPath: failedDir, withIntermediateDirectories: true)
+            }
             try Self.upright(shot.pngRepresentation, turned: turned).write(to: url)
         } catch {
             problems.append("\(tag): could not write \(url.path): \(error)")

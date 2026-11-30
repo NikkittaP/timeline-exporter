@@ -93,7 +93,10 @@ enum ScreenshotMode {
         await store.open(url: url)
         guard store.phase == .loaded, let core = store.timeline else { return }
 
-        let cal = Calendar.current
+        // Gregorian, as focusTrip is: under ar_SA Calendar.current is Umm al-Qura,
+        // year 2026 there is about 2588 AD, no trip matched and 11_trip never
+        // left the list (Arabic failed every run).
+        let cal = Calendar.gregorian()
         switch scene {
         case .places:
             store.setContentKind(.places)

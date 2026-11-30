@@ -148,7 +148,21 @@ bar_text() {
   xcrun simctl io "$udid" screenshot "$shot" >/dev/null 2>&1 || return 0
   xcrun swift "$root/tools/ios/status_bar_text.swift" "$shot" 2>/dev/null || true
 }
-why="$(boot_simulator)" || fail "the simulator $udid did not boot: $(echo "$why" | tr '\n' ' ' | cut -c1-300)"
+# The image can also lose a simulator just after it booted: bootstatus said it
+# was up and the next simctl call found it "Shutdown" (run 27, iPhone 1/2).
+# Down, a pause for CoreSimulatorService, and a fresh boot.
+boot_retrying() {
+  local i why=""
+  for i in 1 2 3; do
+    why="$(boot_simulator)" && return 0
+    echo "::warning title=Screenshots ($kind)::boot $i of 3 failed: $(echo "$why" | tr '\n' ' ' | cut -c1-200)" >&2
+    xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true
+    sleep 30
+  done
+  echo "$why"
+  return 1
+}
+why="$(boot_retrying)" || fail "the simulator $udid did not boot: $(echo "$why" | tr '\n' ' ' | cut -c1-300)"
 
 # --- build once.
 derived="$root/build/ios/screens-$kind"
@@ -166,33 +180,57 @@ IFS=',' read -r -a list <<< "$locales"
 for locale in "${list[@]}"; do
   rm -rf "$root/fastlane/screenshots_raw/$locale/$shots"
 done
+rm -rf "$root/fastlane/screenshots_raw/_failed"
 suffix="${SHARD:+-${SHARD/\//of}}"
 log="$logs/screens-$kind$suffix.log"
 bundle="$root/build/ios/screens-$kind$suffix.xcresult"
-# The macOS image can lose the simulator before the test runner is installed:
-# SimLaunchHost crashes (SIGBUS in dyld) and takes the booted device with it,
-# and xcodebuild reports "Mach error -308 - (ipc/mig) server died". Nothing has
-# been captured at that point, so a fresh boot and another run lose nothing.
-attempts=3
-for ((attempt = 1; ; attempt++)); do
+taken() {
+  { find "$root/fastlane/screenshots_raw" -path "*/$shots/*.png" 2>/dev/null || true; } | wc -l | tr -d ' '
+}
+# A failed run is not the end of the shard. The test writes only good shots to
+# the set (failed ones go to _failed/), so a rerun with SCREENSHOT_RESUME takes
+# just the missing ones. What it covers:
+#  - the macOS image can lose the simulator before the test runner is installed
+#    (SimLaunchHost crashes, "Mach error -308 - (ipc/mig) server died");
+#  - XCTest stops the whole test when the app stops answering accessibility
+#    queries ("Failed to get matching snapshot: Timed out while evaluating UI
+#    query", run 27 iPad 1/2: two of nine languages done, the rest lost);
+#  - a scene that failed both its tries in the test.
+# A rerun that adds no shot ends it: the same scenes fail every time, and
+# taking them again only costs time.
+runs=4
+resume=""
+before=0
+for ((run = 1; ; run++)); do
   status=0
-  (cd ios && TEST_RUNNER_SCREENSHOT_DIR="$root/fastlane/screenshots_raw" TEST_RUNNER_SCREENSHOT_KIND="$shots"     TEST_RUNNER_SCREENSHOT_ORIENTATION="$turn" \
+  (cd ios && TEST_RUNNER_SCREENSHOT_DIR="$root/fastlane/screenshots_raw" TEST_RUNNER_SCREENSHOT_KIND="$shots" \
+      TEST_RUNNER_SCREENSHOT_ORIENTATION="$turn" TEST_RUNNER_SCREENSHOT_RESUME="$resume" \
       TEST_RUNNER_SCREENSHOT_LOCALES="$pairs" TEST_RUNNER_SCREENSHOT_SCENES="$scenes" \
       xcodebuild test-without-building -project TimelineExporter.xcodeproj -scheme StoreScreenshots \
       -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
       -only-testing:TimelineExporterUITests/StoreScreenshots \
       -resultBundlePath "$bundle") > "$log" 2>&1 || status=$?
-  ((status)) && ((attempt < attempts)) && grep -q "Failed to install or launch the test runner" "$log" || break
-
-  echo "::warning title=Screenshots ($kind)::attempt $attempt of $attempts: the test runner could not be installed, the simulator went down; booting it again"
+  ((status)) || break
+  ((run < runs)) || break
+  now="$(taken)"
+  if grep -q "Failed to install or launch the test runner" "$log"; then
+    reason="the test runner could not be installed, the simulator went down"
+  elif ((now > before)); then
+    reason="$((now - before)) shot(s) taken, then it failed; taking the missing ones again"
+  else
+    break
+  fi
+  before="$now"
+  echo "::warning title=Screenshots ($kind)::run $run of $runs: $reason"
   # Kept for the logs artifact, and xcodebuild refuses an existing bundle path.
-  mv "$log" "${log%.log}-attempt$attempt.log"
-  mv "$bundle" "${bundle%.xcresult}-attempt$attempt.xcresult" 2>/dev/null || true
+  mv "$log" "${log%.log}-run$run.log"
+  mv "$bundle" "${bundle%.xcresult}-run$run.xcresult" 2>/dev/null || true
   xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true
   # CoreSimulatorService needs about 20 s to reconnect to a new SimLaunchHost.
   sleep 30
-  why="$(boot_simulator)" ||
-    fail "the simulator $udid did not boot again after attempt $attempt: $(echo "$why" | tr '\n' ' ' | cut -c1-300)"
+  why="$(boot_retrying)" ||
+    fail "the simulator $udid did not boot again after run $run: $(echo "$why" | tr '\n' ' ' | cut -c1-300)"
+  resume=1
 done
 
 for locale in "${list[@]}"; do
@@ -201,12 +239,17 @@ for locale in "${list[@]}"; do
   n="$({ find "$root/fastlane/screenshots_raw/$locale/$shots" -name '*.png' 2>/dev/null || true; } | wc -l | tr -d ' ')"
   echo "== $locale: $n shot(s)"
 done
-count="$({ find "$root/fastlane/screenshots_raw" -path "*/$shots/*.png" 2>/dev/null || true; } | wc -l | tr -d ' ')"
+count="$(taken)"
 echo "$count raw $shots screenshot(s)"
 
 if ((status)); then
   # The test's messages read "[de-DE] 03_map_fullscreen: the map never appeared".
-  errors="$(grep -oE "failed - \[[^]]+\] .*|error: .*" "$log" | sed 's/^failed - //' | sort -u || true)"
+  # The "[locale]" part first: the same line starts with "...swift:104: error:",
+  # which one alternation matched instead, and the annotation named no locale.
+  errors="$({
+    grep -oE "failed - \[[^]]+\] .*" "$log" | sed 's/^failed - //'
+    grep -E "error: " "$log" | grep -v "failed - \[" | grep -oE "error: .*"
+  } | sort -u || true)"
   echo "$errors" | head -n 40
   # No "[locale]" line at all is the case to explain: the test runner crashed.
   { echo "$errors" | grep -E '^\[' || true; } | head -n 20 | while read -r line; do
