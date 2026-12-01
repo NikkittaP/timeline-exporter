@@ -1,7 +1,11 @@
 # Timeline Exporter
 
-An Android app for parsing, filtering, and exporting Google Maps Timeline data
-to standard GPS formats — GPX, KML, GeoJSON, CSV.
+An Android, iPhone and iPad app for parsing, filtering, and exporting Google
+Maps Timeline data to standard GPS formats — GPX, KML, GeoJSON, CSV.
+
+- Android: [Google Play](https://play.google.com/store/apps/details?id=io.github.nikkittap.timelineexporter) (free)
+- iPhone and iPad: [App Store](https://apps.apple.com/us/app/timeline-exporter-gpx-kml/id6831775690) ($1.99, iOS 17 or later)
+- Website: <https://nikitapetrovapps.com/timeline-exporter/>
 
 Since late 2024 Google stores Maps Timeline on-device only, with no cloud
 backup and no Google Takeout export. This app gives you a phone-side tool to

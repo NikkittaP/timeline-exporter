@@ -4,23 +4,23 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="5e2cd663-6ad2-4dd6-bb33-b5962e952df7"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Convert Google Timeline JSON to GPX, KML, GeoJSON & CSV on Android — Timeline Exporter</title>
-<meta name="description" content="Free, open-source Android app that converts your Google Maps Timeline.json to GPX, KML, GeoJSON or CSV — entirely on your phone. No upload, no server, no account, no ads.">
+<title>Convert Google Timeline JSON to GPX, KML, GeoJSON & CSV on Android, iPhone & iPad — Timeline Exporter</title>
+<meta name="description" content="Open-source app for Android, iPhone and iPad that converts your Google Maps Timeline.json to GPX, KML, GeoJSON or CSV — entirely on your device. No upload, no server, no account, no ads. Free on Android.">
 <link rel="canonical" href="https://nikitapetrovapps.com/timeline-exporter/">
 <meta name="robots" content="index,follow">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Timeline Exporter — convert Google Timeline JSON to GPX/KML on Android, on-device">
-<meta property="og:description" content="Pick your Timeline.json and export GPX, KML, GeoJSON or CSV. On-device Timeline processing — your original Timeline files are processed locally and never uploaded to our servers. Free, ad-free, open source.">
+<meta property="og:title" content="Timeline Exporter — convert Google Timeline JSON to GPX/KML on Android, iPhone and iPad, on-device">
+<meta property="og:description" content="Pick your Timeline.json and export GPX, KML, GeoJSON or CSV. On-device Timeline processing — your original Timeline files are processed locally and never uploaded to our servers. Ad-free and open source; free on Android, $1.99 on the App Store.">
 <meta property="og:url" content="https://nikitapetrovapps.com/timeline-exporter/">
 <meta property="og:image" content="https://nikitapetrovapps.com/timeline-exporter/og-image.png">
 <meta property="og:site_name" content="Timeline Exporter">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Convert Google Timeline JSON to GPX/KML on Android — on-device">
-<meta name="twitter:description" content="Free, open-source on-device converter for the post-2024 Google Maps Timeline export. GPX / KML / GeoJSON / CSV, no upload.">
+<meta name="twitter:title" content="Convert Google Timeline JSON to GPX/KML on Android, iPhone and iPad — on-device">
+<meta name="twitter:description" content="Open-source on-device converter for the post-2024 Google Maps Timeline export. GPX / KML / GeoJSON / CSV, no upload.">
 <meta name="twitter:image" content="https://nikitapetrovapps.com/timeline-exporter/og-image.png">
 
 <!-- Structured data: the app -->
@@ -29,12 +29,15 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Timeline Exporter",
-  "operatingSystem": "Android 10+",
+  "operatingSystem": "Android 8.0+, iOS 17.0+, iPadOS 17.0+",
   "applicationCategory": "UtilitiesApplication",
   "description": "Converts Google Maps Timeline.json to GPX, KML, GeoJSON or CSV entirely on-device. No upload, no account, no ads. Open source.",
   "url": "https://nikitapetrovapps.com/timeline-exporter/",
-  "downloadUrl": "https://play.google.com/store/apps/details?id=io.github.nikkittap.timelineexporter",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "downloadUrl": ["https://play.google.com/store/apps/details?id=io.github.nikkittap.timelineexporter", "https://apps.apple.com/us/app/timeline-exporter-gpx-kml/id6831775690"],
+  "offers": [
+    { "@type": "Offer", "name": "Android (Google Play)", "price": "0", "priceCurrency": "USD", "url": "https://play.google.com/store/apps/details?id=io.github.nikkittap.timelineexporter" },
+    { "@type": "Offer", "name": "iPhone and iPad (App Store)", "price": "1.99", "priceCurrency": "USD", "url": "https://apps.apple.com/us/app/timeline-exporter-gpx-kml/id6831775690" }
+  ],
   "license": "https://opensource.org/licenses/MIT"
 }
 </script>
@@ -75,6 +78,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. It supports the current Android on-device export, the iOS variant, older Semantic Location History, and Records.json."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Timeline Exporter available for iPhone and iPad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Timeline Exporter is on the App Store for iPhone and iPad (iOS 17 or later) as a one-time $1.99 purchase. In Google Maps, tap your profile picture → Settings → Location & Privacy → Export Timeline data, then pick Timeline Exporter in the share sheet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Android app is free. The iPhone and iPad app is a one-time $1.99 purchase. Neither version has ads or subscriptions, and the source code is open under the MIT license."
       }
     }
   ]
@@ -142,15 +161,16 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
 
 <header class="product-hero">
   <div class="wrap">
-    <p class="product-identity"><img src="assets/app-icon.png" width="32" height="32" alt="">Android · Location data utility</p>
-    <span class="badge-pill">Free · Open source · On-device conversion</span>
+    <p class="product-identity"><img src="assets/app-icon.png" width="32" height="32" alt="">Android · iPhone · iPad · Location data utility</p>
+    <span class="badge-pill">Open source · No ads · On-device conversion</span>
     <h1>Timeline Exporter</h1>
-    <p class="sub">Open your Google Maps <code>Timeline.json</code>, choose a date range, and export to GPX, KML, GeoJSON or CSV. Everything is processed on your phone.</p>
+    <p class="sub">Open your Google Maps <code>Timeline.json</code>, choose a date range, and export to GPX, KML, GeoJSON or CSV. Everything is processed on your phone or tablet.</p>
     <div class="cta-row">
       <a class="cta" href="https://play.google.com/store/apps/details?id=io.github.nikkittap.timelineexporter">Get it on Google Play</a>
+      <a class="cta" href="https://apps.apple.com/us/app/timeline-exporter-gpx-kml/id6831775690">Download on the App Store</a>
       <a class="ghost" href="https://github.com/NikkittaP/timeline-exporter">Source code on GitHub</a>
     </div>
-    <div><span class="priv">Location data is processed on your device.</span></div><p class="note">A paid iOS version is in development. The Android app remains free and open source.</p>
+    <div><span class="priv">Location data is processed on your device.</span></div><p class="note">Free on Android. One-time $1.99 purchase on iPhone and iPad (iOS 17 or later). Both are open source.</p>
   </div>
 
 </header>
@@ -160,7 +180,7 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
   <section id="why">
     <h2>Overview</h2>
     <p>A Google Maps Timeline export contains visits and journeys in JSON format. To use that history in a GPS application, GIS tool, or spreadsheet, it needs to be converted to a supported format.</p>
-    <p>Timeline Exporter reads and converts the file on your phone. You can filter the dates, preview the track, and save the result without uploading your location history.</p>
+    <p>Timeline Exporter reads and converts the file on your phone or tablet. You can filter the dates, preview the track, and save the result without uploading your location history.</p>
   </section>
 
   <section id="formats">
@@ -183,13 +203,23 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
     </ol>
   </section>
 
+  <section id="how-ios">
+    <h2>How to convert Timeline.json on iPhone or iPad</h2>
+    <ol class="steps">
+      <li>In Google Maps, tap your profile picture → <strong>Settings → Location &amp; Privacy → Export Timeline data</strong>.</li>
+      <li>In the share sheet, tap <strong>Timeline Exporter</strong>. If it is not listed, tap <strong>Save to Files</strong>, then <strong>Choose Timeline file</strong> in the app.</li>
+      <li>Browse your trips and places on the map and pick a date range.</li>
+      <li>Export to <strong>GPX, KML, GeoJSON or CSV</strong>, or as a map image, and save it to Files or send it with the share sheet.</li>
+    </ol>
+  </section>
+
   <section id="features">
     <h2>Features</h2>
     <div class="grid">
       <div class="card"><h3>Private by design</h3><p>No servers, no account, no analytics, no ads. The only network use is map tiles for the preview.</p></div>
       <div class="card"><h3>Supported input formats</h3><p>Current on-device export, the iOS variant, older Semantic Location History, and Records.json.</p></div>
       <div class="card"><h3>Date filtering</h3><p>Quick presets (last 7 / 30 / 90 days, all data) so you export exactly the range you need.</p></div>
-      <div class="card"><h3>Free &amp; open source</h3><p>MIT-licensed. Source code, issue reports, and feature requests are on GitHub.</p></div>
+      <div class="card"><h3>Open source</h3><p>MIT-licensed. Free on Android, $1.99 on the App Store. Source code, issue reports, and feature requests are on GitHub.</p></div>
     </div>
   </section>
 
@@ -212,8 +242,12 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
       <p>Yes — it supports the current Android on-device export, the iOS variant, older Semantic Location History, and Records.json.</p>
     </details>
     <details>
+      <summary>Is it available for iPhone and iPad?</summary>
+      <p>Yes — <a href="https://apps.apple.com/us/app/timeline-exporter-gpx-kml/id6831775690">Timeline Exporter is on the App Store</a> for iPhone and iPad running iOS 17 or later. In Google Maps, tap your profile picture → Settings → Location &amp; Privacy → Export Timeline data, then choose Timeline Exporter in the share sheet.</p>
+    </details>
+    <details>
       <summary>Is it free? Are there ads?</summary>
-      <p>It's completely free, ad-free and open source under the MIT license.</p>
+      <p>The Android app is free. The iPhone and iPad app is a one-time $1.99 purchase. Neither has ads or subscriptions, and both are open source under the MIT license.</p>
     </details>
   </section>
 
@@ -221,6 +255,7 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
     <h2>Get the app</h2>
     <div class="cta-row">
       <a class="cta" href="https://play.google.com/store/apps/details?id=io.github.nikkittap.timelineexporter">Get it on Google Play</a>
+      <a class="cta" href="https://apps.apple.com/us/app/timeline-exporter-gpx-kml/id6831775690">Download on the App Store</a>
       <a class="ghost" href="https://github.com/NikkittaP/timeline-exporter">Source code on GitHub</a>
     </div>
   </section>
@@ -229,7 +264,7 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
 
 <footer>
   <div class="wrap">
-    <p>Timeline Exporter · free &amp; open source (MIT) · <a href="https://github.com/NikkittaP/timeline-exporter">GitHub</a> · <a href="PRIVACY.html">Privacy</a></p>
+    <p>Timeline Exporter · open source (MIT) · <a href="https://play.google.com/store/apps/details?id=io.github.nikkittap.timelineexporter">Google Play</a> · <a href="https://apps.apple.com/us/app/timeline-exporter-gpx-kml/id6831775690">App Store</a> · <a href="https://github.com/NikkittaP/timeline-exporter">GitHub</a> · <a href="PRIVACY.html">Privacy</a></p>
     <p>Map data © OpenStreetMap contributors · tiles by OpenFreeMap · not affiliated with Google.</p>
   </div>
   <p class="studio-footer-link"><a href="/" data-local="nikkittap.github.io/index.html">Nikita Petrov Apps</a></p>
