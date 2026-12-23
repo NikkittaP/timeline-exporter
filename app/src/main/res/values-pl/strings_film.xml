@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">Film z podróży</string>
+    <string name="film_entry_hint">Loty, trasy i miasta na animowanej mapie</string>
+    <string name="film_subject_trip">Ta podróż</string>
+    <string name="film_subject_marked">Zaznaczone podróże</string>
+    <string name="film_subject_all">Wszystkie lata</string>
+    <string name="film_night">Nocny lot</string>
+    <string name="film_poster">Plakat</string>
+    <string name="film_passport">Paszport</string>
+    <string name="film_hide_home">Ukryj dom</string>
+    <string name="film_hide_home_note">Trasy w pobliżu domu są pomijane</string>
+    <string name="film_make">Utwórz film</string>
+    <string name="film_making">Tworzenie filmu… %1$s</string>
+    <string name="film_making_note">To może potrwać kilka minut. Nie zamykaj aplikacji.</string>
+    <string name="film_ready">Film jest gotowy</string>
+    <string name="film_save">Zapisz w galerii</string>
+    <string name="film_share">Udostępnij</string>
+    <string name="film_saved">Zapisano w galerii</string>
+    <string name="film_error">Nie udało się utworzyć filmu. Uruchom telefon ponownie i spróbuj jeszcze raz.</string>
+    <string name="film_preview_error">Ten telefon nie może wyświetlić podglądu.</string>
+    <string name="film_no_space">Za mało miejsca: potrzeba około %1$s.</string>
+    <string name="film_save_error">Nie udało się zapisać filmu.</string>
+    <string name="film_empty">Dla tych podróży nie zapisano żadnej trasy.</string>
+    <string name="film_picked">Film pokazuje %1$s z %2$s podróży. Podsumowanie obejmuje wszystkie.</string>
+    <string name="film_map_title">Film potrzebuje mapy</string>
+    <string name="film_map_body">Mapa świata zajmuje %1$s i pobiera się raz. Podróże zostają na tym telefonie.</string>
+    <string name="film_map_download">Pobierz mapę</string>
+    <string name="film_map_downloading">Pobieranie mapy… %1$s</string>
+    <string name="film_map_error">Nie udało się pobrać mapy. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="film_paid_note">Styl „Paszport” i filmy bez nazwy aplikacji: płacisz raz, na zawsze.</string>
+    <string name="film_buy">Odblokuj za %1$s</string>
+    <string name="film_buy_unavailable">Zakup jest teraz niedostępny.</string>
+    <string name="film_play">Odtwórz podgląd</string>
+    <string name="film_pause">Wstrzymaj podgląd</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">Moje\npodróże</string>
+    <string name="film_opening_one">Moja\npodróż</string>
+    <string name="film_untitled">Podróż</string>
+    <string name="film_world">km po świecie</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="one">km lądem w %1$s dzień</item>
+        <item quantity="few">km lądem w %1$s dni</item>
+        <item quantity="many">km lądem w %1$s dni</item>
+        <item quantity="other">km lądem w %1$s dnia</item>
+    </plurals>
+</resources>

@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -129,6 +130,7 @@ import io.github.nikkittap.timelineexporter.export.GeoJsonExporter
 import io.github.nikkittap.timelineexporter.export.GpxExporter
 import io.github.nikkittap.timelineexporter.export.KmlExporter
 import io.github.nikkittap.timelineexporter.export.localDate
+import io.github.nikkittap.timelineexporter.film.FilmMapSource
 import io.github.nikkittap.timelineexporter.filter.TimelineFilter
 import io.github.nikkittap.timelineexporter.filter.applyFilter
 import io.github.nikkittap.timelineexporter.parser.MovementGroup
@@ -443,6 +445,10 @@ fun MainScreen(
     var mapFullscreen by remember { mutableStateOf(false) }
     // The map image export screen, opened from the map or from step 4.
     var mapImageOpen by rememberSaveable { mutableStateOf(false) }
+    // The trip video screen, by what it opens with (see FilmChoice), or null.
+    var filmOpen by rememberSaveable { mutableStateOf<String?>(null) }
+    val appContext = LocalContext.current.applicationContext
+    val canFilm = remember { FilmMapSource.canFilm(appContext) } && tripDetection != null
     var placesFullscreen by remember { mutableStateOf(false) }
     var tripsFullscreen by remember { mutableStateOf(false) }
     // The trip the map shows alone, by its start. A key rather than the trip,
@@ -887,6 +893,7 @@ fun MainScreen(
                     is TimelineUiState.Loaded -> LoadedSummary(
                         result = state.result,
                         fileName = state.fileName,
+                        onFilm = if (canFilm) ({ filmOpen = FilmChoice.ALL }) else null,
                         onChangeFile = pickFile,
                     )
                 }
@@ -957,6 +964,7 @@ fun MainScreen(
                                             anyChecked = tripsNarrowed && tripExports.isNotEmpty(),
                                             onCheckedChange = { onTripChecked(selectedTrip, it) },
                                             onShowAllOnMap = { selectedTripKey = null },
+                                            onFilm = if (canFilm) ({ filmOpen = FilmChoice.trip(selectedTrip.key) }) else null,
                                         )
                                     }
                                 }
@@ -1025,6 +1033,9 @@ fun MainScreen(
                         onFeedbackClick = onFeedbackClick,
                         postExportAsk = postExportAsk,
                         onMapImage = if (contentKind == ContentKind.PLACES) null else ({ mapImageOpen = true }),
+                        onFilm = if (canFilm) ({
+                            filmOpen = if (contentKind == ContentKind.TRIPS && tripsNarrowed && tripExports.isNotEmpty()) FilmChoice.MARKED else FilmChoice.ALL
+                        }) else null,
                         noTripsMarked = contentKind == ContentKind.TRIPS && visibleTrips.isNotEmpty() && tripExports.isEmpty(),
                     )
                 }
@@ -1056,6 +1067,7 @@ fun MainScreen(
                     onTripPicked(trip)
                 },
                 onClose = { tripsFullscreen = false },
+                onFilm = if (canFilm) ({ year -> filmOpen = FilmChoice.year(year) }) else null,
             )
         }
 
@@ -1082,6 +1094,20 @@ fun MainScreen(
             journeys = track?.motionRuns.orEmpty(),
             placeCount = if (contentKind == ContentKind.TRACK) places.size else null,
             onDismiss = { mapImageOpen = false },
+        )
+    }
+
+    filmOpen?.let { open ->
+        if (loadedResult == null) return@let
+        val everyTrip = (tripDetection as? TripDetection.Found)?.trips.orEmpty()
+        FilmDialog(
+            timeline = loadedResult,
+            allTrips = everyTrip,
+            marked = visibleTrips.filter { it.key in checkedTripKeys },
+            selected = selectedTrip,
+            noHome = tripDetection == TripDetection.NoHome,
+            open = open,
+            onDismiss = { filmOpen = null },
         )
     }
 
@@ -1213,7 +1239,7 @@ private fun PickFileButton(onClick: () -> Unit) {
  * badge for a state the rest of the screen already made obvious.
  */
 @Composable
-private fun LoadedSummary(result: ParsedTimeline, fileName: String?, onChangeFile: () -> Unit) {
+private fun LoadedSummary(result: ParsedTimeline, fileName: String?, onFilm: (() -> Unit)?, onChangeFile: () -> Unit) {
     var showDistance by remember(result) { mutableStateOf(false) }
     val distanceTaps = remember(result) { TapSequence(5, 3000) }
     val formatName = formatLabel(result.format)
@@ -1307,19 +1333,21 @@ private fun LoadedSummary(result: ParsedTimeline, fileName: String?, onChangeFil
 
     // Pulled left by its own inner padding so the icon lines up with the file
     // tile above instead of floating a step to the right of it.
-    TextButton(
-        onClick = onChangeFile,
-        shape = MaterialTheme.shapes.small,
-        contentPadding = ButtonDefaults.TextButtonWithIconContentPadding,
-        modifier = Modifier.offset(x = (-12).dp),
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_folder_open),
-            contentDescription = null,
-            modifier = Modifier.size(18.dp),
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(stringResource(R.string.file_change_button))
+    FlowRow(modifier = Modifier.offset(x = (-12).dp)) {
+        TextButton(
+            onClick = onChangeFile,
+            shape = MaterialTheme.shapes.small,
+            contentPadding = ButtonDefaults.TextButtonWithIconContentPadding,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_folder_open),
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.file_change_button))
+        }
+        if (onFilm != null) FilmTextButton(onFilm)
     }
 }
 
@@ -2117,6 +2145,8 @@ private fun ExportStep(
     postExportAsk: PostExportAsk = PostExportAsk.Feedback,
     /** Opens the map image export, or null where there is no route to draw (Places). */
     onMapImage: (() -> Unit)? = null,
+    /** Opens the trip video, or null where none can be made. */
+    onFilm: (() -> Unit)? = null,
     /** Trips listed but every one unticked: say why the buttons are off. */
     noTripsMarked: Boolean = false,
 ) {
@@ -2192,6 +2222,7 @@ private fun ExportStep(
             Text(stringResource(R.string.map_image_export_entry))
         }
     }
+    if (onFilm != null) FilmEntry(onFilm)
 
     when (val s = exportState) {
         ExportState.Idle -> { /* nothing */ }

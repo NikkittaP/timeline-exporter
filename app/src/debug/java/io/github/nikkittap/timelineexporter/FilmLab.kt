@@ -1,0 +1,95 @@
+package io.github.nikkittap.timelineexporter
+
+import android.app.Activity
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.os.Bundle
+import android.util.Log
+import io.github.nikkittap.timelineexporter.film.AndroidFilmWords
+import io.github.nikkittap.timelineexporter.film.AndroidTypesetter
+import io.github.nikkittap.timelineexporter.film.Film
+import io.github.nikkittap.timelineexporter.film.FilmFiles
+import io.github.nikkittap.timelineexporter.film.FilmKit
+import io.github.nikkittap.timelineexporter.film.FilmRecorder
+import io.github.nikkittap.timelineexporter.film.FilmStyle
+import io.github.nikkittap.timelineexporter.film.filmYear
+import io.github.nikkittap.timelineexporter.film.planFilm
+import io.github.nikkittap.timelineexporter.parser.parseTimeline
+import io.github.nikkittap.timelineexporter.trips.TripDetection
+import io.github.nikkittap.timelineexporter.trips.detectTrips
+import java.io.File
+import java.util.Locale
+import kotlin.concurrent.thread
+
+/**
+ * Debug builds only: writes single frames, or a whole film, of the demo
+ * timeline without touching the screen, to look at a style in any language.
+ *
+ *     adb push timeline_demo.json /sdcard/Android/data/<package>/files/lab.json
+ *     adb shell am start -n <package>/.FilmLab --es lang ja --ei style 0 --es times 1.5,8 --es years all
+ *
+ * `years` is `all`, one year, or a number of latest trips as `last3`. Without
+ * `times` the film is recorded. Frames and films land beside the file.
+ */
+class FilmLab : Activity() {
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        thread {
+            try {
+                run()
+                Log.i(TAG, "DONE")
+            } catch (e: Throwable) {
+                Log.e(TAG, "FAILED", e)
+            }
+            finish()
+        }
+    }
+
+    private fun run() {
+        val folder = getExternalFilesDir(null)!!
+        val lang = intent.getStringExtra("lang") ?: "en"
+        val locale = Locale.forLanguageTag(lang)
+        Locale.setDefault(locale)
+        val context = createConfigurationContext(Configuration(resources.configuration).apply {
+            setLocale(locale)
+            setLayoutDirection(locale)
+        })
+        val timeline = File(folder, "lab.json").inputStream().use { parseTimeline(it.readBytes().decodeToString()) }
+        val all = (detectTrips(timeline) as TripDetection.Found).trips.sortedBy { it.start }
+        val years = intent.getStringExtra("years") ?: "all"
+        val trips = when {
+            years == "all" -> all
+            years.startsWith("last") -> all.takeLast(years.drop(4).toInt())
+            else -> all.filter { filmYear(it) == years.toInt() }
+        }
+        val files = FilmFiles(assets)
+        var t = System.nanoTime()
+        fun lap(what: String) {
+            Log.i(TAG, "$what ${(System.nanoTime() - t) / 1_000_000} ms")
+            t = System.nanoTime()
+        }
+        val towns = files.towns(AndroidFilmWords.townLanguage(context))
+        lap("names")
+        val plan = planFilm(timeline, trips, towns, allYears = years == "all", hideHome = !intent.getBooleanExtra("home", false))
+        lap("plan of ${trips.size} trips")
+        if (plan == null) return
+        val film = Film(plan, FilmStyle.entries[intent.getIntExtra("style", 0)])
+        lap("film of ${film.seconds} s, ${plan.sceneCount} scenes")
+        val kit = FilmKit(towns, files.map(), AndroidTypesetter(files, locale), AndroidFilmWords(context, trips, signed = true))
+        val name = "lab_${film.style}_$lang"
+        val times = intent.getStringExtra("times")
+        if (times == null) {
+            FilmRecorder.record(film, kit, File(folder, "$name.mp4")) { true }
+            lap("recorded")
+        } else {
+            FilmRecorder.stills(film, kit, intent.getIntExtra("width", 1080), times.split(',').map { it.toFloat() }) { at, frame ->
+                File(folder, "${name}_${"%06.2f".format(Locale.ROOT, at)}.jpg").outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, 92, it) }
+            }
+            lap("frames")
+        }
+    }
+
+    private companion object {
+        const val TAG = "FilmLab"
+    }
+}

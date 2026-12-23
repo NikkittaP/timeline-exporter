@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">Trip video</string>
+    <string name="film_entry_hint">Flights, routes and cities on an animated map</string>
+    <string name="film_subject_trip">This trip</string>
+    <string name="film_subject_marked">Marked trips</string>
+    <string name="film_subject_all">All years</string>
+    <string name="film_night">Night flight</string>
+    <string name="film_poster">Poster</string>
+    <string name="film_passport">Passport</string>
+    <string name="film_hide_home">Hide home</string>
+    <string name="film_hide_home_note">Routes near home are left out</string>
+    <string name="film_make">Create video</string>
+    <string name="film_making">Creating video… %1$s</string>
+    <string name="film_making_note">This can take a few minutes. Keep the app open.</string>
+    <string name="film_ready">Video is ready</string>
+    <string name="film_save">Save to gallery</string>
+    <string name="film_share">Share</string>
+    <string name="film_saved">Saved to gallery</string>
+    <string name="film_error">Couldn’t create the video. Restart the phone and try again.</string>
+    <string name="film_preview_error">This phone cannot show the preview.</string>
+    <string name="film_no_space">Not enough free space: about %1$s is needed.</string>
+    <string name="film_save_error">Couldn’t save the video.</string>
+    <string name="film_empty">These trips have no recorded route to show.</string>
+    <string name="film_picked">The video shows %1$s of %2$s trips. The totals count them all.</string>
+    <string name="film_map_title">The video needs a map</string>
+    <string name="film_map_body">The world map takes %1$s and is downloaded once. Your trips stay on this phone.</string>
+    <string name="film_map_download">Download map</string>
+    <string name="film_map_downloading">Downloading map… %1$s</string>
+    <string name="film_map_error">Couldn’t download the map. Check your connection and try again.</string>
+    <string name="film_paid_note">The Passport style and videos without the app’s name: pay once, keep forever.</string>
+    <string name="film_buy">Unlock for %1$s</string>
+    <string name="film_buy_unavailable">The purchase isn’t available right now.</string>
+    <string name="film_play">Play preview</string>
+    <string name="film_pause">Pause preview</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">My\ntrips</string>
+    <string name="film_opening_one">My\ntrip</string>
+    <string name="film_untitled">Trip</string>
+    <string name="film_world">km around the world</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="one">km on the ground in %1$s day</item>
+        <item quantity="other">km on the ground in %1$s days</item>
+    </plurals>
+</resources>

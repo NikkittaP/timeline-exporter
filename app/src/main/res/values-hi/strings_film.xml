@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">यात्रा वीडियो</string>
+    <string name="film_entry_hint">एनिमेटेड मैप पर उड़ानें, रास्ते और शहर</string>
+    <string name="film_subject_trip">यह यात्रा</string>
+    <string name="film_subject_marked">चुनी हुई यात्राएँ</string>
+    <string name="film_subject_all">सभी साल</string>
+    <string name="film_night">रात की उड़ान</string>
+    <string name="film_poster">पोस्टर</string>
+    <string name="film_passport">पासपोर्ट</string>
+    <string name="film_hide_home">घर छिपाएँ</string>
+    <string name="film_hide_home_note">घर के पास के रास्ते नहीं दिखाए जाते</string>
+    <string name="film_make">वीडियो बनाएँ</string>
+    <string name="film_making">वीडियो बन रहा है… %1$s</string>
+    <string name="film_making_note">इसमें कुछ मिनट लग सकते हैं। ऐप खुला रखें।</string>
+    <string name="film_ready">वीडियो तैयार है</string>
+    <string name="film_save">गैलरी में सहेजें</string>
+    <string name="film_share">शेयर करें</string>
+    <string name="film_saved">गैलरी में सहेजा गया</string>
+    <string name="film_error">वीडियो नहीं बन सका। फ़ोन रीस्टार्ट करके फिर कोशिश करें।</string>
+    <string name="film_preview_error">यह फ़ोन प्रीव्यू नहीं दिखा सकता।</string>
+    <string name="film_no_space">पर्याप्त जगह नहीं: करीब %1$s चाहिए।</string>
+    <string name="film_save_error">वीडियो सहेजा नहीं जा सका।</string>
+    <string name="film_empty">इन यात्राओं का कोई रिकॉर्ड किया गया रास्ता नहीं है।</string>
+    <string name="film_picked">वीडियो में %2$s में से %1$s यात्राएँ दिखती हैं। कुल आँकड़ों में सभी शामिल हैं।</string>
+    <string name="film_map_title">वीडियो के लिए मैप चाहिए</string>
+    <string name="film_map_body">दुनिया का मैप %1$s का है और एक ही बार डाउनलोड होता है। यात्राएँ इसी फ़ोन पर रहती हैं।</string>
+    <string name="film_map_download">मैप डाउनलोड करें</string>
+    <string name="film_map_downloading">मैप डाउनलोड हो रहा है… %1$s</string>
+    <string name="film_map_error">मैप डाउनलोड नहीं हो सका। कनेक्शन देखकर फिर कोशिश करें।</string>
+    <string name="film_paid_note">पासपोर्ट स्टाइल और ऐप के नाम के बिना वीडियो: एक बार भुगतान, हमेशा के लिए।</string>
+    <string name="film_buy">%1$s में अनलॉक करें</string>
+    <string name="film_buy_unavailable">खरीदारी अभी उपलब्ध नहीं है।</string>
+    <string name="film_play">प्रीव्यू चलाएँ</string>
+    <string name="film_pause">प्रीव्यू रोकें</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">मेरी\nयात्राएँ</string>
+    <string name="film_opening_one">मेरी\nयात्रा</string>
+    <string name="film_untitled">यात्रा</string>
+    <string name="film_world">किमी दुनिया भर में</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="one">किमी ज़मीन पर, %1$s दिन में</item>
+        <item quantity="other">किमी ज़मीन पर, %1$s दिनों में</item>
+    </plurals>
+</resources>

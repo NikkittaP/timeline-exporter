@@ -479,7 +479,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            // -PidSuffix=.film installs beside the Play version on a phone
+            // whose data must stay, instead of failing on its signature.
+            applicationIdSuffix = providers.gradleProperty("idSuffix").orNull
+        }
         release {
+            applicationIdSuffix = providers.gradleProperty("idSuffix").orNull
             // R8 strips unused code and obfuscates remaining classes/methods.
             // Reflection-using libraries (MapLibre) are protected by
             // rules in proguard-rules.pro.
@@ -504,6 +510,20 @@ android {
         language {
             enableSplit = false
         }
+    }
+
+    // The trip video's world map, names and typefaces: 13 MB that only those
+    // who make a video need. A debug build carries them inside. A release
+    // leaves them out unless asked with -PfilmMap; see docs/Trip_film.md.
+    sourceSets {
+        getByName("debug").assets.srcDir("../filmmap/src/main/assets")
+        if (providers.gradleProperty("filmMap").isPresent) {
+            getByName("release").assets.srcDir("../filmmap/src/main/assets")
+        }
+    }
+    // Packed already, and read in place.
+    androidResources {
+        noCompress += "pe"
     }
 
     compileOptions {

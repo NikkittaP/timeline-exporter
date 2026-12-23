@@ -12,6 +12,7 @@ import androidx.activity.viewModels
 import androidx.core.content.IntentCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import io.github.nikkittap.timelineexporter.ui.TimelineExporterApp
+import io.github.nikkittap.timelineexporter.ui.TimelineUiState
 import io.github.nikkittap.timelineexporter.ui.TimelineViewModel
 import io.github.nikkittap.timelineexporter.ui.TimelineViewModelFactory
 import io.github.nikkittap.timelineexporter.ui.theme.TimelineExporterTheme
@@ -49,8 +50,10 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        // Handle the intent that started us (share/view), if any.
-        handleIncomingIntent(intent)
+        // Handle the intent that started us (share/view), if any. A rotation
+        // comes through here with the same intent, and the file is open then:
+        // reading it again would drop the filters and stop a video recording.
+        if (viewModel.uiState.value == TimelineUiState.Idle) handleIncomingIntent(intent)
         setContent {
             TimelineExporterTheme {
                 TimelineExporterApp()

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">Resevideo</string>
+    <string name="film_entry_hint">Flyg, rutter och städer på en animerad karta</string>
+    <string name="film_subject_trip">Den här resan</string>
+    <string name="film_subject_marked">Markerade resor</string>
+    <string name="film_subject_all">Alla år</string>
+    <string name="film_night">Nattflyg</string>
+    <string name="film_poster">Affisch</string>
+    <string name="film_passport">Pass</string>
+    <string name="film_hide_home">Dölj hemmet</string>
+    <string name="film_hide_home_note">Vägar nära hemmet utelämnas</string>
+    <string name="film_make">Skapa video</string>
+    <string name="film_making">Skapar video… %1$s</string>
+    <string name="film_making_note">Det kan ta några minuter. Håll appen öppen.</string>
+    <string name="film_ready">Videon är klar</string>
+    <string name="film_save">Spara i galleriet</string>
+    <string name="film_share">Dela</string>
+    <string name="film_saved">Sparad i galleriet</string>
+    <string name="film_error">Det gick inte att skapa videon. Starta om telefonen och försök igen.</string>
+    <string name="film_preview_error">Den här telefonen kan inte visa förhandsvisningen.</string>
+    <string name="film_no_space">För lite ledigt utrymme: cirka %1$s behövs.</string>
+    <string name="film_save_error">Det gick inte att spara videon.</string>
+    <string name="film_empty">Det finns ingen registrerad rutt för de här resorna.</string>
+    <string name="film_picked">Videon visar %1$s av %2$s resor. Summorna räknar alla.</string>
+    <string name="film_map_title">Videon behöver en karta</string>
+    <string name="film_map_body">Världskartan är %1$s och laddas ned en gång. Resorna stannar på den här telefonen.</string>
+    <string name="film_map_download">Ladda ned karta</string>
+    <string name="film_map_downloading">Laddar ned karta… %1$s</string>
+    <string name="film_map_error">Det gick inte att ladda ned kartan. Kontrollera anslutningen och försök igen.</string>
+    <string name="film_paid_note">Stilen Pass och videor utan appens namn: betala en gång, behåll för alltid.</string>
+    <string name="film_buy">Lås upp för %1$s</string>
+    <string name="film_buy_unavailable">Köpet är inte tillgängligt just nu.</string>
+    <string name="film_play">Spela förhandsvisning</string>
+    <string name="film_pause">Pausa förhandsvisning</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">Mina\nresor</string>
+    <string name="film_opening_one">Min\nresa</string>
+    <string name="film_untitled">Resa</string>
+    <string name="film_world">km runt om i världen</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="one">km på marken på %1$s dag</item>
+        <item quantity="other">km på marken på %1$s dagar</item>
+    </plurals>
+</resources>

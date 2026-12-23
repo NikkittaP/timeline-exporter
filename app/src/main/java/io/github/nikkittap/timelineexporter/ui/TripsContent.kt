@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -211,6 +212,8 @@ fun SelectedTripCard(
     anyChecked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     onShowAllOnMap: () -> Unit,
+    /** Opens the video of this trip; null where no video can be made. */
+    onFilm: (() -> Unit)? = null,
 ) {
     Surface(
         color = MaterialTheme.colorScheme.secondaryContainer,
@@ -230,17 +233,16 @@ fun SelectedTripCard(
             // The button keeps its own 12 dp of padding, so the pressed
             // shape has room around the label, and that padding is what
             // lines the label up with the row above.
-            TextButton(
-                onClick = onShowAllOnMap,
-                contentPadding = PaddingValues(horizontal = 12.dp),
-                modifier = Modifier.padding(start = CHECKBOX_WIDTH - 12.dp, bottom = 2.dp),
-            ) {
-                Text(
-                    stringResource(
-                        if (anyChecked) R.string.trip_show_checked_on_map
-                        else R.string.trip_show_all_on_map
+            FlowRow(modifier = Modifier.padding(start = CHECKBOX_WIDTH - 12.dp, bottom = 2.dp)) {
+                TextButton(onClick = onShowAllOnMap, contentPadding = PaddingValues(horizontal = 12.dp)) {
+                    Text(
+                        stringResource(
+                            if (anyChecked) R.string.trip_show_checked_on_map
+                            else R.string.trip_show_all_on_map
+                        )
                     )
-                )
+                }
+                if (onFilm != null) FilmTextButton(onFilm)
             }
         }
     }
@@ -458,6 +460,8 @@ fun ExpandedTrips(
     onTripClick: (Trip) -> Unit,
     onCheckedChange: (Trip, Boolean) -> Unit,
     onClose: () -> Unit,
+    /** Opens the video of a year; null where no video can be made. */
+    onFilm: ((Int) -> Unit)? = null,
 ) {
     // Newest first in, newest year first out: groupBy keeps first-seen order.
     val byYear = remember(trips) {
@@ -503,7 +507,7 @@ fun ExpandedTrips(
                 LazyColumn(state = listState) {
                     for ((year, yearTrips) in byYear) {
                         stickyHeader(key = "year-$year") {
-                            YearHeader(year, yearTrips.size)
+                            YearHeader(year, yearTrips.size, onFilm?.let { { it(year) } })
                         }
                         items(yearTrips, key = { it.key }) { trip ->
                             TripRow(
@@ -533,7 +537,7 @@ private val YEAR_HEADER_HEIGHT = 36.dp
  * plus weight does that without a band of solid colour across the list.
  */
 @Composable
-private fun YearHeader(year: Int, count: Int) {
+private fun YearHeader(year: Int, count: Int, onFilm: (() -> Unit)?) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, modifier = Modifier.fillMaxWidth()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -551,6 +555,7 @@ private fun YearHeader(year: Int, count: Int) {
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (onFilm != null) FilmIconButton(onFilm)
         }
     }
 }

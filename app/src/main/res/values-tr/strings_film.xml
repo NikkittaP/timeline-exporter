@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">Gezi videosu</string>
+    <string name="film_entry_hint">Hareketli haritada uçuşlar, rotalar ve şehirler</string>
+    <string name="film_subject_trip">Bu gezi</string>
+    <string name="film_subject_marked">İşaretli geziler</string>
+    <string name="film_subject_all">Tüm yıllar</string>
+    <string name="film_night">Gece uçuşu</string>
+    <string name="film_poster">Afiş</string>
+    <string name="film_passport">Pasaport</string>
+    <string name="film_hide_home">Evi gizle</string>
+    <string name="film_hide_home_note">Eve yakın yollar gösterilmez</string>
+    <string name="film_make">Video oluştur</string>
+    <string name="film_making">Video oluşturuluyor… %1$s</string>
+    <string name="film_making_note">Birkaç dakika sürebilir. Uygulamayı açık tutun.</string>
+    <string name="film_ready">Video hazır</string>
+    <string name="film_save">Galeriye kaydet</string>
+    <string name="film_share">Paylaş</string>
+    <string name="film_saved">Galeriye kaydedildi</string>
+    <string name="film_error">Video oluşturulamadı. Telefonu yeniden başlatıp tekrar deneyin.</string>
+    <string name="film_preview_error">Bu telefon önizlemeyi gösteremiyor.</string>
+    <string name="film_no_space">Yeterli boş alan yok: yaklaşık %1$s gerekiyor.</string>
+    <string name="film_save_error">Video kaydedilemedi.</string>
+    <string name="film_empty">Bu gezilerin kayıtlı rotası yok.</string>
+    <string name="film_picked">Videoda %2$s geziden %1$s tanesi yer alır. Toplamlar hepsini sayar.</string>
+    <string name="film_map_title">Video için harita gerekli</string>
+    <string name="film_map_body">Dünya haritası %1$s yer kaplar ve bir kez indirilir. Geziler bu telefonda kalır.</string>
+    <string name="film_map_download">Haritayı indir</string>
+    <string name="film_map_downloading">Harita indiriliyor… %1$s</string>
+    <string name="film_map_error">Harita indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="film_paid_note">Pasaport stili ve uygulama adı olmayan videolar: bir kez öde, hep kullan.</string>
+    <string name="film_buy">%1$s karşılığında aç</string>
+    <string name="film_buy_unavailable">Satın alma şu anda kullanılamıyor.</string>
+    <string name="film_play">Önizlemeyi oynat</string>
+    <string name="film_pause">Önizlemeyi duraklat</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">Gezilerim</string>
+    <string name="film_opening_one">Gezim</string>
+    <string name="film_untitled">Gezi</string>
+    <string name="film_world">km dünya üzerinde</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="one">km karadan, %1$s günde</item>
+        <item quantity="other">km karadan, %1$s günde</item>
+    </plurals>
+</resources>

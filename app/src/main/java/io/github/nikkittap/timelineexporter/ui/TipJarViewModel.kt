@@ -220,6 +220,9 @@ class TipJarViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun consumePurchase(purchase: Purchase) {
+        // Play tells every client of the app about every purchase. The trip
+        // video is bought for good: consuming it would take it away again.
+        if (purchase.products.none { it in TipProductIds.ALL }) return resetToLoaded()
         val params = ConsumeParams.newBuilder()
             .setPurchaseToken(purchase.purchaseToken)
             .build()

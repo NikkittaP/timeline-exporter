@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">여행 동영상</string>
+    <string name="film_entry_hint">움직이는 지도 위의 비행, 경로, 도시</string>
+    <string name="film_subject_trip">이 여행</string>
+    <string name="film_subject_marked">선택한 여행</string>
+    <string name="film_subject_all">모든 연도</string>
+    <string name="film_night">야간 비행</string>
+    <string name="film_poster">포스터</string>
+    <string name="film_passport">여권</string>
+    <string name="film_hide_home">집 숨기기</string>
+    <string name="film_hide_home_note">집 근처 경로는 표시되지 않습니다</string>
+    <string name="film_make">동영상 만들기</string>
+    <string name="film_making">동영상 만드는 중… %1$s</string>
+    <string name="film_making_note">몇 분 걸릴 수 있습니다. 앱을 열어 두세요.</string>
+    <string name="film_ready">동영상이 완성되었습니다</string>
+    <string name="film_save">갤러리에 저장</string>
+    <string name="film_share">공유</string>
+    <string name="film_saved">갤러리에 저장했습니다</string>
+    <string name="film_error">동영상을 만들지 못했습니다. 휴대전화를 다시 시작한 후 다시 시도하세요.</string>
+    <string name="film_preview_error">이 휴대전화에서는 미리보기를 표시할 수 없습니다.</string>
+    <string name="film_no_space">저장 공간이 부족합니다. 약 %1$s 필요합니다.</string>
+    <string name="film_save_error">동영상을 저장하지 못했습니다.</string>
+    <string name="film_empty">이 여행에는 표시할 경로 기록이 없습니다.</string>
+    <string name="film_picked">동영상에는 여행 %2$s개 중 %1$s개가 나옵니다. 합계에는 모두 포함됩니다.</string>
+    <string name="film_map_title">동영상에 지도가 필요합니다</string>
+    <string name="film_map_body">세계 지도는 %1$s이며 한 번만 다운로드합니다. 여행 기록은 이 휴대전화에만 남습니다.</string>
+    <string name="film_map_download">지도 다운로드</string>
+    <string name="film_map_downloading">지도 다운로드 중… %1$s</string>
+    <string name="film_map_error">지도를 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="film_paid_note">여권 스타일과 앱 이름 없는 동영상: 한 번 결제로 계속 사용합니다.</string>
+    <string name="film_buy">%1$s에 잠금 해제</string>
+    <string name="film_buy_unavailable">지금은 구매할 수 없습니다.</string>
+    <string name="film_play">미리보기 재생</string>
+    <string name="film_pause">미리보기 일시중지</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">나의\n여행</string>
+    <string name="film_opening_one">나의\n여행</string>
+    <string name="film_untitled">여행</string>
+    <string name="film_world">km, 세계를 누비며</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="other">km 육로 이동, %1$s일간</item>
+    </plurals>
+</resources>

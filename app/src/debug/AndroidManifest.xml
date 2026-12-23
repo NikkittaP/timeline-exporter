@@ -25,6 +25,10 @@
         tools:ignore="ProtectedPermissions" />
 
     <application>
+        <!-- See FilmLab.kt. Exported so that adb can start it. -->
+        <activity
+            android:name="io.github.nikkittap.timelineexporter.FilmLab"
+            android:exported="true" />
         <provider
             android:name="io.github.nikkittap.timelineexporter.ScreengrabFileProvider"
             android:authorities="${applicationId}.screenshot.fileprovider"

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">Reisevideo</string>
+    <string name="film_entry_hint">Flüge, Routen und Städte auf einer animierten Karte</string>
+    <string name="film_subject_trip">Diese Reise</string>
+    <string name="film_subject_marked">Markierte Reisen</string>
+    <string name="film_subject_all">Alle Jahre</string>
+    <string name="film_night">Nachtflug</string>
+    <string name="film_poster">Plakat</string>
+    <string name="film_passport">Reisepass</string>
+    <string name="film_hide_home">Zuhause verbergen</string>
+    <string name="film_hide_home_note">Wege in der Nähe des Zuhauses fehlen im Video</string>
+    <string name="film_make">Video erstellen</string>
+    <string name="film_making">Video wird erstellt… %1$s</string>
+    <string name="film_making_note">Das kann einige Minuten dauern. Die App bitte geöffnet lassen.</string>
+    <string name="film_ready">Das Video ist fertig</string>
+    <string name="film_save">In Galerie speichern</string>
+    <string name="film_share">Teilen</string>
+    <string name="film_saved">In der Galerie gespeichert</string>
+    <string name="film_error">Das Video konnte nicht erstellt werden. Handy neu starten und noch einmal versuchen.</string>
+    <string name="film_preview_error">Dieses Gerät kann die Vorschau nicht anzeigen.</string>
+    <string name="film_no_space">Nicht genug Speicherplatz: Etwa %1$s werden benötigt.</string>
+    <string name="film_save_error">Das Video konnte nicht gespeichert werden.</string>
+    <string name="film_empty">Zu diesen Reisen ist keine Route aufgezeichnet.</string>
+    <string name="film_picked">Das Video zeigt %1$s von %2$s Reisen. Die Summen zählen alle.</string>
+    <string name="film_map_title">Das Video braucht eine Karte</string>
+    <string name="film_map_body">Die Weltkarte ist %1$s groß und wird einmal heruntergeladen. Die Reisen bleiben auf diesem Gerät.</string>
+    <string name="film_map_download">Karte herunterladen</string>
+    <string name="film_map_downloading">Karte wird heruntergeladen… %1$s</string>
+    <string name="film_map_error">Die Karte konnte nicht heruntergeladen werden. Verbindung prüfen und noch einmal versuchen.</string>
+    <string name="film_paid_note">Der Stil „Reisepass“ und Videos ohne App-Namen: einmal zahlen, immer nutzen.</string>
+    <string name="film_buy">Für %1$s freischalten</string>
+    <string name="film_buy_unavailable">Der Kauf ist gerade nicht verfügbar.</string>
+    <string name="film_play">Vorschau abspielen</string>
+    <string name="film_pause">Vorschau anhalten</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">Meine\nReisen</string>
+    <string name="film_opening_one">Meine\nReise</string>
+    <string name="film_untitled">Reise</string>
+    <string name="film_world">km um die Welt</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="one">km über Land an %1$s Tag</item>
+        <item quantity="other">km über Land in %1$s Tagen</item>
+    </plurals>
+</resources>

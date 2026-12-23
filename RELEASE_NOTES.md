@@ -36,6 +36,20 @@ characters each (Play's limit is 500); the same text is the app's own
 1.12.0 notes (`tools/whats_new.py`). The copy changes below are left out
 of the store text.
 
+## Trip video (hidden in the store build)
+
+- A vertical MP4 of a trip, the ticked trips, a year or all years: flights
+  over a globe, recorded routes, cities, distances. Three styles, words and
+  place names in all 18 languages, home left out by default. Drawn and
+  encoded on the phone; saved to the gallery or shared. Reached from step 1,
+  the Trips list, a year's header, a selected trip and step 4.
+- **Not visible to users of 1.12.0**: its 12 MB map is to be a separate Play
+  download that does not exist yet, and without the map every way in is
+  hidden. So it is not in the store text or the app's own notes. Before it
+  ships: the asset pack, the one-time product `trip_video`, a paragraph in
+  PRIVACY.md about downloading the map, the store text.
+  `docs/Trip_film.md` has the rest.
+
 ## Trip ticks mean "exported"
 
 - Every trip starts ticked, as in any checkbox list. Before, nothing
@@ -57,6 +71,9 @@ of the store text.
 
 ## Fixes
 
+- **Rotation after opening a shared file.** A file opened from another app
+  was read again at every rotation, dropping the filters and the unticked
+  trips. It is now read once.
 - **Out of memory.** A file that ran the app out of memory was reported
   as "This doesn't look like a Google Timeline file", sending the user to
   look for another file. It now has its own message, `error_out_of_memory`

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">فيديو الرحلات</string>
+    <string name="film_entry_hint">رحلات جوية ومسارات ومدن على خريطة متحركة</string>
+    <string name="film_subject_trip">هذه الرحلة</string>
+    <string name="film_subject_marked">الرحلات المحددة</string>
+    <string name="film_subject_all">كل السنوات</string>
+    <string name="film_night">رحلة ليلية</string>
+    <string name="film_poster">ملصق</string>
+    <string name="film_passport">جواز سفر</string>
+    <string name="film_hide_home">إخفاء المنزل</string>
+    <string name="film_hide_home_note">لا تظهر المسارات القريبة من المنزل</string>
+    <string name="film_make">إنشاء الفيديو</string>
+    <string name="film_making">جارٍ إنشاء الفيديو… %1$s</string>
+    <string name="film_making_note">قد يستغرق ذلك بضع دقائق. أبقِ التطبيق مفتوحًا.</string>
+    <string name="film_ready">الفيديو جاهز</string>
+    <string name="film_save">حفظ في المعرض</string>
+    <string name="film_share">مشاركة</string>
+    <string name="film_saved">تم الحفظ في المعرض</string>
+    <string name="film_error">تعذّر إنشاء الفيديو. أعد تشغيل الهاتف وحاول مجددًا.</string>
+    <string name="film_preview_error">لا يستطيع هذا الهاتف عرض المعاينة.</string>
+    <string name="film_no_space">لا توجد مساحة كافية: يلزم نحو %1$s.</string>
+    <string name="film_save_error">تعذّر حفظ الفيديو.</string>
+    <string name="film_empty">لا يوجد مسار مسجّل لعرضه في هذه الرحلات.</string>
+    <string name="film_picked">يعرض الفيديو %1$s من %2$s رحلة، والأرقام الإجمالية تشملها كلها.</string>
+    <string name="film_map_title">يحتاج الفيديو إلى خريطة</string>
+    <string name="film_map_body">حجم خريطة العالم %1$s وتُنزَّل مرة واحدة. تبقى رحلاتك على هذا الهاتف.</string>
+    <string name="film_map_download">تنزيل الخريطة</string>
+    <string name="film_map_downloading">جارٍ تنزيل الخريطة… %1$s</string>
+    <string name="film_map_error">تعذّر تنزيل الخريطة. تحقّق من الاتصال وحاول مجددًا.</string>
+    <string name="film_paid_note">نمط جواز السفر وفيديوهات بلا اسم التطبيق: ادفع مرة واحدة واستخدمها دائمًا.</string>
+    <string name="film_buy">فتح مقابل %1$s</string>
+    <string name="film_buy_unavailable">الشراء غير متاح الآن.</string>
+    <string name="film_play">تشغيل المعاينة</string>
+    <string name="film_pause">إيقاف المعاينة مؤقتًا</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">رحلاتي</string>
+    <string name="film_opening_one">رحلتي</string>
+    <string name="film_untitled">رحلة</string>
+    <string name="film_world">كم حول العالم</string>
+    <string name="film_totals">%1$s، %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="zero">كم على الأرض في %1$s يوم</item>
+        <item quantity="one">كم على الأرض في يوم واحد</item>
+        <item quantity="two">كم على الأرض في يومين</item>
+        <item quantity="few">كم على الأرض في %1$s أيام</item>
+        <item quantity="many">كم على الأرض في %1$s يومًا</item>
+        <item quantity="other">كم على الأرض في %1$s يوم</item>
+    </plurals>
+</resources>

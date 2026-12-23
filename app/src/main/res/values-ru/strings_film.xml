@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">Видео о поездках</string>
+    <string name="film_entry_hint">Перелёты, маршруты и города на живой карте</string>
+    <string name="film_subject_trip">Эта поездка</string>
+    <string name="film_subject_marked">Отмеченные поездки</string>
+    <string name="film_subject_all">Все годы</string>
+    <string name="film_night">Ночной рейс</string>
+    <string name="film_poster">Плакат</string>
+    <string name="film_passport">Паспорт</string>
+    <string name="film_hide_home">Скрывать дом</string>
+    <string name="film_hide_home_note">Дороги рядом с домом в видео не попадут</string>
+    <string name="film_make">Создать видео</string>
+    <string name="film_making">Создаём видео… %1$s</string>
+    <string name="film_making_note">Это может занять несколько минут. Не закрывайте приложение.</string>
+    <string name="film_ready">Видео готово</string>
+    <string name="film_save">Сохранить в галерею</string>
+    <string name="film_share">Поделиться</string>
+    <string name="film_saved">Сохранено в галерее</string>
+    <string name="film_error">Не удалось создать видео. Перезапустите телефон и попробуйте ещё раз.</string>
+    <string name="film_preview_error">Этот телефон не может показать предпросмотр.</string>
+    <string name="film_no_space">Мало свободного места: нужно около %1$s.</string>
+    <string name="film_save_error">Не удалось сохранить видео.</string>
+    <string name="film_empty">У этих поездок нет записанного маршрута.</string>
+    <string name="film_picked">В видео попадут самые заметные поездки: %1$s из %2$s. Итоги считают все.</string>
+    <string name="film_map_title">Для видео нужна карта</string>
+    <string name="film_map_body">Карта мира занимает %1$s и скачивается один раз. Поездки остаются на этом телефоне.</string>
+    <string name="film_map_download">Скачать карту</string>
+    <string name="film_map_downloading">Скачиваем карту… %1$s</string>
+    <string name="film_map_error">Не удалось скачать карту. Проверьте интернет и попробуйте ещё раз.</string>
+    <string name="film_paid_note">Стиль «Паспорт» и видео без названия приложения: один платёж навсегда.</string>
+    <string name="film_buy">Открыть за %1$s</string>
+    <string name="film_buy_unavailable">Покупка сейчас недоступна.</string>
+    <string name="film_play">Запустить предпросмотр</string>
+    <string name="film_pause">Остановить предпросмотр</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">Мои\nпоездки</string>
+    <string name="film_opening_one">Моя\nпоездка</string>
+    <string name="film_untitled">Поездка</string>
+    <string name="film_world">км по миру</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="one">км по земле за %1$s день</item>
+        <item quantity="few">км по земле за %1$s дня</item>
+        <item quantity="many">км по земле за %1$s дней</item>
+        <item quantity="other">км по земле за %1$s дня</item>
+    </plurals>
+</resources>

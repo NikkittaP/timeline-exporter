@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">Vídeo de viajes</string>
+    <string name="film_entry_hint">Vuelos, rutas y ciudades en un mapa animado</string>
+    <string name="film_subject_trip">Este viaje</string>
+    <string name="film_subject_marked">Viajes marcados</string>
+    <string name="film_subject_all">Todos los años</string>
+    <string name="film_night">Vuelo nocturno</string>
+    <string name="film_poster">Cartel</string>
+    <string name="film_passport">Pasaporte</string>
+    <string name="film_hide_home">Ocultar la casa</string>
+    <string name="film_hide_home_note">Se omiten los trayectos cerca de casa</string>
+    <string name="film_make">Crear vídeo</string>
+    <string name="film_making">Creando el vídeo… %1$s</string>
+    <string name="film_making_note">Puede tardar unos minutos. Mantén la aplicación abierta.</string>
+    <string name="film_ready">El vídeo está listo</string>
+    <string name="film_save">Guardar en la galería</string>
+    <string name="film_share">Compartir</string>
+    <string name="film_saved">Guardado en la galería</string>
+    <string name="film_error">No se pudo crear el vídeo. Reinicia el teléfono e inténtalo de nuevo.</string>
+    <string name="film_preview_error">Este teléfono no puede mostrar la vista previa.</string>
+    <string name="film_no_space">No hay espacio suficiente: se necesitan unos %1$s.</string>
+    <string name="film_save_error">No se pudo guardar el vídeo.</string>
+    <string name="film_empty">Estos viajes no tienen ninguna ruta registrada.</string>
+    <string name="film_picked">El vídeo muestra %1$s de %2$s viajes. Los totales los cuentan todos.</string>
+    <string name="film_map_title">El vídeo necesita un mapa</string>
+    <string name="film_map_body">El mapa del mundo ocupa %1$s y se descarga una sola vez. Los viajes no salen de este teléfono.</string>
+    <string name="film_map_download">Descargar mapa</string>
+    <string name="film_map_downloading">Descargando el mapa… %1$s</string>
+    <string name="film_map_error">No se pudo descargar el mapa. Comprueba la conexión e inténtalo de nuevo.</string>
+    <string name="film_paid_note">El estilo Pasaporte y los vídeos sin el nombre de la aplicación: un solo pago, para siempre.</string>
+    <string name="film_buy">Desbloquear por %1$s</string>
+    <string name="film_buy_unavailable">La compra no está disponible ahora.</string>
+    <string name="film_play">Reproducir vista previa</string>
+    <string name="film_pause">Pausar vista previa</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">Mis\nviajes</string>
+    <string name="film_opening_one">Mi\nviaje</string>
+    <string name="film_untitled">Viaje</string>
+    <string name="film_world">km por el mundo</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="one">km por tierra en %1$s día</item>
+        <item quantity="many">km por tierra en %1$s días</item>
+        <item quantity="other">km por tierra en %1$s días</item>
+    </plurals>
+</resources>

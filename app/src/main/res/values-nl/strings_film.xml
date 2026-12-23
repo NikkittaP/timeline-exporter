@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">Reisvideo</string>
+    <string name="film_entry_hint">Vluchten, routes en steden op een bewegende kaart</string>
+    <string name="film_subject_trip">Deze reis</string>
+    <string name="film_subject_marked">Gemarkeerde reizen</string>
+    <string name="film_subject_all">Alle jaren</string>
+    <string name="film_night">Nachtvlucht</string>
+    <string name="film_poster">Poster</string>
+    <string name="film_passport">Paspoort</string>
+    <string name="film_hide_home">Thuis verbergen</string>
+    <string name="film_hide_home_note">Routes bij huis worden weggelaten</string>
+    <string name="film_make">Video maken</string>
+    <string name="film_making">Video wordt gemaakt… %1$s</string>
+    <string name="film_making_note">Dit kan een paar minuten duren. Houd de app open.</string>
+    <string name="film_ready">De video is klaar</string>
+    <string name="film_save">Opslaan in galerij</string>
+    <string name="film_share">Delen</string>
+    <string name="film_saved">Opgeslagen in galerij</string>
+    <string name="film_error">De video kon niet worden gemaakt. Start de telefoon opnieuw op en probeer het nog eens.</string>
+    <string name="film_preview_error">Deze telefoon kan het voorbeeld niet tonen.</string>
+    <string name="film_no_space">Niet genoeg vrije ruimte: er is ongeveer %1$s nodig.</string>
+    <string name="film_save_error">De video kon niet worden opgeslagen.</string>
+    <string name="film_empty">Van deze reizen is geen route vastgelegd.</string>
+    <string name="film_picked">De video toont %1$s van %2$s reizen. De totalen tellen ze allemaal.</string>
+    <string name="film_map_title">De video heeft een kaart nodig</string>
+    <string name="film_map_body">De wereldkaart is %1$s groot en wordt één keer gedownload. De reizen blijven op deze telefoon.</string>
+    <string name="film_map_download">Kaart downloaden</string>
+    <string name="film_map_downloading">Kaart wordt gedownload… %1$s</string>
+    <string name="film_map_error">De kaart kon niet worden gedownload. Controleer de verbinding en probeer het opnieuw.</string>
+    <string name="film_paid_note">De stijl Paspoort en video’s zonder de naam van de app: eenmalig betalen, voor altijd.</string>
+    <string name="film_buy">Ontgrendelen voor %1$s</string>
+    <string name="film_buy_unavailable">De aankoop is nu niet beschikbaar.</string>
+    <string name="film_play">Voorbeeld afspelen</string>
+    <string name="film_pause">Voorbeeld pauzeren</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">Mijn\nreizen</string>
+    <string name="film_opening_one">Mijn\nreis</string>
+    <string name="film_untitled">Reis</string>
+    <string name="film_world">km over de wereld</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="one">km over land in %1$s dag</item>
+        <item quantity="other">km over land in %1$s dagen</item>
+    </plurals>
+</resources>

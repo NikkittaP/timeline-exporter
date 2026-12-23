@@ -206,7 +206,7 @@ fun detectTrips(parsed: ParsedTimeline, fallbackZone: TimeZone = TimeZone.curren
     return TripDetection.Found(trips)
 }
 
-private class Position(
+internal class Position(
     val time: Instant,
     val latitude: Double,
     val longitude: Double,
@@ -308,8 +308,8 @@ private class Span(val positions: List<Position>, var fromIndex: Int, val openSt
 }
 
 /** Only a plane averages this over a leg of at least [FLIGHT_MIN_METERS]. */
-private const val FLIGHT_MIN_KMH = 250.0
-private const val FLIGHT_MIN_METERS = 150_000.0
+internal const val FLIGHT_MIN_KMH = 250.0
+internal const val FLIGHT_MIN_METERS = 150_000.0
 private const val WALK_MAX_KMH = 15.0
 private const val BICYCLE_MAX_KMH = 45.0
 
@@ -389,7 +389,7 @@ internal fun transportModeOf(rawType: String?): TransportMode? = when (rawType?.
     else -> null
 }
 
-private class Home(val time: Instant, val latitude: Double, val longitude: Double)
+internal class Home(val time: Instant, val latitude: Double, val longitude: Double)
 
 /**
  * Length of the track between [start] and [end] that no activity and no visit
@@ -449,7 +449,7 @@ private fun untypedTrackMeters(
     return total
 }
 
-private fun positionsOf(parsed: ParsedTimeline): List<Position> {
+internal fun positionsOf(parsed: ParsedTimeline): List<Position> {
     val out = ArrayList<Position>(parsed.pathPoints.size + parsed.segments.size * 2)
     for (seg in parsed.segments) {
         if (seg.kind != SegmentKind.VISIT) continue
@@ -468,7 +468,7 @@ private fun positionsOf(parsed: ParsedTimeline): List<Position> {
  * The first labelled home also stands for the time before it, so a file that
  * opens on a trip still measures it from somewhere.
  */
-private fun homesOf(parsed: ParsedTimeline, positions: List<Position>, zone: TimeZone): List<Home>? {
+internal fun homesOf(parsed: ParsedTimeline, positions: List<Position>, zone: TimeZone): List<Home>? {
     val labelled = parsed.segments
         .filter { it.kind == SegmentKind.VISIT && it.place?.semanticType?.uppercase() in HOME_TYPES }
         .mapNotNull { seg -> seg.place?.let { Home(seg.start, it.latitude, it.longitude) } }

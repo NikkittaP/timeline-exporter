@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">旅行動画</string>
+    <string name="film_entry_hint">フライト、ルート、街をアニメーション地図で</string>
+    <string name="film_subject_trip">この旅行</string>
+    <string name="film_subject_marked">選択した旅行</string>
+    <string name="film_subject_all">すべての年</string>
+    <string name="film_night">夜間飛行</string>
+    <string name="film_poster">ポスター</string>
+    <string name="film_passport">パスポート</string>
+    <string name="film_hide_home">自宅を隠す</string>
+    <string name="film_hide_home_note">自宅付近の経路は表示されません</string>
+    <string name="film_make">動画を作成</string>
+    <string name="film_making">動画を作成中… %1$s</string>
+    <string name="film_making_note">数分かかることがあります。アプリを開いたままにしてください。</string>
+    <string name="film_ready">動画ができました</string>
+    <string name="film_save">ギャラリーに保存</string>
+    <string name="film_share">共有</string>
+    <string name="film_saved">ギャラリーに保存しました</string>
+    <string name="film_error">動画を作成できませんでした。端末を再起動してもう一度お試しください。</string>
+    <string name="film_preview_error">この端末ではプレビューを表示できません。</string>
+    <string name="film_no_space">空き容量が足りません。約%1$s必要です。</string>
+    <string name="film_save_error">動画を保存できませんでした。</string>
+    <string name="film_empty">これらの旅行には表示できる経路の記録がありません。</string>
+    <string name="film_picked">動画には%2$s件中%1$s件の旅行が登場します。合計にはすべて含まれます。</string>
+    <string name="film_map_title">動画には地図が必要です</string>
+    <string name="film_map_body">世界地図は%1$sで、ダウンロードは一度だけです。旅行データはこの端末の外に出ません。</string>
+    <string name="film_map_download">地図をダウンロード</string>
+    <string name="film_map_downloading">地図をダウンロード中… %1$s</string>
+    <string name="film_map_error">地図をダウンロードできませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="film_paid_note">「パスポート」スタイルとアプリ名の入らない動画：一度の購入でずっと使えます。</string>
+    <string name="film_buy">%1$sで購入</string>
+    <string name="film_buy_unavailable">現在は購入できません。</string>
+    <string name="film_play">プレビューを再生</string>
+    <string name="film_pause">プレビューを一時停止</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">旅の記録</string>
+    <string name="film_opening_one">旅の記録</string>
+    <string name="film_untitled">旅行</string>
+    <string name="film_world">km 世界をめぐって</string>
+    <string name="film_totals">%1$s、%2$s</string>
+    <plurals name="film_ground">
+        <item quantity="other">km 地上の移動、%1$s日間</item>
+    </plurals>
+</resources>

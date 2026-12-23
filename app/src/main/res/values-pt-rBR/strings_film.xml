@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">Vídeo de viagens</string>
+    <string name="film_entry_hint">Voos, rotas e cidades em um mapa animado</string>
+    <string name="film_subject_trip">Esta viagem</string>
+    <string name="film_subject_marked">Viagens marcadas</string>
+    <string name="film_subject_all">Todos os anos</string>
+    <string name="film_night">Voo noturno</string>
+    <string name="film_poster">Pôster</string>
+    <string name="film_passport">Passaporte</string>
+    <string name="film_hide_home">Ocultar a casa</string>
+    <string name="film_hide_home_note">Os trajetos perto de casa ficam de fora</string>
+    <string name="film_make">Criar vídeo</string>
+    <string name="film_making">Criando o vídeo… %1$s</string>
+    <string name="film_making_note">Isso pode levar alguns minutos. Mantenha o app aberto.</string>
+    <string name="film_ready">O vídeo está pronto</string>
+    <string name="film_save">Salvar na galeria</string>
+    <string name="film_share">Compartilhar</string>
+    <string name="film_saved">Salvo na galeria</string>
+    <string name="film_error">Não foi possível criar o vídeo. Reinicie o celular e tente de novo.</string>
+    <string name="film_preview_error">Este celular não consegue mostrar a prévia.</string>
+    <string name="film_no_space">Espaço insuficiente: são necessários cerca de %1$s.</string>
+    <string name="film_save_error">Não foi possível salvar o vídeo.</string>
+    <string name="film_empty">Essas viagens não têm nenhum trajeto registrado.</string>
+    <string name="film_picked">O vídeo mostra %1$s de %2$s viagens. Os totais contam todas.</string>
+    <string name="film_map_title">O vídeo precisa de um mapa</string>
+    <string name="film_map_body">O mapa-múndi ocupa %1$s e é baixado uma única vez. As viagens ficam neste celular.</string>
+    <string name="film_map_download">Baixar mapa</string>
+    <string name="film_map_downloading">Baixando o mapa… %1$s</string>
+    <string name="film_map_error">Não foi possível baixar o mapa. Verifique a conexão e tente de novo.</string>
+    <string name="film_paid_note">O estilo Passaporte e vídeos sem o nome do app: pagamento único, para sempre.</string>
+    <string name="film_buy">Desbloquear por %1$s</string>
+    <string name="film_buy_unavailable">A compra não está disponível no momento.</string>
+    <string name="film_play">Reproduzir prévia</string>
+    <string name="film_pause">Pausar prévia</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">Minhas\nviagens</string>
+    <string name="film_opening_one">Minha\nviagem</string>
+    <string name="film_untitled">Viagem</string>
+    <string name="film_world">km pelo mundo</string>
+    <string name="film_totals">%1$s, %2$s</string>
+    <plurals name="film_ground">
+        <item quantity="one">km por terra em %1$s dia</item>
+        <item quantity="many">km por terra em %1$s dias</item>
+        <item quantity="other">km por terra em %1$s dias</item>
+    </plurals>
+</resources>

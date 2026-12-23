@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_title">旅行视频</string>
+    <string name="film_entry_hint">动态地图上的航班、路线和城市</string>
+    <string name="film_subject_trip">本次旅行</string>
+    <string name="film_subject_marked">已勾选的旅行</string>
+    <string name="film_subject_all">所有年份</string>
+    <string name="film_night">夜航</string>
+    <string name="film_poster">海报</string>
+    <string name="film_passport">护照</string>
+    <string name="film_hide_home">隐藏住处</string>
+    <string name="film_hide_home_note">住处附近的路线不会显示</string>
+    <string name="film_make">创建视频</string>
+    <string name="film_making">正在创建视频… %1$s</string>
+    <string name="film_making_note">可能需要几分钟，请保持应用打开。</string>
+    <string name="film_ready">视频已完成</string>
+    <string name="film_save">保存到相册</string>
+    <string name="film_share">分享</string>
+    <string name="film_saved">已保存到相册</string>
+    <string name="film_error">无法创建视频。请重启手机后重试。</string>
+    <string name="film_preview_error">此手机无法显示预览。</string>
+    <string name="film_no_space">可用空间不足：需要约 %1$s。</string>
+    <string name="film_save_error">无法保存视频。</string>
+    <string name="film_empty">这些旅行没有可显示的路线记录。</string>
+    <string name="film_picked">视频展示 %2$s 次旅行中的 %1$s 次，总计包含全部旅行。</string>
+    <string name="film_map_title">视频需要地图</string>
+    <string name="film_map_body">世界地图大小为 %1$s，只需下载一次。旅行数据不会离开此手机。</string>
+    <string name="film_map_download">下载地图</string>
+    <string name="film_map_downloading">正在下载地图… %1$s</string>
+    <string name="film_map_error">无法下载地图。请检查网络连接后重试。</string>
+    <string name="film_paid_note">“护照”风格和不带应用名称的视频：一次付费，永久使用。</string>
+    <string name="film_buy">%1$s 解锁</string>
+    <string name="film_buy_unavailable">目前无法购买。</string>
+    <string name="film_play">播放预览</string>
+    <string name="film_pause">暂停预览</string>
+
+    <!-- Said inside the video itself. The opening may take two lines. -->
+    <string name="film_opening">我的旅行</string>
+    <string name="film_opening_one">我的旅行</string>
+    <string name="film_untitled">旅行</string>
+    <string name="film_world">公里，走遍世界</string>
+    <string name="film_totals">%1$s，%2$s</string>
+    <plurals name="film_ground">
+        <item quantity="other">公里陆路，历时 %1$s 天</item>
+    </plurals>
+</resources>
