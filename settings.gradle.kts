@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Timeline Exporter"
-include(":app", ":shared")
+include(":app", ":shared", ":filmmap")

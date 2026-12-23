@@ -3,7 +3,7 @@ layout: privacy
 ---
 # Privacy Policy — Timeline Exporter
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-24
 
 This policy covers Timeline Exporter for Android and for iPhone / iPad.
 
@@ -20,7 +20,8 @@ The app does use the internet in a few specific ways, described below:
   automatically whenever a map is on screen.
 - **Things you choose to do**: saving or sharing an export, opening a place in
   Google Maps, or sending the developer a feedback email.
-- **Google Play (Android only)**, for tips and update checks.
+- **Google Play (Android only)**, for purchases, update checks and, if you ask
+  for it, the world map used by the trip video.
 
 These services receive the requests the app sends them and may keep logs under
 their own privacy policies, summarized below.
@@ -96,12 +97,17 @@ their own privacy policies, summarized below.
   The developer receives your email address (or GitHub username) as the
   sender and uses the message only to reply to you and to fix problems or plan
   features.
-- **Google Play (Android only).** Tips are bought through Google Play
-  Billing, and the app asks Google Play whether a newer version is
-  available. Both go through the Google Play app on your device under
-  Google's own [privacy policy](https://policies.google.com/privacy); the
-  app receives only whether a purchase went through and whether an update
-  exists, and no Timeline data is part of either request.
+- **Trip videos (Android only).** A video of your trips is drawn and encoded on
+  your device. It is saved or shared only when you choose to.
+- **Google Play (Android only).** Tips and the trip video extras are bought
+  through Google Play Billing, and the app asks Google Play whether a newer
+  version is available. The trip video needs a world map, which Google Play
+  downloads once when you tap Download; it is the same file for everyone and
+  says nothing about where you have been. All of this goes through the Google
+  Play app on your device under Google's own
+  [privacy policy](https://policies.google.com/privacy); the app receives only
+  whether a purchase went through, whether an update exists and the map
+  itself, and no Timeline data is part of any of these requests.
 
 ## What the app does NOT do
 
@@ -125,6 +131,8 @@ no access to those logs.
 
 - **Internet** — used to fetch map tiles from `tiles.openfreemap.org` (and,
   on Android, by the Google Play services above).
+- **Foreground service, wake lock, start at boot** (Android only) — brought by
+  Google Play's download library, to finish unpacking the trip video's map.
 
 On iPhone and iPad, if you choose Save Image for a map picture, iOS asks
 once whether the app may add photos to your library (add only: the app

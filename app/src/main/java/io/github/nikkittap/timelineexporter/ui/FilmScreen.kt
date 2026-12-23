@@ -9,8 +9,11 @@ import android.provider.Settings
 import android.text.format.Formatter
 import android.util.Log
 import android.view.TextureView
+import android.app.Activity
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -179,7 +182,7 @@ internal fun FilmDialog(
                     val map by model.maps.state.collectAsStateWithLifecycle()
                     when (val m = map) {
                         is FilmMapState.Ready -> FilmContent(model, m, output, timeline, allTrips, marked, selected, open)
-                        else -> MapPanel(m, onFetch = model.maps::fetch, onCancel = model.maps::cancel)
+                        else -> MapPanel(m, onFetch = model.maps::fetch, onCancel = model.maps::cancel, onAsk = model.maps::ask)
                     }
                 }
             }
@@ -655,8 +658,18 @@ private fun share(context: Context, file: File) {
 // ---------- the map download ----------
 
 @Composable
-private fun MapPanel(state: FilmMapState, onFetch: () -> Unit, onCancel: () -> Unit) {
+private fun MapPanel(
+    state: FilmMapState,
+    onFetch: () -> Unit,
+    onCancel: () -> Unit,
+    onAsk: (ActivityResultLauncher<IntentSenderRequest>) -> Unit,
+) {
     val context = LocalContext.current
+    val question = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
+        if (it.resultCode != Activity.RESULT_OK) onCancel()
+    }
+    val asks = state is FilmMapState.Loading && state.asks
+    LaunchedEffect(asks) { if (asks) onAsk(question) }
     // Remembered over a failure, where the state no longer says it.
     var bytes by rememberSaveable { mutableLongStateOf(0L) }
     if (state is FilmMapState.Missing) bytes = state.bytes

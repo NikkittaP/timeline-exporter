@@ -8,7 +8,7 @@ import android.util.Log
 import io.github.nikkittap.timelineexporter.film.AndroidFilmWords
 import io.github.nikkittap.timelineexporter.film.AndroidTypesetter
 import io.github.nikkittap.timelineexporter.film.Film
-import io.github.nikkittap.timelineexporter.film.FilmFiles
+import io.github.nikkittap.timelineexporter.film.BundledFiles
 import io.github.nikkittap.timelineexporter.film.FilmKit
 import io.github.nikkittap.timelineexporter.film.FilmRecorder
 import io.github.nikkittap.timelineexporter.film.FilmStyle
@@ -62,7 +62,7 @@ class FilmLab : Activity() {
             years.startsWith("last") -> all.takeLast(years.drop(4).toInt())
             else -> all.filter { filmYear(it) == years.toInt() }
         }
-        val files = FilmFiles(assets)
+        val files = BundledFiles(assets)
         var t = System.nanoTime()
         fun lap(what: String) {
             Log.i(TAG, "$what ${(System.nanoTime() - t) / 1_000_000} ms")

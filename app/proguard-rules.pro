@@ -60,3 +60,15 @@
 # Compose, AndroidX, Kotlin stdlib, coroutines — handled by their own
 # consumer-proguard files via AGP. No manual rules needed here.
 # -----------------------------------------------------------------------------
+
+
+# -----------------------------------------------------------------------------
+# WorkManager 2.9.1 and Room 2.5.0 — pulled in by Play Asset Delivery, not used
+# by our code. Their own rules keep the classes but, since R8 stopped implying
+# it, not the constructors they are created through. Without these the release
+# build crashes at launch ("Failed to create an instance of class
+# androidx.work.impl.WorkDatabase"); a debug build does not.
+# Room 2.7 has the first rule itself.
+# -----------------------------------------------------------------------------
+-keep class * extends androidx.room.RoomDatabase { void <init>(); }
+-keep class * extends androidx.work.InputMerger { void <init>(); }

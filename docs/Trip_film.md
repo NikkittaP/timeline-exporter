@@ -20,15 +20,26 @@ is the preview, and a dropped preview frame costs nothing.
 An iPhone version needs only the four platform interfaces, a page and the
 words. OpenGL ES 3.0 is what the shaders are written for.
 
-## The map is not in the store build yet
+## How the map gets to the phone
 
-It weighs about 12 MB, which only those who make a video need, so the plan is
-an on-demand Play asset pack behind `FilmMapSource`. Until that is there:
+It weighs about 13 MB, which only those who make a video need. So `filmmap` is
+an on-demand Play asset pack: the bundle carries it, Play keeps it, and the
+video page downloads it once, on a tap. `FilmMapSource` is the only place that
+knows this.
 
-- a debug build carries the map inside;
-- a release has none, and every way into the feature is hidden
-  (`FilmMapState.Absent`);
-- `-PfilmMap` puts it into a release, to test what R8 leaves.
+- a store bundle downloads it;
+- a debug build carries it inside, since only Play can send a pack;
+- `-PfilmMap` puts it into a release too, for an APK installed by hand.
+
+Play's part can be tried without Play: `bundletool build-apks
+--local-testing`, then `install-apks`. The pack then comes from a folder on
+the phone (`Android/data/<app>/files/local_testing`) at once, so progress,
+Cancel and Play's question about mobile data show only on a real test track.
+
+The Asset Delivery library brings WorkManager and Room, which need the two
+keep rules in `proguard-rules.pro`: without them a release crashes at launch.
+It also adds a `dataSync` foreground service and its permissions; Play Console
+may ask to declare that service (App content, Foreground service permissions).
 
 `-PidSuffix=.film` installs a build beside the one from Play.
 

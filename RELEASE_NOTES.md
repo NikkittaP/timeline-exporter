@@ -36,18 +36,20 @@ characters each (Play's limit is 500); the same text is the app's own
 1.12.0 notes (`tools/whats_new.py`). The copy changes below are left out
 of the store text.
 
-## Trip video (hidden in the store build)
+## Trip video (after the 1.12.0 bundle of 26 November)
 
 - A vertical MP4 of a trip, the ticked trips, a year or all years: flights
   over a globe, recorded routes, cities, distances. Three styles, words and
   place names in all 18 languages, home left out by default. Drawn and
   encoded on the phone; saved to the gallery or shared. Reached from step 1,
   the Trips list, a year's header, a selected trip and step 4.
-- **Not visible to users of 1.12.0**: its 12 MB map is to be a separate Play
-  download that does not exist yet, and without the map every way in is
-  hidden. So it is not in the store text or the app's own notes. Before it
-  ships: the asset pack, the one-time product `trip_video`, a paragraph in
-  PRIVACY.md about downloading the map, the store text.
+- Its 13 MB world map is a separate Play download (asset pack `filmmap`),
+  asked for once on the video page; the app itself grows by about 0.5 MB.
+- **Not in the 1.12.0 (33) bundle already built**, and in every bundle built
+  from here on. Before it ships: the one-time product `trip_video` in Play
+  Console (without it Passport and "no app name" cannot be bought), possibly
+  a declaration of the `dataSync` foreground service the Play library brings,
+  the store text and the app's own notes in 18 languages, a version code.
   `docs/Trip_film.md` has the rest.
 
 ## Trip ticks mean "exported"

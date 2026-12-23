@@ -20,8 +20,7 @@ slice that data by date and feed it to anything that reads GPS tracks
 - Date-range filter with quick-select chips (Last 7 / 30 / 90 days, All data)
 - Live map preview of the filtered track via MapLibre + OpenStreetMap tiles
 - Export to **GPX**, **KML**, **GeoJSON**, or **CSV**
-- Trip video (in development, not in the store build yet): a trip, a year or
-  all years as a vertical MP4 on an animated globe, in three styles and all
+- Trip video: a trip, a year or all years as a vertical MP4 on an animated globe, in three styles and all
   18 languages, drawn on the phone — see [docs/Trip_film.md](docs/Trip_film.md)
 - Receives shared `.json` files from the Android share sheet — no need to
   use the in-app file picker every time
@@ -80,6 +79,7 @@ app/        — the Android app, which depends on shared
   ui/       — Compose screens, ViewModel, MapLibre wrapper, dialogs
   film/     — the trip video on Android: OpenGL ES, text, H.264 encoder
 filmmap/    — the trip video's world map, place names and typefaces
+              (a Play asset pack, downloaded on request)
 ```
 
 Each layer is independently unit-testable. UI never touches MapLibre or

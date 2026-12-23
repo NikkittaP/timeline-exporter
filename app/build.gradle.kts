@@ -513,8 +513,10 @@ android {
     }
 
     // The trip video's world map, names and typefaces: 13 MB that only those
-    // who make a video need. A debug build carries them inside. A release
-    // leaves them out unless asked with -PfilmMap; see docs/Trip_film.md.
+    // who make a video need, so Play sends them on request. An APK has no Play
+    // behind it: a debug build carries them inside, and so does a release
+    // built with -PfilmMap. See docs/Trip_film.md.
+    assetPacks += ":filmmap"
     sourceSets {
         getByName("debug").assets.srcDir("../filmmap/src/main/assets")
         if (providers.gradleProperty("filmMap").isPresent) {
@@ -572,6 +574,7 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.android.billing.ktx)
     implementation(libs.google.play.app.update.ktx)
+    implementation(libs.google.play.asset.delivery)
     implementation(project(":shared"))
     testImplementation(libs.junit)
     // Test-only: an independent JSON parser to validate GeoJsonExporter output.
