@@ -168,8 +168,11 @@ internal fun FilmDialog(
     Dialog(
         // Back must not throw away a minute of recording; Cancel is for that.
         onDismissRequest = { if (!busy) close() },
-        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
+        // Under the system bars, like the date dialog: otherwise the dim shows
+        // as grey bands, and on its side also as one beside the camera.
+        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false, decorFitsSystemWindows = false),
     ) {
+        DialogBarIcons()
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.safeDrawingPadding().padding(horizontal = 16.dp, vertical = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 48.dp)) {

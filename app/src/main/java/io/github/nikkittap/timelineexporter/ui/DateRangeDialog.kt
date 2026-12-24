@@ -151,17 +151,7 @@ fun DateRangeDialog(
         // framing a screen that is meant to be the whole screen.
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
-        // Drawing under the bars makes their icons this window's business: left
-        // alone they stay white, and vanish against the light theme's surface.
-        val view = LocalView.current
-        val lightSurface = MaterialTheme.colorScheme.surface.luminance() > 0.5f
-        SideEffect {
-            val window = (view.parent as? DialogWindowProvider)?.window ?: return@SideEffect
-            WindowCompat.getInsetsController(window, view).apply {
-                isAppearanceLightStatusBars = lightSurface
-                isAppearanceLightNavigationBars = lightSurface
-            }
-        }
+        DialogBarIcons()
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.surface,
@@ -356,4 +346,22 @@ private fun pickerMillisToLocalDayRange(
     val startInstant = startDate.atStartOfDay(zoneId).toInstant()
     val endInstant = endDate.plusDays(1).atStartOfDay(zoneId).toInstant().minusNanos(1)
     return startInstant..endInstant
+}
+
+/**
+ * Drawing a dialog under the system bars makes their icons that window's
+ * business: left alone they stay white, and vanish against the light theme's
+ * surface. Called first in the content of a dialog that fills the screen.
+ */
+@Composable
+internal fun DialogBarIcons() {
+    val view = LocalView.current
+    val lightSurface = MaterialTheme.colorScheme.surface.luminance() > 0.5f
+    SideEffect {
+        val window = (view.parent as? DialogWindowProvider)?.window ?: return@SideEffect
+        WindowCompat.getInsetsController(window, view).apply {
+            isAppearanceLightStatusBars = lightSurface
+            isAppearanceLightNavigationBars = lightSurface
+        }
+    }
 }
