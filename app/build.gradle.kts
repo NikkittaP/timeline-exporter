@@ -472,7 +472,10 @@ android {
         //   versionCode=35, versionName="1.13.0" -> 34 is on internal testing;
         //       the app's name is now in every frame of an unpaid video, and
         //       the price is asked for again on every return to the page.
-        versionCode = 35
+        //   versionCode=36, versionName="1.13.0" -> 35 plus Trip Video Pro
+        //       offered with every style, a lock on Passport, and the
+        //       signature "Made with Timeline Exporter".
+        versionCode = 36
         versionName = "1.13.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

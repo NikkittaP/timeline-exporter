@@ -87,6 +87,7 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
 
     private var preparing: Job? = null
     private var recording: Job? = null
+    private var recordingName: String? = null
 
     private class Planned(val subject: FilmSubject, val hideHome: Boolean, val language: String, val towns: Towns, val plan: FilmPlan?)
 
@@ -122,6 +123,11 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
         val locale = context.resources.configuration.locales[0]
         val ask = listOf(style, hideHome, signed, locale)
         if (ask == asked && askedSubject?.sameAs(subject) == true) return
+        // Paid off with a signed film at hand or on its way: it is made again, clean.
+        val again = recordingName.takeIf {
+            (_output.value is FilmOutput.Done || _output.value is FilmOutput.Recording) &&
+                asked == listOf(style, hideHome, true, locale) && !signed && askedSubject?.sameAs(subject) == true
+        }
         asked = ask
         askedSubject = subject
         cancelRecording()
@@ -154,6 +160,10 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
                 Log.w(TAG, "The film was not planned", e)
                 FilmState.Failed
             }
+            if (again != null) {
+                picture = null
+                record(again)
+            }
         }
     }
 
@@ -161,6 +171,7 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
         val ready = _film.value as? FilmState.Ready ?: return
         if (_output.value is FilmOutput.Recording) return
         _output.value = FilmOutput.Recording(0f)
+        recordingName = filename
         val before = recording
         recording = viewModelScope.launch(Dispatchers.IO) {
             // A cancelled one still has its frame to finish and its file to delete.

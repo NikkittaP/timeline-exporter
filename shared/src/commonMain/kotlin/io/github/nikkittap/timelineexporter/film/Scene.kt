@@ -29,7 +29,7 @@ interface FilmWords {
     /** Stands in for a trip whose place has no name. */
     val untitled: String
 
-    /** "Exporter for Timeline", or null in a film without the sign. */
+    /** "Made with …", drawn beside the app's icon, or null in a film without the sign. */
     val sign: String?
 
     /** Whose map it is; always shown. */
@@ -676,19 +676,27 @@ internal class Scene(
         ink.start(words.sources, face, 22f, if (style == FilmStyle.POSTER) 60f else 76f, 1862f, rgb, .5f * a)
     }
 
-    /** The app's name at the top of every frame, above all the titles, unless it was paid off. */
-    private fun mark(face: FilmFace, rgb: Int, halo: Int? = null, strip: Int? = null) {
+    /**
+     * The app's icon and name at the top of every frame, above all the titles,
+     * unless paid off. The icon is a [tile] with the [track] on it, in the
+     * colours of the style.
+     */
+    private fun mark(face: FilmFace, rgb: Int, tile: Int, track: Int, halo: Int? = null, strip: Int? = null) {
         val name = words.sign ?: return
-        val size = ink.fit(name, face, 40f, 900f)
-        if (strip != null) {
-            val w = ink.measure(name, face, size) + 32
-            ink.stretch(ink.block(), 540 - w / 2, 42f, w, 58f, strip, 1f)
-        }
+        val size = ink.fit(name, face, 40f, 820f)
+        val icon = if (strip == null) Ink.LOGO.toFloat() else 40f
+        val wide = icon + 14 + ink.measure(name, face, size)
+        // The name is Latin in every language, so the icon is always on its left.
+        val left = 540 - wide / 2
+        val x = left + icon + 14
+        if (strip != null) ink.stretch(ink.block(), left - 12, 42f, wide + 28, 58f, strip, 1f)
         if (halo != null) for (g in 0..7) {
             val w = g * PI / 4
-            ink.middle(name, face, size, 540 + (cos(w) * 4).toFloat(), 84 + (sin(w) * 4).toFloat(), halo, .8f)
+            ink.left(name, face, size, x + (cos(w) * 4).toFloat(), 84 + (sin(w) * 4).toFloat(), halo, .8f)
         }
-        ink.middle(name, face, size, 540f, 84f, rgb, .9f)
+        ink.stretch(ink.tile(), left, 71 - icon / 2, icon, icon, tile, 1f)
+        ink.stretch(ink.track(), left, 71 - icon / 2, icon, icon, track, 1f)
+        ink.left(name, face, size, x, 84f, rgb, .9f)
     }
 
     // ---- 1. Night flight. Letters light up one by one like windows.
@@ -747,7 +755,7 @@ internal class Scene(
             ink.start(totals(), FilmFace.PLAIN, ink.fit(totals(), FilmFace.PLAIN, 46f, 930f), 76f, 1760f, quiet, ease((z - .7f) / .5f))
         }
         credit(FilmFace.PLAIN, 0xffffff, z)
-        mark(FilmFace.PLAIN, white)
+        mark(FilmFace.PLAIN, white, tile = 0x1976d2, track = 0xffffff)
     }
 
     /** The big words of a trip's summary and the line under them. */
@@ -832,7 +840,7 @@ internal class Scene(
             ink.start(s, FilmFace.HEAVY, ink.fit(s, FilmFace.HEAVY, 120f, 960f), 58f, 1790f, OUTRO_INKS.ink, ease((z - .4f) / .4f))
             credit(FilmFace.BOLD, OUTRO_INKS.ink, z)
         }
-        mark(FilmFace.BOLD, inks.sky, strip = inks.ink)
+        mark(FilmFace.BOLD, inks.sky, tile = inks.sky, track = inks.ink, strip = inks.ink)
     }
 
     /** Text on a strip of ink, 60 from the side it begins at or, with [last], ends at. */
@@ -859,10 +867,10 @@ internal class Scene(
             val a = ease((t - .2f) / .5f)
             ink.middle(s, FilmFace.SERIF, ink.fit(s, FilmFace.SERIF, 128f, 900f), 540f, 300f, gold, a)
             ink.middle(years, FilmFace.SERIF, 58f, 540f, 1690f, gold, a)
-            mark(FilmFace.ITALIC, gold, halo = 0x0e1b45)
+            mark(FilmFace.ITALIC, gold, tile = gold, track = 0x0e1b45, halo = 0x0e1b45)
             // What the turning cover has uncovered already.
             gl.scissor((cover * width).toInt(), 0, width, height)
-            mark(FilmFace.ITALIC, dark, halo = 0xfdf1f3)
+            mark(FilmFace.ITALIC, dark, tile = dark, track = 0xfdf1f3, halo = 0xfdf1f3)
             gl.enable(Gl.SCISSOR_TEST, false)
         }
         names(0x5c0b27, 0x3a5c78, 0xfdf1f3)
@@ -902,7 +910,7 @@ internal class Scene(
         }
         val z = t - reel.outro - .8f
         if (z > 0) veil(ease(z / .5f))
-        if (cover <= 0) mark(FilmFace.ITALIC, dark, halo = 0xfdf1f3)
+        if (cover <= 0) mark(FilmFace.ITALIC, dark, tile = dark, track = 0xfdf1f3, halo = 0xfdf1f3)
         if (z <= 0) return
         val s = words.number(totalKm)
         ink.start(s, FilmFace.SERIF, ink.fit(s, FilmFace.SERIF, 190f, 940f), 60f, 262f, dark, ease(z / .5f))

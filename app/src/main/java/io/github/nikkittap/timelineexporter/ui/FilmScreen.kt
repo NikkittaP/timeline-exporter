@@ -47,6 +47,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -271,7 +272,17 @@ private fun FilmContent(
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().selectableGroup()) {
-            for (s in FilmStyle.entries) StyleTile(s, s == style, !busy, Modifier.weight(1f)) { style = s }
+            for (s in FilmStyle.entries) {
+                StyleTile(s, s == style, !busy, locked = s == FilmStyle.PASSPORT && !owned.owned, Modifier.weight(1f)) { style = s }
+            }
+        }
+        if (locked) {
+            Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.medium) {
+                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.film_pro), style = MaterialTheme.typography.titleMedium)
+                    ProPoints()
+                }
+            }
         }
         HideHome(hideHome, !busy) { hideHome = it }
         val plan = (film as? FilmState.Ready)?.film?.plan
@@ -466,7 +477,14 @@ private fun Player(ready: FilmState.Ready, still: Still, running: Boolean, playi
 // ---------- the controls ----------
 
 @Composable
-private fun StyleTile(style: FilmStyle, selected: Boolean, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun StyleTile(
+    style: FilmStyle,
+    selected: Boolean,
+    enabled: Boolean,
+    locked: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
     val scheme = MaterialTheme.colorScheme
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -477,13 +495,21 @@ private fun StyleTile(style: FilmStyle, selected: Boolean, enabled: Boolean, mod
             .background(if (selected) scheme.secondaryContainer else Color.Transparent)
             .padding(6.dp),
     ) {
-        Canvas(
-            Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-                .clip(MaterialTheme.shapes.small)
-                .border(1.dp, if (selected) scheme.primary else scheme.outlineVariant, MaterialTheme.shapes.small),
-        ) { miniature(style) }
+        Box(contentAlignment = Alignment.BottomEnd) {
+            Canvas(
+                Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .clip(MaterialTheme.shapes.small)
+                    .border(1.dp, if (selected) scheme.primary else scheme.outlineVariant, MaterialTheme.shapes.small),
+            ) { miniature(style) }
+            if (locked) {
+                Icon(
+                    painterResource(R.drawable.ic_lock), contentDescription = stringResource(R.string.film_pro), tint = Color.White,
+                    modifier = Modifier.padding(4.dp).size(20.dp).background(Color(0xFF14204F), CircleShape).padding(4.dp),
+                )
+            }
+        }
         BasicText(
             stringResource(style.label),
             style = MaterialTheme.typography.labelLarge.copy(color = if (selected) scheme.onSecondaryContainer else scheme.onSurface),
@@ -562,14 +588,14 @@ private fun ColumnScope.FilmActions(
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("video/mp4")) { uri ->
         if (uri != null) model.save(uri)
     }
-    val unlock = @Composable { modifier: Modifier ->
-        val price = owned.price
-        if (price == null) {
-            Note(stringResource(R.string.film_buy_unavailable))
-        } else {
-            Button(onClick = { activity?.let(model::buy) }, shape = MaterialTheme.shapes.small, modifier = modifier) {
-                Text(stringResource(R.string.film_buy, price))
-            }
+    var offering by rememberSaveable { mutableStateOf(false) }
+    if (offering && !owned.owned && owned.price != null) {
+        ProDialog(owned.price, again = output is FilmOutput.Done, onBuy = { activity?.let(model::buy) }) { offering = false }
+    }
+    // Offered with every style, but quietly, and only when Play can sell it.
+    val unmark = @Composable {
+        if (!owned.owned && owned.price != null) {
+            TextButton(onClick = { offering = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.film_unmark)) }
         }
     }
     when (output) {
@@ -602,6 +628,7 @@ private fun ColumnScope.FilmActions(
                     Fitting(stringResource(R.string.film_share))
                 }
             }
+            if (!output.saving) unmark()
         }
 
         else -> {
@@ -610,8 +637,15 @@ private fun ColumnScope.FilmActions(
             }
             if (output == FilmOutput.Failed) Note(stringResource(R.string.film_error), error = true)
             if (locked) {
-                Note(stringResource(R.string.film_paid_note))
-                unlock(Modifier.fillMaxWidth())
+                if (owned.price == null) {
+                    Note(stringResource(R.string.film_buy_unavailable))
+                } else {
+                    Button(
+                        onClick = { activity?.let(model::buy) },
+                        shape = MaterialTheme.shapes.small,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.film_buy, owned.price)) }
+                }
             } else {
                 Button(
                     onClick = onRecord,
@@ -619,10 +653,43 @@ private fun ColumnScope.FilmActions(
                     shape = MaterialTheme.shapes.small,
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text(stringResource(R.string.film_make)) }
+                unmark()
             }
         }
     }
 }
+
+/** What Trip Video Pro gives, and that it is paid for once. */
+@Composable
+private fun ProPoints() {
+    for (point in listOf(R.string.film_pro_style, R.string.film_pro_clean)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                painterResource(R.drawable.ic_check), contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp),
+            )
+            Text(stringResource(point), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+    Note(stringResource(R.string.film_pro_once))
+}
+
+/** The same offer for the free styles. [again]: the finished video has to be made anew. */
+@Composable
+private fun ProDialog(price: String, again: Boolean, onBuy: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text(stringResource(R.string.film_pro)) },
+    text = {
+        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ProPoints()
+            if (again) Note(stringResource(R.string.film_pro_again))
+        }
+    },
+    confirmButton = {
+        Button(onClick = onBuy, shape = MaterialTheme.shapes.small) { Text(stringResource(R.string.film_buy, price)) }
+    },
+    dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.preview_close)) } },
+)
 
 /** "45%", written as the language writes it. */
 private fun percent(part: Float): String = NumberFormat.getPercentInstance(Locale.getDefault()).format(part.toDouble())

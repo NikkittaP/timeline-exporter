@@ -28,7 +28,12 @@
     <string name="film_map_download">Kaart downloaden</string>
     <string name="film_map_downloading">Kaart wordt gedownload… %1$s</string>
     <string name="film_map_error">De kaart kon niet worden gedownload. Controleer de verbinding en probeer het opnieuw.</string>
-    <string name="film_paid_note">De stijl Paspoort en video’s zonder de naam van de app: eenmalig betalen, voor altijd.</string>
+    <string name="film_pro">Reisvideo Pro</string>
+    <string name="film_pro_style">De exclusieve stijl Paspoort</string>
+    <string name="film_pro_clean">Video’s zonder watermerk</string>
+    <string name="film_pro_once">Eenmalig betalen, voor altijd.</string>
+    <string name="film_unmark">Watermerk verwijderen</string>
+    <string name="film_pro_again">De video wordt opnieuw gemaakt zonder watermerk.</string>
     <string name="film_buy">Ontgrendelen voor %1$s</string>
     <string name="film_buy_unavailable">De aankoop is nu niet beschikbaar.</string>
     <string name="film_play">Voorbeeld afspelen</string>

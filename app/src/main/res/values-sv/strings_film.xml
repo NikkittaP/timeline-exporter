@@ -28,7 +28,12 @@
     <string name="film_map_download">Ladda ned karta</string>
     <string name="film_map_downloading">Laddar ned karta… %1$s</string>
     <string name="film_map_error">Det gick inte att ladda ned kartan. Kontrollera anslutningen och försök igen.</string>
-    <string name="film_paid_note">Stilen Pass och videor utan appens namn: betala en gång, behåll för alltid.</string>
+    <string name="film_pro">Resevideo Pro</string>
+    <string name="film_pro_style">Den exklusiva stilen Pass</string>
+    <string name="film_pro_clean">Videor utan vattenstämpel</string>
+    <string name="film_pro_once">Betala en gång, behåll för alltid.</string>
+    <string name="film_unmark">Ta bort vattenstämpeln</string>
+    <string name="film_pro_again">Videon skapas på nytt utan vattenstämpel.</string>
     <string name="film_buy">Lås upp för %1$s</string>
     <string name="film_buy_unavailable">Köpet är inte tillgängligt just nu.</string>
     <string name="film_play">Spela förhandsvisning</string>

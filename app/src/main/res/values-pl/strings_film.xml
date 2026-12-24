@@ -28,7 +28,12 @@
     <string name="film_map_download">Pobierz mapę</string>
     <string name="film_map_downloading">Pobieranie mapy… %1$s</string>
     <string name="film_map_error">Nie udało się pobrać mapy. Sprawdź połączenie i spróbuj ponownie.</string>
-    <string name="film_paid_note">Styl „Paszport” i filmy bez nazwy aplikacji: płacisz raz, na zawsze.</string>
+    <string name="film_pro">Film z podróży Pro</string>
+    <string name="film_pro_style">Wyjątkowy styl „Paszport”</string>
+    <string name="film_pro_clean">Filmy bez znaku wodnego</string>
+    <string name="film_pro_once">Płacisz raz, na zawsze.</string>
+    <string name="film_unmark">Usuń znak wodny</string>
+    <string name="film_pro_again">Film zostanie utworzony ponownie bez znaku wodnego.</string>
     <string name="film_buy">Odblokuj za %1$s</string>
     <string name="film_buy_unavailable">Zakup jest teraz niedostępny.</string>
     <string name="film_play">Odtwórz podgląd</string>

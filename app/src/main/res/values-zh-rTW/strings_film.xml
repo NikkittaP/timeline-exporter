@@ -28,7 +28,12 @@
     <string name="film_map_download">下載地圖</string>
     <string name="film_map_downloading">正在下載地圖… %1$s</string>
     <string name="film_map_error">無法下載地圖。請檢查網路連線後再試一次。</string>
-    <string name="film_paid_note">「護照」風格與不含應用程式名稱的影片：一次付費，永久使用。</string>
+    <string name="film_pro">旅行影片 Pro</string>
+    <string name="film_pro_style">專屬「護照」風格</string>
+    <string name="film_pro_clean">不含浮水印的影片</string>
+    <string name="film_pro_once">一次付費，永久使用。</string>
+    <string name="film_unmark">移除浮水印</string>
+    <string name="film_pro_again">影片將重新建立，不含浮水印。</string>
     <string name="film_buy">%1$s 解鎖</string>
     <string name="film_buy_unavailable">目前無法購買。</string>
     <string name="film_play">播放預覽</string>

@@ -13,7 +13,7 @@ import kotlinx.datetime.toJavaLocalDate
 internal class AndroidFilmWords(
     private val context: Context,
     trips: List<Trip>,
-    /** A film made for free carries the app's name in every frame. */
+    /** A film made for free is signed with the app's name in every frame. */
     signed: Boolean,
 ) : FilmWords {
     private val res = context.resources
@@ -22,7 +22,7 @@ internal class AndroidFilmWords(
     override val title: List<String> =
         res.getString(if (trips.size == 1) R.string.film_opening_one else R.string.film_opening).split('\n')
     override val untitled: String = res.getString(R.string.film_untitled)
-    override val sign: String? = if (signed) res.getString(R.string.app_name) else null
+    override val sign: String? = if (signed) res.getString(R.string.film_sign) else null
     override val sources: String = "GeoNames, Natural Earth"
     override val rightToLeft: Boolean = res.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
     override val world: String = res.getString(R.string.film_world)

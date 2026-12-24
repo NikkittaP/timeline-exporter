@@ -28,7 +28,12 @@
     <string name="film_map_download">Baixar mapa</string>
     <string name="film_map_downloading">Baixando o mapa… %1$s</string>
     <string name="film_map_error">Não foi possível baixar o mapa. Verifique a conexão e tente de novo.</string>
-    <string name="film_paid_note">O estilo Passaporte e vídeos sem o nome do app: pagamento único, para sempre.</string>
+    <string name="film_pro">Vídeo de viagens Pro</string>
+    <string name="film_pro_style">O estilo exclusivo Passaporte</string>
+    <string name="film_pro_clean">Vídeos sem marca d’água</string>
+    <string name="film_pro_once">Pagamento único, para sempre.</string>
+    <string name="film_unmark">Remover a marca d’água</string>
+    <string name="film_pro_again">O vídeo será criado de novo sem a marca d’água.</string>
     <string name="film_buy">Desbloquear por %1$s</string>
     <string name="film_buy_unavailable">A compra não está disponível no momento.</string>
     <string name="film_play">Reproduzir prévia</string>

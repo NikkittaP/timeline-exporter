@@ -28,7 +28,14 @@
     <string name="film_map_download">Download map</string>
     <string name="film_map_downloading">Downloading map… %1$s</string>
     <string name="film_map_error">Couldn’t download the map. Check your connection and try again.</string>
-    <string name="film_paid_note">The Passport style and videos without the app’s name: pay once, keep forever.</string>
+    <!-- Drawn on videos made for free. The app's signature, the same in every language. -->
+    <string name="film_sign" translatable="false">Made with Timeline Exporter</string>
+    <string name="film_pro">Trip Video Pro</string>
+    <string name="film_pro_style">The exclusive Passport style</string>
+    <string name="film_pro_clean">Videos without the watermark</string>
+    <string name="film_pro_once">Pay once, keep forever.</string>
+    <string name="film_unmark">Remove watermark</string>
+    <string name="film_pro_again">The video will be created again without the watermark.</string>
     <string name="film_buy">Unlock for %1$s</string>
     <string name="film_buy_unavailable">The purchase isn’t available right now.</string>
     <string name="film_play">Play preview</string>

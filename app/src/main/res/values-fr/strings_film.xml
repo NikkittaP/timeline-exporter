@@ -28,7 +28,12 @@
     <string name="film_map_download">Télécharger la carte</string>
     <string name="film_map_downloading">Téléchargement de la carte… %1$s</string>
     <string name="film_map_error">Impossible de télécharger la carte. Vérifiez la connexion et réessayez.</string>
-    <string name="film_paid_note">Le style Passeport et des vidéos sans le nom de l’application : un seul paiement, pour toujours.</string>
+    <string name="film_pro">Vidéo de voyages Pro</string>
+    <string name="film_pro_style">Le style exclusif Passeport</string>
+    <string name="film_pro_clean">Des vidéos sans filigrane</string>
+    <string name="film_pro_once">Un seul paiement, pour toujours.</string>
+    <string name="film_unmark">Retirer le filigrane</string>
+    <string name="film_pro_again">La vidéo sera recréée sans le filigrane.</string>
     <string name="film_buy">Débloquer pour %1$s</string>
     <string name="film_buy_unavailable">L’achat n’est pas disponible pour le moment.</string>
     <string name="film_play">Lire l’aperçu</string>

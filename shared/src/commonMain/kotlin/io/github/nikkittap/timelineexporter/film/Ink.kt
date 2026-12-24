@@ -188,6 +188,35 @@ internal class Ink(private val gl: Gl, private val type: Typesetter, private val
 
     fun block(): Word = art("block", 16, 16) { w, h -> paint(w, h) { _, _ -> 1f } }
 
+    /** The app's icon in two layers of one size, each in a colour of its own: the tile. */
+    fun tile(): Word = art("tile", LOGO, LOGO) { w, h ->
+        val half = w / 2f
+        val r = w * .27f
+        paint(w, h) { x, y ->
+            val a = abs(x - half) - (half - r)
+            val b = abs(y - half) - (half - r)
+            r - hypot(max(0f, a), max(0f, b)) - min(0f, max(a, b)) + .5f
+        }
+    }
+
+    /** And the track on it, as in ic_launcher_foreground.xml but bolder, to be read this small. */
+    fun track(): Word = art("track", LOGO, LOGO) { w, h ->
+        val s = w / 86f
+        paint(w, h) { px, py ->
+            val x = px / s + 15
+            val y = py / s + 14
+            var near = Float.MAX_VALUE
+            for (i in 0 until TRACK.size - 2 step 2) {
+                val bx = TRACK[i + 2] - TRACK[i]
+                val by = TRACK[i + 3] - TRACK[i + 1]
+                val f = clamp(((x - TRACK[i]) * bx + (y - TRACK[i + 1]) * by) / (bx * bx + by * by))
+                near = min(near, hypot(x - TRACK[i] - bx * f, y - TRACK[i + 1] - by * f) - 3.8f)
+            }
+            for (i in intArrayOf(0, TRACK.size - 2)) near = min(near, hypot(x - TRACK[i], y - TRACK[i + 1]) - 8.5f)
+            .5f - near * s
+        }
+    }
+
     /** A vertical fade through [stops]: place and strength in turn. */
     fun fade(key: String, vararg stops: Float): Word = art(key, 4, 256, scaled = false) { w, h ->
         paint(w, h) { _, y -> ramp(y / h, stops) }
@@ -273,6 +302,9 @@ internal class Ink(private val gl: Gl, private val type: Typesetter, private val
 
     companion object {
         private const val NOTHING = .003f
+        /** The icon's side. */
+        const val LOGO = 50
+        private val TRACK = floatArrayOf(32f, 78f, 44f, 60f, 58f, 66f, 66f, 48f, 78f, 54f, 84f, 36f)
         private val GLOW = floatArrayOf(0f, 1f, .22f, .4f, .55f, .094f, 1f, 0f)
         private val PLANE = floatArrayOf(56f, 0f, 44f, -6f, 20f, -7f, -6f, -46f, -17f, -46f, -5f, -7f, -30f, -6f, -40f, -19f, -48f, -19f, -42f, 0f)
         fun red(rgb: Int) = (rgb shr 16 and 255) / 255f

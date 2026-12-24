@@ -28,7 +28,12 @@
     <string name="film_map_download">मैप डाउनलोड करें</string>
     <string name="film_map_downloading">मैप डाउनलोड हो रहा है… %1$s</string>
     <string name="film_map_error">मैप डाउनलोड नहीं हो सका। कनेक्शन देखकर फिर कोशिश करें।</string>
-    <string name="film_paid_note">पासपोर्ट स्टाइल और ऐप के नाम के बिना वीडियो: एक बार भुगतान, हमेशा के लिए।</string>
+    <string name="film_pro">यात्रा वीडियो Pro</string>
+    <string name="film_pro_style">खास पासपोर्ट स्टाइल</string>
+    <string name="film_pro_clean">बिना वॉटरमार्क के वीडियो</string>
+    <string name="film_pro_once">एक बार भुगतान, हमेशा के लिए।</string>
+    <string name="film_unmark">वॉटरमार्क हटाएँ</string>
+    <string name="film_pro_again">वीडियो बिना वॉटरमार्क के दोबारा बनाया जाएगा।</string>
     <string name="film_buy">%1$s में अनलॉक करें</string>
     <string name="film_buy_unavailable">खरीदारी अभी उपलब्ध नहीं है।</string>
     <string name="film_play">प्रीव्यू चलाएँ</string>

@@ -28,7 +28,12 @@
     <string name="film_map_download">下载地图</string>
     <string name="film_map_downloading">正在下载地图… %1$s</string>
     <string name="film_map_error">无法下载地图。请检查网络连接后重试。</string>
-    <string name="film_paid_note">“护照”风格和不带应用名称的视频：一次付费，永久使用。</string>
+    <string name="film_pro">旅行视频 Pro</string>
+    <string name="film_pro_style">专属“护照”风格</string>
+    <string name="film_pro_clean">不带水印的视频</string>
+    <string name="film_pro_once">一次付费，永久使用。</string>
+    <string name="film_unmark">去除水印</string>
+    <string name="film_pro_again">视频将重新创建，不带水印。</string>
     <string name="film_buy">%1$s 解锁</string>
     <string name="film_buy_unavailable">目前无法购买。</string>
     <string name="film_play">播放预览</string>

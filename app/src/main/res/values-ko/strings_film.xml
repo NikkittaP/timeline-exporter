@@ -28,7 +28,12 @@
     <string name="film_map_download">지도 다운로드</string>
     <string name="film_map_downloading">지도 다운로드 중… %1$s</string>
     <string name="film_map_error">지도를 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
-    <string name="film_paid_note">여권 스타일과 앱 이름 없는 동영상: 한 번 결제로 계속 사용합니다.</string>
+    <string name="film_pro">여행 동영상 Pro</string>
+    <string name="film_pro_style">전용 여권 스타일</string>
+    <string name="film_pro_clean">워터마크 없는 동영상</string>
+    <string name="film_pro_once">한 번 결제로 계속 사용합니다.</string>
+    <string name="film_unmark">워터마크 제거</string>
+    <string name="film_pro_again">워터마크 없이 동영상을 다시 만듭니다.</string>
     <string name="film_buy">%1$s에 잠금 해제</string>
     <string name="film_buy_unavailable">지금은 구매할 수 없습니다.</string>
     <string name="film_play">미리보기 재생</string>

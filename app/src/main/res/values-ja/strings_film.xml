@@ -28,7 +28,12 @@
     <string name="film_map_download">地図をダウンロード</string>
     <string name="film_map_downloading">地図をダウンロード中… %1$s</string>
     <string name="film_map_error">地図をダウンロードできませんでした。接続を確認してもう一度お試しください。</string>
-    <string name="film_paid_note">「パスポート」スタイルとアプリ名の入らない動画：一度の購入でずっと使えます。</string>
+    <string name="film_pro">旅行動画 Pro</string>
+    <string name="film_pro_style">限定の「パスポート」スタイル</string>
+    <string name="film_pro_clean">透かしのない動画</string>
+    <string name="film_pro_once">一度の購入でずっと使えます。</string>
+    <string name="film_unmark">透かしを消す</string>
+    <string name="film_pro_again">動画は透かしなしで作り直されます。</string>
     <string name="film_buy">%1$sで購入</string>
     <string name="film_buy_unavailable">現在は購入できません。</string>
     <string name="film_play">プレビューを再生</string>

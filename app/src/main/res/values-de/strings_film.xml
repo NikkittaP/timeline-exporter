@@ -28,7 +28,12 @@
     <string name="film_map_download">Karte herunterladen</string>
     <string name="film_map_downloading">Karte wird heruntergeladen… %1$s</string>
     <string name="film_map_error">Die Karte konnte nicht heruntergeladen werden. Verbindung prüfen und noch einmal versuchen.</string>
-    <string name="film_paid_note">Der Stil „Reisepass“ und Videos ohne App-Namen: einmal zahlen, immer nutzen.</string>
+    <string name="film_pro">Reisevideo Pro</string>
+    <string name="film_pro_style">Der exklusive Stil „Reisepass“</string>
+    <string name="film_pro_clean">Videos ohne Wasserzeichen</string>
+    <string name="film_pro_once">Einmal zahlen, immer nutzen.</string>
+    <string name="film_unmark">Wasserzeichen entfernen</string>
+    <string name="film_pro_again">Das Video wird ohne Wasserzeichen neu erstellt.</string>
     <string name="film_buy">Für %1$s freischalten</string>
     <string name="film_buy_unavailable">Der Kauf ist gerade nicht verfügbar.</string>
     <string name="film_play">Vorschau abspielen</string>

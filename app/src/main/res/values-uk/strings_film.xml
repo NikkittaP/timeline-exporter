@@ -28,7 +28,12 @@
     <string name="film_map_download">Завантажити карту</string>
     <string name="film_map_downloading">Завантажуємо карту… %1$s</string>
     <string name="film_map_error">Не вдалося завантажити карту. Перевірте інтернет і спробуйте ще раз.</string>
-    <string name="film_paid_note">Стиль «Паспорт» і відео без назви застосунку: один платіж назавжди.</string>
+    <string name="film_pro">Відео про подорожі Pro</string>
+    <string name="film_pro_style">Ексклюзивний стиль «Паспорт»</string>
+    <string name="film_pro_clean">Відео без водяного знака</string>
+    <string name="film_pro_once">Один платіж назавжди.</string>
+    <string name="film_unmark">Прибрати водяний знак</string>
+    <string name="film_pro_again">Відео буде створено заново, вже без водяного знака.</string>
     <string name="film_buy">Відкрити за %1$s</string>
     <string name="film_buy_unavailable">Покупка зараз недоступна.</string>
     <string name="film_play">Відтворити перегляд</string>

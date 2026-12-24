@@ -28,7 +28,12 @@
     <string name="film_map_download">Haritayı indir</string>
     <string name="film_map_downloading">Harita indiriliyor… %1$s</string>
     <string name="film_map_error">Harita indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
-    <string name="film_paid_note">Pasaport stili ve uygulama adı olmayan videolar: bir kez öde, hep kullan.</string>
+    <string name="film_pro">Gezi videosu Pro</string>
+    <string name="film_pro_style">Özel Pasaport stili</string>
+    <string name="film_pro_clean">Filigransız videolar</string>
+    <string name="film_pro_once">Bir kez öde, hep kullan.</string>
+    <string name="film_unmark">Filigranı kaldır</string>
+    <string name="film_pro_again">Video filigransız olarak yeniden oluşturulacak.</string>
     <string name="film_buy">%1$s karşılığında aç</string>
     <string name="film_buy_unavailable">Satın alma şu anda kullanılamıyor.</string>
     <string name="film_play">Önizlemeyi oynat</string>

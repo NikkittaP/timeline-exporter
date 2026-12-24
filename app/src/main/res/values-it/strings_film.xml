@@ -28,7 +28,12 @@
     <string name="film_map_download">Scarica mappa</string>
     <string name="film_map_downloading">Download della mappa… %1$s</string>
     <string name="film_map_error">Impossibile scaricare la mappa. Controlla la connessione e riprova.</string>
-    <string name="film_paid_note">Lo stile Passaporto e i video senza il nome dell’app: paghi una volta, per sempre.</string>
+    <string name="film_pro">Video dei viaggi Pro</string>
+    <string name="film_pro_style">L’esclusivo stile Passaporto</string>
+    <string name="film_pro_clean">Video senza filigrana</string>
+    <string name="film_pro_once">Paghi una volta, per sempre.</string>
+    <string name="film_unmark">Rimuovi la filigrana</string>
+    <string name="film_pro_again">Il video verrà creato di nuovo senza filigrana.</string>
     <string name="film_buy">Sblocca per %1$s</string>
     <string name="film_buy_unavailable">L’acquisto non è disponibile al momento.</string>
     <string name="film_play">Riproduci anteprima</string>
