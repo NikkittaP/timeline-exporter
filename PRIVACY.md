@@ -97,11 +97,12 @@ their own privacy policies, summarized below.
   The developer receives your email address (or GitHub username) as the
   sender and uses the message only to reply to you and to fix problems or plan
   features.
-- **Trip videos (Android only).** A video of your trips is drawn and encoded on
-  your device. It is saved or shared only when you choose to.
+- **Trip videos.** A video of your trips is drawn and encoded on your device.
+  It is saved or shared only when you choose to. On iPhone and iPad the world
+  map it needs is part of the app, so nothing is downloaded for it.
 - **Google Play (Android only).** Tips and the trip video extras are bought
   through Google Play Billing, and the app asks Google Play whether a newer
-  version is available. The trip video needs a world map, which Google Play
+  version is available. On Android the trip video needs a world map, which Google Play
   downloads once when you tap Download; it is the same file for everyone and
   says nothing about where you have been. All of this goes through the Google
   Play app on your device under Google's own
@@ -134,8 +135,8 @@ no access to those logs.
 - **Foreground service, wake lock, start at boot** (Android only) — brought by
   Google Play's download library, to finish unpacking the trip video's map.
 
-On iPhone and iPad, if you choose Save Image for a map picture, iOS asks
-once whether the app may add photos to your library (add only: the app
+On iPhone and iPad, if you choose to save a map picture or a trip video to
+Photos, iOS asks once whether the app may add photos to your library (add only: the app
 cannot see your photos).
 
 Other than that, the app does not request location, storage, contacts,

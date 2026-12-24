@@ -80,4 +80,5 @@
     <string name="film_preview_error">To urządzenie nie może wyświetlić podglądu.</string>
     <string name="ios_film_photos_denied">Zapisywanie w Zdjęciach jest wyłączone dla tej aplikacji. Włącz je w Ustawieniach lub użyj opcji Udostępnij.</string>
     <string name="ios_open_settings">Otwórz Ustawienia</string>
+    <string name="ios_whats_new_1_1_0">Nowość: film z podróży. Podróż, rok albo wszystkie lata w pionowym filmie: loty nad globusem, Twoje trasy, miasta i odległości. Przycisk „Film z podróży” jest pod otwartym plikiem i w Podróżach.\nFilm powstaje na Twoim urządzeniu i nic nie jest wysyłane. Trasy w pobliżu domu są pomijane, chyba że to zmienisz.\nTrzy style: Nocny lot, Plakat i Paszport.</string>
 </resources>

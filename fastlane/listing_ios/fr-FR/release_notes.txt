@@ -1,0 +1,3 @@
+• Nouveau : la vidéo de voyages. Un voyage, une année ou toutes les années en vidéo verticale : vols au-dessus du globe, vos trajets, villes et distances. Le bouton est sous le fichier ouvert et dans Voyages.
+• La vidéo est créée sur votre appareil, rien n’est envoyé. Les trajets près du domicile sont omis, sauf réglage contraire.
+• Trois styles : Vol de nuit, Affiche et Passeport.

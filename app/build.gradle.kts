@@ -463,8 +463,14 @@ android {
         //       left out of GPX/KML, and the copy of the iOS review passes
         //       (privacy note, Help, distance note). Minor: the trip ticks
         //       change meaning. changelogs/33.txt covers everything since 32.
-        versionCode = 33
-        versionName = "1.12.0"
+        //   versionCode=33, versionName="1.12.0" is released.
+        //   versionCode=34, versionName="1.13.0" -> Trip video: a trip, a year
+        //       or all years as a vertical MP4, its world map a separate Play
+        //       download (asset pack filmmap), Passport and "no app name" a
+        //       one-time purchase (trip_video). Minor: a new feature.
+        //       changelogs/34.txt covers everything since 33.
+        versionCode = 34
+        versionName = "1.13.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

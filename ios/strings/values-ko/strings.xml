@@ -80,4 +80,5 @@
     <string name="film_preview_error">이 기기에서는 미리보기를 표시할 수 없습니다.</string>
     <string name="ios_film_photos_denied">이 앱은 사진에 저장할 수 없도록 설정되어 있습니다. 설정에서 허용하거나 공유를 사용하세요.</string>
     <string name="ios_open_settings">설정 열기</string>
+    <string name="ios_whats_new_1_1_0">새 기능: 여행 동영상. 여행 한 번, 한 해 또는 모든 연도를 세로 동영상으로 만듭니다. 지구본 위의 비행, 내 경로, 도시, 거리가 담깁니다. 여행 동영상 버튼은 열린 파일 아래와 여행 탭에 있습니다.\n동영상은 기기에서 만들어지며 아무것도 업로드되지 않습니다. 집 근처 경로는 설정을 바꾸지 않는 한 표시되지 않습니다.\n스타일은 야간 비행, 포스터, 여권 세 가지입니다.</string>
 </resources>

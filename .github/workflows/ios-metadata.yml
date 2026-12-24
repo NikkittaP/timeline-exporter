@@ -33,7 +33,8 @@ jobs:
           python3 - <<'PY'
           import pathlib, sys
           limits = {"name.txt": 30, "subtitle.txt": 30, "keywords.txt": 100,
-                    "promotional_text.txt": 170, "description.txt": 4000}
+                    "promotional_text.txt": 170, "description.txt": 4000,
+                    "release_notes.txt": 4000}
           bad = []
           for d in sorted(pathlib.Path("fastlane/listing_ios").iterdir()):
               for name, limit in limits.items():

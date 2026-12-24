@@ -80,4 +80,5 @@
     <string name="film_preview_error">Cet appareil ne peut pas afficher l’aperçu.</string>
     <string name="ios_film_photos_denied">L’enregistrement dans Photos est désactivé pour cette app. Activez-le dans Réglages ou utilisez Partager.</string>
     <string name="ios_open_settings">Ouvrir Réglages</string>
+    <string name="ios_whats_new_1_1_0">Nouveau : la vidéo de voyages. Un voyage, une année ou toutes les années en vidéo verticale : vols au-dessus du globe, vos trajets, villes et distances. Le bouton est sous le fichier ouvert et dans Voyages.\nLa vidéo est créée sur votre appareil, rien n’est envoyé. Les trajets près du domicile sont omis, sauf réglage contraire.\nTrois styles : Vol de nuit, Affiche et Passeport.</string>
 </resources>

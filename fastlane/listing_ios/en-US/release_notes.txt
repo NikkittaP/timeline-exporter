@@ -1,0 +1,3 @@
+• New: Trip video. A trip, a year or all years as a vertical video: flights over a globe, your routes, cities and distances. The Trip video button is under the opened file and in Trips.
+• The video is made on your device and nothing is uploaded. Routes near home are left out unless you turn that off.
+• Three styles: Night flight, Poster and Passport.

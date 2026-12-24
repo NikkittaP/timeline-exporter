@@ -25589,6 +25589,119 @@
         }
       }
     },
+    "ios_whats_new_1_1_0" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جديد: فيديو الرحلات. رحلة أو سنة أو كل السنوات في فيديو عمودي: رحلات جوية فوق الكرة الأرضية ومساراتك والمدن والمسافات. زر «فيديو الرحلات» أسفل الملف المفتوح وفي الرحلات.\nيُنشأ الفيديو على جهازك ولا يُرفع أي شيء. لا تظهر المسارات القريبة من المنزل ما لم تغيّر هذا الإعداد.\nثلاثة أنماط: رحلة ليلية وملصق وجواز سفر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu: Reisevideo. Eine Reise, ein Jahr oder alle Jahre als Hochkant-Video: Flüge über dem Globus, deine Routen, Städte und Entfernungen. Den Knopf „Reisevideo“ findest du unter der geöffneten Datei und unter „Reisen“.\nDas Video entsteht auf deinem Gerät, nichts wird hochgeladen. Wege nahe dem Zuhause fehlen, solange du das nicht änderst.\nDrei Stile: Nachtflug, Plakat und Reisepass."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New: Trip video. A trip, a year or all years as a vertical video: flights over a globe, your routes, cities and distances. The Trip video button is under the opened file and in Trips.\nThe video is made on your device and nothing is uploaded. Routes near home are left out unless you turn that off.\nThree styles: Night flight, Poster and Passport."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuevo: vídeo de viajes. Un viaje, un año o todos los años en un vídeo vertical: vuelos sobre el globo, tus rutas, ciudades y distancias. El botón Vídeo de viajes está bajo el archivo abierto y en Viajes.\nEl vídeo se crea en tu dispositivo y no se sube nada. Los trayectos cerca de casa se omiten, salvo que cambies ese ajuste.\nTres estilos: Vuelo nocturno, Cartel y Pasaporte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau : la vidéo de voyages. Un voyage, une année ou toutes les années en vidéo verticale : vols au-dessus du globe, vos trajets, villes et distances. Le bouton est sous le fichier ouvert et dans Voyages.\nLa vidéo est créée sur votre appareil, rien n’est envoyé. Les trajets près du domicile sont omis, sauf réglage contraire.\nTrois styles : Vol de nuit, Affiche et Passeport."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नया: यात्रा वीडियो। एक यात्रा, एक साल या सभी साल एक वर्टिकल वीडियो में: ग्लोब के ऊपर उड़ानें, आपके रास्ते, शहर और दूरियाँ। यात्रा वीडियो बटन खुली फ़ाइल के नीचे और यात्राएँ में है।\nवीडियो आपके डिवाइस पर बनता है और कुछ भी अपलोड नहीं होता। घर के पास के रास्ते नहीं दिखते, जब तक आप यह सेटिंग न बदलें।\nतीन स्टाइल: रात की उड़ान, पोस्टर और पासपोर्ट।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novità: video dei viaggi. Un viaggio, un anno o tutti gli anni in un video verticale: voli sul globo, i tuoi percorsi, città e distanze. Il pulsante è sotto il file aperto e in Viaggi.\nIl video si crea sul tuo dispositivo e non viene caricato nulla. I percorsi vicino a casa vengono omessi, salvo diversa impostazione.\nTre stili: Volo notturno, Manifesto e Passaporto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新機能：旅行動画。1回の旅行、1年分、またはすべての年を縦長の動画にできます。地球儀の上を飛ぶフライト、たどったルート、街、距離が入ります。「旅行動画」ボタンは、開いたファイルの下と「旅行」にあります。\n動画は端末上で作成され、何もアップロードされません。自宅付近の経路は、設定を変えないかぎり表示されません。\nスタイルは「夜間飛行」「ポスター」「パスポート」の3種類です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 기능: 여행 동영상. 여행 한 번, 한 해 또는 모든 연도를 세로 동영상으로 만듭니다. 지구본 위의 비행, 내 경로, 도시, 거리가 담깁니다. 여행 동영상 버튼은 열린 파일 아래와 여행 탭에 있습니다.\n동영상은 기기에서 만들어지며 아무것도 업로드되지 않습니다. 집 근처 경로는 설정을 바꾸지 않는 한 표시되지 않습니다.\n스타일은 야간 비행, 포스터, 여권 세 가지입니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuw: reisvideo. Eén reis, een jaar of alle jaren als staande video: vluchten boven de wereldbol, je routes, steden en afstanden. De knop Reisvideo staat onder het geopende bestand en bij Reizen.\nDe video wordt op je eigen apparaat gemaakt en er wordt niets geüpload. Routes bij huis blijven weg, tenzij je dat uitzet.\nDrie stijlen: Nachtvlucht, Poster en Paspoort."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowość: film z podróży. Podróż, rok albo wszystkie lata w pionowym filmie: loty nad globusem, Twoje trasy, miasta i odległości. Przycisk „Film z podróży” jest pod otwartym plikiem i w Podróżach.\nFilm powstaje na Twoim urządzeniu i nic nie jest wysyłane. Trasy w pobliżu domu są pomijane, chyba że to zmienisz.\nTrzy style: Nocny lot, Plakat i Paszport."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo: vídeo de viagens. Uma viagem, um ano ou todos os anos em um vídeo vertical: voos sobre o globo, suas rotas, cidades e distâncias. O botão Vídeo de viagens fica abaixo do arquivo aberto e em Viagens.\nO vídeo é criado no seu aparelho e nada é enviado. Os trajetos perto de casa ficam de fora, a menos que você mude essa opção.\nTrês estilos: Voo noturno, Pôster e Passaporte."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новое: видео о поездках. Поездка, год или все годы в вертикальном ролике: перелёты над глобусом, ваши маршруты, города и расстояния. Кнопка «Видео о поездках» — под открытым файлом и на вкладке «Поездки».\nВидео создаётся на самом устройстве, ничего никуда не отправляется. Дороги рядом с домом не показываются, пока вы сами это не включите.\nТри стиля: «Ночной рейс», «Плакат» и «Паспорт»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nytt: resevideo. En resa, ett år eller alla år som stående video: flyg över jordgloben, dina rutter, städer och avstånd. Knappen Resevideo finns under den öppnade filen och i Resor.\nVideon skapas på din enhet och inget laddas upp. Vägar nära hemmet utelämnas om du inte ändrar det.\nTre stilar: Nattflyg, Affisch och Pass."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni: Gezi videosu. Bir gezi, bir yıl ya da tüm yıllar dikey bir videoda: küre üzerinde uçuşlar, rotalarınız, şehirler ve mesafeler. Gezi videosu düğmesi açılan dosyanın altında ve Seyahatler’de.\nVideo cihazınızda oluşturulur, hiçbir şey yüklenmez. Siz değiştirmedikçe eve yakın yollar gösterilmez.\nÜç stil: Gece uçuşu, Afiş ve Pasaport."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нове: відео про подорожі. Подорож, рік або всі роки у вертикальному ролику: перельоти над глобусом, ваші маршрути, міста й відстані. Кнопка «Відео про подорожі» — під відкритим файлом і в «Поїздках».\nВідео створюється на самому пристрої, нічого нікуди не надсилається. Дороги поблизу дому не показуються, доки ви самі це не ввімкнете.\nТри стилі: «Нічний рейс», «Плакат» і «Паспорт»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新功能：旅行视频。把一次旅行、一年或所有年份做成竖屏视频：地球上空的航班、您的路线、城市和距离。“旅行视频”按钮在已打开的文件下方和“旅行”中。\n视频在您的设备上制作，不会上传任何内容。除非您更改设置，否则不会显示住处附近的路线。\n三种风格：夜航、海报和护照。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新功能：旅行影片。把一趟旅行、一年或所有年份做成直式影片：地球上空的航班、您的路線、城市與距離。「旅行影片」按鈕在已開啟的檔案下方和「旅行」中。\n影片在您的裝置上製作，不會上傳任何內容。除非您變更設定，否則不會顯示住處附近的路線。\n三種風格：夜航、海報與護照。"
+          }
+        }
+      }
+    },
     "journey_distance" : {
       "extractionState" : "manual",
       "localizations" : {

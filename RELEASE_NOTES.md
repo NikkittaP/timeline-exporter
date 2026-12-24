@@ -23,9 +23,45 @@ Where things go at release time:
 
 ---
 
-# Unreleased — everything since v1.11.1
+# Unreleased — everything since v1.12.0
 
-To ship as **1.12.0 (versionCode 33)**: trip ticks that mean "exported",
+To ship as **1.13.0 (versionCode 34)**, and on the App Store as **1.1.0**:
+trip video. Minor on both: a new feature.
+Store text, three items: `fastlane/metadata/android/<locale>/changelogs/34.txt`
+and `F:\Timeline\Whats_New_v1.13.0_tagged.txt`, 18 locales, 180–500
+characters each (Play's limit is 500); the same text is the app's own
+1.13.0 notes (`tools/whats_new.py`). iOS has its own, without the map
+download and the purchase, which it does not have:
+`fastlane/listing_ios/<locale>/release_notes.txt` and `ios_whats_new_1_1_0`.
+
+## Trip video
+
+- A vertical MP4 of a trip, the ticked trips, a year or all years: flights
+  over a globe, recorded routes, cities, distances. Three styles, words and
+  place names in all 18 languages, home left out by default. Drawn and
+  encoded on the device; saved to the gallery (Photos) or shared. Reached
+  from step 1, the Trips list, a year's header, a selected trip and step 4.
+- Upright and on its side, phone and tablet: on its side the preview is on
+  the left, the settings and the action on the right. The Android page is
+  drawn under the system bars; before, the dim behind it showed as grey
+  bands. The video itself is vertical only.
+- Android: the 13 MB world map is a separate Play download (asset pack
+  `filmmap`), asked for once on the video page; the app itself grows by
+  about 0.5 MB. Before it ships: the one-time product `trip_video` in Play
+  Console (without it Passport and "no app name" cannot be bought) and
+  possibly a declaration of the `dataSync` foreground service the Play
+  library brings.
+- iOS: the same planner and renderer, from the shared module; the map is
+  inside the app and all three styles are open.
+  `docs/Trip_film.md` has the rest.
+
+---
+
+# Released
+
+## v1.12.0 (versionCode 33) — released by 24 December 2026
+
+Trip ticks that mean "exported",
 the folder named after Save, and the fixes of the pre-release review.
 Minor rather than patch because the trip ticks change meaning: a 1.11.1
 user who ticked nothing and expected every trip now starts with all of
@@ -35,22 +71,6 @@ and `F:\Timeline\Whats_New_v1.12.0_tagged.txt`, 18 locales, 150–481
 characters each (Play's limit is 500); the same text is the app's own
 1.12.0 notes (`tools/whats_new.py`). The copy changes below are left out
 of the store text.
-
-## Trip video (after the 1.12.0 bundle of 26 November)
-
-- A vertical MP4 of a trip, the ticked trips, a year or all years: flights
-  over a globe, recorded routes, cities, distances. Three styles, words and
-  place names in all 18 languages, home left out by default. Drawn and
-  encoded on the phone; saved to the gallery or shared. Reached from step 1,
-  the Trips list, a year's header, a selected trip and step 4.
-- Its 13 MB world map is a separate Play download (asset pack `filmmap`),
-  asked for once on the video page; the app itself grows by about 0.5 MB.
-- **Not in the 1.12.0 (33) bundle already built**, and in every bundle built
-  from here on. Before it ships: the one-time product `trip_video` in Play
-  Console (without it Passport and "no app name" cannot be bought), possibly
-  a declaration of the `dataSync` foreground service the Play library brings,
-  the store text and the app's own notes in 18 languages, a version code.
-  `docs/Trip_film.md` has the rest.
 
 ## Trip ticks mean "exported"
 
@@ -106,10 +126,6 @@ of the store text.
   (Google offers an encrypted backup); the EU-CSV and CSV local-time notes
   are gone; a new note on missing days points at Auto-delete in Google
   Maps.
-
----
-
-# Released
 
 ## v1.11.1 (versionCode 32) — released by 26 November 2026
 

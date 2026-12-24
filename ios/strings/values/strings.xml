@@ -82,4 +82,5 @@
     <string name="film_preview_error">This device cannot show the preview.</string>
     <string name="ios_film_photos_denied">Saving to Photos is turned off for this app. Turn it on in Settings, or use Share.</string>
     <string name="ios_open_settings">Open Settings</string>
+    <string name="ios_whats_new_1_1_0">New: Trip video. A trip, a year or all years as a vertical video: flights over a globe, your routes, cities and distances. The Trip video button is under the opened file and in Trips.\nThe video is made on your device and nothing is uploaded. Routes near home are left out unless you turn that off.\nThree styles: Night flight, Poster and Passport.</string>
 </resources>

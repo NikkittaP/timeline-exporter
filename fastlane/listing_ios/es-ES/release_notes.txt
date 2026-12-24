@@ -1,0 +1,3 @@
+• Nuevo: vídeo de viajes. Un viaje, un año o todos los años en un vídeo vertical: vuelos sobre el globo, tus rutas, ciudades y distancias. El botón Vídeo de viajes está bajo el archivo abierto y en Viajes.
+• El vídeo se crea en tu dispositivo y no se sube nada. Los trayectos cerca de casa se omiten, salvo que cambies ese ajuste.
+• Tres estilos: Vuelo nocturno, Cartel y Pasaporte.

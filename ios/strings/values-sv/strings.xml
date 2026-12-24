@@ -80,4 +80,5 @@
     <string name="film_preview_error">Den här enheten kan inte visa förhandsvisningen.</string>
     <string name="ios_film_photos_denied">Appen får inte spara i Bilder. Slå på det i Inställningar eller använd Dela.</string>
     <string name="ios_open_settings">Öppna Inställningar</string>
+    <string name="ios_whats_new_1_1_0">Nytt: resevideo. En resa, ett år eller alla år som stående video: flyg över jordgloben, dina rutter, städer och avstånd. Knappen Resevideo finns under den öppnade filen och i Resor.\nVideon skapas på din enhet och inget laddas upp. Vägar nära hemmet utelämnas om du inte ändrar det.\nTre stilar: Nattflyg, Affisch och Pass.</string>
 </resources>

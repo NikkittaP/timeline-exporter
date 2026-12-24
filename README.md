@@ -21,7 +21,7 @@ slice that data by date and feed it to anything that reads GPS tracks
 - Live map preview of the filtered track via MapLibre + OpenStreetMap tiles
 - Export to **GPX**, **KML**, **GeoJSON**, or **CSV**
 - Trip video: a trip, a year or all years as a vertical MP4 on an animated globe, in three styles and all
-  18 languages, drawn on the phone — see [docs/Trip_film.md](docs/Trip_film.md)
+  18 languages, drawn on the device, on Android and iPhone / iPad — see [docs/Trip_film.md](docs/Trip_film.md)
 - Receives shared `.json` files from the Android share sheet — no need to
   use the in-app file picker every time
 - On-device Timeline processing: no analytics, no telemetry, no ads; the

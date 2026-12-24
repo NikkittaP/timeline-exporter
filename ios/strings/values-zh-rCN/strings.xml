@@ -80,4 +80,5 @@
     <string name="film_preview_error">此设备无法显示预览。</string>
     <string name="ios_film_photos_denied">此 App 未获准存储到“照片”。请在“设置”中开启，或使用“分享”。</string>
     <string name="ios_open_settings">打开“设置”</string>
+    <string name="ios_whats_new_1_1_0">新功能：旅行视频。把一次旅行、一年或所有年份做成竖屏视频：地球上空的航班、您的路线、城市和距离。“旅行视频”按钮在已打开的文件下方和“旅行”中。\n视频在您的设备上制作，不会上传任何内容。除非您更改设置，否则不会显示住处附近的路线。\n三种风格：夜航、海报和护照。</string>
 </resources>

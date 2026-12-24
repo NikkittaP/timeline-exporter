@@ -80,4 +80,5 @@
     <string name="film_preview_error">Dieses Gerät kann die Vorschau nicht anzeigen.</string>
     <string name="ios_film_photos_denied">Das Sichern in Fotos ist für diese App ausgeschaltet. Schalte es in den Einstellungen ein oder nutze „Teilen“.</string>
     <string name="ios_open_settings">Einstellungen öffnen</string>
+    <string name="ios_whats_new_1_1_0">Neu: Reisevideo. Eine Reise, ein Jahr oder alle Jahre als Hochkant-Video: Flüge über dem Globus, deine Routen, Städte und Entfernungen. Den Knopf „Reisevideo“ findest du unter der geöffneten Datei und unter „Reisen“.\nDas Video entsteht auf deinem Gerät, nichts wird hochgeladen. Wege nahe dem Zuhause fehlen, solange du das nicht änderst.\nDrei Stile: Nachtflug, Plakat und Reisepass.</string>
 </resources>

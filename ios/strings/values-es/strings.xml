@@ -80,4 +80,5 @@
     <string name="film_preview_error">Este dispositivo no puede mostrar la vista previa.</string>
     <string name="ios_film_photos_denied">Esta app no tiene permiso para guardar en Fotos. Actívalo en Ajustes o usa Compartir.</string>
     <string name="ios_open_settings">Abrir Ajustes</string>
+    <string name="ios_whats_new_1_1_0">Nuevo: vídeo de viajes. Un viaje, un año o todos los años en un vídeo vertical: vuelos sobre el globo, tus rutas, ciudades y distancias. El botón Vídeo de viajes está bajo el archivo abierto y en Viajes.\nEl vídeo se crea en tu dispositivo y no se sube nada. Los trayectos cerca de casa se omiten, salvo que cambies ese ajuste.\nTres estilos: Vuelo nocturno, Cartel y Pasaporte.</string>
 </resources>

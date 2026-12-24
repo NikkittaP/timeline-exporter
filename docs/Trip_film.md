@@ -1,24 +1,30 @@
 # The trip video
 
 A 9:16 MP4 of the user's trips on an animated globe, drawn and encoded on the
-phone. Nothing leaves it.
+device. Nothing leaves it.
 
 ## Where things are
 
 | What | Where |
 |---|---|
 | The film itself: what to show, camera, map, text layout, three styles | `shared/.../film/` (common Kotlin, for Android and iOS) |
-| What each platform supplies: `Gl`, `Typesetter`, `FilmMap`, `FilmWords` | Android: `app/.../film/` |
-| The page, the recording job, the purchase | `app/.../ui/FilmScreen.kt`, `FilmViewModel.kt`, `FilmPurchase.kt` |
+| What each platform supplies: `Gl`, `Typesetter`, `FilmMap`, `FilmWords` | Android: `app/.../film/`; iOS: `shared/src/iosMain/.../film/` |
+| The page, the recording job, the purchase | `app/.../ui/FilmScreen.kt`, `FilmViewModel.kt`, `FilmPurchase.kt`; iOS: `ios/TimelineExporter/Film/` |
 | Map, names and typefaces | `filmmap/src/main/assets/film/` |
-| Words, 18 languages | `res/values*/strings_film.xml` |
+| Words, 18 languages | `res/values*/strings_film.xml`, for iOS too |
 
 A film is a pure function of time: `Scene` draws the frame at second *t*, the
 preview calls it with the clock and the recorder with *n*/30. So a recording
 is the preview, and a dropped preview frame costs nothing.
 
-An iPhone version needs only the four platform interfaces, a page and the
-words. OpenGL ES 3.0 is what the shaders are written for.
+The shaders are written for OpenGL ES 3.0, on both platforms.
+
+The page turns with the device: upright the preview is on top, on its side it
+is on the left and the settings are on the right. A recording goes on through
+a turn. The video is vertical either way.
+
+On iOS the map is inside the app, all three styles are open and there is no
+purchase; the next two sections are about Android.
 
 ## How the map gets to the phone
 

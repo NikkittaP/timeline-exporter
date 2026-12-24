@@ -80,4 +80,5 @@
     <string name="film_preview_error">Bu aygıt önizlemeyi gösteremiyor.</string>
     <string name="ios_film_photos_denied">Bu uygulama için Fotoğraflar’a kaydetme kapalı. Ayarlar’dan açın veya Paylaş’ı kullanın.</string>
     <string name="ios_open_settings">Ayarları Aç</string>
+    <string name="ios_whats_new_1_1_0">Yeni: Gezi videosu. Bir gezi, bir yıl ya da tüm yıllar dikey bir videoda: küre üzerinde uçuşlar, rotalarınız, şehirler ve mesafeler. Gezi videosu düğmesi açılan dosyanın altında ve Seyahatler’de.\nVideo cihazınızda oluşturulur, hiçbir şey yüklenmez. Siz değiştirmedikçe eve yakın yollar gösterilmez.\nÜç stil: Gece uçuşu, Afiş ve Pasaport.</string>
 </resources>

@@ -396,8 +396,10 @@ struct WhatsNewEntry: Equatable {
 /// every release since the last one whose notes were seen; nothing on a fresh
 /// install. iOS releases have their own numbers, from 1.0.0.
 enum WhatsNew {
-    /// Newest first. Empty until the first update after 1.0.0.
-    static let notes: [WhatsNewEntry] = []
+    /// Newest first. 1.0.0 was the first release and has none.
+    static let notes: [WhatsNewEntry] = [
+        WhatsNewEntry(version: "1.1.0", key: "ios_whats_new_1_1_0"),
+    ]
 
     static let seenKey = "whats_new_seen"
 

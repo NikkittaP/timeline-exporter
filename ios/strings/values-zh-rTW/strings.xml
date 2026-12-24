@@ -80,4 +80,5 @@
     <string name="film_preview_error">這部裝置無法顯示預覽。</string>
     <string name="ios_film_photos_denied">此 App 未獲准儲存到「照片」。請在「設定」中開啟，或使用「分享」。</string>
     <string name="ios_open_settings">打開「設定」</string>
+    <string name="ios_whats_new_1_1_0">新功能：旅行影片。把一趟旅行、一年或所有年份做成直式影片：地球上空的航班、您的路線、城市與距離。「旅行影片」按鈕在已開啟的檔案下方和「旅行」中。\n影片在您的裝置上製作，不會上傳任何內容。除非您變更設定，否則不會顯示住處附近的路線。\n三種風格：夜航、海報與護照。</string>
 </resources>

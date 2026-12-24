@@ -80,4 +80,5 @@
     <string name="film_preview_error">Dit apparaat kan het voorbeeld niet tonen.</string>
     <string name="ios_film_photos_denied">Bewaren in Foto’s staat uit voor deze app. Zet het aan in Instellingen of gebruik Delen.</string>
     <string name="ios_open_settings">Open Instellingen</string>
+    <string name="ios_whats_new_1_1_0">Nieuw: reisvideo. Eén reis, een jaar of alle jaren als staande video: vluchten boven de wereldbol, je routes, steden en afstanden. De knop Reisvideo staat onder het geopende bestand en bij Reizen.\nDe video wordt op je eigen apparaat gemaakt en er wordt niets geüpload. Routes bij huis blijven weg, tenzij je dat uitzet.\nDrie stijlen: Nachtvlucht, Poster en Paspoort.</string>
 </resources>

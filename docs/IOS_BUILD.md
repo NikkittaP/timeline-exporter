@@ -215,7 +215,8 @@ neither showed, not even after a tap.
 
 The listing text lives in `fastlane/listing_ios/<App Store locale>/`
 (`name`, `subtitle`, `description`, `keywords`, `promotional_text`,
-`support_url`, `privacy_url`, `marketing_url`), 18 languages, plus
+`support_url`, `privacy_url`, `marketing_url`, and `release_notes`, the
+"What's New" of the version being prepared), 18 languages, plus
 `copyright.txt` (one for all languages) and `review_information/`
 (`notes.txt` and the reviewer contact name and e-mail; the contact phone is
 entered by hand in App Store Connect, because it stays out of the repo and
