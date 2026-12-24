@@ -107,6 +107,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.nikkittap.timelineexporter.R
@@ -233,12 +234,15 @@ private fun FilmContent(
     val owned by model.ownership.collectAsStateWithLifecycle()
     val locked = style == FilmStyle.PASSPORT && !owned.owned
 
-    LaunchedEffect(Unit) { model.connect() }
+    // Again on every return: Play may have been out of reach, or paid in the meantime.
+    LifecycleResumeEffect(Unit) {
+        model.connect()
+        onPauseOrDispose { }
+    }
     LaunchedEffect(offer, style, hideHome, owned.owned) {
-        // A locked style is shown as it would be bought.
         model.show(
             FilmSubject(timeline, offer.trips, allYears = offer.id == FilmChoice.ALL),
-            style, hideHome, signed = !owned.owned && !locked, map.files,
+            style, hideHome, signed = !owned.owned, map.files,
         )
     }
 

@@ -25,9 +25,9 @@ Where things go at release time:
 
 # Unreleased — everything since v1.12.0
 
-To ship as **1.13.0 (versionCode 34)**, and on the App Store as **1.1.0**:
+To ship as **1.13.0 (versionCode 35)**, and on the App Store as **1.1.0**:
 trip video. Minor on both: a new feature.
-Store text, three items: `fastlane/metadata/android/<locale>/changelogs/34.txt`
+Store text, three items: `fastlane/metadata/android/<locale>/changelogs/35.txt`
 and `F:\Timeline\Whats_New_v1.13.0_tagged.txt`, 18 locales, 180–500
 characters each (Play's limit is 500); the same text is the app's own
 1.13.0 notes (`tools/whats_new.py`). iOS has its own, without the map

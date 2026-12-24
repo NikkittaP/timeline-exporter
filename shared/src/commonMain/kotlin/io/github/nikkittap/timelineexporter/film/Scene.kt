@@ -669,17 +669,26 @@ internal class Scene(
         return ease((t - act.start - .1f) / .3f) * (1 - ease((act.clock(t) + 1.75f) / .3f))
     }
 
-    private fun sign(face: FilmFace, rgb: Int, z: Float) {
+    /** Whose map it is, in the last scene. */
+    private fun credit(face: FilmFace, rgb: Int, z: Float) {
         if (z <= 0) return
         val a = ease((z - 1) / .6f)
-        val x = if (style == FilmStyle.POSTER) 60f else 76f
-        val name = words.sign
-        if (name == null) {
-            ink.start(words.sources, face, 22f, x, 1862f, rgb, .5f * a)
-        } else {
-            ink.start(name, face, 28f, x, 1862f, rgb, .75f * a)
-            ink.end(words.sources, face, 22f, 70f, 1862f, rgb, .5f * a)
+        ink.start(words.sources, face, 22f, if (style == FilmStyle.POSTER) 60f else 76f, 1862f, rgb, .5f * a)
+    }
+
+    /** The app's name at the top of every frame, above all the titles, unless it was paid off. */
+    private fun mark(face: FilmFace, rgb: Int, halo: Int? = null, strip: Int? = null) {
+        val name = words.sign ?: return
+        val size = ink.fit(name, face, 40f, 900f)
+        if (strip != null) {
+            val w = ink.measure(name, face, size) + 32
+            ink.stretch(ink.block(), 540 - w / 2, 42f, w, 58f, strip, 1f)
         }
+        if (halo != null) for (g in 0..7) {
+            val w = g * PI / 4
+            ink.middle(name, face, size, 540 + (cos(w) * 4).toFloat(), 84 + (sin(w) * 4).toFloat(), halo, .8f)
+        }
+        ink.middle(name, face, size, 540f, 84f, rgb, .9f)
     }
 
     // ---- 1. Night flight. Letters light up one by one like windows.
@@ -737,7 +746,8 @@ internal class Scene(
             ink.start(words.world, FilmFace.PLAIN, ink.fit(words.world, FilmFace.PLAIN, 46f, 930f), 76f, 1698f, quiet, ease((z - .5f) / .5f))
             ink.start(totals(), FilmFace.PLAIN, ink.fit(totals(), FilmFace.PLAIN, 46f, 930f), 76f, 1760f, quiet, ease((z - .7f) / .5f))
         }
-        sign(FilmFace.PLAIN, 0xffffff, z)
+        credit(FilmFace.PLAIN, 0xffffff, z)
+        mark(FilmFace.PLAIN, white)
     }
 
     /** The big words of a trip's summary and the line under them. */
@@ -820,8 +830,9 @@ internal class Scene(
         if (z > 0) {
             val s = totals()
             ink.start(s, FilmFace.HEAVY, ink.fit(s, FilmFace.HEAVY, 120f, 960f), 58f, 1790f, OUTRO_INKS.ink, ease((z - .4f) / .4f))
-            sign(FilmFace.BOLD, OUTRO_INKS.ink, z)
+            credit(FilmFace.BOLD, OUTRO_INKS.ink, z)
         }
+        mark(FilmFace.BOLD, inks.sky, strip = inks.ink)
     }
 
     /** Text on a strip of ink, 60 from the side it begins at or, with [last], ends at. */
@@ -848,6 +859,10 @@ internal class Scene(
             val a = ease((t - .2f) / .5f)
             ink.middle(s, FilmFace.SERIF, ink.fit(s, FilmFace.SERIF, 128f, 900f), 540f, 300f, gold, a)
             ink.middle(years, FilmFace.SERIF, 58f, 540f, 1690f, gold, a)
+            mark(FilmFace.ITALIC, gold, halo = 0x0e1b45)
+            // What the turning cover has uncovered already.
+            gl.scissor((cover * width).toInt(), 0, width, height)
+            mark(FilmFace.ITALIC, dark, halo = 0xfdf1f3)
             gl.enable(Gl.SCISSOR_TEST, false)
         }
         names(0x5c0b27, 0x3a5c78, 0xfdf1f3)
@@ -886,13 +901,14 @@ internal class Scene(
             )
         }
         val z = t - reel.outro - .8f
+        if (z > 0) veil(ease(z / .5f))
+        if (cover <= 0) mark(FilmFace.ITALIC, dark, halo = 0xfdf1f3)
         if (z <= 0) return
-        veil(ease(z / .5f))
         val s = words.number(totalKm)
         ink.start(s, FilmFace.SERIF, ink.fit(s, FilmFace.SERIF, 190f, 940f), 60f, 262f, dark, ease(z / .5f))
         ink.start(words.world, FilmFace.ITALIC, ink.fit(words.world, FilmFace.ITALIC, 50f, 930f), 72f, 346f, dark, ease((z - .25f) / .5f))
         ink.start(totals(), FilmFace.ITALIC, ink.fit(totals(), FilmFace.ITALIC, 50f, 930f), 72f, 1740f, dark, ease((z - .4f) / .5f))
-        sign(FilmFace.ITALIC, dark, z)
+        credit(FilmFace.ITALIC, dark, z)
     }
 
     private fun veil(a: Float) {

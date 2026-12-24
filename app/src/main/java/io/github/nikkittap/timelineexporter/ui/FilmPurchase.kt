@@ -51,7 +51,8 @@ internal class FilmPurchase(context: Context) {
         if (client.isReady) return refresh()
         client.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {
-                if (result.responseCode == BillingClient.BillingResponseCode.OK) refresh()
+                if (result.responseCode == BillingClient.BillingResponseCode.OK) return refresh()
+                Log.w(TAG, "No billing: ${result.responseCode} ${result.debugMessage}")
             }
 
             // The library reconnects by itself, see TipJarViewModel.
@@ -75,7 +76,14 @@ internal class FilmPurchase(context: Context) {
             .build()
         client.queryProductDetailsAsync(
             QueryProductDetailsParams.newBuilder().setProductList(listOf(product)).build(),
-        ) { _, found ->
+        ) { result, found ->
+            // The price known so far outlives a lost connection.
+            if (result.responseCode != BillingClient.BillingResponseCode.OK) {
+                Log.w(TAG, "No price: ${result.responseCode} ${result.debugMessage}")
+                return@queryProductDetailsAsync
+            }
+            // 3 is "not found", which for some hours is also what a new product gets.
+            found.unfetchedProductList.forEach { Log.w(TAG, "Not on sale: ${it.productId}, status ${it.statusCode}") }
             details = found.productDetailsList.firstOrNull()
             _state.value = _state.value.copy(price = details?.oneTimePurchaseOfferDetails?.formattedPrice)
         }

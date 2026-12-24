@@ -469,7 +469,10 @@ android {
         //       download (asset pack filmmap), Passport and "no app name" a
         //       one-time purchase (trip_video). Minor: a new feature.
         //       changelogs/34.txt covers everything since 33.
-        versionCode = 34
+        //   versionCode=35, versionName="1.13.0" -> 34 is on internal testing;
+        //       the app's name is now in every frame of an unpaid video, and
+        //       the price is asked for again on every return to the page.
+        versionCode = 35
         versionName = "1.13.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

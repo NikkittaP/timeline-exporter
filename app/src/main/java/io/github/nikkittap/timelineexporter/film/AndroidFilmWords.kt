@@ -13,7 +13,7 @@ import kotlinx.datetime.toJavaLocalDate
 internal class AndroidFilmWords(
     private val context: Context,
     trips: List<Trip>,
-    /** A film made for free carries the app's name in its last scene. */
+    /** A film made for free carries the app's name in every frame. */
     signed: Boolean,
 ) : FilmWords {
     private val res = context.resources
