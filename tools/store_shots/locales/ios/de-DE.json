@@ -1,4 +1,19 @@
 {
+  "film": {
+    "eyebrow": "Reisevideo",
+    "title": "Deine Reisen {als Video}",
+    "sub": "Flüge über dem Globus, Routen, Städte und Kilometer"
+  },
+  "styles": {
+    "eyebrow": "Drei Stile",
+    "title": "Wähle {deinen Stil}",
+    "sub": "Video in der App erstellen, dann speichern oder teilen",
+    "labels": [
+      "Nachtflug",
+      "Plakat",
+      "Reisepass"
+    ]
+  },
   "hero": {
     "eyebrow": "Timeline Exporter",
     "title": "Deine Zeitachse {auf einer Karte}",

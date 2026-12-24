@@ -1,11 +1,27 @@
 {
+  "film": {
+    "eyebrow": "यात्रा वीडियो",
+    "title": "आपकी यात्राएँ, {वीडियो में}",
+    "sub": "ग्लोब के ऊपर उड़ानें, रास्ते, शहर और किलोमीटर"
+  },
+  "styles": {
+    "eyebrow": "तीन स्टाइल",
+    "title": "अपनी {स्टाइल} चुनें",
+    "sub": "ऐप में वीडियो बनाएँ, फिर सेव या शेयर करें",
+    "labels": [
+      "रात की उड़ान",
+      "पोस्टर",
+      "पासपोर्ट"
+    ],
+    "once": "एक बार की खरीदारी"
+  },
   "map": {
     "eyebrow": "Timeline Exporter",
     "title": "आपका इतिहास, {एक मैप पर}",
     "sub": "सालों की Google Maps Timeline एक नज़र में"
   },
   "mapimage": {
-    "eyebrow": "नया: मानचित्र इमेज",
+    "eyebrow": "मानचित्र इमेज",
     "title": "आपका रास्ता {एक तस्वीर में}",
     "sub": "सहेजें या शेयर करें — तारीख़ों, दूरी और जगहों के साथ"
   },
@@ -56,6 +72,7 @@
   },
   "_feature": {
     "title": "Timeline Exporter",
-    "sub": "Google Maps Timeline → GPX · KML · GeoJSON · CSV"
+    "sub": "Google Maps Timeline → GPX · KML · GeoJSON · CSV",
+    "line": "आपकी यात्राएँ, {वीडियो में}"
   }
 }

@@ -15,6 +15,9 @@ GET YOUR FILE IN 3 STEPS
 
 The app includes sample data and a Help screen with step-by-step instructions. Sample trips are for demonstration only and are not your personal location history.
 
+TRIP VIDEO
+Turn your trips into a short video: flights over the globe, your route across the map, cities, dates and kilometers. Then save or share it. Three styles are included: Night flight, Poster and Passport.
+
 WHAT YOU CAN DO
 • See your trips on a map
 • Browse individual trips and visited places

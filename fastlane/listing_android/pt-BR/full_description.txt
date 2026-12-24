@@ -1,0 +1,38 @@
+O Timeline Exporter transforma sua Google Maps Timeline em formatos GPS abertos — tudo no seu celular.
+
+Desde o fim de 2024, a Google Maps Timeline fica armazenada apenas no seu aparelho. Não há exportação pelo Takeout nem um site para baixá-la: todo o seu histórico de localização está em um único arquivo Timeline.json no celular, sem um jeito fácil de usá-lo em outro lugar. O Timeline Exporter é a ferramenta que tira esses dados de lá.
+
+Escolha seu Timeline.json, veja o trajeto em um mapa, filtre por data e exporte para GPX, KML, GeoJSON ou CSV. Depois abra o resultado em qualquer app que leia trilhas GPS: Strava, Garmin, Komoot, OsmAnd, Google Earth, QGIS ou seus próprios scripts.
+
+PRIVACIDADE POR PADRÃO
+Tudo acontece no seu aparelho. Seu histórico de localização nunca é enviado — sem servidores, sem conta, sem análise de dados, sem anúncios. A rede só é usada para carregar os mapas e, se você comprar os extras do vídeo, pelo Google Play. A maioria dos outros conversores são sites que pedem para você enviar todo o histórico ao servidor de um estranho; este nunca faz isso.
+
+FORMATOS DE EXPORTAÇÃO
+• GPX — para Strava, Garmin, Komoot, OsmAnd e a maioria dos apps GPS
+• KML — para Google Earth e ferramentas de mapas
+• GeoJSON — para QGIS, mapas web e desenvolvedores
+• CSV — para planilhas e análise de dados
+
+VÍDEO DE VIAGENS
+Transforme suas viagens em um vídeo curto: voos sobre o globo, a rota no mapa, cidades, datas e quilômetros. Depois, salve ou compartilhe.
+O vídeo é criado no seu telefone; o mapa-múndi dele (cerca de 13 MB) é baixado uma única vez. Os estilos “Voo noturno” e “Pôster” são grátis, com uma pequena marca d’água. Uma compra única adiciona o estilo “Passaporte” e remove a marca d’água.
+
+VIAGENS, LUGARES E IMAGEM DO MAPA
+• Viagens — férias e passeios encontrados no seu histórico, com datas, distância e lugares
+• Lugares — visitas, duração e endereços
+• Imagem do mapa — sua rota como imagem para salvar ou compartilhar
+
+RECURSOS
+• Importar e exportar funciona offline
+• Aceita todos os formatos de exportação do Google: a exportação atual do aparelho, a variante do iOS, o antigo Semantic Location History e o Records.json
+• Filtro por intervalo de datas com atalhos (7 / 30 / 90 dias, todos os dados)
+• Filtros por hora do dia e modo de deslocamento: a pé, bicicleta, carro, transporte público, avião
+• Pré-visualização do trajeto filtrado no mapa
+• Abra arquivos direto pelo menu de compartilhamento
+• 18 idiomas com seletor de idioma no app
+• Sem anúncios e código aberto
+
+COMO OBTER SEUS DADOS DA TIMELINE
+No celular: Configurações → Local → Serviços de localização → Timeline → "Exportar dados da Timeline". Isso salva um arquivo Timeline.json. Abra-o no Timeline Exporter e exporte. A ajuda no app orienta você em cada passo.
+
+A exportação é grátis e de código aberto. Sem rastreamento, sem anúncios.

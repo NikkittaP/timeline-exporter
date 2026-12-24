@@ -1,4 +1,19 @@
 {
+  "film": {
+    "eyebrow": "Reisvideo",
+    "title": "Je reizen {als video}",
+    "sub": "Vluchten over de wereldbol, routes, steden en kilometers"
+  },
+  "styles": {
+    "eyebrow": "Drie stijlen",
+    "title": "Kies {je stijl}",
+    "sub": "Maak de video in de app en bewaar of deel hem",
+    "labels": [
+      "Nachtvlucht",
+      "Poster",
+      "Paspoort"
+    ]
+  },
   "hero": {
     "eyebrow": "Timeline Exporter",
     "title": "Je tijdlijn {op één kaart}",

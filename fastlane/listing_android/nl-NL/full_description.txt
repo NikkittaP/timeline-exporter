@@ -1,0 +1,38 @@
+Timeline Exporter zet je Google Maps Timeline om in open GPS-formaten — volledig op je telefoon.
+
+Sinds eind 2024 wordt Google Maps Timeline alleen op je apparaat bewaard. Er is geen Takeout-export en geen website om hem te downloaden: je hele locatiegeschiedenis zit in één Timeline.json-bestand op je telefoon, zonder makkelijke manier om het elders te gebruiken. Timeline Exporter is de tool die het eruit haalt.
+
+Kies je Timeline.json, bekijk de route op een kaart, filter op datum en exporteer naar GPX, KML, GeoJSON of CSV. Open het resultaat daarna in alles wat GPS-tracks leest: Strava, Garmin, Komoot, OsmAnd, Google Earth, QGIS of je eigen scripts.
+
+PRIVÉ VAN NATURE
+Alles gebeurt op je apparaat. Je locatiegeschiedenis wordt nooit geüpload — geen servers, geen account, geen analyse, geen advertenties. Het netwerk wordt alleen gebruikt om kaarten te laden en door Google Play, als je de video-extra’s koopt. De meeste andere converters zijn websites die je hele geschiedenis naar de server van een vreemde willen uploaden; deze app doet dat nooit.
+
+EXPORTFORMATEN
+• GPX — voor Strava, Garmin, Komoot, OsmAnd en de meeste GPS-apps
+• KML — voor Google Earth en kaarttools
+• GeoJSON — voor QGIS, webkaarten en ontwikkelaars
+• CSV — voor spreadsheets en data-analyse
+
+REISVIDEO
+Maak van je reizen een korte video: vluchten over de wereldbol, je route op de kaart, steden, datums en kilometers. Daarna bewaar of deel je hem.
+De video wordt op je telefoon gemaakt; de wereldkaart ervoor (ongeveer 13 MB) wordt één keer gedownload. De stijlen ‘Nachtvlucht’ en ‘Poster’ zijn gratis, met een klein watermerk. Een eenmalige aankoop voegt de stijl ‘Paspoort’ toe en verwijdert het watermerk.
+
+REIZEN, PLAATSEN EN KAARTAFBEELDING
+• Reizen — vakanties en dagtrips uit je geschiedenis, met datums, afstand en plaatsen
+• Plaatsen — bezoeken, duur en adressen
+• Kaartafbeelding — je route als afbeelding om te bewaren of te delen
+
+FUNCTIES
+• Importeren en exporteren werkt offline
+• Ondersteunt elk Google-exportformaat: de huidige export van het apparaat, de iOS-variant, de oudere Semantic Location History en Records.json
+• Filter op datumbereik met snelkeuzes (7 / 30 / 90 dagen, alle data)
+• Filters op tijdstip en vervoer: lopen, fietsen, auto, ov, vluchten
+• Live kaartvoorvertoning van je gefilterde route
+• Open bestanden direct vanuit het deelmenu
+• 18 talen met een taalkiezer in de app
+• Advertentievrij en open source
+
+ZO KRIJG JE JE TIMELINE-DATA
+Op je telefoon: Instellingen → Locatie → Locatieservices → Timeline → 'Timeline-gegevens exporteren'. Dat slaat een Timeline.json-bestand op. Open het in Timeline Exporter en exporteer. De ingebouwde Help leidt je er stap voor stap doorheen.
+
+Exporteren is gratis en open source. Geen tracking, geen advertenties.

@@ -15,6 +15,9 @@ ZAMAN ÇİZELGESİ NASIL ÇALIŞIR
 
 Uygulamada örnek veriler ve adım adım talimatlar içeren bir Yardım ekranı bulunur. Örnek yolculuklar yalnızca tanıtım amaçlıdır ve sizin kişisel konum geçmişiniz değildir.
 
+GEZİ VİDEOSU
+Gezilerinizi kısa bir videoya dönüştürün: dünya üzerinde uçuşlar, haritada rotanız, şehirler, tarihler ve kilometreler. Sonra kaydedin veya paylaşın. Üç stil dahildir: Gece uçuşu, Afiş ve Pasaport.
+
 NELER YAPABİLİRSİNİZ
 • Yolculuklarınızı haritada görün
 • Tek tek yolculuklara ve ziyaret edilen yerlere göz atın

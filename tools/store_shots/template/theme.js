@@ -48,6 +48,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 /* script-specific typography ------------------------------------------- */
 .s-cjk .title,.s-cjk .sub{letter-spacing:0;word-break:normal;line-break:strict}
 .s-cjk .eyebrow{letter-spacing:.14em}
+.s-cjk.ko .title,.s-cjk.ko .sub{word-break:keep-all}
 .s-arabic .title,.s-arabic .sub,.s-arabic .eyebrow{letter-spacing:0}
 .s-arabic .eyebrow{text-transform:none}
 .s-indic .title{letter-spacing:-.01em}
@@ -76,12 +77,26 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .sysbar .sb-icons{display:flex;align-items:center}
 .sysbar svg{display:block}
 
+/* the trip video ------------------------------------------------------- */
+/* A video is shown on its own, a rounded picture with a thin light edge. */
+.film{position:relative;overflow:hidden;flex:none;background:#0b0a1c;
+  box-shadow:0 0 0 ${dark ? 2 : 1}px rgba(255,255,255,${dark ? .22 : .5}),0 50px 110px -30px rgba(${dark ? '255,70,150,.42' : '14,26,43,.50'}),0 18px 44px -14px rgba(0,0,0,.42)}
+.film img{display:block;width:100%;height:100%;object-fit:cover}
+.trio{position:absolute;z-index:2;left:0;right:0;display:flex;justify-content:center;align-items:flex-start}
+.trio .item{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+.trio .name{font-weight:700;color:${pal.ink}}
+.trio .once{font-weight:500;color:${pal.muted}}
+.wide .head{text-align:start}
+
 /* feature graphic ------------------------------------------------------- */
 .fg{position:relative;overflow:hidden;background:${pal.bg};display:flex;align-items:center}
-.fg .txt{position:relative;z-index:3;max-width:64%}
+.fg .txt{position:relative;z-index:3;width:51%}
 .fg .t1{font-weight:800;letter-spacing:-.035em;color:${pal.ink}}
-.fg .t2{font-weight:500;color:${pal.muted};margin-top:12px}
-[dir="rtl"] .fg{flex-direction:row-reverse}
+.fg .t2{font-weight:500;color:${pal.muted};margin-top:14px}
+.fg .t3{font-weight:700;color:${pal.accent};margin-top:16px}
+/* The globe out of the video's last scene; its night sky is the background. */
+.fg .globe{position:absolute;z-index:2;background-repeat:no-repeat;
+  -webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 100%)}
 `;
 }
 
@@ -144,23 +159,80 @@ export function frameHtml(cfg, slot, t, cap, ctx) {
 </div>`;
 }
 
+const GLOWS = '<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="grain"></div>';
+
+function headHtml(ty, k, h, t, sc) {
+  return `
+    ${t.eyebrow ? `<div class="eyebrow" style="font-size:${Math.round(ty.eyebrow * k)}px;margin-bottom:${Math.round(h * .0115)}px">${t.eyebrow}</div>` : ''}
+    <div class="title" style="font-size:${Math.round(ty.titleMax * k)}px;line-height:${sc?.titleLh ?? 1.02}">${accent(t.title)}</div>
+    ${t.sub ? `<div class="sub" style="font-size:${Math.round(ty.subMax * k)}px;line-height:${sc?.subLh ?? 1.35};margin-top:${Math.round(h * .0125)}px">${accent(t.sub)}</div>` : ''}`;
+}
+
+const frameOpen = (w, h, ctx, extra = '') =>
+  `<div class="frame ${ctx.scriptClass} ${extra}" dir="${ctx.dir}"${ctx.lang ? ` lang="${ctx.lang}"` : ''} style="width:${w}px;height:${h}px">${GLOWS}`;
+
+/* The video in a landscape frame: the words on one side, the upright picture
+   as tall as the frame allows on the other. */
+export function filmWideHtml(cfg, slot, t, cap, ctx) {
+  const w = slot.w, h = slot.h;
+  const k = slot.typeScale ?? (Math.min(w, h) / 1080);
+  const ty = { ...cfg.type, ...(slot.type || {}) };
+  const fh = Math.round(h * .9), fw = Math.round(fh / cap.aspect);
+  const pad = Math.round(w * .07), gap = Math.round(w * .055);
+  return `
+${frameOpen(w, h, ctx, 'wide')}
+  <div style="position:absolute;inset:0;z-index:3;display:flex;align-items:center;gap:${gap}px;padding:0 ${pad}px">
+    <div class="head" style="position:static;flex:1;min-width:0">${headHtml(ty, k, h, t, ctx.script)}</div>
+    <div class="film" style="width:${fw}px;height:${fh}px;border-radius:${Math.round(fw * .055)}px"><img src="${cap.src}"></div>
+  </div>
+</div>`;
+}
+
+/* The three styles of the video, named. Landscape: side by side. Upright: two
+   above and the third in front below, overlapping only their empty feet. */
+export function stylesHtml(cfg, slot, t, stills, ctx, wide) {
+  const w = slot.w, h = slot.h;
+  const k = slot.typeScale ?? (Math.min(w, h) / 1080);
+  const d = { ...cfg.device, ...(slot.device || {}) };
+  const ty = { ...cfg.type, ...(slot.type || {}) };
+  const side = Math.round(w * (d.side ?? .072));
+  const nameH = Math.round(48 * k), gap = Math.round(18 * k), onceH = t.once ? Math.round(36 * k) : 0;
+  const top = Math.round(h * (wide ? (h / w > .7 ? .27 : ctx.script ? .32 : .30) : h / w > 2 ? .235 : .22));
+  const OVERLAP = .17;
+  const fh = wide ? Math.round(h * (h / w > .7 ? .355 : .32) * stills[0].aspect)
+    : Math.round(Math.min(w * .43 * stills[0].aspect,
+      (h - top - onceH - 2 * (nameH + gap) - h * .035) / (2 - OVERLAP)));
+  const fw = Math.round(fh / stills[0].aspect);
+  const pic = (i) => `<div class="film" style="width:${fw}px;height:${fh}px;border-radius:${Math.round(fw * .06)}px"><img src="${stills[i].src}"></div>`;
+  const name = (i) => `<div class="name" style="font-size:${Math.round((wide ? 28 : 36) * k)}px;line-height:${nameH}px">${t.labels[i]}</div>`;
+  const once = (i) => i === 2 && t.once ? `<div class="once" style="font-size:${Math.round((wide ? 21 : 26) * k)}px;line-height:${onceH}px">${t.once}</div>` : '';
+  const item = (i, html, extra = '') => `<div class="item" style="width:${fw}px;${extra}">${html}</div>`;
+  const row = wide
+    ? `<div class="trio" style="top:${top}px;gap:${Math.round(w * .044)}px">${[0, 1, 2].map(i => item(i, pic(i) + `<div style="height:${gap}px"></div>` + name(i) + once(i))).join('')}</div>`
+    // the names stand on the pictures they belong to; the front one's is under it
+    : `<div class="trio" style="top:${top}px;gap:${Math.round(w * .05)}px;align-items:flex-end">${[0, 2].map(i => item(i, name(i) + once(i) + `<div style="height:${gap}px"></div>` + pic(i))).join('')}</div>
+  <div class="trio" style="z-index:3;top:${Math.round(top + nameH + onceH + gap + fh * (1 - OVERLAP))}px">${item(1, pic(1) + `<div style="height:${gap}px"></div>` + name(1))}</div>`;
+  return `
+${frameOpen(w, h, ctx)}
+  <div class="head" style="left:${side}px;right:${side}px;top:${Math.round(h * (d.top ?? .058))}px">${headHtml(ty, k, h, t, ctx.script)}</div>
+  ${row}
+</div>`;
+}
 export function featureHtml(cfg, fg, meta, cap, ctx) {
   const w = fg.w, h = fg.h;
-  const phoneW = Math.round(w * .22);
-  const bezel = 6;
-  const phoneH = Math.round((phoneW - bezel * 2) * cap.aspect) + bezel * 2;
   const pad = Math.round(w * .062);
+  // The globe in the still: its centre and radius, as parts of the width.
+  const { x, y, r } = fg.globe;
+  const D = Math.round(h * .94), scale = D / (2 * r);
+  const side = ctx.dir === 'rtl' ? 'left' : 'right';
   return `
 <div class="fg ${ctx.scriptClass}" dir="${ctx.dir}" style="width:${w}px;height:${h}px">
-  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="grain"></div>
+  ${GLOWS}
   <div class="txt" style="padding-inline-start:${pad}px">
-    <div class="t1" style="font-size:${Math.round(w * .0605)}px;line-height:${ctx.script?.titleLh ?? 1.05}">${accent(meta.title)}</div>
-    <div class="t2" style="font-size:${Math.round(w * .0225)}px;line-height:${ctx.script?.subLh ?? 1.35}">${accent(meta.sub)}</div>
+    <div class="t1" style="font-size:${Math.round(w * .068)}px;line-height:${ctx.script?.titleLh ?? 1.05}">${accent(meta.title)}</div>
+    <div class="t2" style="font-size:${Math.round(w * .0225)}px;line-height:${ctx.script?.subLh ?? 1.35}">${meta.sub.replace(/([→←]) */, (_, a) => `${a}<br><bdi dir="ltr">`)}</bdi></div>
+    <div class="t3" style="font-size:${Math.round(w * .034)}px;line-height:${ctx.script?.subLh ?? 1.35}">${meta.line.replace(/[{}]/g, '')}</div>
   </div>
-  <div class="dev" style="left:auto;right:${Math.round(w * .05)}px;transform:none;bottom:-38%">
-    <div class="phone" style="width:${phoneW}px;height:${phoneH}px;padding:${bezel}px;border-radius:26px">
-      <div class="screen" style="border-radius:20px"><img src="${cap.src}" style="transform:translateY(-${cap.cropPct}%)">${sysbarHtml(cfg, cap)}</div>
-    </div>
-  </div>
+  <div class="globe" style="${side}:${Math.round(w * .02)}px;top:${Math.round((h - D) / 2)}px;width:${D}px;height:${D}px;background-image:url(${cap.src});background-size:${scale}px auto;background-position:${D / 2 - x * scale}px ${D / 2 - y * scale}px"></div>
 </div>`;
 }

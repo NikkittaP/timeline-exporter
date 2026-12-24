@@ -1,11 +1,27 @@
 {
+  "film": {
+    "eyebrow": "Reisvideo",
+    "title": "Je reizen {als video}",
+    "sub": "Vluchten over de wereldbol, routes, steden en kilometers"
+  },
+  "styles": {
+    "eyebrow": "Drie stijlen",
+    "title": "Kies {je stijl}",
+    "sub": "Maak de video in de app en bewaar of deel hem",
+    "labels": [
+      "Nachtvlucht",
+      "Poster",
+      "Paspoort"
+    ],
+    "once": "Eenmalige aankoop"
+  },
   "map": {
     "eyebrow": "Timeline Exporter",
     "title": "Je geschiedenis, {op één kaart}",
     "sub": "Jaren Google Maps Timeline in één oogopslag"
   },
   "mapimage": {
-    "eyebrow": "Nieuw: Kaartafbeelding",
+    "eyebrow": "Kaartafbeelding",
     "title": "Je route {als afbeelding}",
     "sub": "Bewaar of deel hem — met data, afstand en plaatsen"
   },
@@ -56,6 +72,7 @@
   },
   "_feature": {
     "title": "Timeline Exporter",
-    "sub": "Google Maps Timeline → GPX · KML · GeoJSON · CSV"
+    "sub": "Google Maps Timeline → GPX · KML · GeoJSON · CSV",
+    "line": "Je reizen {als video}"
   }
 }

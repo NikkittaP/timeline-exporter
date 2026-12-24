@@ -15,6 +15,9 @@ DIN FIL I 3 STEG
 
 Appen har exempeldata och en hjälpskärm med steg-för-steg-instruktioner. Exempelresorna är bara en demonstration och är inte din personliga platshistorik.
 
+RESEVIDEO
+Gör en kort video av dina resor: flyg över jordgloben, din rutt på kartan, städer, datum och kilometer. Sedan kan du spara eller dela den. Tre stilar ingår: Nattflyg, Affisch och Pass.
+
 DET HÄR KAN DU GÖRA
 • Se dina resor på en karta
 • Bläddra bland enskilda resor och besökta platser

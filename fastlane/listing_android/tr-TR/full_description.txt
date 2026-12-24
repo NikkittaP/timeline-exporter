@@ -1,0 +1,38 @@
+Timeline Exporter, Google Maps Timeline verinizi açık GPS biçimlerine dönüştürür — tamamen telefonunuzda.
+
+2024 sonundan beri Google Maps Timeline yalnızca cihazınızda saklanıyor. Takeout ile dışa aktarma yok, indirebileceğiniz bir web sitesi yok: tüm konum geçmişiniz telefonunuzdaki tek bir Timeline.json dosyasında duruyor ve başka yerde kullanmanın kolay bir yolu yok. Timeline Exporter, onu dışarı çıkaran araçtır.
+
+Timeline.json dosyanızı seçin, rotayı haritada önizleyin, tarihe göre süzün ve GPX, KML, GeoJSON veya CSV olarak dışa aktarın. Sonucu GPS izlerini okuyan her şeyde açın: Strava, Garmin, Komoot, OsmAnd, Google Earth, QGIS veya kendi betikleriniz.
+
+TASARIMI GEREĞİ GİZLİ
+Her şey cihazınızda olur. Konum geçmişiniz asla yüklenmez — sunucu yok, hesap yok, analiz yok, reklam yok. Ağ yalnızca haritaları yüklemek için ve video eklerini satın alırsanız Google Play tarafından kullanılır. Diğer dönüştürücülerin çoğu, tüm geçmişinizi bir yabancının sunucusuna yüklemenizi isteyen web siteleridir; bu uygulama bunu asla yapmaz.
+
+DIŞA AKTARMA BİÇİMLERİ
+• GPX — Strava, Garmin, Komoot, OsmAnd ve çoğu GPS uygulaması için
+• KML — Google Earth ve harita araçları için
+• GeoJSON — QGIS, web haritaları ve geliştiriciler için
+• CSV — elektronik tablolar ve veri analizi için
+
+GEZİ VİDEOSU
+Gezilerinizi kısa bir videoya dönüştürün: dünya üzerinde uçuşlar, haritada rotanız, şehirler, tarihler ve kilometreler. Sonra kaydedin veya paylaşın.
+Video telefonunuzda oluşturulur; gereken dünya haritası (yaklaşık 13 MB) bir kez indirilir. “Gece uçuşu” ve “Afiş” stilleri ücretsizdir ve küçük bir filigran taşır. Tek seferlik satın alma “Pasaport” stilini ekler ve filigranı kaldırır.
+
+SEYAHATLER, YERLER VE HARİTA GÖRÜNTÜSÜ
+• Seyahatler — geçmişinizde bulunan tatiller ve günübirlik geziler; tarih, mesafe ve yerlerle
+• Yerler — ziyaretler, süreler ve adresler
+• Harita görüntüsü — rotanız, kaydedip paylaşabileceğiniz bir resim olarak
+
+ÖZELLİKLER
+• İçe ve dışa aktarma çevrimdışı çalışır
+• Her Google dışa aktarma biçimini destekler: cihazdaki güncel dışa aktarma, iOS çeşidi, eski Semantic Location History ve Records.json
+• Hızlı ön ayarlarla tarih aralığı süzgeci (7 / 30 / 90 gün, tüm veriler)
+• Günün saatine ve hareket biçimine göre süzgeçler: yürüyüş, bisiklet, araba, toplu taşıma, uçuş
+• Süzülmüş rotanızın canlı harita önizlemesi
+• Dosyaları doğrudan paylaşım menüsünden açın
+• Uygulama içi dil seçiciyle 18 dil
+• Reklamsız ve açık kaynak
+
+TIMELINE VERİNİZİ NASIL ALIRSINIZ
+Telefonunuzda: Ayarlar → Konum → Konum hizmetleri → Timeline → "Timeline verilerini dışa aktar". Bu, bir Timeline.json dosyası kaydeder. Onu Timeline Exporter'da açın ve dışa aktarın. Uygulama içi yardım sizi adım adım yönlendirir.
+
+Dışa aktarma ücretsiz ve açık kaynaktır. Takip yok, reklam yok.

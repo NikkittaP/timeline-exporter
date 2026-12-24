@@ -29,6 +29,8 @@ def capture_options(device_type, options)
   args = { device_type: device_type }
   args[:locales] = options[:locales].split(",") if options[:locales]
   args[:specific_device] = options[:device] if options[:device]
+  # `shots:03_map_fullscreen,11_trip` takes only those scenes (ScreenshotTest).
+  args[:launch_arguments] = ["shots #{options[:shots]}"] if options[:shots]
   args
 end
 
@@ -151,6 +153,48 @@ platform :android do
       skip_upload_screenshots: false,
       validate_only: true
     )
+  end
+
+  # Listing text: fastlane/listing_android/<Play locale>/{title,
+  # short_description,full_description}.txt, kept in git. supply reads text and
+  # images from one folder and changes on Play only what it finds there, so a
+  # temporary folder with these texts and the rendered feature graphic leaves
+  # the icon, the promo video and the screenshots alone. A listing is public
+  # and has no track: this shows on the store page whatever is on internal.
+  desc "Upload the listing text and the feature graphic to Play. " \
+       "Options: dry_run:true"
+  lane :upload_listing do |options|
+    require "tmpdir"
+    limits = { "title" => 30, "short_description" => 80, "full_description" => 4000 }
+    # Lane code runs inside fastlane/, hence no "fastlane/" in front.
+    locales = Dir.children("listing_android").sort
+    UI.user_error!("No listing in fastlane/listing_android") if locales.empty?
+    Dir.mktmpdir do |stage|
+      locales.each do |locale|
+        FileUtils.mkdir_p(File.join(stage, locale, "images"))
+        limits.each do |field, limit|
+          text = File.read("listing_android/#{locale}/#{field}.txt", encoding: "UTF-8").strip
+          unless text.length.between?(1, limit)
+            UI.user_error!("#{locale}: #{field} is #{text.length} characters, not 1-#{limit}")
+          end
+          File.write(File.join(stage, locale, "#{field}.txt"), text)
+        end
+        FileUtils.cp("metadata/android/#{locale}/images/featureGraphic.png",
+                     File.join(stage, locale, "images"))
+      end
+      upload_to_play_store(
+        track: "internal",
+        version_code: internal_version_code,
+        metadata_path: stage,
+        skip_upload_apk: true,
+        skip_upload_aab: true,
+        skip_upload_metadata: false,
+        skip_upload_changelogs: true,
+        skip_upload_images: false,
+        skip_upload_screenshots: true,
+        validate_only: options[:dry_run] ? true : false
+      )
+    end
   end
 
   # Names and descriptions of what the app sells live in

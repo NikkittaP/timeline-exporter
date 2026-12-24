@@ -1,4 +1,19 @@
 {
+  "film": {
+    "eyebrow": "Film z podróży",
+    "title": "Twoje podróże {na filmie}",
+    "sub": "Loty nad globusem, trasy, miasta i kilometry"
+  },
+  "styles": {
+    "eyebrow": "Trzy style",
+    "title": "Wybierz {swój styl}",
+    "sub": "Utwórz film w aplikacji, a potem zapisz go lub udostępnij",
+    "labels": [
+      "Nocny lot",
+      "Plakat",
+      "Paszport"
+    ]
+  },
   "hero": {
     "eyebrow": "Timeline Exporter",
     "title": "Twoja oś czasu {na jednej mapie}",

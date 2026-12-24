@@ -1,0 +1,38 @@
+Timeline Exporter gör om din Google Maps Timeline till öppna GPS-format — helt på din telefon.
+
+Sedan slutet av 2024 lagras Google Maps Timeline bara på din enhet. Det finns ingen Takeout-export och ingen webbplats att ladda ner den från: hela din platshistorik ligger i en enda Timeline.json-fil på telefonen, utan något enkelt sätt att använda den någon annanstans. Timeline Exporter är verktyget som får ut den.
+
+Välj din Timeline.json, förhandsgranska spåret på en karta, filtrera efter datum och exportera till GPX, KML, GeoJSON eller CSV. Öppna sedan resultatet i allt som läser GPS-spår: Strava, Garmin, Komoot, OsmAnd, Google Earth, QGIS eller dina egna skript.
+
+PRIVAT FRÅN GRUNDEN
+Allt sker på din enhet. Din platshistorik laddas aldrig upp — inga servrar, inget konto, ingen analys, inga annonser. Nätverket används bara för att läsa in kartor och av Google Play, om du köper videotilläggen. De flesta andra konverterare är webbplatser som ber dig ladda upp hela din historik till en främlings server; den här gör aldrig det.
+
+EXPORTFORMAT
+• GPX — för Strava, Garmin, Komoot, OsmAnd och de flesta GPS-appar
+• KML — för Google Earth och kartverktyg
+• GeoJSON — för QGIS, webbkartor och utvecklare
+• CSV — för kalkylblad och dataanalys
+
+RESEVIDEO
+Gör en kort video av dina resor: flyg över jordgloben, din rutt på kartan, städer, datum och kilometer. Sedan kan du spara eller dela den.
+Videon skapas på din telefon; världskartan till den (cirka 13 MB) laddas ner en gång. Stilarna ”Nattflyg” och ”Affisch” är gratis, med en liten vattenstämpel. Ett engångsköp ger stilen ”Pass” och tar bort vattenstämpeln.
+
+RESOR, PLATSER OCH KARTBILD
+• Resor — semestrar och dagsutflykter ur din historik, med datum, avstånd och platser
+• Platser — besök, tid och adresser
+• Kartbild — din rutt som bild att spara eller dela
+
+FUNKTIONER
+• Import och export fungerar offline
+• Stöder alla Googles exportformat: den aktuella exporten från enheten, iOS-varianten, äldre Semantic Location History och Records.json
+• Datumfilter med snabbval (7 / 30 / 90 dagar, alla data)
+• Filter för tid på dygnet och färdsätt: till fots, cykel, bil, kollektivtrafik, flyg
+• Live kartförhandsvisning av ditt filtrerade spår
+• Öppna filer direkt från delningsmenyn
+• 18 språk med språkväljare i appen
+• Annonsfri och öppen källkod
+
+SÅ FÅR DU DINA TIMELINE-DATA
+På telefonen: Inställningar → Plats → Platstjänster → Timeline → "Exportera Timeline-data". Det sparar en Timeline.json-fil. Öppna den i Timeline Exporter och exportera. Den inbyggda hjälpen vägleder dig steg för steg.
+
+Exporten är gratis och har öppen källkod. Ingen spårning, inga annonser.

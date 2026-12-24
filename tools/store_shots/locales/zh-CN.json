@@ -1,11 +1,27 @@
 {
+  "film": {
+    "eyebrow": "旅行视频",
+    "title": "把旅行{变成视频}",
+    "sub": "飞越地球的航班、路线、城市和里程"
+  },
+  "styles": {
+    "eyebrow": "三种风格",
+    "title": "选择{你的风格}",
+    "sub": "在应用中制作视频，然后保存或分享",
+    "labels": [
+      "夜航",
+      "海报",
+      "护照"
+    ],
+    "once": "一次性购买"
+  },
   "map": {
     "eyebrow": "Timeline Exporter",
     "title": "全部记录，{一张地图}",
     "sub": "多年的 Google 地图时间线，一屏看完"
   },
   "mapimage": {
-    "eyebrow": "新功能：地图图片",
+    "eyebrow": "地图图片",
     "title": "把路线{变成图片}",
     "sub": "附上日期、距离和地点，保存或分享"
   },
@@ -56,6 +72,7 @@
   },
   "_feature": {
     "title": "Timeline Exporter",
-    "sub": "Google 地图时间线 → GPX · KML · GeoJSON · CSV"
+    "sub": "Google 地图时间线 → GPX · KML · GeoJSON · CSV",
+    "line": "把旅行{变成视频}"
   }
 }

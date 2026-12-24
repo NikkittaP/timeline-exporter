@@ -1,4 +1,19 @@
 {
+  "film": {
+    "eyebrow": "Gezi videosu",
+    "title": "Gezilerin {video olarak}",
+    "sub": "Dünya üzerinde uçuşlar, rotalar, şehirler ve kilometreler"
+  },
+  "styles": {
+    "eyebrow": "Üç stil",
+    "title": "{Stilini} seç",
+    "sub": "Videoyu uygulamada oluştur, sonra kaydet veya paylaş",
+    "labels": [
+      "Gece uçuşu",
+      "Afiş",
+      "Pasaport"
+    ]
+  },
   "hero": {
     "eyebrow": "Timeline Exporter",
     "title": "Zaman çizelgeniz {tek haritada}",

@@ -35,18 +35,19 @@
     "gapRatio":  0.13
   },
 
-  "featureGraphic": { "w": 1024, "h": 500, "enabled": true, "source": "03_map_fullscreen" },
+  "$featureGraphic": "The globe of the video's last scene, cut out of the still: globe is its centre and radius as parts of the still's width.",
+  "featureGraphic": { "w": 1024, "h": 500, "enabled": true, "film": "globe", "palette": "night", "globe": { "x": 0.5, "y": 0.74, "r": 0.445 } },
 
-  "$frames": "Play shows the first three without scrolling and takes at most eight. The newest feature goes right after the hero: Map image (1.10.0), the route turned into a picture to share. Then Trips (1.9.0), one holiday picked and then the whole list by year, then Color by day (1.8.0) and Places (1.7.0). The overview made way for Map image, and Time of day and the movement breakdown for Trips; their raw shots (02_overview, 09_time_of_day, 07_movement) are still captured, so any of them can come back by editing this list and running decorate_screens.",
+  "$frames": "Play shows the first three without scrolling and takes at most eight. The trip video (1.13.0) opens the set, on its own dark palette, and its three styles come fourth, after the map and the export formats that people search for. A frame with film instead of src shows stills of the video (film_stills.py) and needs no screen capture. The trips list and Color by day made way; the week of 10_days now stands behind the privacy line, where the empty start screen was. 02_overview, 06_start_empty, 07_movement, 09_time_of_day and 12_trips are still captured, so any of them can come back by editing this list and running decorate_screens.",
   "frames": [
-    { "out": "01_map",       "src": "03_map_fullscreen", "key": "map"       },
-    { "out": "02_map_image", "src": "13_map_image",      "key": "mapimage"  },
-    { "out": "03_trip",      "src": "11_trip",           "key": "trip"      },
-    { "out": "04_trips",     "src": "12_trips",          "key": "trips"     },
-    { "out": "05_days",      "src": "10_days",           "key": "days"      },
-    { "out": "06_places",    "src": "08_places",         "key": "places"    },
-    { "out": "07_formats",   "src": "05_formats",        "key": "formats"   },
-    { "out": "08_privacy",   "src": "06_start_empty",    "key": "privacy"   }
+    { "out": "01_video",     "film": ["night"], "key": "film", "palette": "night" },
+    { "out": "02_map",       "src": "03_map_fullscreen", "key": "map"       },
+    { "out": "03_formats",   "src": "05_formats",        "key": "formats"   },
+    { "out": "04_styles",    "film": ["globe", "poster", "passport"], "key": "styles" },
+    { "out": "05_trip",      "src": "11_trip",           "key": "trip"      },
+    { "out": "06_map_image", "src": "13_map_image",      "key": "mapimage"  },
+    { "out": "07_places",    "src": "08_places",         "key": "places"    },
+    { "out": "08_privacy",   "src": "10_days",           "key": "privacy"   }
   ],
 
   "palette": "blue",
@@ -71,6 +72,12 @@
       "glow1": "#C3D8FF", "glow1o": 0.55,
       "glow2": "#000", "glow3": "#000",
       "noteEdge": "rgba(22,104,227,.16)"
+    },
+    "night": {
+      "bg": "#0C0A22", "ink": "#FFFFFF", "muted": "#B9B3DA",
+      "accent": "#FF8FC0", "eyebrow": "#F2A6CF",
+      "glow1": "#43246F", "glow2": "#8E2F6E", "glow3": "#2A2466",
+      "glow1o": 0.85, "glow2o": 0.5, "glow3o": 0.7, "dark": true
     },
     "midnight": {
       "bg": "#0A1120", "ink": "#FFFFFF", "muted": "#93A4C4",
@@ -146,18 +153,18 @@
       "noteMax": 31, "noteMin": 24, "noteLines": 3,
       "eyebrow": 25
     },
-    "$slots": "iPhone 6.9-inch and iPad 13-inch, the sizes App Store Connect scales the smaller displays from. The iPad set is landscape: its captures are, so its frame is the landscape box. Each slot has its own frames: the prerequisite second, export third on the iPhone.",
+    "$slots": "iPhone 6.9-inch and iPad 13-inch, the sizes App Store Connect scales the smaller displays from. The iPad set is landscape: its captures are, so its frame is the landscape box. Each slot has its own frames: the trip video first, the prerequisite second, export third on the iPhone.",
     "slots": [
       { "id": "iphone", "w": 1320, "h": 2868, "statusBarPx": 0, "bottomCropPx": 0,
         "device": { "radius": 76, "bezel": 8 },
         "frames": [
-          { "out": "01_map",       "src": "03_map_fullscreen", "key": "hero"      },
+          { "out": "01_video",     "film": ["night"], "key": "film", "palette": "night" },
           { "out": "02_before",    "src": "06_start_empty",    "key": "prereq"    },
           { "out": "03_formats",   "src": "05_formats",        "key": "formats"   },
-          { "out": "04_trips",     "src": "11_trip",           "key": "trips"     },
-          { "out": "05_map_image", "src": "13_map_image",      "key": "mapimage"  },
-          { "out": "06_days",      "src": "10_days",           "key": "days"      },
-          { "out": "07_places",    "src": "08_places",         "key": "places"    },
+          { "out": "04_styles",    "film": ["globe", "poster", "passport"], "key": "styles" },
+          { "out": "05_map",       "src": "03_map_fullscreen", "key": "hero"      },
+          { "out": "06_trips",     "src": "11_trip",           "key": "trips"     },
+          { "out": "07_map_image", "src": "13_map_image",      "key": "mapimage"  },
           { "out": "08_privacy",   "src": "02_overview",       "key": "privacy"   }
         ] },
       { "id": "ipad",   "w": 2064, "h": 2752, "statusBarPx": 0, "bottomCropPx": 0,
@@ -165,13 +172,15 @@
         "type": { "titleLines": 2, "subLines": 1, "noteLines": 2 },
         "device": { "radius": 18, "bezel": 6, "maxWidthRatioLandscape": 0.84, "side": 0.1, "top": 0.042, "bottomMargin": 0.026 },
         "frames": [
-          { "out": "01_map",       "src": "02_overview",       "key": "ipad_hero"     },
+          { "out": "01_video",     "film": ["night"], "key": "film", "palette": "night" },
           { "out": "02_before",    "src": "06_start_empty",    "key": "prereq"        },
-          { "out": "03_trips",     "src": "11_trip",           "key": "ipad_trips"    },
-          { "out": "04_formats",   "src": "05_formats",        "key": "ipad_export"   },
-          { "out": "05_map_image", "src": "13_map_image",      "key": "ipad_mapimage" },
-          { "out": "06_places",    "src": "08_places",         "key": "ipad_places"   },
-          { "out": "07_privacy",   "src": "10_days",           "key": "privacy"       }
+          { "out": "03_map",       "src": "02_overview",       "key": "ipad_hero"     },
+          { "out": "04_styles",    "film": ["globe", "poster", "passport"], "key": "styles" },
+          { "out": "05_trips",     "src": "11_trip",           "key": "ipad_trips"    },
+          { "out": "06_formats",   "src": "05_formats",        "key": "ipad_export"   },
+          { "out": "07_map_image", "src": "13_map_image",      "key": "ipad_mapimage" },
+          { "out": "08_places",    "src": "08_places",         "key": "ipad_places"   },
+          { "out": "09_privacy",   "src": "10_days",           "key": "privacy"       }
         ] }
     ],
     "locales": {

@@ -1,4 +1,19 @@
 {
+  "film": {
+    "eyebrow": "Resevideo",
+    "title": "Dina resor {som video}",
+    "sub": "Flyg över jordgloben, rutter, städer och kilometer"
+  },
+  "styles": {
+    "eyebrow": "Tre stilar",
+    "title": "Välj {din stil}",
+    "sub": "Skapa videon i appen och spara eller dela den",
+    "labels": [
+      "Nattflyg",
+      "Affisch",
+      "Pass"
+    ]
+  },
   "hero": {
     "eyebrow": "Timeline Exporter",
     "title": "Din tidslinje {på en karta}",

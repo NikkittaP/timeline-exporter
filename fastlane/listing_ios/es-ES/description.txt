@@ -15,6 +15,9 @@ TU ARCHIVO EN 3 PASOS
 
 La app incluye datos de ejemplo y una pantalla de Ayuda con instrucciones paso a paso. Los viajes de ejemplo son solo una demostración y no son tu historial de ubicaciones personal.
 
+VÍDEO DE VIAJES
+Convierte tus viajes en un vídeo corto: vuelos sobre el globo, tu ruta en el mapa, ciudades, fechas y kilómetros. Después, guárdalo o compártelo. Incluye tres estilos: Vuelo nocturno, Cartel y Pasaporte.
+
 QUÉ PUEDES HACER
 • Ver tus viajes en un mapa
 • Explorar viajes concretos y lugares visitados

@@ -87,6 +87,14 @@ Upload ONLY screenshots to Play (internal track). Leaves your listing text, rele
 
 Dry-run the upload (validates, changes nothing on Play)
 
+### android upload_listing
+
+```sh
+[bundle exec] fastlane android upload_listing
+```
+
+Upload the listing text and the feature graphic to Play. Options: dry_run:true
+
 ### android upload_product_listings
 
 ```sh

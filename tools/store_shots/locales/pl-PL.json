@@ -1,11 +1,27 @@
 {
+  "film": {
+    "eyebrow": "Film z podróży",
+    "title": "Twoje podróże {na filmie}",
+    "sub": "Loty nad globusem, trasy, miasta i kilometry"
+  },
+  "styles": {
+    "eyebrow": "Trzy style",
+    "title": "Wybierz {swój styl}",
+    "sub": "Utwórz film w aplikacji, a potem zapisz go lub udostępnij",
+    "labels": [
+      "Nocny lot",
+      "Plakat",
+      "Paszport"
+    ],
+    "once": "Jednorazowy zakup"
+  },
   "map": {
     "eyebrow": "Timeline Exporter",
     "title": "Twoja historia {na jednej mapie}",
     "sub": "Lata Osi czasu Google Maps na jednym ekranie"
   },
   "mapimage": {
-    "eyebrow": "Nowość: Obraz mapy",
+    "eyebrow": "Obraz mapy",
     "title": "Twoja trasa {jako obraz}",
     "sub": "Zapisz lub udostępnij — z datami, dystansem i miejscami"
   },
@@ -56,6 +72,7 @@
   },
   "_feature": {
     "title": "Timeline Exporter",
-    "sub": "Oś czasu Google Maps → GPX · KML · GeoJSON · CSV"
+    "sub": "Oś czasu Google Maps → GPX · KML · GeoJSON · CSV",
+    "line": "Twoje podróże {na filmie}"
   }
 }

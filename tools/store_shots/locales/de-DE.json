@@ -1,11 +1,27 @@
 {
+  "film": {
+    "eyebrow": "Reisevideo",
+    "title": "Deine Reisen {als Video}",
+    "sub": "Flüge über dem Globus, Routen, Städte und Kilometer"
+  },
+  "styles": {
+    "eyebrow": "Drei Stile",
+    "title": "Wähle {deinen Stil}",
+    "sub": "Video in der App erstellen, dann speichern oder teilen",
+    "labels": [
+      "Nachtflug",
+      "Plakat",
+      "Reisepass"
+    ],
+    "once": "Einmaliger Kauf"
+  },
   "map": {
     "eyebrow": "Timeline Exporter",
     "title": "Deine Historie, {auf einer Karte}",
     "sub": "Jahre Google Maps Timeline auf einen Blick"
   },
   "mapimage": {
-    "eyebrow": "Neu: Kartenbild",
+    "eyebrow": "Kartenbild",
     "title": "Deine Route {als Bild}",
     "sub": "Speichern oder teilen — mit Daten, Strecke und Orten"
   },
@@ -56,6 +72,7 @@
   },
   "_feature": {
     "title": "Timeline Exporter",
-    "sub": "Google Maps Timeline → GPX · KML · GeoJSON · CSV"
+    "sub": "Google Maps Timeline → GPX · KML · GeoJSON · CSV",
+    "line": "Deine Reisen {als Video}"
   }
 }

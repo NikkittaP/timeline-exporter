@@ -1,11 +1,27 @@
 {
+  "film": {
+    "eyebrow": "Resevideo",
+    "title": "Dina resor {som video}",
+    "sub": "Flyg över jordgloben, rutter, städer och kilometer"
+  },
+  "styles": {
+    "eyebrow": "Tre stilar",
+    "title": "Välj {din stil}",
+    "sub": "Skapa videon i appen och spara eller dela den",
+    "labels": [
+      "Nattflyg",
+      "Affisch",
+      "Pass"
+    ],
+    "once": "Engångsköp"
+  },
   "map": {
     "eyebrow": "Timeline Exporter",
     "title": "Hela historiken {på en karta}",
     "sub": "År av Google Maps tidslinje på en gång"
   },
   "mapimage": {
-    "eyebrow": "Nytt: Kartbild",
+    "eyebrow": "Kartbild",
     "title": "Din rutt {som bild}",
     "sub": "Spara eller dela — med datum, sträcka och platser"
   },
@@ -56,6 +72,7 @@
   },
   "_feature": {
     "title": "Timeline Exporter",
-    "sub": "Google Maps tidslinje → GPX · KML · GeoJSON · CSV"
+    "sub": "Google Maps tidslinje → GPX · KML · GeoJSON · CSV",
+    "line": "Dina resor {som video}"
   }
 }

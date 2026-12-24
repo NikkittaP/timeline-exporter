@@ -38,25 +38,31 @@ localized headline — and that is what lands in `fastlane/metadata/`:
 
 | Store file         | Built from              |
 |--------------------|-------------------------|
-| `01_map.png`       | `03_map_fullscreen.png` |
-| `02_trip.png`      | `11_trip.png`           |
-| `03_trips.png`     | `12_trips.png`          |
-| `04_days.png`      | `10_days.png`           |
-| `05_places.png`    | `08_places.png`         |
-| `06_overview.png`  | `02_overview.png`       |
-| `07_formats.png`   | `05_formats.png`        |
-| `08_privacy.png`   | `06_start_empty.png`    |
-| feature graphic (1024x500) | `03_map_fullscreen.png` |
+| `01_video.png`     | a still of the trip video (Night flight) |
+| `02_map.png`       | `03_map_fullscreen.png` |
+| `03_formats.png`   | `05_formats.png`        |
+| `04_styles.png`    | three stills of the trip video |
+| `05_trip.png`      | `11_trip.png`           |
+| `06_map_image.png` | `13_map_image.png`      |
+| `07_places.png`    | `08_places.png`         |
+| `08_privacy.png`   | `10_days.png`           |
+| feature graphic (1024x500) | a still of the trip video (globe) |
 
 Play orders screenshots by file name, shows the first three without scrolling
-and takes at most eight. That is the whole budget. The newest feature goes right
-after the hero: Trips (1.9.0), as two shots, one holiday picked and then the
-whole list by year. Color by day (1.8.0) and Places (1.7.0) follow. Time of day
-and the movement breakdown made way for Trips; their raw shots are still
-captured, so either can come back by editing `frames` in
-`tools/store_shots/config.json` and running `decorate_screens`. The date-range
-calendar made way for Color by day earlier — the date presets are already on the
-overview, and the picker itself is a stock Material dialog.
+and takes at most eight. That is the whole budget. The trip video (1.13.0) opens
+the set on its own dark palette; the map and the export formats, which is what
+people search for, stay in the first three. The trips list, Color by day and the
+overview made way. Their raw shots are still captured, so any can come back by
+editing `frames` in `tools/store_shots/config.json` and running
+`decorate_screens`.
+
+The video stills come from `python tools/store_shots/film_stills.py <device>`,
+which drives FilmLab in the debug build. To retake only some of the raw shots,
+pass their names: `screens_phone shots:03_map_fullscreen,11_trip`.
+
+A pass for a few languages (`locales:`) still deletes the finished frames of
+the others on that device. The raw captures stay, so before an upload build the
+whole set again: `node tools/store_shots/render.mjs --slot phone`.
 
 The test clears the settings the app remembers between sessions (filters,
 Color by day) before every capture: each pass ends on `10_days` with the
@@ -462,6 +468,14 @@ your listing text, release notes and AAB are left untouched):
 
 ```bash
 bundle exec fastlane upload_screens
+```
+
+The listing text lives in `fastlane/listing_android/<locale>/`. This pushes it
+together with the feature graphic (`dry_run:true` only validates):
+
+```bash
+bundle exec fastlane upload_listing dry_run:true
+bundle exec fastlane upload_listing
 ```
 
 `run_all_screens.bat -Upload` runs the same lane at the end of a clean capture.

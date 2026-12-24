@@ -1,0 +1,38 @@
+Timeline Exporter turns your Google Maps Timeline into open GPS formats — entirely on your phone.
+
+Since late 2024, Google Maps Timeline is stored only on your device. There is no Takeout export and no website to download it from: your whole location history sits in a single Timeline.json file on your phone, with no easy way to use it elsewhere. Timeline Exporter is the tool that gets it out.
+
+Pick your Timeline.json, preview the track on a map, filter by date, and export to GPX, KML, GeoJSON or CSV. Then open it in anything that reads GPS tracks: Strava, Garmin, Komoot, OsmAnd, Google Earth, QGIS, or your own scripts.
+
+PRIVATE BY DESIGN
+Everything happens on your device. Your location history is never uploaded — no servers, no account, no analytics, no ads. The network is only used to load maps and, if you buy the video extras, by Google Play. Most other converters are websites that ask you to upload your entire location history to a stranger's server; this one never does.
+
+EXPORT FORMATS
+• GPX — for Strava, Garmin, Komoot, OsmAnd and most GPS apps
+• KML — for Google Earth and mapping tools
+• GeoJSON — for QGIS, web maps and developers
+• CSV — for spreadsheets and data analysis
+
+TRIP VIDEO
+Turn your trips into a short video: flights over the globe, your route across the map, cities, dates and kilometers. Then save or share it.
+The video is made on your phone; its world map (about 13 MB) is downloaded once. The Night flight and Poster styles are free, with a small watermark. A one-time purchase adds the Passport style and removes the watermark.
+
+TRIPS, PLACES AND MAP IMAGES
+• Trips — holidays and day trips found in your history, with dates, distance and places
+• Places — visits, time spent and addresses
+• Map image — your route as a picture to save or share
+
+FEATURES
+• Import and export work offline
+• Supports every Google export format: the current on-device export, the iOS variant, older Semantic Location History, and Records.json
+• Date-range filter with quick presets (last 7 / 30 / 90 days, all data)
+• Filters by time of day and by how you moved: walking, cycling, driving, transit, flights
+• Live map preview of your filtered track
+• Open files straight from the share sheet
+• 18 languages with an in-app language picker
+• Ad-free and open source
+
+HOW TO GET YOUR TIMELINE DATA
+On your phone: Settings → Location → Location services → Timeline → Export Timeline data. That saves a Timeline.json file. Open it in Timeline Exporter and export. The in-app Help walks you through it.
+
+Export is free and open source. No tracking, no ads.

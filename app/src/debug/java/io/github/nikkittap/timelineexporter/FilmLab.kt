@@ -29,7 +29,8 @@ import kotlin.concurrent.thread
  *     adb shell am start -n <package>/.FilmLab --es lang ja --ei style 0 --es times 1.5,8 --es years all
  *
  * `years` is `all`, one year, or a number of latest trips as `last3`. Without
- * `times` the film is recorded. Frames and films land beside the file.
+ * `times` the film is recorded. `--ez clean true` leaves the signature out, as
+ * after the purchase and on iOS. Frames and films land beside the file.
  */
 class FilmLab : Activity() {
     override fun onCreate(state: Bundle?) {
@@ -75,8 +76,9 @@ class FilmLab : Activity() {
         if (plan == null) return
         val film = Film(plan, FilmStyle.entries[intent.getIntExtra("style", 0)])
         lap("film of ${film.seconds} s, ${plan.sceneCount} scenes")
-        val kit = FilmKit(towns, files.map(), AndroidTypesetter(files, locale), AndroidFilmWords(context, trips, signed = true))
-        val name = "lab_${film.style}_$lang"
+        val clean = intent.getBooleanExtra("clean", false)
+        val kit = FilmKit(towns, files.map(), AndroidTypesetter(files, locale), AndroidFilmWords(context, trips, signed = !clean))
+        val name = "lab_${film.style}_$lang" + if (clean) "_clean" else ""
         val times = intent.getStringExtra("times")
         if (times == null) {
             FilmRecorder.record(film, kit, File(folder, "$name.mp4")) { true }

@@ -15,6 +15,9 @@ VOTRE FICHIER EN 3 ÉTAPES
 
 L’app comprend des données d’exemple et un écran d’aide avec des instructions pas à pas. Les trajets d’exemple servent uniquement de démonstration et ne sont pas votre historique des positions personnel.
 
+VIDÉO DE VOYAGES
+Transformez vos voyages en une courte vidéo : vols au-dessus du globe, itinéraire sur la carte, villes, dates et kilomètres. Enregistrez-la ou partagez-la ensuite. Trois styles sont inclus : Vol de nuit, Affiche et Passeport.
+
 CE QUE VOUS POUVEZ FAIRE
 • Voir vos trajets sur une carte
 • Parcourir chaque trajet et les lieux visités

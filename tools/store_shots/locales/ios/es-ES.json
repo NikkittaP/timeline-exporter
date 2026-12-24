@@ -1,4 +1,19 @@
 {
+  "film": {
+    "eyebrow": "Vídeo de viajes",
+    "title": "Tus viajes {en vídeo}",
+    "sub": "Vuelos sobre el globo, rutas, ciudades y kilómetros"
+  },
+  "styles": {
+    "eyebrow": "Tres estilos",
+    "title": "Elige {tu estilo}",
+    "sub": "Crea el vídeo en la app y guárdalo o compártelo",
+    "labels": [
+      "Vuelo nocturno",
+      "Cartel",
+      "Pasaporte"
+    ]
+  },
   "hero": {
     "eyebrow": "Timeline Exporter",
     "title": "Tu cronología, {en un mapa}",

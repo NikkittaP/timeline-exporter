@@ -15,6 +15,9 @@ IL TUO FILE IN 3 PASSAGGI
 
 L’app include dati di esempio e una schermata di Guida con istruzioni passo passo. Gli spostamenti di esempio servono solo come dimostrazione e non sono la tua cronologia delle posizioni personale.
 
+VIDEO DEI VIAGGI
+Trasforma i tuoi viaggi in un breve video: voli sopra il globo, il percorso sulla mappa, città, date e chilometri. Poi salvalo o condividilo. Tre stili inclusi: Volo notturno, Manifesto e Passaporto.
+
 COSA PUOI FARE
 • Vedere i tuoi spostamenti su una mappa
 • Sfogliare i singoli spostamenti e i luoghi visitati

@@ -1,11 +1,27 @@
 {
+  "film": {
+    "eyebrow": "Vídeo de viagens",
+    "title": "Suas viagens {em vídeo}",
+    "sub": "Voos sobre o globo, rotas, cidades e quilômetros"
+  },
+  "styles": {
+    "eyebrow": "Três estilos",
+    "title": "Escolha {seu estilo}",
+    "sub": "Crie o vídeo no app e depois salve ou compartilhe",
+    "labels": [
+      "Voo noturno",
+      "Pôster",
+      "Passaporte"
+    ],
+    "once": "Compra única"
+  },
   "map": {
     "eyebrow": "Timeline Exporter",
     "title": "Seu histórico {em um mapa}",
     "sub": "Anos da Linha do tempo do Google Maps de uma vez"
   },
   "mapimage": {
-    "eyebrow": "Novo: Imagem do mapa",
+    "eyebrow": "Imagem do mapa",
     "title": "Seu trajeto {em uma imagem}",
     "sub": "Salve ou compartilhe, com datas, distância e lugares"
   },
@@ -56,6 +72,7 @@
   },
   "_feature": {
     "title": "Timeline Exporter",
-    "sub": "Linha do tempo do Google Maps → GPX · KML · GeoJSON · CSV"
+    "sub": "Linha do tempo do Google Maps → GPX · KML · GeoJSON · CSV",
+    "line": "Suas viagens {em vídeo}"
   }
 }

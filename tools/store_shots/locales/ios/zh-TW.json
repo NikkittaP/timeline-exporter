@@ -1,4 +1,19 @@
 {
+  "film": {
+    "eyebrow": "旅行影片",
+    "title": "把旅行{變成影片}",
+    "sub": "飛越地球的航班、路線、城市和里程"
+  },
+  "styles": {
+    "eyebrow": "三種風格",
+    "title": "選擇{你的風格}",
+    "sub": "在 App 中製作影片，然後儲存或分享",
+    "labels": [
+      "夜航",
+      "海報",
+      "護照"
+    ]
+  },
   "hero": {
     "eyebrow": "Timeline Exporter",
     "title": "你的時間軸，{盡在一張地圖}",

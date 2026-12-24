@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-import { css, frameHtml, featureHtml } from './template/theme.js';
+import { css, frameHtml, stylesHtml, filmWideHtml, featureHtml } from './template/theme.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const cfg = JSON.parse(fs.readFileSync(path.join(HERE, 'config.json'), 'utf8'));
@@ -177,6 +177,24 @@ function capture(locale, slot, name) {
   return null;
 }
 
+/* Stills of the trip video, one set per language (film_stills.py). They are
+   the video itself, 9:16, with no system bars to crop. The App Store's have no
+   signature in the picture, like the videos the iPhone app makes, and are in
+   git because CI frames that set; Play's sit with the other raw captures. */
+function film(locale, name) {
+  const root = ios ? path.join(HERE, 'film') : abs(cfg.paths.raw);
+  for (const loc of [locale, cfg.defaultLocale]) {
+    const f = path.join(root, loc, ios ? '' : 'film', `${name}.webp`);
+    if (!fs.existsSync(f)) continue;
+    return {
+      src: `data:image/webp;base64,${fs.readFileSync(f).toString('base64')}`,
+      aspect: 16 / 9, w: 1080, h: 1920, crop: 0, bottom: 0, cropPct: 0, barPct: 0,
+      fallback: loc !== locale,
+    };
+  }
+  return null;
+}
+
 function localeCtx(locale) {
   const lang = locale.split('-')[0];
   const dir = (cfg.rtl || []).some(r => r === locale || r === lang) ? 'rtl' : 'ltr';
@@ -184,6 +202,8 @@ function localeCtx(locale) {
   for (const [name, s] of Object.entries(cfg.script || {})) {
     if (s.locales.includes(locale) || s.locales.includes(lang)) { scriptClass = 's-' + name; script = s; break; }
   }
+  // Korean breaks between words in every set: keep-all (theme.js).
+  if (lang === 'ko') scriptClass += ' ko';
   const stack = cfg.fonts.stacks[locale] || cfg.fonts.stacks[lang] || cfg.fonts.stacks.default;
   // iOS only: the frame's language, for CJK phrase-aware line breaks (theme.js).
   return { dir, scriptClass, script, stack, lang: ios ? (cfg.ios.locales[locale]?.language || lang) : null };
@@ -293,6 +313,9 @@ const STYLE_BAR = `({crop, rawW, pad, text, icon, gap}) => {
 /* ------------------------------------------------------------------ run */
 const FONTS = fontCss();
 const STYLES = css(cfg, pal, FONTS);
+const paletteCss = (name) => css(cfg, cfg.palettes[name], FONTS);
+// One page file per process: the capture lanes may render side by side, one
+// per device.
 const TMP = path.join(HERE, '.tmp');
 fs.mkdirSync(TMP, { recursive: true });
 
@@ -300,15 +323,15 @@ const warn = [];
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let total = 0;
 
-async function shoot(page, html, w, h, sel, outFile, ctx, autofit, cap, titleMinPx = null) {
-  const file = path.join(TMP, 'page.html');
-  fs.writeFileSync(file, `<!doctype html><html dir="${ctx.dir}"><head><meta charset="utf-8"><style>${STYLES}
+async function shoot(page, html, w, h, sel, outFile, ctx, autofit, cap, titleMinPx = null, { styles = STYLES, fit = autofit.length > 1 } = {}) {
+  const file = path.join(TMP, `page-${process.pid}.html`);
+  fs.writeFileSync(file, `<!doctype html><html dir="${ctx.dir}"><head><meta charset="utf-8"><style>${styles}
     body{font-family:${ctx.stack.map(f => `'${f}'`).join(',')},system-ui,sans-serif}</style></head><body>${html}</body></html>`);
   await page.setViewportSize({ width: w, height: h });
   await page.goto(pathToFileURL(file).href, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   for (const a of autofit) await page.evaluate(a);
-  const fix = autofit.length > 1
+  const fix = fit
     ? await page.evaluate(`(${FIT_DEVICE})({frameW:${w}, frameH:${h}, titleMin:${titleMinPx ?? Math.round((cfg.type.titleMin - 10) * (Math.min(w,h)/1080))}})`)
     : { width: 0, shrunk: 0, overlap: 0 };
   // after fitDevice: the bar is sized from the device's final on-frame width
@@ -341,36 +364,49 @@ for (const slot of slots) {
     for (const f of framesFor(slot)) {
       const t = str[f.key];
       if (!t) { warn.push(`${locale}: missing key "${f.key}"`); continue; }
-      const cap = capture(locale, slot, f.src);
-      if (!cap) { warn.push(`${locale}/${slot.id}: no raw capture "${f.src}"`); continue; }
-      if (cap.fallback) warn.push(`${locale}/${slot.id}/${f.src}: using ${cfg.defaultLocale} capture`);
+      // A film frame shows stills of the trip video: one, or its three styles.
+      const stills = f.film ? f.film.map(n => film(locale, n)) : null;
+      const cap = stills ? stills[0] : capture(locale, slot, f.src);
+      if (!cap || stills?.includes(null)) { warn.push(`${locale}/${slot.id}: no raw capture "${f.src ?? f.film}"`); continue; }
+      if (cap.fallback) warn.push(`${locale}/${slot.id}/${f.src}: using ${cfg.defaultLocale} capture`.replace('undefined', 'film'));
 
       // a landscape capture gets a landscape frame (Play accepts 16:9 too)
-      const box = cap.aspect < 1 ? (slot.landscape || { w: slot.h, h: slot.w }) : slot;
+      // the video is upright everywhere, so its frame turns with the slot's others
+      const wide = stills ? !!slot.landscape : cap.aspect < 1;
+      const box = wide ? (slot.landscape || { w: slot.h, h: slot.w }) : slot;
       const view = { ...slot, w: box.w, h: box.h };
       const k2 = view.typeScale ?? (Math.min(box.w, box.h) / 1080);
       const ty = { ...cfg.type, ...(slot.type || {}) };
 
+      const html = stills?.length > 1 ? stylesHtml(cfg, view, t, stills, ctx, wide)
+        : stills && wide ? filmWideHtml(cfg, view, t, cap, ctx)
+        : frameHtml(cfg, view, t, cap, ctx);
       const outFile = path.join(outDir, outName(slot, f));
-      const fix = await shoot(page, frameHtml(cfg, view, t, cap, ctx), box.w, box.h, '.frame', outFile, ctx, [
-        `(${AUTOFIT})('.title', ${Math.round(ty.titleMax * k2)}, ${Math.round(ty.titleMin * k2)}, ${ty.titleLines})`,
+      const fix = await shoot(page, html, box.w, box.h, '.frame', outFile, ctx, [
+        `(${AUTOFIT})('.title', ${Math.round(ty.titleMax * k2)}, ${Math.round(ty.titleMin * k2)}, ${stills?.length > 1 ? 1 : ty.titleLines})`,
         `(${AUTOFIT})('.sub', ${Math.round(ty.subMax * k2)}, ${Math.round(ty.subMin * k2)}, ${ty.subLines})`,
         ...(t.note ? [`(${AUTOFIT})('.note', ${Math.round(ty.noteMax * k2)}, ${Math.round(ty.noteMin * k2)}, ${ty.noteLines})`] : []),
-      ], cap, Math.round((ty.titleMin - 10) * k2));
+      ], cap, Math.round((ty.titleMin - 10) * k2), {
+        styles: f.palette ? paletteCss(f.palette) : STYLES,
+        fit: !stills || (stills.length === 1 && !wide),
+      });
       if (fix.overlap > 0) warn.push(`${locale}/${slot.id}/${f.out}: headline overlaps the device by ${fix.overlap}px — shorten the string`);
       else if (fix.shrunk) warn.push(`${locale}/${slot.id}/${f.out}: tight — title shrunk ${fix.shrunk}px`);
       made.push(outFile); total++;
     }
 
     if (!noFeature && cfg.featureGraphic.enabled && slot.id === cfg.slots[0].id && str._feature) {
-      const cap = capture(locale, slot, cfg.featureGraphic.source);
+      const cap = film(locale, cfg.featureGraphic.film);
       if (cap) {
         const out = previewOnly
           ? path.join(abs(cfg.paths.preview), '_frames', 'feature', `${locale}.png`)
           : path.join(abs(cfg.paths.metadata), locale, 'images', 'featureGraphic.png');
         await shoot(page, featureHtml(cfg, cfg.featureGraphic, str._feature, cap, ctx),
           cfg.featureGraphic.w, cfg.featureGraphic.h, '.fg', out, ctx,
-          [`(${AUTOFIT})('.t1', ${Math.round(cfg.featureGraphic.w * .0605)}, 34, 2)`], cap);
+          [
+            `(${AUTOFIT})('.t1', ${Math.round(cfg.featureGraphic.w * .068)}, 34, 2)`,
+            `(${AUTOFIT})('.t3', ${Math.round(cfg.featureGraphic.w * .034)}, 22, 1)`,
+          ], cap, null, { styles: paletteCss(cfg.featureGraphic.palette), fit: false });
       }
     }
 
@@ -396,6 +432,7 @@ for (const slot of slots) {
 }
 
 await browser.close();
+fs.rmSync(path.join(TMP, `page-${process.pid}.html`), { force: true });
 console.log(`\n${total} screenshot(s) rendered with the "${paletteName}" palette.`);
 if (warn.length) {
   console.log('\nwarnings:');

@@ -3,12 +3,18 @@ package io.github.nikkittap.timelineexporter
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.LocaleList
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.util.Log
+import android.view.InputDevice
+import android.view.MotionEvent
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -28,6 +34,7 @@ import io.github.nikkittap.timelineexporter.ui.formatLocalDayRange
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.After
 import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.ClassRule
@@ -55,7 +62,7 @@ import java.util.Locale
  *
  * Captured (file name -> store screenshot):
  *   02_overview      main page with data loaded
- *   03_map_fullscreen expanded world map
+ *   03_map_fullscreen expanded map, zoomed in on Europe
  *   05_formats       the export-format buttons (GPX / KML / GeoJSON / CSV)
  *   06_start_empty   first launch, nothing loaded
  *   07_movement      the movement breakdown expanded (per-type trips and
@@ -64,9 +71,9 @@ import java.util.Locale
  *                    sized by its visit count, over the list that names them
  *   09_time_of_day   the time-of-day window dialog, a preset chosen
  *   10_days          the last seven days, expanded and coloured by day
- *   11_trip          step 3 switched to Trips, the Norway holiday picked and
- *                    ticked for export: the trip on the map, its card, and
- *                    the newest trips listed under it
+ *   11_trip          step 3 switched to Trips, the Norway holiday picked,
+ *                    ticked for export like all the others: the trip on
+ *                    the map, its card, and the newest trips listed under it
  *   12_trips         the full trips list, grouped under year headers
  *   13_map_image     the Map image screen: 10_days's week as a Portrait
  *                    picture with its stats card, coloured by day
@@ -81,6 +88,9 @@ import java.util.Locale
  * past step 3's switch, and a tap on Track there without performScrollTo()
  * lands on nothing: the map stays on the trip, and a hero taken next opens on
  * Norway. Once the tap lands the app re-frames the whole history by itself.
+ *
+ * `-e shots 03_map_fullscreen,11_trip` (the `shots:` option of the screens_*
+ * lanes) takes only those: the store set uses half of what is captured here.
  *
  * These are raw captures, not the store art: tools/store_shots renders the
  * framed, captioned images from them. See tools/store_shots/README.md.
@@ -136,6 +146,13 @@ class ScreenshotTest {
 
     private fun str(id: Int): String = localizedCtx.getString(id)
 
+    private val onlyShots: Set<String>? by lazy {
+        InstrumentationRegistry.getArguments().getString(SHOTS_ARG)
+            ?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }?.toSet()?.takeIf { it.isNotEmpty() }
+    }
+
+    private fun wanted(name: String) = onlyShots?.contains(name) ?: true
+
     /**
      * Wake the device and drop the keyguard before anything is launched.
      *
@@ -152,15 +169,23 @@ class ScreenshotTest {
             "input keyevent KEYCODE_WAKEUP",
             "wm dismiss-keyguard",
             "svc power stayon true",
-        )) {
-            // executeShellCommand returns at once; reading the pipe to its end
-            // waits for the command to finish.
-            InstrumentationRegistry.getInstrumentation().uiAutomation
-                .executeShellCommand(command)
-                .let { ParcelFileDescriptor.AutoCloseInputStream(it) }
-                .use { it.readBytes() }
-        }
+            // With three emulators at once a launcher or two stops answering,
+            // and the system's dialog about it lands in the middle of a shot.
+            "settings put global hide_error_dialogs 1",
+            "am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS",
+        )) shell(command)
         Thread.sleep(WAKE_SETTLE_MS)
+    }
+
+    @After
+    fun showErrorDialogsAgain() = shell("settings delete global hide_error_dialogs")
+
+    /** executeShellCommand returns at once; reading the pipe to its end waits. */
+    private fun shell(command: String) {
+        InstrumentationRegistry.getInstrumentation().uiAutomation
+            .executeShellCommand(command)
+            .let { ParcelFileDescriptor.AutoCloseInputStream(it) }
+            .use { it.readBytes() }
     }
 
     /**
@@ -276,6 +301,15 @@ class ScreenshotTest {
         // The locale of the current pass, as screengrab passes it to the
         // runner: `-e testLocale en_US`.
         const val TEST_LOCALE_ARG = "testLocale"
+        const val SHOTS_ARG = "shots"
+
+        // How long a map may take to get its tiles, and how many colours the
+        // middle of the screen has once it did: an empty map is one flat grey,
+        // a drawn one has land, sea, borders and anti-aliased labels.
+        const val MAP_DRAWN_TIMEOUT_MS = 60_000L
+        const val MAP_DRAWN_COLORS = 24
+        const val CLICK_ATTEMPTS = 3
+        const val SAMPLE_GRID = 40
         const val ANDROID_RES_NS = "http://schemas.android.com/apk/res/android"
 
         // How long we wait for the per-app locale set on Android 13+ to reach
@@ -305,6 +339,7 @@ class ScreenshotTest {
 
     @Test
     fun captureEmptyStart() {
+        if (!wanted("06_start_empty")) return
         ActivityScenario.launch(MainActivity::class.java)
         waitForText(R.string.pick_file_button)
         shoot("06_start_empty")
@@ -329,49 +364,53 @@ class ScreenshotTest {
         // 02 — the loaded overview (top of the page).
         shoot("02_overview")
 
-        // 07 — the movement breakdown, expanded: a row per movement group with
-        // its trips and distance, then the two point-level switches. Matched by
-        // the row's title, read from resources, so this works in every locale
-        // without hard-coding a translation.
-        composeRule.onNodeWithText(str(R.string.filter_movement_title))
-            .performScrollTo().performClick()
-        // The block expands with an animation, and a scroll made while it is
-        // still growing is undone by it: Korean came out showing the top of
-        // the page. Let it open fully before scrolling.
-        settle(1_500)
-        // Scroll to the last switch so the whole expanded block is on screen,
-        // not just the part that happened to fit below the date chips.
-        composeRule.onNodeWithText(str(R.string.filter_drop_repeated)).performScrollTo()
-        settle(750)
-        shoot("07_movement")
-        // Collapse again so the shots that follow see the page they expect.
-        composeRule.onNodeWithText(str(R.string.filter_movement_title))
-            .performScrollTo().performClick()
-        settle(1_500)
+        if (wanted("07_movement")) {
+            // 07 — the movement breakdown, expanded: a row per movement group with
+            // its trips and distance, then the two point-level switches. Matched by
+            // the row's title, read from resources, so this works in every locale
+            // without hard-coding a translation.
+            composeRule.onNodeWithText(str(R.string.filter_movement_title))
+                .performScrollTo().performClick()
+            // The block expands with an animation, and a scroll made while it is
+            // still growing is undone by it: Korean came out showing the top of
+            // the page. Let it open fully before scrolling.
+            settle(1_500)
+            // Scroll to the last switch so the whole expanded block is on screen,
+            // not just the part that happened to fit below the date chips.
+            composeRule.onNodeWithText(str(R.string.filter_drop_repeated)).performScrollTo()
+            settle(750)
+            shoot("07_movement")
+            // Collapse again so the shots that follow see the page they expect.
+            composeRule.onNodeWithText(str(R.string.filter_movement_title))
+                .performScrollTo().performClick()
+            settle(1_500)
+        }
 
-        // 09 — the time-of-day window. The row in step 2 carries the same
-        // string the dialog is titled with, so the row is matched while it is
-        // still the only one on screen, and the dialog is waited for on a
-        // label of its own. Cancel, not Apply: the shots that follow
-        // expect the unfiltered data.
-        composeRule.onNodeWithText(str(R.string.filter_time_any))
-            .performScrollTo().performClick()
-        waitForText(R.string.time_dialog_from, timeoutMs = 10_000)
-        // The preset is matched as a chip, not as a bare label: in Hindi
-        // "Day" and the "days" caption of step 1's stats are the same word,
-        // and that caption, under the dialog, is the node a text match finds.
-        composeRule.onNode(hasText(str(R.string.time_preset_day)) and isSelectable()).performClick()
-        // The semantics say "selected" a frame or two before the chip is drawn
-        // that way, and UiAutomation shoots whatever is on the glass: a Hindi
-        // pass once came out with the preset still unselected.
-        settle(1_000)
-        shoot("09_time_of_day")
-        composeRule.onNodeWithText(str(R.string.date_dialog_cancel)).performClick()
-        // Closing the dialog hands focus back to the row that opened it, and
-        // the page animates that row back into view. Let that finish first, or
-        // it lands after the jump below and the formats shot comes out
-        // showing step 2 - which it did in seven languages out of eighteen.
-        settle(1_500)
+        if (wanted("09_time_of_day")) {
+            // 09 — the time-of-day window. The row in step 2 carries the same
+            // string the dialog is titled with, so the row is matched while it is
+            // still the only one on screen, and the dialog is waited for on a
+            // label of its own. Cancel, not Apply: the shots that follow
+            // expect the unfiltered data.
+            composeRule.onNodeWithText(str(R.string.filter_time_any))
+                .performScrollTo().performClick()
+            waitForText(R.string.time_dialog_from, timeoutMs = 10_000)
+            // The preset is matched as a chip, not as a bare label: in Hindi
+            // "Day" and the "days" caption of step 1's stats are the same word,
+            // and that caption, under the dialog, is the node a text match finds.
+            composeRule.onNode(hasText(str(R.string.time_preset_day)) and isSelectable()).performClick()
+            // The semantics say "selected" a frame or two before the chip is drawn
+            // that way, and UiAutomation shoots whatever is on the glass: a Hindi
+            // pass once came out with the preset still unselected.
+            settle(1_000)
+            shoot("09_time_of_day")
+            composeRule.onNodeWithText(str(R.string.date_dialog_cancel)).performClick()
+            // Closing the dialog hands focus back to the row that opened it, and
+            // the page animates that row back into view. Let that finish first, or
+            // it lands after the jump below and the formats shot comes out
+            // showing step 2 - which it did in seven languages out of eighteen.
+            settle(1_500)
+        }
 
         // 05 — scroll to the version footer, which sits just below the Export
         // card, so the whole card (including its bottom border and the
@@ -391,6 +430,7 @@ class ScreenshotTest {
         // first rows of the list are all in the shot.
         composeRule.onAllNodesWithText(str(R.string.content_places)).onFirst().performScrollTo()
         composeRule.waitForIdle()
+        waitForDrawnMap()
         shoot("08_places")
         // Back to Track before the map is expanded, or the hero shot is dots.
         composeRule.onAllNodesWithText(str(R.string.content_track)).onFirst().performClick()
@@ -401,18 +441,22 @@ class ScreenshotTest {
         // add_hero_caption.py turns into the captioned 01_hero. The fullscreen
         // control is an icon button on the map itself now, so both entering
         // and leaving are found by content description rather than a label.
-        composeRule.onNodeWithContentDescription(str(R.string.map_expand)).performScrollTo().performClick()
-        waitForDescription(R.string.map_exit_fullscreen, timeoutMs = 10_000)
+        expandMap()
         settle(MAP_TILE_WAIT_MS)
+        // The demo history has two flights across oceans, so the whole of it
+        // is a world map with the roads a speck in the middle. Two double taps
+        // on that speck bring Europe up, with the flights leaving the screen.
+        zoomInOnHome()
+        settle(MAP_TILE_WAIT_MS)
+        waitForDrawnMap()
         shoot("03_map_fullscreen")
         composeRule.onNodeWithContentDescription(str(R.string.map_exit_fullscreen)).performClick()
         composeRule.waitForIdle()
 
         // 11 — Trips, with one holiday picked: the map frames that trip, its
-        // card sits under the map, and the newest trips follow. Ticked from
-        // the card, so the shot also says that ticked trips are what step 4
-        // writes. onFirst() for the same reason as Places: step 4's plaque
-        // repeats the word.
+        // card sits under the map, and the newest trips follow. Every trip
+        // starts out ticked for export, this one too. onFirst() for the same
+        // reason as Places: step 4's plaque repeats the word.
         composeRule.onAllNodesWithText(str(R.string.content_trips)).onFirst()
             .performScrollTo().performClick()
         composeRule.waitForIdle()
@@ -422,9 +466,6 @@ class ScreenshotTest {
         }
         composeRule.onAllNodesWithText(tripLabel).onFirst().performScrollTo().performClick()
         composeRule.waitForIdle()
-        // The card is above the list, so its box is the first one.
-        composeRule.onAllNodesWithContentDescription(str(R.string.trip_export_checkbox)).onFirst()
-            .performClick()
         settle(MAP_TILE_WAIT_MS)
         // Picking scrolls the map and card into view; frame from the switch
         // instead, so the shot shows which view this is.
@@ -432,24 +473,27 @@ class ScreenshotTest {
         // On the 7" tablet in landscape the switch, the map and the card do
         // not all fit: bring the card's last line up from below the fold.
         // Where it is already on screen this does not scroll at all.
-        composeRule.onNodeWithText(str(R.string.trip_show_checked_on_map)).performScrollTo()
+        composeRule.onNodeWithText(str(R.string.trip_show_all_on_map)).performScrollTo()
         settle(750)
+        waitForDrawnMap()
         shoot("11_trip")
 
-        // 12 — every trip, by year. Let go of the picked trip first: the full
-        // list opens on the trip the map shows, and without one it opens at
-        // the top, under this year's header. The ticked trip stays ticked.
-        // Scrolled to first: a click below the fold lands on nothing.
-        composeRule.onNodeWithText(str(R.string.trip_show_checked_on_map)).performScrollTo().performClick()
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(
-            localizedCtx.getString(R.string.places_show_all, "%,d".format(demoTripCount()))
-        ).performScrollTo().performClick()
-        waitForText(R.string.preview_close, timeoutMs = 10_000)
-        settle(1_500)
-        shoot("12_trips")
-        composeRule.onAllNodesWithText(str(R.string.preview_close)).onFirst().performClick()
-        composeRule.waitForIdle()
+        if (wanted("12_trips")) {
+            // 12 — every trip, by year. Let go of the picked trip first: the full
+            // list opens on the trip the map shows, and without one it opens at
+            // the top, under this year's header.
+            // Scrolled to first: a click below the fold lands on nothing.
+            composeRule.onNodeWithText(str(R.string.trip_show_all_on_map)).performScrollTo().performClick()
+            composeRule.waitForIdle()
+            composeRule.onNodeWithText(
+                localizedCtx.getString(R.string.places_show_all, "%,d".format(demoTripCount()))
+            ).performScrollTo().performClick()
+            waitForText(R.string.preview_close, timeoutMs = 10_000)
+            settle(1_500)
+            shoot("12_trips")
+            composeRule.onAllNodesWithText(str(R.string.preview_close)).onFirst().performClick()
+            composeRule.waitForIdle()
+        }
 
         // Back to Track for 10_days, which wants the track's days.
         composeRule.onAllNodesWithText(str(R.string.content_track)).onFirst()
@@ -463,11 +507,20 @@ class ScreenshotTest {
         // "7 days" preset in step 2 leaves exactly that week on the map.
         // Last on purpose: it leaves a date range applied and the map
         // expanded, and every shot above wants all of the data.
-        composeRule.onAllNodesWithText(quantityStr(R.plurals.map_day_count, 7)).onFirst()
-            .performScrollTo().performClick()
-        composeRule.waitForIdle()
-        composeRule.onNodeWithContentDescription(str(R.string.map_expand)).performScrollTo().performClick()
-        waitForDescription(R.string.map_exit_fullscreen, timeoutMs = 10_000)
+        val week = composeRule.onNode(
+            hasText(quantityStr(R.plurals.map_day_count, 7)) and isSelectable()
+        )
+        for (attempt in 1..CLICK_ATTEMPTS) {
+            week.performScrollTo()
+            settle(750)
+            week.performClick()
+            settle(1_500)
+            if (week.fetchSemanticsNode().config.getOrNull(SemanticsProperties.Selected) == true) break
+            check(attempt < CLICK_ATTEMPTS) { "the 7 days preset did not take" }
+        }
+        // The track is filtered off-thread and the map framed anew.
+        settle(MAP_TILE_WAIT_MS)
+        expandMap()
         composeRule.onNodeWithContentDescription(str(R.string.map_color_by_day)).performClick()
         // The day row arrives once the days have been counted off-thread.
         waitForDescription(R.string.map_show_all_days, timeoutMs = 10_000)
@@ -487,6 +540,7 @@ class ScreenshotTest {
         }
         composeRule.onAllNodesWithText(dayLabel).onFirst().performClick()
         settle(MAP_TILE_WAIT_MS)
+        waitForDrawnMap()
         shoot("10_days")
 
         // 13 — Map image: the same week turned into a picture, Portrait with
@@ -542,6 +596,7 @@ class ScreenshotTest {
      * one overwrites.
      */
     private fun shoot(name: String) {
+        if (!wanted(name)) return
         repeat(SCREENSHOT_ATTEMPTS - 1) {
             try {
                 Screengrab.screenshot(name)
@@ -552,6 +607,131 @@ class ScreenshotTest {
             }
         }
         Screengrab.screenshot(name)
+    }
+
+    /**
+     * Double-taps the red end marker of the full-screen map: MapLibre zooms in
+     * one level around the finger. The marker is found by its colour, since
+     * where the world map puts it depends on the shape of the screen.
+     */
+    private fun zoomInOnHome() {
+        val shot = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
+        var n = 0
+        var sumX = 0L
+        var sumY = 0L
+        for (y in shot.height / 5 until shot.height * 4 / 5) for (x in 0 until shot.width) {
+            val c = shot.getPixel(x, y)
+            if (Color.red(c) > 200 && Color.green(c) < 110 && Color.blue(c) < 90) {
+                n++
+                sumX += x
+                sumY += y
+            }
+        }
+        check(n > 0) { "no end marker on the full-screen map" }
+        val x = (sumX / n).toFloat()
+        val y = (sumY / n).toFloat()
+        repeat(2) {
+            // A slow emulator can take the two taps for two single ones, and
+            // the map stays as it was: look, and tap again.
+            for (attempt in 1..CLICK_ATTEMPTS) {
+                val before = mapSample()
+                doubleTap(x, y)
+                settle(2_500)
+                val after = mapSample()
+                if (before.indices.count { before[it] != after[it] } > before.size / 10) break
+                check(attempt < CLICK_ATTEMPTS) { "the map did not zoom in" }
+            }
+        }
+    }
+
+    /** Pixels off a coarse grid over the middle of the screen. */
+    private fun mapSample(): IntArray {
+        val shot = checkNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
+        return IntArray(SAMPLE_GRID * SAMPLE_GRID) {
+            shot.getPixel(
+                shot.width / 5 + it % SAMPLE_GRID * (shot.width * 3 / 5) / SAMPLE_GRID,
+                shot.height * 3 / 10 + it / SAMPLE_GRID * (shot.height / 2) / SAMPLE_GRID,
+            )
+        }
+    }
+
+    private fun doubleTap(x: Float, y: Float) {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        repeat(2) {
+            val down = SystemClock.uptimeMillis()
+            for (action in intArrayOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
+                val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, x, y, 0)
+                event.source = InputDevice.SOURCE_TOUCHSCREEN
+                automation.injectInputEvent(event, true)
+                event.recycle()
+            }
+            Thread.sleep(80)
+        }
+    }
+
+    /**
+     * Waits until the middle of the screen is a map rather than the flat grey
+     * of one whose tiles are still on their way. The fixed wait alone let four
+     * tablet languages and two phone ones through with an empty map.
+     */
+    private fun waitForDrawnMap() {
+        val deadline = SystemClock.uptimeMillis() + MAP_DRAWN_TIMEOUT_MS
+        while (true) {
+            val shot = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
+            if (shot != null) {
+                val colors = HashSet<Int>()
+                for (y in shot.height * 3 / 10 until shot.height * 4 / 10 step 2) {
+                    for (x in shot.width / 5 until shot.width * 4 / 5 step 2) colors += shot.getPixel(x, y)
+                }
+                // Part of the map can come out solid black, below the strip too.
+                val black = mapSample().count { it == Color.BLACK }
+                if (colors.size >= MAP_DRAWN_COLORS && black < SAMPLE_GRID) return
+            }
+            check(SystemClock.uptimeMillis() < deadline) { "the map stayed empty" }
+            nudgeMap()
+            settle(SCREENSHOT_RETRY_MS)
+        }
+    }
+
+    /**
+     * Drags the map a little and back. A busy emulator can leave the map
+     * without a new frame for over a minute, and a touch makes it draw one.
+     */
+    private fun nudgeMap() {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        val metrics = appCtx.resources.displayMetrics
+        val x = metrics.widthPixels / 2f
+        val y = metrics.heightPixels * .4f
+        val down = SystemClock.uptimeMillis()
+        fun send(action: Int, dx: Float) {
+            val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, x + dx, y, 0)
+            event.source = InputDevice.SOURCE_TOUCHSCREEN
+            automation.injectInputEvent(event, true)
+            event.recycle()
+            Thread.sleep(30)
+        }
+        send(MotionEvent.ACTION_DOWN, 0f)
+        for (dx in listOf(30f, 60f, 90f, 60f, 30f, 0f, 0f)) send(MotionEvent.ACTION_MOVE, dx)
+        send(MotionEvent.ACTION_UP, 0f)
+    }
+
+    /**
+     * Opens the full-screen map, clicking again if nothing came of it: a click
+     * made while the page is still moving lands on nothing.
+     */
+    private fun expandMap() {
+        for (attempt in 1..CLICK_ATTEMPTS) {
+            composeRule.onNodeWithContentDescription(str(R.string.map_expand)).performScrollTo()
+            settle(750)
+            composeRule.onNodeWithContentDescription(str(R.string.map_expand)).performClick()
+            try {
+                waitForDescription(R.string.map_exit_fullscreen, timeoutMs = 10_000)
+                return
+            } catch (e: ComposeTimeoutException) {
+                if (attempt == CLICK_ATTEMPTS) throw e
+                Log.w(TAG, "The map did not expand, clicking again", e)
+            }
+        }
     }
 
     private fun quantityStr(id: Int, count: Int): String =

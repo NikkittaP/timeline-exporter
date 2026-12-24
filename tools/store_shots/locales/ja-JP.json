@@ -1,11 +1,27 @@
 {
+  "film": {
+    "eyebrow": "旅行動画",
+    "title": "あなたの旅を{動画に}",
+    "sub": "地球の上を飛ぶフライト、ルート、都市、移動距離"
+  },
+  "styles": {
+    "eyebrow": "3つのスタイル",
+    "title": "{スタイル}を選べます",
+    "sub": "アプリで動画を作成して、保存や共有ができます",
+    "labels": [
+      "夜間飛行",
+      "ポスター",
+      "パスポート"
+    ],
+    "once": "買い切り"
+  },
   "map": {
     "eyebrow": "Timeline Exporter",
     "title": "履歴を{1枚の地図に}",
     "sub": "何年分ものタイムラインをひと目で"
   },
   "mapimage": {
-    "eyebrow": "新機能：地図画像",
+    "eyebrow": "地図画像",
     "title": "ルートを{1枚の画像に}",
     "sub": "日付・距離・場所入りで保存や共有ができます"
   },
@@ -56,6 +72,7 @@
   },
   "_feature": {
     "title": "Timeline Exporter",
-    "sub": "Google マップのタイムライン → GPX · KML · GeoJSON · CSV"
+    "sub": "Google マップのタイムライン → GPX · KML · GeoJSON · CSV",
+    "line": "あなたの旅を{動画に}"
   }
 }

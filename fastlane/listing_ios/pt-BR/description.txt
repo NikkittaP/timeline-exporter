@@ -15,6 +15,9 @@ SEU ARQUIVO EM 3 PASSOS
 
 O app inclui dados de exemplo e uma tela de Ajuda com instruções passo a passo. As viagens de exemplo servem apenas para demonstração e não são o seu histórico de localização pessoal.
 
+VÍDEO DE VIAGENS
+Transforme suas viagens em um vídeo curto: voos sobre o globo, a rota no mapa, cidades, datas e quilômetros. Depois, salve ou compartilhe. Três estilos incluídos: Voo noturno, Pôster e Passaporte.
+
 O QUE VOCÊ PODE FAZER
 • Ver suas viagens em um mapa
 • Navegar por viagens individuais e lugares visitados

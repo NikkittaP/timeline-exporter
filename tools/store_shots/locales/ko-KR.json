@@ -1,11 +1,27 @@
 {
+  "film": {
+    "eyebrow": "여행 동영상",
+    "title": "나의 여행을 {동영상으로}",
+    "sub": "지구 위를 나는 비행, 경로, 도시, 이동 거리"
+  },
+  "styles": {
+    "eyebrow": "세 가지 스타일",
+    "title": "{스타일}을 골라 보세요",
+    "sub": "앱에서 동영상을 만들어 저장하거나 공유하세요",
+    "labels": [
+      "야간 비행",
+      "포스터",
+      "여권"
+    ],
+    "once": "일회성 구매"
+  },
   "map": {
     "eyebrow": "Timeline Exporter",
     "title": "내 기록을 {지도 한 장에}",
     "sub": "수년치 타임라인을 한눈에"
   },
   "mapimage": {
-    "eyebrow": "새 기능: 지도 이미지",
+    "eyebrow": "지도 이미지",
     "title": "내 경로를 {한 장의 이미지로}",
     "sub": "날짜, 거리, 장소를 담아 저장하거나 공유하세요"
   },
@@ -56,6 +72,7 @@
   },
   "_feature": {
     "title": "Timeline Exporter",
-    "sub": "Google 지도 타임라인 → GPX · KML · GeoJSON · CSV"
+    "sub": "Google 지도 타임라인 → GPX · KML · GeoJSON · CSV",
+    "line": "나의 여행을 {동영상으로}"
   }
 }

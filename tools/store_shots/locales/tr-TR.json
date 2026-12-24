@@ -1,11 +1,27 @@
 {
+  "film": {
+    "eyebrow": "Gezi videosu",
+    "title": "Gezilerin {video olarak}",
+    "sub": "Dünya üzerinde uçuşlar, rotalar, şehirler ve kilometreler"
+  },
+  "styles": {
+    "eyebrow": "Üç stil",
+    "title": "{Stilini} seç",
+    "sub": "Videoyu uygulamada oluştur, sonra kaydet veya paylaş",
+    "labels": [
+      "Gece uçuşu",
+      "Afiş",
+      "Pasaport"
+    ],
+    "once": "Tek seferlik satın alma"
+  },
   "map": {
     "eyebrow": "Timeline Exporter",
     "title": "Tüm geçmişin {tek haritada}",
     "sub": "Yılların Google Haritalar Zaman Tüneli tek ekranda"
   },
   "mapimage": {
-    "eyebrow": "Yeni: Harita görüntüsü",
+    "eyebrow": "Harita görüntüsü",
     "title": "Rotanız {bir görselde}",
     "sub": "Kaydedin veya paylaşın; tarihler, mesafe ve yerlerle"
   },
@@ -56,6 +72,7 @@
   },
   "_feature": {
     "title": "Timeline Exporter",
-    "sub": "Google Haritalar Zaman Tüneli → GPX · KML · GeoJSON · CSV"
+    "sub": "Google Haritalar Zaman Tüneli → GPX · KML · GeoJSON · CSV",
+    "line": "Gezilerin {video olarak}"
   }
 }

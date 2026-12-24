@@ -1,0 +1,1 @@
+Google Timeline を GPX・KML・GeoJSON・CSV に変換。旅行動画も端末内で作成。
