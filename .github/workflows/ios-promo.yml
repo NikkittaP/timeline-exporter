@@ -1,0 +1,79 @@
+# Footage for the App Store preview clip, from an iPhone simulator: the screen
+# recorded while the UI test PromoTakes uses the app, and the trip video as the
+# app saves it in every style. tools/promo_video cuts the clip out of the
+# artifact "promo-takes". Uploads nothing to App Store Connect.
+name: iOS promo footage
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  XCODE_MAJOR: "27"
+
+jobs:
+  takes:
+    name: Takes (iPhone)
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      LOGS: ${{ github.workspace }}/build/ios/logs
+    steps:
+      - name: Toolchain
+        run: |
+          set -euo pipefail
+          xcode="$(xcodebuild -version | sed -n 1p)"
+          echo "::notice title=Toolchain::$xcode, iphonesimulator SDK $(xcrun --sdk iphonesimulator --show-sdk-version), macOS $(sw_vers -productVersion)"
+          if [[ ! "$xcode" =~ ^Xcode\ ${XCODE_MAJOR}(\.|$) ]]; then
+            echo "::error title=Xcode version::runner provides '$xcode', the workflow expects Xcode ${XCODE_MAJOR}"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with: { distribution: zulu, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Shared.xcframework
+        run: |
+          set -euo pipefail
+          ./gradlew :shared:assembleSharedReleaseXCFramework --stacktrace 2>&1 | tee gradle.log
+          ls shared/build/XCFrameworks/release/Shared.xcframework
+
+      - name: XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          set -euo pipefail
+          command -v xcodegen >/dev/null || brew install xcodegen
+          (cd ios && xcodegen generate)
+
+      - name: Takes
+        run: bash tools/ios/promo_takes.sh
+
+      - name: Upload the footage
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: promo-takes
+          path: build/ios/promo/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: promo-logs
+          path: |
+            build/ios/logs/
+            build/ios/promo.xcresult
+            gradle.log
+          retention-days: 7
+          if-no-files-found: ignore
