@@ -273,7 +273,7 @@ jobs:
           fi
 
       - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
-        with: { distribution: temurin, java-version: "21" }
+        with: { distribution: zulu, java-version: "21" }
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
       # Before Gradle, so Failure annotations (gated on gradle.log) does not
@@ -366,7 +366,7 @@ jobs:
         run: bash tools/ios/signing.sh
 
       - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
-        with: { distribution: temurin, java-version: "21" }
+        with: { distribution: zulu, java-version: "21" }
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
       - name: Shared simulator tests + Shared.xcframework
