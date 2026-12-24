@@ -1,0 +1,302 @@
+import SwiftUI
+import UIKit
+
+/// The trip video screen: a live preview, what it is about, its style, and the
+/// button that records it. The page is the app's own; all it borrows from the
+/// video is the light around the preview, in the colour of the style.
+struct FilmSheet: View {
+    @Environment(TimelineStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    /// The size to ask for on a wide window, as for the Map image.
+    private let wide: CGSize?
+    /// The trip it was opened on stays on offer.
+    private let trip: Int64?
+
+    init(subject: FilmSubject, wide: CGSize?) {
+        self.wide = wide
+        if case .trip(let key) = subject { trip = key } else { trip = nil }
+        _subject = State(initialValue: subject)
+        if #available(iOS 18, *), let wide {
+            _sheetSize = State(initialValue: wide)
+        }
+    }
+
+    @State private var model = FilmModel()
+    @State private var subject: FilmSubject
+    @State private var look = FilmLook.night
+    @State private var hideHome = true
+    // Someone who turned animations off gets a still picture and a play button.
+    @State private var playing = !UIAccessibility.isReduceMotionEnabled && UIAccessibility.isVideoAutoplayEnabled
+    @State private var sheetSize = CGSize(width: 390, height: 700)
+    @State private var host = SheetHost()
+
+    private struct Order: Equatable {
+        let subject: FilmSubject
+        let trips: [Int64]
+        let look: FilmLook
+        let hideHome: Bool
+    }
+
+    /// Beside the settings on a wide sheet, and on a phone on its side, where
+    /// an upright picture over them would be a stamp.
+    private var twoColumns: Bool {
+        sheetSize.width >= MapImagePreviewFrame.twoColumnMinWidth
+            || (sheetSize.width > sheetSize.height && sheetSize.width >= 500)
+    }
+
+    private var controlsWidth: CGFloat { min(400, sheetSize.width * 0.55) }
+
+    var body: some View {
+        let offers = FilmChoice.offers(trips: store.visibleTrips, marked: store.markedTrips, trip: trip)
+        // "All years" of a file with a single year is that year.
+        let choice = offers.first { $0.subject == subject } ?? offers.first
+        NavigationStack {
+            Group {
+                if let choice {
+                    page(offers, choice)
+                } else {
+                    PanelNote(text: L.s(store.tripList.noHome ? "trips_no_home" : "trips_none"), symbol: "film")
+                }
+            }
+            .navigationTitle(L.s("film_title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    // A minute of recording must not go by accident; Cancel is for that.
+                    Button(L.s("preview_close")) { dismiss() }
+                        .disabled(model.busy)
+                        .accessibilityIdentifier("filmClose")
+                }
+            }
+        }
+        .interactiveDismissDisabled(model.busy)
+        .onChange(of: model.busy) { _, busy in UIApplication.shared.isIdleTimerDisabled = busy }
+        .onDisappear {
+            model.cancel()
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+        .onGeometryChange(for: CGSize.self, of: { $0.size }) { size in
+            sheetSize = size
+            if #available(iOS 18, *) {
+                let host = host, wide = wide
+                Task { @MainActor in host.relayout(wide: wide, force: false) }
+            }
+        }
+        .background(SheetHostProbe(host: host))
+        .modifier(MapImageSheetSizing(wide: wide, host: host))
+        .onChange(of: wide) { _, new in
+            if #available(iOS 18, *) {
+                let host = host
+                Task { @MainActor in host.relayout(wide: new, force: true) }
+            }
+        }
+    }
+
+    private func page(_ offers: [FilmChoice], _ choice: FilmChoice) -> some View {
+        HStack(spacing: 0) {
+            if twoColumns {
+                FilmPreview(model: model, playing: $playing)
+                    .padding(sheetSize.height < 500 ? 12 : 24)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            Form {
+                if !twoColumns {
+                    FilmPreview(model: model, playing: $playing)
+                        .frame(height: min(sheetSize.height * 0.5, (sheetSize.width - 40) * 16 / 9))
+                        .frame(maxWidth: .infinity)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+                Section {
+                    subjects(offers, choice)
+                    styles
+                }
+                .disabled(model.busy)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                Section {
+                    Toggle(isOn: $hideHome) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L.s("film_hide_home"))
+                            Text(L.s("film_hide_home_note")).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                    .disabled(model.busy)
+                    .accessibilityIdentifier("filmHideHome")
+                } footer: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        if let film = model.film, film.sceneCount < film.tripCount {
+                            Text(L.f("film_picked", Fmt.grouped(film.sceneCount), Fmt.grouped(film.tripCount)))
+                        }
+                        Text(verbatim: Self.sources)
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .listSectionSpacing(.compact)
+            .contentMargins(.top, 8, for: .scrollContent)
+            .safeAreaInset(edge: .bottom) { actions(choice) }
+            .frame(width: twoColumns ? controlsWidth : nil)
+        }
+        .background { light }
+        .task(id: Order(subject: choice.subject, trips: choice.trips.map(\.key), look: look, hideHome: hideHome)) {
+            guard let timeline = store.timeline else { return }
+            await model.show(timeline, choice: choice, hideHome: hideHome, look: look)
+        }
+    }
+
+    /// Names and licences only, so there is nothing to translate.
+    private static let sources = "© GeoNames (CC BY 4.0), Natural Earth. Roboto, Noto Serif, JetBrains Mono (SIL OFL 1.1)."
+
+    /// Behind the whole page, so that it fades out instead of ending at an edge.
+    private var light: some View {
+        GeometryReader { geo in
+            let size = geo.size
+            RadialGradient(
+                colors: [look.glow.opacity(0.34), look.glow.opacity(0.12), look.glow.opacity(0)],
+                center: twoColumns ? UnitPoint(x: max(0, (size.width - controlsWidth) / 2 / max(1, size.width)), y: 0.5)
+                    : UnitPoint(x: 0.5, y: 0.25),
+                startRadius: 0,
+                endRadius: twoColumns ? size.height * 0.8 : size.width * 0.85
+            )
+            .animation(.easeInOut(duration: 0.6), value: look)
+        }
+        .background(Color(.systemGroupedBackground))
+        .ignoresSafeArea()
+    }
+
+    private func subjects(_ offers: [FilmChoice], _ choice: FilmChoice) -> some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                ForEach(offers) { offer in
+                    PresetChip(title: offer.label, selected: offer.subject == choice.subject) { subject = offer.subject }
+                        .accessibilityIdentifier("filmSubject")
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
+        .scrollClipDisabled()
+        .padding(.vertical, 4)
+    }
+
+    private var styles: some View {
+        HStack(spacing: 10) {
+            ForEach(FilmLook.allCases) { style in
+                let selected = style == look
+                Button { look = style } label: {
+                    VStack(spacing: 6) {
+                        FilmMiniature(look: style)
+                            .frame(height: 56)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        Text(style.title)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(selected ? Color.accentColor : Color.primary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                    }
+                    .padding(6)
+                    .frame(maxWidth: .infinity)
+                    .background(selected ? Color.accentColor.opacity(0.15) : .clear,
+                                in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(selected ? Color.accentColor : .clear, lineWidth: 1.5)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+                .accessibilityIdentifier("filmStyle-\(style.rawValue)")
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    /// What can be done now: record, wait, or take the finished video away.
+    private func actions(_ choice: FilmChoice) -> some View {
+        VStack(spacing: 8) {
+            switch model.output {
+            case .recording(let part):
+                HStack {
+                    Text(L.f("film_making", part.formatted(.percent.precision(.fractionLength(0)))))
+                        .font(.subheadline.weight(.semibold))
+                        .monospacedDigit()
+                    Spacer()
+                    Button(L.s("date_dialog_cancel")) { model.cancel() }
+                        .accessibilityIdentifier("filmCancel")
+                }
+                ProgressView(value: part)
+                note(L.s("film_making_note"), .secondary)
+            case .done(let url, let saving):
+                saved(saving)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) {
+                        saveButton(saving)
+                        shareButton(url)
+                    }
+                    VStack(spacing: 8) {
+                        saveButton(saving)
+                        shareButton(url)
+                    }
+                }
+            case .none, .noSpace, .failed:
+                if case .noSpace(let bytes) = model.output {
+                    note(L.f("film_no_space", ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)), .red)
+                }
+                if model.output == .failed { note(L.s("film_error"), .red) }
+                Button { model.record(choice.fileName) } label: {
+                    Label(L.s("film_make"), systemImage: "film").lineLimit(1).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(model.film == nil)
+                .accessibilityIdentifier("filmMake")
+            }
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 10)
+        .background(.bar)
+    }
+
+    private func note(_ text: String, _ color: Color) -> some View {
+        Text(text).font(.footnote).foregroundStyle(color).frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private func saved(_ saving: FilmModel.Saving) -> some View {
+        switch saving {
+        case .not, .working: note(L.s("film_ready"), .green)
+        case .saved: note(L.s("film_saved"), .green)
+        case .failed: note(L.s("film_save_error"), .red)
+        case .denied:
+            HStack {
+                note(L.s("ios_film_photos_denied"), .red)
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                } label: {
+                    Image(systemName: "gear").frame(width: Design.minTarget, height: Design.minTarget)
+                }
+                .accessibilityLabel(L.s("ios_open_settings"))
+            }
+        }
+    }
+
+    private func saveButton(_ saving: FilmModel.Saving) -> some View {
+        Button { Task { await model.save() } } label: {
+            Label(L.s("film_save"), systemImage: "square.and.arrow.down").lineLimit(1).frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        .disabled(saving == .working || saving == .saved)
+        .accessibilityIdentifier("filmSave")
+    }
+
+    private func shareButton(_ url: URL) -> some View {
+        Button { FileActions.present(url: url, share: true) { _ in } } label: {
+            Label(L.s("film_share"), systemImage: "square.and.arrow.up").lineLimit(1).frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.large)
+        .accessibilityIdentifier("filmShare")
+    }
+}

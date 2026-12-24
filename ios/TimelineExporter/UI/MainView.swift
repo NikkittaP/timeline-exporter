@@ -17,6 +17,10 @@ struct MainView: View {
     /// The trip or place on a page of its own. Only a phone has one: wider
     /// windows show the pick on the map that is already there.
     @State private var detail: DetailRoute?
+    @State private var film: FilmSubject?
+    /// For the video's sheet, which hangs on the whole stack: the trip's own
+    /// page opens it too.
+    @State private var windowSize = CGSize.zero
 
     var body: some View {
         NavigationStack {
@@ -28,6 +32,7 @@ struct MainView: View {
                 let pageSize = geometry.size
                 let mode = PageLayout.mode(size: pageSize, sizeClass: sizeClass)
                 page(pageSize: pageSize, mode: mode)
+                    .onChange(of: pageSize, initial: true) { _, size in windowSize = size }
                     .expandableMap($mapState)
                     .navigationDestination(item: $detail) { route in
                         DetailView(route: route, mapState: $mapState)
@@ -71,8 +76,12 @@ struct MainView: View {
                 }
             }
             .sheet(item: $journey) { JourneySheet(scene: $0) }
+            .sheet(item: $film) { subject in
+                FilmSheet(subject: subject, wide: MapImagePreviewFrame.wideSheet(window: windowSize, sizeClass: sizeClass))
+            }
             .onAppear(perform: showWhatsNew)
         }
+        .environment(\.openFilm) { film = $0 }
     }
 
     @ViewBuilder

@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Помогают воспроизвести проблему. Не содержат геоданных и ничего из вашего файла.</string>
     <string name="ios_feedback_copy_address">Скопировать адрес почты</string>
     <string name="ios_privacy_policy">Политика конфиденциальности</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Сохранить в Фото</string>
+    <string name="film_saved">Сохранено в Фото</string>
+    <string name="film_error">Не удалось создать видео. Перезапустите устройство и попробуйте ещё раз.</string>
+    <string name="film_preview_error">Это устройство не может показать предпросмотр.</string>
+    <string name="ios_film_photos_denied">Приложению не разрешено сохранять в Фото. Включите это в Настройках или нажмите «Поделиться».</string>
+    <string name="ios_open_settings">Открыть Настройки</string>
 </resources>

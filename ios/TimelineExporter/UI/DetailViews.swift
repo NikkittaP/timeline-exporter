@@ -36,6 +36,7 @@ private struct TripDetailView: View {
     @Environment(TimelineStore.self) private var store
     let key: Int64
     @Binding var mapState: PreviewMapState
+    @Environment(\.openFilm) private var openFilm
 
     private var trip: TripItem? {
         store.visibleTrips.first { $0.key == key }
@@ -55,6 +56,10 @@ private struct TripDetailView: View {
                         Text(L.s("trip_export_checkbox"))
                     }
                     .accessibilityIdentifier("tripExport")
+                    Button { openFilm(.trip(key)) } label: {
+                        Label(L.s("film_title"), systemImage: "film")
+                    }
+                    .accessibilityIdentifier("filmOfTrip")
                 }
                 Section {
                     figures(trip)

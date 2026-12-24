@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Hilft mir, das Problem nachzustellen. Enthält keine Standortdaten und nichts aus deiner Datei.</string>
     <string name="ios_feedback_copy_address">E-Mail-Adresse kopieren</string>
     <string name="ios_privacy_policy">Datenschutzerklärung</string>
+
+    <!-- Trip video -->
+    <string name="film_save">In Fotos sichern</string>
+    <string name="film_saved">In Fotos gesichert</string>
+    <string name="film_error">Das Video konnte nicht erstellt werden. Gerät neu starten und noch einmal versuchen.</string>
+    <string name="film_preview_error">Dieses Gerät kann die Vorschau nicht anzeigen.</string>
+    <string name="ios_film_photos_denied">Das Sichern in Fotos ist für diese App ausgeschaltet. Schalte es in den Einstellungen ein oder nutze „Teilen“.</string>
+    <string name="ios_open_settings">Einstellungen öffnen</string>
 </resources>

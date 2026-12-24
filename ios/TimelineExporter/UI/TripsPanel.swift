@@ -44,6 +44,7 @@ struct TripsPanel: View {
     /// On a phone, every trip on the full-screen map.
     let showMap: (() -> Void)?
     let open: (TripItem) -> Void
+    @Environment(\.openFilm) private var openFilm
 
     var body: some View {
         let trips = store.visibleTrips
@@ -63,6 +64,15 @@ struct TripsPanel: View {
                                 Text(group.year.formatted(.number.grouping(.never)))
                                 Spacer()
                                 Text(L.plural("trips_count", group.trips.count))
+                                Button { openFilm(.year(group.year)) } label: {
+                                    Image(systemName: "film")
+                                        .font(.body)
+                                        .frame(width: 36, height: 28)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.borderless)
+                                .accessibilityLabel(L.s("film_title"))
+                                .accessibilityIdentifier("filmOfYear")
                             }
                             .textCase(nil)
                             .monospacedDigit()

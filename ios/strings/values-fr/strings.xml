@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Ils m\'aident à reproduire le problème. Ils ne contiennent aucune donnée de localisation ni rien de votre fichier.</string>
     <string name="ios_feedback_copy_address">Copier l\'adresse e-mail</string>
     <string name="ios_privacy_policy">Politique de confidentialité</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Enregistrer dans Photos</string>
+    <string name="film_saved">Enregistrée dans Photos</string>
+    <string name="film_error">Impossible de créer la vidéo. Redémarrez l’appareil et réessayez.</string>
+    <string name="film_preview_error">Cet appareil ne peut pas afficher l’aperçu.</string>
+    <string name="ios_film_photos_denied">L’enregistrement dans Photos est désactivé pour cette app. Activez-le dans Réglages ou utilisez Partager.</string>
+    <string name="ios_open_settings">Ouvrir Réglages</string>
 </resources>

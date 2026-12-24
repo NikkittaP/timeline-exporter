@@ -59,7 +59,8 @@ struct ExportOutcome: Equatable {
 /// One opened Timeline file. The Kotlin session is immutable, so this can be
 /// used from any thread.
 final class CoreTimeline: @unchecked Sendable {
-    private let session: TimelineSession
+    /// Also for FilmCore.swift.
+    let session: TimelineSession
 
     let pointCount: Int
     let segmentCount: Int
@@ -443,7 +444,7 @@ extension CoreTimeline {
         return line
     }
 
-    private static func longArray(_ values: [Int64]) -> KotlinLongArray {
+    static func longArray(_ values: [Int64]) -> KotlinLongArray {
         let array = KotlinLongArray(size: Int32(values.count))
         for (i, v) in values.enumerated() {
             array.set(index: Int32(i), value: v)

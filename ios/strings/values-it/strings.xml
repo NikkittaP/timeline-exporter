@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Mi aiutano a riprodurre il problema. Non contengono dati sulla posizione né nulla del tuo file.</string>
     <string name="ios_feedback_copy_address">Copia indirizzo email</string>
     <string name="ios_privacy_policy">Informativa sulla privacy</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Salva in Foto</string>
+    <string name="film_saved">Salvato in Foto</string>
+    <string name="film_error">Impossibile creare il video. Riavvia il dispositivo e riprova.</string>
+    <string name="film_preview_error">Questo dispositivo non può mostrare l’anteprima.</string>
+    <string name="ios_film_photos_denied">Il salvataggio in Foto è disattivato per questa app. Attivalo in Impostazioni o usa Condividi.</string>
+    <string name="ios_open_settings">Apri Impostazioni</string>
 </resources>

@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Допомагають відтворити проблему. Не містять геоданих і нічого з вашого файлу.</string>
     <string name="ios_feedback_copy_address">Скопіювати адресу пошти</string>
     <string name="ios_privacy_policy">Політика конфіденційності</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Зберегти у Фото</string>
+    <string name="film_saved">Збережено у Фото</string>
+    <string name="film_error">Не вдалося створити відео. Перезапустіть пристрій і спробуйте ще раз.</string>
+    <string name="film_preview_error">Цей пристрій не може показати попередній перегляд.</string>
+    <string name="ios_film_photos_denied">Застосунку не дозволено зберігати у Фото. Увімкніть це в Параметрах або натисніть «Поділитися».</string>
+    <string name="ios_open_settings">Відкрити Налаштування</string>
 </resources>

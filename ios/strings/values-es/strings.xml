@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Me ayudan a reproducir el problema. No contienen datos de ubicación ni nada de tu archivo.</string>
     <string name="ios_feedback_copy_address">Copiar dirección de correo</string>
     <string name="ios_privacy_policy">Política de privacidad</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Guardar en Fotos</string>
+    <string name="film_saved">Guardado en Fotos</string>
+    <string name="film_error">No se pudo crear el vídeo. Reinicia el dispositivo e inténtalo de nuevo.</string>
+    <string name="film_preview_error">Este dispositivo no puede mostrar la vista previa.</string>
+    <string name="ios_film_photos_denied">Esta app no tiene permiso para guardar en Fotos. Actívalo en Ajustes o usa Compartir.</string>
+    <string name="ios_open_settings">Abrir Ajustes</string>
 </resources>

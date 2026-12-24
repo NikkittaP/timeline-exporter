@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Android string resources -> ios/TimelineExporter/Resources/Localizable.xcstrings.
 
-The Android res/values*/strings.xml files stay the one source of translations.
+The Android res/values*/strings.xml files (and strings_film.xml, the trip video's)
+stay the one source of translations.
 ios/strings/values*/strings.xml (same format) adds iOS-only strings and
 overrides Android ones whose wording is Android-specific; a key there wins.
 
@@ -26,6 +27,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 ANDROID_RES = os.path.join(ROOT, "app", "src", "main", "res")
 IOS_RES = os.path.join(ROOT, "ios", "strings")
 OUT = os.path.join(ROOT, "ios", "TimelineExporter", "Resources", "Localizable.xcstrings")
+
+FILES = ["strings.xml", "strings_film.xml"]
 
 # values-<qualifier> -> Apple language code.
 SPECIAL = {"pt-rBR": "pt-BR", "zh-rCN": "zh-Hans", "zh-rTW": "zh-Hant"}
@@ -103,14 +106,15 @@ def read_file(path):
 
 
 def read_tree(res_dir):
-    """{language: {key: value}} for every values*/strings.xml under res_dir."""
+    """{language: {key: value}} for every values*/ folder under res_dir."""
     langs = {}
     if not os.path.isdir(res_dir):
         return langs
     for d in sorted(os.listdir(res_dir)):
-        path = os.path.join(res_dir, d, "strings.xml")
-        if d.startswith("values") and os.path.isfile(path):
-            langs.setdefault(language_of(d), {}).update(read_file(path))
+        for name in FILES:
+            path = os.path.join(res_dir, d, name)
+            if d.startswith("values") and os.path.isfile(path):
+                langs.setdefault(language_of(d), {}).update(read_file(path))
     return langs
 
 

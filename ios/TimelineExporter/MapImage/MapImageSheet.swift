@@ -510,7 +510,7 @@ enum MapImagePreviewFrame {
 /// Asks for a wide sheet on a wide window. Always the same modifier, so a turn
 /// of the iPad resizes the sheet instead of rebuilding what is inside it. iOS
 /// 17 has no way to ask: there the sheet stays the system's, in one column.
-private struct MapImageSheetSizing: ViewModifier {
+struct MapImageSheetSizing: ViewModifier {
     let wide: CGSize?
     let host: SheetHost
 
@@ -606,7 +606,7 @@ final class SheetHost: @unchecked Sendable {
 }
 
 /// Finds the controller the sheet is presented in and hands it to [host].
-private struct SheetHostProbe: UIViewControllerRepresentable {
+struct SheetHostProbe: UIViewControllerRepresentable {
     let host: SheetHost
 
     func makeUIViewController(context: Context) -> ProbeController {

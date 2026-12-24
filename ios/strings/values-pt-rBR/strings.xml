@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Ajudam a reproduzir o problema. Não contêm dados de localização nem nada do seu arquivo.</string>
     <string name="ios_feedback_copy_address">Copiar endereço de e-mail</string>
     <string name="ios_privacy_policy">Política de privacidade</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Salvar no Fotos</string>
+    <string name="film_saved">Salvo no Fotos</string>
+    <string name="film_error">Não foi possível criar o vídeo. Reinicie o aparelho e tente de novo.</string>
+    <string name="film_preview_error">Este aparelho não consegue mostrar a prévia.</string>
+    <string name="ios_film_photos_denied">Este app não tem permissão para salvar no Fotos. Ative em Ajustes ou use Compartilhar.</string>
+    <string name="ios_open_settings">Abrir Ajustes</string>
 </resources>

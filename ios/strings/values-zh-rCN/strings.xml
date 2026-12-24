@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">帮助我重现问题。不包含位置数据，也不包含你文件中的任何内容。</string>
     <string name="ios_feedback_copy_address">复制邮箱地址</string>
     <string name="ios_privacy_policy">隐私政策</string>
+
+    <!-- Trip video -->
+    <string name="film_save">存储到“照片”</string>
+    <string name="film_saved">已存储到“照片”</string>
+    <string name="film_error">无法创建视频。请重启设备后重试。</string>
+    <string name="film_preview_error">此设备无法显示预览。</string>
+    <string name="ios_film_photos_denied">此 App 未获准存储到“照片”。请在“设置”中开启，或使用“分享”。</string>
+    <string name="ios_open_settings">打开“设置”</string>
 </resources>

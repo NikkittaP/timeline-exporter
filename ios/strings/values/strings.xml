@@ -74,4 +74,12 @@
     <string name="ios_problem_subject" translatable="false">Timeline Exporter — problem report</string>
     <string name="ios_problem_body_label" translatable="false">Problem:</string>
     <string name="ios_privacy_policy">Privacy policy</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Save to Photos</string>
+    <string name="film_saved">Saved to Photos</string>
+    <string name="film_error">Couldn’t create the video. Restart the device and try again.</string>
+    <string name="film_preview_error">This device cannot show the preview.</string>
+    <string name="ios_film_photos_denied">Saving to Photos is turned off for this app. Turn it on in Settings, or use Share.</string>
+    <string name="ios_open_settings">Open Settings</string>
 </resources>

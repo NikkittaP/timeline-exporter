@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Pomagają odtworzyć problem. Nie zawierają danych o lokalizacji ani niczego z Twojego pliku.</string>
     <string name="ios_feedback_copy_address">Kopiuj adres e-mail</string>
     <string name="ios_privacy_policy">Polityka prywatności</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Zapisz w Zdjęciach</string>
+    <string name="film_saved">Zapisano w Zdjęciach</string>
+    <string name="film_error">Nie udało się utworzyć filmu. Uruchom urządzenie ponownie i spróbuj jeszcze raz.</string>
+    <string name="film_preview_error">To urządzenie nie może wyświetlić podglądu.</string>
+    <string name="ios_film_photos_denied">Zapisywanie w Zdjęciach jest wyłączone dla tej aplikacji. Włącz je w Ustawieniach lub użyj opcji Udostępnij.</string>
+    <string name="ios_open_settings">Otwórz Ustawienia</string>
 </resources>

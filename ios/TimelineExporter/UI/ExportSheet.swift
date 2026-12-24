@@ -41,6 +41,7 @@ struct ExportSheet: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("export_format") private var formatRaw = ExportFormatChoice.gpx.rawValue
     @State private var mapImage = false
+    @State private var film: FilmSubject?
     /// The size for the Map image sheet on a wide window.
     let wideMapImage: CGSize?
 
@@ -96,6 +97,11 @@ struct ExportSheet: View {
                         mapImageRow
                     }
                 }
+                if !store.visibleTrips.isEmpty {
+                    Section {
+                        filmRow
+                    }
+                }
             }
             .navigationTitle(store.exportTitle)
             .navigationBarTitleDisplayMode(.inline)
@@ -117,29 +123,24 @@ struct ExportSheet: View {
         .presentationContentInteraction(.resizes)
     }
 
+    /// The video is of trips in every mode; which ones, its screen can change.
+    private var filmRow: some View {
+        Button {
+            let marked = store.contentKind == .trips && store.tripsNarrowed && store.markedTripCount > 0
+            film = marked ? .marked : .all
+        } label: {
+            entry("film_title", hint: "film_entry_hint") { FilmThumbnail() }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("film")
+        .sheet(item: $film) { FilmSheet(subject: $0, wide: wideMapImage) }
+    }
+
     private var mapImageRow: some View {
         Button {
             mapImage = true
         } label: {
-            HStack(spacing: 14) {
-                MapImageThumbnail()
-                    .frame(width: 60, height: 60)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(L.s("map_image_export_entry"))
-                        .font(.headline)
-                    Text(L.s("ios_map_image_entry_hint"))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.forward")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
-            .padding(.vertical, 6)
-            .contentShape(Rectangle())
+            entry("map_image_export_entry", hint: "ios_map_image_entry_hint") { MapImageThumbnail() }
         }
         .buttonStyle(.plain)
         .disabled(!store.canMakeMapImage)
@@ -149,6 +150,29 @@ struct ExportSheet: View {
         .sheet(isPresented: $mapImage) {
             MapImageSheet(wide: wideMapImage)
         }
+    }
+
+    /// A picture of what a screen makes, its name and a word about it.
+    private func entry(_ title: String, hint: String, @ViewBuilder picture: () -> some View) -> some View {
+        HStack(spacing: 14) {
+            picture()
+                .frame(width: 60, height: 60)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(L.s(title))
+                    .font(.headline)
+                Text(L.s(hint))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+        .padding(.vertical, 6)
+        .contentShape(Rectangle())
     }
 
     @ViewBuilder private var status: some View {

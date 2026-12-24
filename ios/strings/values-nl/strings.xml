@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Helpt me het probleem na te bootsen. Bevat geen locatiegegevens en niets uit je bestand.</string>
     <string name="ios_feedback_copy_address">E-mailadres kopiëren</string>
     <string name="ios_privacy_policy">Privacybeleid</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Bewaar in Foto’s</string>
+    <string name="film_saved">Bewaard in Foto’s</string>
+    <string name="film_error">De video kon niet worden gemaakt. Start het apparaat opnieuw op en probeer het nog eens.</string>
+    <string name="film_preview_error">Dit apparaat kan het voorbeeld niet tonen.</string>
+    <string name="ios_film_photos_denied">Bewaren in Foto’s staat uit voor deze app. Zet het aan in Instellingen of gebruik Delen.</string>
+    <string name="ios_open_settings">Open Instellingen</string>
 </resources>

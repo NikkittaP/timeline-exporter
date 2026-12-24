@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Sorunu yeniden oluşturmama yardımcı olur. Konum verisi ya da dosyanızdan herhangi bir şey içermez.</string>
     <string name="ios_feedback_copy_address">E-posta Adresini Kopyala</string>
     <string name="ios_privacy_policy">Gizlilik politikası</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Fotoğraflar’a kaydet</string>
+    <string name="film_saved">Fotoğraflar’a kaydedildi</string>
+    <string name="film_error">Video oluşturulamadı. Aygıtı yeniden başlatıp tekrar deneyin.</string>
+    <string name="film_preview_error">Bu aygıt önizlemeyi gösteremiyor.</string>
+    <string name="ios_film_photos_denied">Bu uygulama için Fotoğraflar’a kaydetme kapalı. Ayarlar’dan açın veya Paylaş’ı kullanın.</string>
+    <string name="ios_open_settings">Ayarları Aç</string>
 </resources>

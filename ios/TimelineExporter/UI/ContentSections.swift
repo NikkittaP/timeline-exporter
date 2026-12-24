@@ -161,6 +161,7 @@ private struct TripPreviewCard: View {
     @Environment(TimelineStore.self) private var store
     let trip: TripItem
     @Binding var height: CGFloat
+    @Environment(\.openFilm) private var openFilm
 
     var body: some View {
         let covered = TripText.covered(trip)
@@ -189,6 +190,16 @@ private struct TripPreviewCard: View {
             Spacer(minLength: 8)
             TransportIcons(modes: trip.transport)
                 .padding(.top, 3)
+            Button { openFilm(.trip(trip.key)) } label: {
+                Image(systemName: "film")
+                    .font(.title3)
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 36, height: 32)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L.s("film_title"))
+            .accessibilityIdentifier("filmOfPreview")
             Button {
                 store.selectTrip(nil)
             } label: {

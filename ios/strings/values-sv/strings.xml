@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">Hjälper mig att återskapa problemet. Innehåller inga platsdata och inget från din fil.</string>
     <string name="ios_feedback_copy_address">Kopiera e-postadress</string>
     <string name="ios_privacy_policy">Integritetspolicy</string>
+
+    <!-- Trip video -->
+    <string name="film_save">Spara i Bilder</string>
+    <string name="film_saved">Sparad i Bilder</string>
+    <string name="film_error">Det gick inte att skapa videon. Starta om enheten och försök igen.</string>
+    <string name="film_preview_error">Den här enheten kan inte visa förhandsvisningen.</string>
+    <string name="ios_film_photos_denied">Appen får inte spara i Bilder. Slå på det i Inställningar eller använd Dela.</string>
+    <string name="ios_open_settings">Öppna Inställningar</string>
 </resources>

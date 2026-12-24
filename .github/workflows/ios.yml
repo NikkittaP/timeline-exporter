@@ -46,8 +46,11 @@ on:
       - "shared/src/**"
       # The string catalog is generated from the Android strings.
       - "app/src/main/res/values*/strings.xml"
+      - "app/src/main/res/values*/strings_film.xml"
       # The map styles are bundled as they are.
       - "app/src/main/assets/map_style_*.json"
+      # So are the trip video's map, names and typefaces.
+      - "filmmap/src/main/assets/film/**"
 
 permissions:
   contents: read
@@ -430,10 +433,12 @@ jobs:
             exit 1; }
           echo "Simulator: $udid"
           cd ios
+          # In the environment, not an argument: as an argument it is a build
+          # setting, which the tests never see (the samples were never written).
+          export TEST_RUNNER_MAP_IMAGE_SAMPLES="$RUNNER_TEMP/map-image-samples"
           if ! xcodebuild test -project TimelineExporter.xcodeproj -scheme TimelineExporter \
               -configuration Debug -destination "platform=iOS Simulator,id=$udid" \
               -resultBundlePath "$RUNNER_TEMP/tests.xcresult" \
-              TEST_RUNNER_MAP_IMAGE_SAMPLES="$RUNNER_TEMP/map-image-samples" \
               CODE_SIGNING_ALLOWED=NO > "$log" 2>&1; then
             grep -E "error:|Test Case .* failed|\*\* TEST" "$log" | head -n 60 || true
             echo "--- last 30 lines of $log ---"

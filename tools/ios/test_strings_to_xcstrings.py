@@ -10,9 +10,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import strings_to_xcstrings as s2x  # noqa: E402
 
 
-def write(root, folder, body):
+def write(root, folder, body, name="strings.xml"):
     os.makedirs(os.path.join(root, folder), exist_ok=True)
-    with open(os.path.join(root, folder, "strings.xml"), "w", encoding="utf-8") as f:
+    with open(os.path.join(root, folder, name), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' + body + "\n</resources>\n")
 
 
@@ -53,6 +53,8 @@ class Build(unittest.TestCase):
                 <item quantity="many">%1$d дней</item><item quantity="other">%1$d дня</item></plurals>
             """)
             write(android, "values-zh-rTW", '<string name="hello">你好 %1$s</string>')
+            write(android, "values", '<string name="film">Trip video</string>', "strings_film.xml")
+            write(android, "values-ru", '<string name="film">Видео о поездках</string>', "strings_film.xml")
             write(ios, "values", '<string name="android_word">iOS settings</string><string name="ios_only">Files</string>')
             write(ios, "values-ru", '<string name="ios_only">Файлы</string>')
             cat = s2x.build(android, ios)
@@ -61,6 +63,8 @@ class Build(unittest.TestCase):
         self.assertEqual("en", cat["sourceLanguage"])
         self.assertEqual("Привет %1$@", strings["hello"]["localizations"]["ru"]["stringUnit"]["value"])
         self.assertEqual("你好 %1$@", strings["hello"]["localizations"]["zh-Hant"]["stringUnit"]["value"])
+        # The trip video's own file.
+        self.assertEqual("Видео о поездках", strings["film"]["localizations"]["ru"]["stringUnit"]["value"])
         # Missing in a language: English, not the key.
         self.assertEqual("X", strings["only_en"]["localizations"]["ru"]["stringUnit"]["value"])
         # iOS overrides and additions.

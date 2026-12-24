@@ -259,7 +259,7 @@ final class StoreScreenshots: XCTestCase {
     /// device is turned: a landscapeLeft capture came out on its side, the top
     /// of the app along the right edge. Turned a quarter anticlockwise here,
     /// so the PNG is the screen as it is seen.
-    private static func upright(_ png: Data, turned: Bool) -> Data {
+    static func upright(_ png: Data, turned: Bool) -> Data {
         guard turned, let cg = UIImage(data: png)?.cgImage, cg.height > cg.width else { return png }
         let w = CGFloat(cg.width), h = CGFloat(cg.height)
         let format = UIGraphicsImageRendererFormat()

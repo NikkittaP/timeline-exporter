@@ -72,4 +72,12 @@
     <string name="ios_problem_details_note">इनसे मुझे समस्या दोहराने में मदद मिलती है। इनमें कोई लोकेशन डेटा या आपकी फ़ाइल की कोई चीज़ नहीं होती।</string>
     <string name="ios_feedback_copy_address">ईमेल पता कॉपी करें</string>
     <string name="ios_privacy_policy">गोपनीयता नीति</string>
+
+    <!-- Trip video -->
+    <string name="film_save">फ़ोटो में सहेजें</string>
+    <string name="film_saved">फ़ोटो में सहेजा गया</string>
+    <string name="film_error">वीडियो नहीं बन सका। डिवाइस रीस्टार्ट करके फिर कोशिश करें।</string>
+    <string name="film_preview_error">यह डिवाइस प्रीव्यू नहीं दिखा सकता।</string>
+    <string name="ios_film_photos_denied">इस ऐप के लिए फ़ोटो में सहेजना बंद है। इसे सेटिंग्स में चालू करें या शेयर करें।</string>
+    <string name="ios_open_settings">सेटिंग्स खोलें</string>
 </resources>
