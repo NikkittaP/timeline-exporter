@@ -33,6 +33,11 @@ final class FilmTurn: XCTestCase {
         sleep(4)
         try shoot("film-2-turned", turned: true)
         check(app, beside: true)
+        for side in [UIDeviceOrientation.portrait, .landscapeLeft] {
+            device.orientation = side
+            sleep(3)
+            XCTAssertTrue(preview.waitForExistence(timeout: 60), "the preview is gone after another turn")
+        }
 
         app.buttons["filmMake"].tap()
         let cancel = app.buttons["filmCancel"]

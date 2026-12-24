@@ -69,18 +69,18 @@ class ReadyFilm internal constructor(
     val size: Long get() = FilmRecorder.size(film)
 
     /** Every drawing thread needs letters of its own. */
-    internal fun kit() = FilmKit(towns, files.map(), IosTypesetter(files.fonts, language), IosFilmWords(texts))
+    internal fun kit() = FilmKit(towns, files.map(), IosTypesetter(files::font, language), IosFilmWords(texts))
 }
 
 /**
- * Plans films from the files in [folder]. Keeps the names and the last plan, so
+ * Plans films from the files in [folder] and [fonts] (see FilmFiles). Keeps the names and the last plan, so
  * that another style comes at once. Call it from one thread at a time, not the
  * main one: planning takes a moment.
  */
-class FilmStudio(folder: String) {
+class FilmStudio(folder: String, fonts: String) {
     private class Planned(val ask: List<Any>, val session: TimelineSession, val towns: Towns, val plan: FilmPlan?)
 
-    private val files = FilmFiles(folder)
+    private val files = FilmFiles(folder, fonts)
     private var last: Planned? = null
 
     /** [language] is the app's, as the system writes it; [keys] are the trips'. Never throws. */

@@ -1,5 +1,6 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
+import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -47,4 +48,11 @@ kotlin {
 tasks.withType<Test>().configureEach {
     systemProperty("golden.record", System.getProperty("golden.record") ?: "false")
     systemProperty("bench", System.getProperty("bench") ?: "false")
+}
+
+// The typefaces for IosTypesetterTest. The simulator hands a test what is in
+// the environment under SIMCTL_CHILD_, without that prefix.
+tasks.withType<KotlinNativeSimulatorTest>().configureEach {
+    environment("SIMCTL_CHILD_FILM_FOLDER", rootDir.resolve("filmmap/src/main/assets/film").path)
+    environment("SIMCTL_CHILD_FILM_FONTS", rootDir.resolve("ios/FilmFonts").path)
 }

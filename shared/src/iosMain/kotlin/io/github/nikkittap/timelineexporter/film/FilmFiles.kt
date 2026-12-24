@@ -30,11 +30,18 @@ import platform.zlib.inflateInit2_
 import platform.zlib.z_stream
 
 /**
- * The film's own files, inside the app: the world map, the names and three
- * typefaces, the same as on Android (`filmmap/src/main/assets/film`).
+ * The film's own files, inside the app. In [folder] are the world map, the
+ * names and the typefaces, the same as on Android
+ * (`filmmap/src/main/assets/film`); in [cuts] is Roboto once more.
  */
-internal class FilmFiles(private val folder: String) {
-    val fonts: String get() = "$folder/fonts"
+internal class FilmFiles(private val folder: String, private val cuts: String) {
+    /**
+     * Android sets the axes of one variable Roboto for four of the faces. On
+     * an iPad Core Text mixed those four up: letters went missing or fell on
+     * top of each other. So here each is a font of its own (`tools/film_fonts.py`).
+     */
+    fun font(face: FilmFace): String =
+        if (face.axes != null) "$cuts/${face.file}-${face.name.lowercase()}.ttf" else "$folder/fonts/${face.file}.ttf"
 
     fun towns(language: String): Towns {
         val packed = PackedFile("$folder/towns.pe")

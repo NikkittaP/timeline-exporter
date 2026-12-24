@@ -47,7 +47,6 @@ import platform.CoreText.kCTFontCascadeListAttribute
 import platform.CoreText.kCTFontFeatureSettingsAttribute
 import platform.CoreText.kCTFontOpenTypeFeatureTag
 import platform.CoreText.kCTFontOpenTypeFeatureValue
-import platform.CoreText.kCTFontVariationAttribute
 import platform.CoreText.kCTLanguageAttributeName
 import platform.CoreText.kCTLineBoundsUseGlyphPathBounds
 import platform.CoreText.kCTTrackingAttributeName
@@ -55,6 +54,7 @@ import platform.Foundation.CFBridgingRelease
 import platform.Foundation.CFBridgingRetain
 import platform.Foundation.NSAttributedString
 import platform.Foundation.NSData
+import platform.Foundation.NSLock
 import platform.Foundation.NSNumber
 import platform.Foundation.create
 import platform.Foundation.dataWithContentsOfFile
@@ -67,22 +67,18 @@ import platform.UIKit.UIFont
  * Chinese, Japanese, Korean) comes from the system's fonts, in the shapes of
  * [language] and as heavy as the typeface.
  */
-internal class IosTypesetter(private val fonts: String, private val language: String) : Typesetter {
+internal class IosTypesetter(private val fonts: (FilmFace) -> String, private val language: String) : Typesetter {
     /** Core Text's own objects, held the Objective-C way, so they go away with this one. */
     private val descriptors = HashMap<FilmFace, Any>()
     private val sized = HashMap<Pair<FilmFace, Float>, Any>()
 
     private fun descriptor(face: FilmFace): Any = descriptors.getOrPut(face) {
         val system = UIFont.systemFontOfSize(20.0, weight = systemWeight(face.weight))
-        val file = NSData.dataWithContentsOfFile("$fonts/${face.file}.ttf")
-        val plain = file?.let { data -> lent(data) { CTFontManagerCreateFontDescriptorFromData(it as CFDataRef?) } }
-            ?.let(::owned) ?: return@getOrPut system.fontDescriptor
+        val plain = Typefaces.read(fonts(face)) ?: return@getOrPut system.fontDescriptor
         val spare = lent(system) { font ->
             lent(listOf(language)) { CTFontCopyDefaultCascadeListForLanguages(font as CTFontRef?, it as CFArrayRef?) }
         }?.let(::owned)
         val wanted = HashMap<Any?, Any?>()
-        val axes = axes(face)
-        if (axes.isNotEmpty()) wanted[name(kCTFontVariationAttribute)] = axes
         // Digits of one width: the counters must not tremble.
         wanted[name(kCTFontFeatureSettingsAttribute)] = listOf(
             mapOf<Any?, Any?>(
@@ -172,13 +168,6 @@ internal class IosTypesetter(private val fonts: String, private val language: St
         const val EDGE = 6
         const val MOST_KEPT = 64
 
-        /** `'wght' 200, 'wdth' 100` as Core Text wants it: the four letters of an axis are its number. */
-        fun axes(face: FilmFace): Map<Any?, Any?> = face.axes.orEmpty().split(',').mapNotNull { part ->
-            val (tag, value) = part.trim().split(' ').takeIf { it.size == 2 } ?: return@mapNotNull null
-            val number = tag.trim('\'').fold(0) { sum, c -> (sum shl 8) or c.code }
-            NSNumber.numberWithInt(number) to NSNumber.numberWithDouble(value.toDouble())
-        }.toMap()
-
         /** UIKit counts weights from -1 to 1; these are its named ones. */
         fun systemWeight(weight: Int): Double = when {
             weight < 150 -> -.8
@@ -193,18 +182,40 @@ internal class IosTypesetter(private val fonts: String, private val language: St
         }
 
         fun name(key: CFStringRef?): Any? = CFBridgingRelease(CFRetain(key))
+    }
+}
 
-        /** Takes over what a Core Text function has created. */
-        fun owned(made: CFTypeRef): Any = CFBridgingRelease(made)!!
+/**
+ * The typefaces' files. Each is read once and stays for good: to Core Text a
+ * file read again is another font of the same name, and it confuses the two.
+ */
+private object Typefaces {
+    private val lock = NSLock()
+    private val read = HashMap<String, Any>()
 
-        /** Hands [thing] to a C function for the time of the call. */
-        inline fun <T> lent(thing: Any, use: (CFTypeRef?) -> T): T {
-            val held = CFBridgingRetain(thing)
-            return try {
-                use(held)
-            } finally {
-                CFRelease(held)
-            }
+    /** The descriptor of the font in the file [path], or null when there is none. */
+    fun read(path: String): Any? {
+        lock.lock()
+        try {
+            read[path]?.let { return it }
+            val file = NSData.dataWithContentsOfFile(path) ?: return null
+            val made = lent(file) { CTFontManagerCreateFontDescriptorFromData(it as CFDataRef?) } ?: return null
+            return owned(made).also { read[path] = it }
+        } finally {
+            lock.unlock()
         }
+    }
+}
+
+/** Takes over what a Core Text function has created. */
+private fun owned(made: CFTypeRef): Any = CFBridgingRelease(made)!!
+
+/** Hands [thing] to a C function for the time of the call. */
+private inline fun <T> lent(thing: Any, use: (CFTypeRef?) -> T): T {
+    val held = CFBridgingRetain(thing)
+    return try {
+        use(held)
+    } finally {
+        CFRelease(held)
     }
 }

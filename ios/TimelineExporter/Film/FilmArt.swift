@@ -83,6 +83,57 @@ struct FilmThumbnail: View {
     }
 }
 
+/// Tells that there is such a thing as a trip video, in the middle of the
+/// first screen with a file. Gone for good once followed or closed.
+struct FilmCard: View {
+    static let seenKey = "film.seen"
+    @Environment(\.openFilm) private var openFilm
+    let onClose: () -> Void
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Button { openFilm(.all) } label: {
+                HStack(spacing: 12) {
+                    FilmThumbnail().frame(width: 48, height: 48)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L.s("film_title")).font(.headline)
+                        Text(L.s("film_entry_hint"))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                    }
+                    .multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("filmCard")
+            Button(action: onClose) {
+                Image(systemName: "xmark")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: Design.minTarget, height: Design.minTarget)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L.s("preview_close"))
+            .accessibilityIdentifier("filmCardClose")
+        }
+        .padding(.leading, 10)
+        .padding(.vertical, 8)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: Design.cardRadius, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: Design.cardRadius, style: .continuous)
+                .strokeBorder(Color.accentColor.opacity(0.35), lineWidth: 1)
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 10)
+        .frame(maxWidth: ReadableColumn.maxWidth)
+        .frame(maxWidth: .infinity)
+    }
+}
+
 extension EnvironmentValues {
     /// Opens the trip video screen on a subject, from wherever a trip is shown.
     @Entry var openFilm: (FilmSubject) -> Void = { _ in }

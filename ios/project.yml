@@ -43,6 +43,10 @@ targets:
       - path: ../filmmap/src/main/assets/film
         type: folder
         buildPhase: resources
+      # Its Roboto cut into one file per face (tools/film_fonts.py).
+      - path: FilmFonts
+        type: folder
+        buildPhase: resources
     # Merged with the generated keys (GENERATE_INFOPLIST_FILE): what has no
     # INFOPLIST_KEY_ build setting. Written by xcodegen, not committed.
     info:

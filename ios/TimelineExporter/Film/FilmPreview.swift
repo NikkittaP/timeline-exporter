@@ -131,6 +131,9 @@ private struct FilmPlayerView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> UIView {
         let clock = clock
+        // One plays at a time, and SwiftUI may keep the old view for a while:
+        // left alone, its player would hold up this one for good.
+        model.player?.quit()
         let player = CoreFilmPlayer(film, at: from, playing: running, onTime: { time in
             clock.time = time
             if !clock.started { clock.started = true }

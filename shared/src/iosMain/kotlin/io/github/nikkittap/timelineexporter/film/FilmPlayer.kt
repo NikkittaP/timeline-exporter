@@ -23,8 +23,10 @@ import platform.EAGL.EAGLContext
 import platform.EAGL.presentRenderbuffer
 import platform.EAGL.renderbufferStorage
 import platform.Foundation.NSCondition
+import platform.Foundation.NSDate
 import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSThread
+import platform.Foundation.dateWithTimeIntervalSinceNow
 import platform.QuartzCore.CAEAGLLayer
 import platform.UIKit.UIImage
 import platform.UIKit.UIScreen
@@ -38,7 +40,7 @@ import platform.gles3.GL_RENDERBUFFER_WIDTH
 import platform.gles3.glBindRenderbuffer
 import platform.gles3.glGetRenderbufferParameteriv
 
-/** A view OpenGL can draw into; tells when it has a size. */
+/** A view OpenGL can draw into; tells when it has a size, or another one. */
 private class FilmView(frame: CValue<CGRect>, private val onSize: () -> Unit) : UIView(frame) {
     override fun layoutSubviews() {
         super.layoutSubviews()
@@ -67,8 +69,14 @@ class FilmPlayer(
     private var quitting = false
     private var stale = true
     private var started = false
+
+    /** The width in pixels the pictures have, or will have once [grown] is dealt with. Of the main thread. */
+    private var pixels = 0.0
+
+    /** When the view became too large for its pictures; 0 when it is not. */
+    private var grown = 0.0
     private var freeze: ((UIImage?) -> Unit)? = null
-    private val screen = FilmView(CGRectZero.readValue()) { start() }
+    private val screen = FilmView(CGRectZero.readValue()) { fit() }
     val view: UIView get() = screen
 
     init {
@@ -108,12 +116,23 @@ class FilmPlayer(
         }
     }
 
-    private fun start() {
+    /** Starts with the first size; a turned iPad may give a larger one later. */
+    private fun fit() {
         val width = screen.bounds.useContents { size.width }
-        if (started || quitting || width < 1) return
+        if (quitting || width < 1) return
+        // Pixel for pixel, up to what the film itself has.
+        val scale = min(UIScreen.mainScreen.scale, MOST_PIXELS / width)
+        screen.contentScaleFactor = scale
+        if (started) {
+            // New pictures take a second to prepare: not for a few pixels, nor for fewer.
+            if (width * scale > pixels * WORTH_IT) {
+                pixels = width * scale
+                change { grown = now() }
+            }
+            return
+        }
         started = true
-        // As many pixels as the eye makes use of in motion; the film itself has 1080.
-        screen.contentScaleFactor = min(UIScreen.mainScreen.scale, MOST_PIXELS / width)
+        pixels = width * scale
         val thread = NSThread { run() }
         thread.name = "film player"
         thread.stackSize = 2uL * 1024uL * 1024uL
@@ -134,12 +153,13 @@ class FilmPlayer(
 
     private fun play(context: EAGLContext, gl: IosGl): UIImage? {
         val layer = screen.layer as CAEAGLLayer
-        val painter = FilmPainter(film.film, film.kit(), gl)
+        val kit = film.kit()
+        var painter = FilmPainter(film.film, kit, gl)
         var buffer = 0
         var target = 0
         var canvas: FilmCanvas? = null
         val gone = { quitting }
-        FilmGate.pass(gone) {
+        fun prepare() = FilmGate.pass(gone) {
             target = gl.framebuffer()
             gl.bindFramebuffer(Gl.FRAMEBUFFER, target)
             buffer = gl.attachBuffer {
@@ -154,17 +174,21 @@ class FilmPlayer(
             }
             painter.create(width, height)
             canvas = FilmCanvas(gl, width, height)
-        } ?: return null
+        }
+        if (quitting) return null
+        prepare() ?: return null
 
         var last = now()
         while (true) {
             var at = 0f
             lock.lock()
-            while (!quitting && !playing && !stale) {
-                lock.wait()
+            while (!quitting && !playing && !stale && !outgrown()) {
+                if (grown > 0) lock.waitUntilDate(NSDate.dateWithTimeIntervalSinceNow(SETTLED)) else lock.wait()
                 last = now()
             }
             val leaving = quitting
+            val larger = !leaving && outgrown()
+            if (larger) grown = 0.0
             if (!leaving) {
                 val here = now()
                 // After a hitch the film goes on from where it was, it does not skip.
@@ -175,6 +199,13 @@ class FilmPlayer(
             at = time
             lock.unlock()
             if (leaving && freeze == null) return null
+            if (larger) {
+                // The last picture stays on the screen meanwhile, stretched.
+                FilmGate.pass(gone) { gl.close() } ?: return null
+                painter = FilmPainter(film.film, kit, gl)
+                prepare() ?: return null
+                last = now()
+            }
             autoreleasepool {
                 if (leaving) {
                     // The screen's own buffer is empty after every showing, so the picture is drawn once more.
@@ -193,11 +224,16 @@ class FilmPlayer(
         }
     }
 
+    /** Asked with the lock held. A turn passes through several sizes; only the last one counts. */
+    private fun outgrown(): Boolean = grown > 0 && now() - grown >= SETTLED
+
     private class Frozen(val image: UIImage?)
 
     private fun now(): Double = NSProcessInfo.processInfo.systemUptime
 
     private companion object {
-        const val MOST_PIXELS = 720.0
+        const val MOST_PIXELS = 1080.0
+        const val WORTH_IT = 1.1
+        const val SETTLED = .3
     }
 }

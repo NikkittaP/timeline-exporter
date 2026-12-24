@@ -19,6 +19,13 @@ struct Workspace: View {
     @State private var filtersShown = false
     @State private var exportShown = false
     @State private var mapImageShown = false
+    @AppStorage(FilmCard.seenKey) private var filmSeen = false
+
+    /// Said out loud until the video's page has been opened once; after that
+    /// the header's button is enough.
+    private var showsFilmCard: Bool {
+        !filmSeen && !condensed && !ScreenshotMode.isActive && !store.visibleTrips.isEmpty
+    }
 
     /// A phone on its side: every point of height is the map's.
     private var condensed: Bool {
@@ -37,10 +44,14 @@ struct Workspace: View {
                 WorkspaceHeader(
                     core: core,
                     condensed: condensed,
+                    showsFilm: !showsFilmCard && !store.visibleTrips.isEmpty,
                     importing: $importing,
                     showFilters: { filtersShown = true },
                     onJourney: onJourney
                 )
+                if showsFilmCard {
+                    FilmCard { filmSeen = true }
+                }
                 // One map for the three modes, so the switch does not tear
                 // it down: only its height changes.
                 if showsMapInColumn {
@@ -150,9 +161,12 @@ private struct WorkspaceHeader: View {
     @Environment(TimelineStore.self) private var store
     let core: CoreTimeline
     let condensed: Bool
+    /// The way into the trip video, unless the card under the header is it.
+    let showsFilm: Bool
     @Binding var importing: Bool
     let showFilters: () -> Void
     let onJourney: (JourneyScene) -> Void
+    @Environment(\.openFilm) private var openFilm
     @State private var distanceTaps = TapSequence(count: 5, window: 3)
 
     var body: some View {
@@ -161,6 +175,7 @@ private struct WorkspaceHeader: View {
                 HStack(spacing: 10) {
                     fileMenu
                     filtersButton(titled: false)
+                    if showsFilm { filmButton(titled: false) }
                     modePicker
                 }
             } else {
@@ -170,10 +185,11 @@ private struct WorkspaceHeader: View {
                         Spacer(minLength: 0)
                         fileMenu
                     }
-                    HStack(spacing: 10) {
-                        filtersButton(titled: true)
-                        filteredText
-                        Spacer(minLength: 0)
+                    // The button by its name where that leaves the dates two
+                    // short lines, by its picture otherwise.
+                    ViewThatFits(in: .horizontal) {
+                        if showsFilm { filterRow(filmTitled: true) }
+                        filterRow(filmTitled: false)
                     }
                     modePicker
                 }
@@ -184,6 +200,31 @@ private struct WorkspaceHeader: View {
         .padding(.bottom, 10)
         .frame(maxWidth: ReadableColumn.maxWidth)
         .frame(maxWidth: .infinity)
+    }
+
+    private func filterRow(filmTitled: Bool) -> some View {
+        HStack(spacing: 10) {
+            filtersButton(titled: true)
+            filteredText
+                .frame(minWidth: 0, idealWidth: 100, maxWidth: .infinity, alignment: .leading)
+            if showsFilm { filmButton(titled: filmTitled) }
+        }
+    }
+
+    private func filmButton(titled: Bool) -> some View {
+        Button { openFilm(.all) } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "film")
+                if titled {
+                    Text(L.s("film_title")).lineLimit(1).fixedSize()
+                }
+            }
+            .font(.subheadline.weight(.medium))
+        }
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.capsule)
+        .accessibilityLabel(L.s("film_title"))
+        .accessibilityIdentifier("filmOfAll")
     }
 
     /// The file's name over its three figures.

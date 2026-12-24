@@ -10,7 +10,7 @@ device. Nothing leaves it.
 | The film itself: what to show, camera, map, text layout, three styles | `shared/.../film/` (common Kotlin, for Android and iOS) |
 | What each platform supplies: `Gl`, `Typesetter`, `FilmMap`, `FilmWords` | Android: `app/.../film/`; iOS: `shared/src/iosMain/.../film/` |
 | The page, the recording job, the purchase | `app/.../ui/FilmScreen.kt`, `FilmViewModel.kt`, `FilmPurchase.kt`; iOS: `ios/TimelineExporter/Film/` |
-| Map, names and typefaces | `filmmap/src/main/assets/film/` |
+| Map, names and typefaces | `filmmap/src/main/assets/film/`; Roboto for iOS: `ios/FilmFonts/` |
 | Words, 18 languages | `res/values*/strings_film.xml`, for iOS too |
 
 A film is a pure function of time: `Scene` draws the frame at second *t*, the
@@ -22,6 +22,13 @@ The shaders are written for OpenGL ES 3.0, on both platforms.
 The page turns with the device: upright the preview is on top, on its side it
 is on the left and the settings are on the right. A recording goes on through
 a turn. The video is vertical either way.
+
+On iOS four of the faces are not cut from the one variable Roboto at run time,
+as on Android: on an iPad they lost letters and digits. `tools/film_fonts.py`
+makes a font file of each; run it when `roboto.ttf` changes.
+
+The iOS preview has as many pixels as its view, up to the film's own 1080, and
+prepares larger ones when a turn makes the view larger.
 
 On iOS the map is inside the app, all three styles are open and there is no
 purchase; the next two sections are about Android.

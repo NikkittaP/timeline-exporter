@@ -27,6 +27,15 @@ final class FilmTests: XCTestCase {
 
     private struct Failure: Error { let message: String }
 
+    /// Without them the video is drawn in the system's font, and nothing says so.
+    func testTheFilmsRobotoIsInTheApp() throws {
+        let folder = try XCTUnwrap(Bundle.main.url(forResource: "FilmFonts", withExtension: nil))
+        for face in ["thin", "plain", "heavy", "bold"] {
+            let file = folder.appendingPathComponent("roboto-\(face).ttf")
+            XCTAssertTrue(FileManager.default.fileExists(atPath: file.path), "no \(file.lastPathComponent)")
+        }
+    }
+
     /// Average brightness and its spread over a coarse copy of a picture.
     private func light(_ image: UIImage) throws -> (mean: Double, spread: Double) {
         let side = 32

@@ -7,6 +7,8 @@ import UIKit
 struct FilmSheet: View {
     @Environment(TimelineStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @AppStorage(FilmCard.seenKey) private var seen = false
     /// The size to ask for on a wide window, as for the Map image.
     private let wide: CGSize?
     /// The trip it was opened on stays on offer.
@@ -46,6 +48,13 @@ struct FilmSheet: View {
 
     private var controlsWidth: CGFloat { min(400, sheetSize.width * 0.55) }
 
+    /// Upright the settings scroll under the picture and need room themselves,
+    /// more of it with large letters.
+    private var uprightHeight: CGFloat {
+        let share = typeSize.isAccessibilitySize ? 0.35 : sheetSize.height < 700 ? 0.44 : 0.5
+        return min(sheetSize.height * share, (sheetSize.width - 40) * 16 / 9)
+    }
+
     var body: some View {
         let offers = FilmChoice.offers(trips: store.visibleTrips, marked: store.markedTrips, trip: trip)
         // "All years" of a file with a single year is that year.
@@ -70,6 +79,7 @@ struct FilmSheet: View {
             }
         }
         .interactiveDismissDisabled(model.busy)
+        .onAppear { seen = true }
         .onChange(of: model.busy) { _, busy in UIApplication.shared.isIdleTimerDisabled = busy }
         .onDisappear {
             model.cancel()
@@ -93,20 +103,15 @@ struct FilmSheet: View {
     }
 
     private func page(_ offers: [FilmChoice], _ choice: FilmChoice) -> some View {
-        HStack(spacing: 0) {
-            if twoColumns {
-                FilmPreview(model: model, playing: $playing)
-                    .padding(sheetSize.height < 500 ? 12 : 24)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
+        // The preview is one and the same view on both sides of a turn. As a
+        // row of the Form it was made anew, and the new one waited for ever.
+        let layout = twoColumns ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+        return layout {
+            FilmPreview(model: model, playing: $playing)
+                .frame(height: twoColumns ? nil : uprightHeight)
+                .padding(twoColumns ? (sheetSize.height < 500 ? 12 : 24) : 8)
+                .frame(maxWidth: .infinity, maxHeight: twoColumns ? .infinity : nil)
             Form {
-                if !twoColumns {
-                    FilmPreview(model: model, playing: $playing)
-                        .frame(height: min(sheetSize.height * 0.5, (sheetSize.width - 40) * 16 / 9))
-                        .frame(maxWidth: .infinity)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
                 Section {
                     subjects(offers, choice)
                     styles

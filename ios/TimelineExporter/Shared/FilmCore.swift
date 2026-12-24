@@ -93,7 +93,12 @@ actor FilmStudioCore {
     private let studio: FilmStudio?
 
     init(bundle: Bundle = .main) {
-        studio = bundle.url(forResource: "film", withExtension: nil).map { FilmStudio(folder: $0.path) }
+        if let film = bundle.url(forResource: "film", withExtension: nil),
+           let fonts = bundle.url(forResource: "FilmFonts", withExtension: nil) {
+            studio = FilmStudio(folder: film.path, fonts: fonts.path)
+        } else {
+            studio = nil
+        }
     }
 
     func plan(_ timeline: CoreTimeline, keys: [Int64], allYears: Bool, hideHome: Bool, look: FilmLook) -> FilmPlanning {
