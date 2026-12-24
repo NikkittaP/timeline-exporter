@@ -87,6 +87,35 @@ Upload ONLY screenshots to Play (internal track). Leaves your listing text, rele
 
 Dry-run the upload (validates, changes nothing on Play)
 
+### android upload_product_listings
+
+```sh
+[bundle exec] fastlane android upload_product_listings
+```
+
+Upload the names and descriptions of a one-time product to Play. Options: product:trip_video (default), dry_run:true
+
+----
+
+
+## iOS
+
+### ios upload_screens
+
+```sh
+[bundle exec] fastlane ios upload_screens
+```
+
+Upload ONLY the framed screenshots to App Store Connect, replacing the version's current ones. Listing text, binary and review untouched.
+
+### ios upload_metadata
+
+```sh
+[bundle exec] fastlane ios upload_metadata
+```
+
+Upload ONLY the listing text and App Review notes to App Store Connect. Screenshots, binary, price and review submission untouched.
+
 ----
 
 This README.md is auto-generated and will be re-generated every time [_fastlane_](https://fastlane.tools) is run.

@@ -57,6 +57,13 @@ To look at single frames without the app's pages, debug builds have
 One-time product `trip_video` in Play Console. It unlocks the Passport style
 and takes the app's name off the videos. Hiding home is free, always.
 
+Its name and description, 18 languages, are in
+`fastlane/products/trip_video/listings.json`; `bundle exec fastlane android
+upload_product_listings` sends them to Play and touches nothing else (add
+`dry_run:true` to only see what would change). The file wins over texts
+edited in Play Console. The icon, `playstore/trip_video-icon.png`, is drawn
+by `tools/product_icon/render.mjs` and uploaded by hand.
+
 ## Sources
 
 - `world.pe`: land, water, borders, roads and urban areas from **Natural

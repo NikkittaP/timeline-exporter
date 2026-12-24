@@ -152,6 +152,58 @@ platform :android do
       validate_only: true
     )
   end
+
+  # Names and descriptions of what the app sells live in
+  # fastlane/products/<product id>/listings.json, one entry per Play locale.
+  # supply has no action for them, so this talks to the Play API directly with
+  # the same key. Only `listings` is in the update mask: price, countries and
+  # purchase options stay as they are in Play Console. Languages that are on
+  # Play but not in the file are kept.
+  desc "Upload the names and descriptions of a one-time product to Play. " \
+       "Options: product:trip_video (default), dry_run:true"
+  lane :upload_product_listings do |options|
+    require "google/apis/androidpublisher_v3"
+    require "googleauth"
+    play = Google::Apis::AndroidpublisherV3
+    product_id = options[:product] || "trip_video"
+    package = CredentialsManager::AppfileConfig.try_fetch_value(:package_name)
+
+    # Lane code runs inside fastlane/, hence no "fastlane/" in front.
+    texts = JSON.parse(File.read("products/#{product_id}/listings.json", encoding: "UTF-8"))
+    texts.each do |locale, text|
+      # Play's limits for a one-time product.
+      { "title" => 55, "description" => 200 }.each do |field, limit|
+        length = text.fetch(field).length
+        UI.user_error!("#{locale}: #{field} is #{length} characters, not 1-#{limit}") unless length.between?(1, limit)
+      end
+    end
+
+    service = play::AndroidPublisherService.new
+    service.authorization = File.open("play-service-account.json") do |key|
+      Google::Auth::ServiceAccountCredentials.make_creds(
+        json_key_io: key, scope: "https://www.googleapis.com/auth/androidpublisher"
+      )
+    end
+
+    live = service.get_monetization_onetimeproduct(package, product_id)
+    before = live.listings.to_h { |l| [l.language_code, { "title" => l.title, "description" => l.description }] }
+    changed = texts.reject { |locale, text| before[locale] == text }.keys
+    UI.message("On Play: #{before.size} languages; to add or change: #{changed.empty? ? 'none' : changed.join(', ')}")
+    next if changed.empty? || options[:dry_run]
+
+    listings = before.merge(texts).map do |locale, text|
+      play::OneTimeProductListing.new(
+        language_code: locale, title: text["title"], description: text["description"]
+      )
+    end
+    service.patch_monetization_onetimeproduct(
+      package, product_id,
+      play::OneTimeProduct.new(package_name: package, product_id: product_id, listings: listings),
+      update_mask: "listings",
+      regions_version_version: live.regions_version.version
+    )
+    UI.success("#{product_id}: #{listings.size} languages on Play")
+  end
 end
 
 # ---------------------------------------------------------------------------
