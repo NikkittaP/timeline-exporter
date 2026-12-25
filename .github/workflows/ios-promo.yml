@@ -17,17 +17,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The screen on macos-26: see tools/ios/promo_takes.sh. Back to
-        # xcode-27 once its simulators rest again.
-        include:
-          - { take: screen, runner: macos-26, xcode: "26" }
-          - { take: night, runner: xcode-27, xcode: "27" }
-          - { take: poster, runner: xcode-27, xcode: "27" }
-          - { take: passport, runner: xcode-27, xcode: "27" }
-    runs-on: ${{ matrix.runner }}
+        take: [screen, night, poster, passport]
+    # Not xcode-27 for now: see tools/ios/promo_takes.sh.
+    runs-on: macos-26
     timeout-minutes: 90
     env:
-      XCODE_MAJOR: ${{ matrix.xcode }}
+      XCODE_MAJOR: "26"
       LOGS: ${{ github.workspace }}/build/ios/logs
     steps:
       - name: Toolchain

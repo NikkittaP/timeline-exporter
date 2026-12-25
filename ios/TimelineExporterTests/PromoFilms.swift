@@ -1,8 +1,9 @@
 import XCTest
 @testable import TimelineExporter
 
-/// The Norway holiday's trip video, written by the app's own recorder at full
-/// size for the App Store preview (tools/ios/promo_takes.sh). Without the
+/// The Norway holiday's trip video, written by the app's own recorder for the
+/// App Store preview (tools/ios/promo_takes.sh), 900 wide: the clip shows it at
+/// 886 at most, and a simulator is slow with every pixel. Without the
 /// app's page: a simulator draws OpenGL and encodes on the Mac's processor,
 /// and a page that plays the video at the same time slows both down.
 ///
@@ -67,7 +68,7 @@ final class PromoFilms: XCTestCase {
     private func record(_ film: CoreFilm, to url: URL, frames: Int, step: @escaping (Double) -> Bool) async -> FilmOutcome {
         await withCheckedContinuation { done in
             DispatchQueue(label: "promo film").async {
-                done.resume(returning: film.record(to: url, width: 1080, frames: frames, step: step))
+                done.resume(returning: film.record(to: url, width: 900, frames: frames, step: step))
             }
         }
     }

@@ -13,12 +13,10 @@
 # The app is built before the simulator boots, as in ios.yml. Beside a
 # simulator on its first boot the build hardly moves.
 #
-# On the image xcode-27 of 2026-12-16 a simulator with iOS 27.0 never comes to
-# rest (load 400 to 750, runs 1 to 4 failed of it;
-# https://github.com/actions/runner-images/issues/15553), and 27.0 is the
-# newest that has an ordinary iPhone for Xcode 27.1. So the workflow films the
-# screen on macos-26, and the films take the simulator ios.yml tests on: they
-# do not depend on the device.
+# On the image xcode-27 of 2026-12-16 a booted simulator does not come to rest
+# (load 400 to 750, runs 1 to 5 failed of it;
+# https://github.com/actions/runner-images/issues/15553). So the workflow films
+# on macos-26, where it does after some ten minutes.
 #
 # Needs the generated ios/TimelineExporter.xcodeproj (xcodegen) and
 # Shared.xcframework, as store_screenshots.sh does. Run from the repository
@@ -31,8 +29,8 @@ take="${1:-}"
 # As far as tools/promo_video/build.py cuts, and a little more; 30 a second.
 case "$take" in
   screen) scheme=StoreScreenshots; test=TimelineExporterUITests/PromoTakes; frames=0 limit=1200 ;;
-  night) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=375 limit=1500 ;;
-  poster | passport) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=300 limit=1500 ;;
+  night) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=375 limit=2700 ;;
+  poster | passport) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=300 limit=2700 ;;
   *) echo "usage: $0 screen|night|poster|passport"; exit 2 ;;
 esac
 limit="${TEST_LIMIT:-$limit}"
@@ -115,16 +113,11 @@ stop_recording() {
 }
 
 sdk="$(xcrun --sdk iphonesimulator --show-sdk-version)"
-if [[ "$take" == screen ]]; then
-  pick="$(xcrun simctl list -j | python3 tools/ios/screenshot_device.py iphone "$sdk")" || fail "no iPhone simulator for iOS $sdk"
-  read -r devtype runtime <<< "$pick"
-  udid="$(xcrun simctl create "Promo $take" "$devtype" "$runtime")" || fail "simctl create $devtype $runtime failed"
-  trap 'stop_recording; xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true; xcrun simctl delete "$udid" >/dev/null 2>&1 || true' EXIT
-  echo "Simulator: $devtype, $runtime"
-else
-  udid="$(xcrun simctl list devices available -j | python3 tools/ios/simulator_udid.py "$sdk")" || fail "no iPhone simulator for iOS $sdk"
-  echo "Simulator: $udid"
-fi
+pick="$(xcrun simctl list -j | python3 tools/ios/screenshot_device.py iphone "$sdk")" || fail "no iPhone simulator for iOS $sdk"
+read -r devtype runtime <<< "$pick"
+udid="$(xcrun simctl create "Promo $take" "$devtype" "$runtime")" || fail "simctl create $devtype $runtime failed"
+trap 'stop_recording; xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true; xcrun simctl delete "$udid" >/dev/null 2>&1 || true' EXIT
+echo "Simulator: $devtype, $runtime"
 
 derived="$root/build/ios/promo-derived"
 log="$logs/promo-$take-build.log"
@@ -160,17 +153,15 @@ boot_retrying() {
   done
   fail "the simulator did not boot"
 }
-if [[ "$take" == screen ]]; then
-  boot_retrying
-  vitals booted
-  # A first boot goes on working for some ten minutes after it says it is done.
-  for ((i = 0; i < 90; i++)); do
-    sysctl -n vm.loadavg 2>/dev/null | awk '{ exit !($2 > 6) }' || break
-    sleep 10
-  done
-  vitals settled
-fi
-# For the films xcodebuild boots the simulator by itself, as in ios.yml.
+boot_retrying
+vitals booted
+# A first boot goes on working for some ten minutes after it says it is done.
+# Run 5 filmed the screen well at a load of 13.
+for ((i = 0; i < 90; i++)); do
+  sysctl -n vm.loadavg 2>/dev/null | awk '{ exit !($2 > 13) }' || break
+  sleep 10
+done
+vitals settled
 
 # What the test tells while it runs, copied to the job's log.
 told=0
@@ -190,6 +181,8 @@ last_word() {
 # One try: 0 passed, 124 out of time, anything else failed.
 try_test() {
   local begun=$SECONDS status=0 pid
+  # The workflow's step ends at 72 minutes; a failure has to be told before that.
+  ((limit > 4000 - SECONDS)) && limit=$((4000 - SECONDS))
   rm -f "$talk/progress.txt" "$talk/marks.txt"
   told=0
   log="$logs/promo-$take-test-$1.log"
@@ -222,7 +215,7 @@ if ((status)) && ((status != 124)); then
   [[ -e "$out/screen.mp4" ]] && mv "$out/screen.mp4" "$logs/screen-try-1.mp4"
   xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true
   sleep "${PAUSE:-30}"
-  if [[ "$take" == screen ]]; then boot_retrying; fi
+  boot_retrying
   status=0
   try_test 2 || status=$?
 fi
