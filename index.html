@@ -176,18 +176,41 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
 .clip-play::after{content:""; position:absolute; left:20px; top:16px; border-style:solid; border-width:10px 0 10px 16px; border-color:transparent transparent transparent var(--accent)}
 .clip-frame:hover .clip-play{background:#e6eefa}
 .clip figcaption{margin-top:10px; font-size:12px; line-height:1.5; color:var(--muted)}
-.shots-title{font-size:15px; font-weight:650; margin:0 0 12px}
-.shots{display:flex; gap:12px; list-style:none; margin:0 0 26px; padding:0 0 12px; overflow-x:auto; scroll-snap-type:x proximity}
+.shots-head{display:flex; align-items:center; justify-content:space-between; min-height:40px; margin:0 0 12px}
+.shots-head h3{font-size:15px; font-weight:650; margin:0}
+.shots-nav{display:flex; gap:8px}
+.shots-nav[hidden]{display:none}
+.round{position:relative; flex:none; width:40px; height:40px; padding:0; border:1px solid var(--border); border-radius:50%; background:#fff; color:var(--fg); cursor:pointer}
+.round:hover{border-color:var(--accent); color:var(--accent)}
+.round:disabled{opacity:.35; cursor:default; border-color:var(--border); color:var(--fg)}
+.round::before{content:""; position:absolute; inset:0; margin:auto; width:9px; height:9px; border:solid currentColor; border-width:2px 2px 0 0; transform:translateX(-2px) rotate(45deg)}
+.round.prev::before{transform:translateX(2px) rotate(-135deg)}
+.round.close::before,.round.close::after{content:""; position:absolute; inset:0; margin:auto; width:16px; height:2px; border:0; background:currentColor; transform:rotate(45deg)}
+.round.close::after{transform:rotate(-45deg)}
+.viewer{width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:transparent; overflow:hidden}
+.viewer::backdrop{background:rgba(16,22,30,.88)}
+.viewer img{position:absolute; inset:0; margin:auto; width:auto; height:auto; max-width:calc(100% - 144px); max-height:calc(100% - 48px); border-radius:12px}
+.viewer .round{position:absolute; z-index:1; border-color:transparent}
+.viewer .prev,.viewer .next{top:calc(50% - 20px)}
+.viewer .prev{left:16px}
+.viewer .next{right:16px}
+.viewer .close{top:16px; right:16px}
+.shots{display:flex; gap:12px; list-style:none; margin:0 0 26px; padding:0; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
 .shots:last-child{margin-bottom:0}
 .shots li{flex:none; scroll-snap-align:start}
 .shots a{display:block}
-.shots img{display:block; height:440px; width:auto; border-radius:10px; border:1px solid var(--border)}
-a:focus-visible,.shots:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.shots img{display:block; height:440px; width:auto; border-radius:10px; border:1px solid var(--border); background:var(--panel)}
+a:focus-visible,.shots:focus-visible,.round:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 .shots a:focus-visible{outline-offset:-3px; border-radius:10px}
 @media(max-width:760px){
   .extra{grid-template-columns:minmax(0,1fr); gap:20px}
   .clip{width:200px}
   .shots img{height:400px}
+  .viewer img{max-width:calc(100% - 24px); max-height:calc(100% - 152px)}
+  .viewer .prev,.viewer .next{top:auto; bottom:18px}
+  .viewer .prev{left:calc(50% - 48px)}
+  .viewer .next{right:calc(50% - 48px)}
 }
 
 </style>
@@ -228,7 +251,13 @@ a:focus-visible,.shots:focus-visible{outline:3px solid var(--accent); outline-of
 
   <section id="screenshots">
     <h2>Screenshots</h2>
-    <h3 class="shots-title">Android</h3>
+    <div class="shots-head">
+      <h3>Android</h3>
+      <div class="shots-nav" hidden>
+        <button type="button" class="round prev" aria-label="Previous Android screenshots"></button>
+        <button type="button" class="round next" aria-label="Next Android screenshots"></button>
+      </div>
+    </div>
     <ul class="shots" tabindex="0" aria-label="Android screenshots">
       <li><a href="assets/screens/android-map.webp"><img src="assets/screens/android-map.webp" width="675" height="1200" loading="lazy" decoding="async" alt="Location history of several years drawn on one map of Europe"></a></li>
       <li><a href="assets/screens/android-formats.webp"><img src="assets/screens/android-formats.webp" width="675" height="1200" loading="lazy" decoding="async" alt="Export screen with buttons for GPX, KML, GeoJSON and CSV"></a></li>
@@ -237,7 +266,13 @@ a:focus-visible,.shots:focus-visible{outline:3px solid var(--accent); outline-of
       <li><a href="assets/screens/android-places.webp"><img src="assets/screens/android-places.webp" width="675" height="1200" loading="lazy" decoding="async" alt="Visited places on the map and in a list with the number of visits"></a></li>
       <li><a href="assets/screens/android-days.webp"><img src="assets/screens/android-days.webp" width="675" height="1200" loading="lazy" decoding="async" alt="Map with the route of each day in its own color"></a></li>
     </ul>
-    <h3 class="shots-title">iPhone and iPad</h3>
+    <div class="shots-head">
+      <h3>iPhone and iPad</h3>
+      <div class="shots-nav" hidden>
+        <button type="button" class="round prev" aria-label="Previous iPhone and iPad screenshots"></button>
+        <button type="button" class="round next" aria-label="Next iPhone and iPad screenshots"></button>
+      </div>
+    </div>
     <ul class="shots" tabindex="0" aria-label="iPhone and iPad screenshots">
       <li><a href="assets/screens/iphone-map.webp"><img src="assets/screens/iphone-map.webp" width="552" height="1200" loading="lazy" decoding="async" alt="Location history on a full-screen map on iPhone"></a></li>
       <li><a href="assets/screens/ipad-trips.webp"><img src="assets/screens/ipad-trips.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="iPad: list of trips next to the map with the selected route"></a></li>
@@ -356,7 +391,88 @@ a:focus-visible,.shots:focus-visible{outline:3px solid var(--accent); outline-of
   <p class="studio-footer-link"><a href="/" data-local="nikkittap.github.io/index.html">Nikita Petrov Apps</a></p>
 </footer>
 
+<dialog class="viewer" id="viewer" aria-label="Screenshot">
+  <img alt="">
+  <button type="button" class="round close" aria-label="Close"></button>
+  <button type="button" class="round prev" aria-label="Previous screenshot"></button>
+  <button type="button" class="round next" aria-label="Next screenshot"></button>
+</dialog>
+
 <script>
+/* Screenshots: arrows move a row, a tap opens the picture over the page.
+   Without JavaScript the rows still scroll and the links open the files. */
+const viewer = document.getElementById('viewer');
+const picture = viewer.querySelector('img');
+let row = [], current = 0;
+function show(index) {
+  current = index;
+  const shot = row[index].querySelector('img');
+  picture.width = shot.getAttribute('width');
+  picture.height = shot.getAttribute('height');
+  picture.src = row[index].href;
+  picture.alt = shot.alt;
+  viewer.querySelector('.prev').disabled = index === 0;
+  viewer.querySelector('.next').disabled = index === row.length - 1;
+}
+function step(by) { if (row[current + by]) show(current + by); }
+document.querySelectorAll('.shots').forEach(list => {
+  const links = [...list.querySelectorAll('a')];
+  const nav = list.previousElementSibling.querySelector('.shots-nav');
+  const prev = nav.querySelector('.prev'), next = nav.querySelector('.next');
+  const update = () => {
+    const end = list.scrollWidth - list.clientWidth;
+    nav.hidden = end < 2;
+    prev.disabled = list.scrollLeft < 2;
+    next.disabled = list.scrollLeft > end - 2;
+  };
+  const move = by => list.scrollBy({
+    left: by * list.clientWidth * .8,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  });
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  list.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(list);
+  /* Load the whole row as it comes near, so the arrows never show empty frames. */
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    list.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+  }, { rootMargin: '800px 0px' }).observe(list);
+  update();
+  links.forEach((link, index) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
+    event.preventDefault();
+    row = links;
+    show(index);
+    viewer.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  }));
+});
+viewer.querySelector('.prev').addEventListener('click', () => step(-1));
+viewer.querySelector('.next').addEventListener('click', () => step(1));
+viewer.addEventListener('click', event => {
+  if (event.target === viewer || event.target.closest('.close')) viewer.close();
+});
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') step(-1);
+  if (event.key === 'ArrowRight') step(1);
+});
+viewer.addEventListener('close', () => {
+  document.documentElement.style.overflow = '';
+  row[current].focus({ preventScroll: true });
+  row[current].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+});
+let touchX = null;
+viewer.addEventListener('touchstart', event => {
+  touchX = event.touches.length === 1 ? event.touches[0].clientX : null;
+}, { passive: true });
+viewer.addEventListener('touchend', event => {
+  if (touchX === null) return;
+  const moved = event.changedTouches[0].clientX - touchX;
+  if (Math.abs(moved) > 50) step(moved > 0 ? -1 : 1);
+}, { passive: true });
+
 /* YouTube is contacted only after a tap on the poster. Without JavaScript, or
    from a local file (where the player refuses to run), the link opens YouTube. */
 const clip = document.getElementById('clip');
