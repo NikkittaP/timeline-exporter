@@ -42,6 +42,20 @@
 }
 </script>
 
+<!-- Structured data: the promo video -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Timeline Exporter: turn your trips into a video",
+  "description": "Timeline Exporter on Android: a trip video made from Google Maps Timeline, trips and places on the map, and export to GPX, KML, GeoJSON or CSV.",
+  "thumbnailUrl": "https://i.ytimg.com/vi/epaoniWZgU0/maxresdefault.jpg",
+  "uploadDate": "2026-12-25T01:26:08-08:00",
+  "duration": "PT29S",
+  "embedUrl": "https://www.youtube.com/embed/epaoniWZgU0"
+}
+</script>
+
 <!-- Structured data: FAQ (eligible for rich results) -->
 <script type="application/ld+json">
 {
@@ -61,7 +75,7 @@
       "name": "Is my location history uploaded anywhere?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Timeline Exporter processes everything on your device. There are no servers, accounts, analytics or ads. The only network use is loading map tiles for the optional preview."
+        "text": "No. Timeline Exporter processes everything on your device. There are no servers, accounts, analytics or ads. The network is used to load maps and, on Android, by Google Play for updates, optional purchases and the one-time download of the trip video map."
       }
     },
     {
@@ -90,10 +104,18 @@
     },
     {
       "@type": "Question",
+      "name": "Can I make a video of my trips?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on Android. Open your Timeline file and tap Trip video: the app draws a short vertical video with flights over the globe, your route, cities and distances. It is made on your device and nothing is uploaded."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Is it free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Android app is free. The iPhone and iPad app is a one-time $1.99 purchase. Neither version has ads or subscriptions, and the source code is open under the MIT license."
+        "text": "The Android app is free, with an optional one-time purchase for trip video extras. The iPhone and iPad app is a one-time $1.99 purchase. Neither version has ads or subscriptions, and the source code is open under the MIT license."
       }
     }
   ]
@@ -146,6 +168,27 @@ details p{margin:0 0 16px; color:var(--muted)}
 footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9rem}
 .priv{display:inline-flex; gap:8px; align-items:center; color:var(--accent-2); font-weight:600; margin-top:14px}
 @media(max-width:640px){ h1{font-size:1.7rem} .grid{grid-template-columns:1fr} }
+.extra{display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:48px; align-items:center}
+.clip{margin:0}
+.clip-frame{display:block; position:relative; aspect-ratio:9/16; overflow:hidden; border-radius:14px; background:#120d24}
+.clip-frame img,.clip-frame iframe{display:block; width:100%; height:100%; border:0; object-fit:cover}
+.clip-play{position:absolute; inset:0; margin:auto; width:52px; height:52px; border-radius:50%; background:#fff}
+.clip-play::after{content:""; position:absolute; left:20px; top:16px; border-style:solid; border-width:10px 0 10px 16px; border-color:transparent transparent transparent var(--accent)}
+.clip-frame:hover .clip-play{background:#e6eefa}
+.clip figcaption{margin-top:10px; font-size:12px; line-height:1.5; color:var(--muted)}
+.shots-title{font-size:15px; font-weight:650; margin:0 0 12px}
+.shots{display:flex; gap:12px; list-style:none; margin:0 0 26px; padding:0 0 12px; overflow-x:auto; scroll-snap-type:x proximity}
+.shots:last-child{margin-bottom:0}
+.shots li{flex:none; scroll-snap-align:start}
+.shots a{display:block}
+.shots img{display:block; height:440px; width:auto; border-radius:10px; border:1px solid var(--border)}
+a:focus-visible,.shots:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.shots a:focus-visible{outline-offset:-3px; border-radius:10px}
+@media(max-width:760px){
+  .extra{grid-template-columns:minmax(0,1fr); gap:20px}
+  .clip{width:200px}
+  .shots img{height:400px}
+}
 
 </style>
   <link rel="stylesheet" href="assets/studio.css?v=2">
@@ -183,6 +226,28 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
     <p>Timeline Exporter reads and converts the file on your phone or tablet. You can filter the dates, preview the track, and save the result without uploading your location history.</p>
   </section>
 
+  <section id="screenshots">
+    <h2>Screenshots</h2>
+    <h3 class="shots-title">Android</h3>
+    <ul class="shots" tabindex="0" aria-label="Android screenshots">
+      <li><a href="assets/screens/android-map.webp"><img src="assets/screens/android-map.webp" width="675" height="1200" loading="lazy" decoding="async" alt="Location history of several years drawn on one map of Europe"></a></li>
+      <li><a href="assets/screens/android-formats.webp"><img src="assets/screens/android-formats.webp" width="675" height="1200" loading="lazy" decoding="async" alt="Export screen with buttons for GPX, KML, GeoJSON and CSV"></a></li>
+      <li><a href="assets/screens/android-trip.webp"><img src="assets/screens/android-trip.webp" width="675" height="1200" loading="lazy" decoding="async" alt="A 12-day trip to Norway found in the history, with dates and distance"></a></li>
+      <li><a href="assets/screens/android-map-image.webp"><img src="assets/screens/android-map-image.webp" width="675" height="1200" loading="lazy" decoding="async" alt="Map image settings: size, format, statistics and markers"></a></li>
+      <li><a href="assets/screens/android-places.webp"><img src="assets/screens/android-places.webp" width="675" height="1200" loading="lazy" decoding="async" alt="Visited places on the map and in a list with the number of visits"></a></li>
+      <li><a href="assets/screens/android-days.webp"><img src="assets/screens/android-days.webp" width="675" height="1200" loading="lazy" decoding="async" alt="Map with the route of each day in its own color"></a></li>
+    </ul>
+    <h3 class="shots-title">iPhone and iPad</h3>
+    <ul class="shots" tabindex="0" aria-label="iPhone and iPad screenshots">
+      <li><a href="assets/screens/iphone-map.webp"><img src="assets/screens/iphone-map.webp" width="552" height="1200" loading="lazy" decoding="async" alt="Location history on a full-screen map on iPhone"></a></li>
+      <li><a href="assets/screens/ipad-trips.webp"><img src="assets/screens/ipad-trips.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="iPad: list of trips next to the map with the selected route"></a></li>
+      <li><a href="assets/screens/iphone-trip.webp"><img src="assets/screens/iphone-trip.webp" width="552" height="1200" loading="lazy" decoding="async" alt="Details of one trip on iPhone: days, distance and places"></a></li>
+      <li><a href="assets/screens/iphone-formats.webp"><img src="assets/screens/iphone-formats.webp" width="552" height="1200" loading="lazy" decoding="async" alt="Export sheet on iPhone with GPX, KML, GeoJSON and CSV"></a></li>
+      <li><a href="assets/screens/ipad-places.webp"><img src="assets/screens/ipad-places.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="iPad: visited places in a list next to the map"></a></li>
+      <li><a href="assets/screens/iphone-map-image.webp"><img src="assets/screens/iphone-map-image.webp" width="552" height="1200" loading="lazy" decoding="async" alt="Map image on iPhone with trip statistics"></a></li>
+    </ul>
+  </section>
+
   <section id="formats">
     <h2>Supported export formats</h2>
     <div class="formats">
@@ -216,11 +281,28 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
   <section id="features">
     <h2>Features</h2>
     <div class="grid">
-      <div class="card"><h3>Private by design</h3><p>No servers, no account, no analytics, no ads. The only network use is map tiles for the preview.</p></div>
+      <div class="card"><h3>Private by design</h3><p>No servers, no account, no analytics, no ads. Your location history is never uploaded. The network is used to load maps and, on Android, by Google Play.</p></div>
+      <div class="card"><h3>Trips and places</h3><p>Holidays and day trips found in your history, with dates and distance, and the places you visited.</p></div>
+      <div class="card"><h3>Map image</h3><p>Save or share your route as a picture, with dates, distance and places.</p></div>
       <div class="card"><h3>Supported input formats</h3><p>Current on-device export, the iOS variant, older Semantic Location History, and Records.json.</p></div>
       <div class="card"><h3>Date filtering</h3><p>Quick presets (last 7 / 30 / 90 days, all data) so you export exactly the range you need.</p></div>
       <div class="card"><h3>Open source</h3><p>MIT-licensed. Free on Android, $1.99 on the App Store. Source code, issue reports, and feature requests are on GitHub.</p></div>
     </div>
+  </section>
+
+  <section id="trip-video" class="extra">
+   <div>
+    <h2>Also included: trip video</h2>
+    <p>Turn a trip, a year or your whole history into a short vertical video: flights over the globe, your route across the map, cities, dates and kilometers. The video is made on your device, and routes near home are left out unless you choose to show them.</p>
+    <p>Trip video is available on Android. The Night flight and Poster styles are free, with a small watermark. An optional one-time purchase adds the Passport style and removes the watermark.</p>
+   </div>
+   <figure class="clip">
+    <a class="clip-frame" id="clip" href="https://www.youtube.com/shorts/epaoniWZgU0" data-video="epaoniWZgU0" aria-label="Play video: Timeline Exporter, turn your trips into a video (29 seconds, YouTube)">
+      <img loading="lazy" decoding="async" src="assets/screens/trip-video-poster.webp" width="608" height="1080" alt="">
+      <span class="clip-play" aria-hidden="true"></span>
+    </a>
+    <figcaption>The Android app in 29 seconds. Playing it loads YouTube.</figcaption>
+   </figure>
   </section>
 
   <section id="faq">
@@ -231,7 +313,7 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
     </details>
     <details>
       <summary>Is my location history uploaded anywhere?</summary>
-      <p>No. Timeline Exporter processes everything on your device — no servers, accounts, analytics or ads. The only network use is loading map tiles for the optional preview.</p>
+      <p>No. Timeline Exporter processes everything on your device — no servers, accounts, analytics or ads. The network is used to load maps and, on Android, by Google Play for updates, optional purchases and the one-time download of the trip video map.</p>
     </details>
     <details>
       <summary>Which formats can I export to?</summary>
@@ -246,8 +328,12 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
       <p>Yes — <a href="https://apps.apple.com/us/app/timeline-exporter-gpx-kml/id6831775690">Timeline Exporter is on the App Store</a> for iPhone and iPad running iOS 17 or later. In Google Maps, tap your profile picture → Settings → Location &amp; Privacy → Export Timeline data, then choose Timeline Exporter in the share sheet.</p>
     </details>
     <details>
+      <summary>Can I make a video of my trips?</summary>
+      <p>Yes, on Android. Open your Timeline file and tap <strong>Trip video</strong>: the app draws a short vertical video with flights over the globe, your route, cities and distances. It is made on your device and nothing is uploaded.</p>
+    </details>
+    <details>
       <summary>Is it free? Are there ads?</summary>
-      <p>The Android app is free. The iPhone and iPad app is a one-time $1.99 purchase. Neither has ads or subscriptions, and both are open source under the MIT license.</p>
+      <p>The Android app is free, with an optional one-time purchase for trip video extras. The iPhone and iPad app is a one-time $1.99 purchase. Neither has ads or subscriptions, and both are open source under the MIT license.</p>
     </details>
   </section>
 
@@ -270,5 +356,25 @@ footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:.9r
   <p class="studio-footer-link"><a href="/" data-local="nikkittap.github.io/index.html">Nikita Petrov Apps</a></p>
 </footer>
 
+<script>
+/* YouTube is contacted only after a tap on the poster. Without JavaScript, or
+   from a local file (where the player refuses to run), the link opens YouTube. */
+const clip = document.getElementById('clip');
+if (location.protocol !== 'file:') clip.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  const player = document.createElement('iframe');
+  player.src = `https://www.youtube-nocookie.com/embed/${clip.dataset.video}?autoplay=1&playsinline=1&rel=0`;
+  player.title = 'Timeline Exporter: turn your trips into a video';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  const frame = document.createElement('div');
+  frame.className = 'clip-frame';
+  frame.append(player);
+  clip.replaceWith(frame);
+  player.focus();
+});
+</script>
 </body>
 </html>
