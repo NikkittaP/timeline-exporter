@@ -8,6 +8,7 @@ struct FilmSheet: View {
     @Environment(TimelineStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage(FilmCard.seenKey) private var seen = false
     /// The size to ask for on a wide window, as for the Map image.
     private let wide: CGSize?
@@ -31,6 +32,16 @@ struct FilmSheet: View {
     @State private var playing = !UIAccessibility.isReduceMotionEnabled && UIAccessibility.isVideoAutoplayEnabled
     @State private var sheetSize = CGSize(width: 390, height: 700)
     @State private var host = SheetHost()
+    /// The settings at their full height, once laid out.
+    @State private var settingsHeight: CGFloat?
+    /// Of the video planned last. Kept while the next one is planned: the line
+    /// about it coming and going would resize the picture above.
+    @State private var picked: Picked?
+
+    private struct Picked {
+        let scenes: Int
+        let trips: Int
+    }
 
     private struct Order: Equatable {
         let subject: FilmSubject
@@ -38,6 +49,10 @@ struct FilmSheet: View {
         let look: FilmLook
         let hideHome: Bool
     }
+
+    /// The system's own sheet on an iPad upright is 640 high, and the settings
+    /// had to be scrolled under a small picture. A lower window cuts it down.
+    private static let uprightSheetHeight: CGFloat = 860
 
     /// Beside the settings on a wide sheet, and on a phone on its side, where
     /// an upright picture over them would be a stamp.
@@ -48,10 +63,15 @@ struct FilmSheet: View {
 
     private var controlsWidth: CGFloat { min(400, sheetSize.width * 0.55) }
 
+    /// An iPad's sheet: tall enough for the picture and all of the settings.
+    /// Read off the sheet too, whose own size class may be compact.
+    private var roomy: Bool { sizeClass == .regular || sheetSize.width >= 500 }
+
     /// Upright the settings scroll under the picture and need room themselves,
-    /// more of it with large letters.
+    /// more of it with large letters. In a roomy sheet this is the least the
+    /// picture gets, and it takes what the settings leave.
     private var uprightHeight: CGFloat {
-        let share = typeSize.isAccessibilitySize ? 0.35 : sheetSize.height < 700 ? 0.44 : 0.5
+        let share = roomy ? 0.35 : typeSize.isAccessibilitySize ? 0.35 : sheetSize.height < 700 ? 0.44 : 0.5
         return min(sheetSize.height * share, (sheetSize.width - 40) * 16 / 9)
     }
 
@@ -93,7 +113,7 @@ struct FilmSheet: View {
             }
         }
         .background(SheetHostProbe(host: host))
-        .modifier(MapImageSheetSizing(wide: wide, host: host))
+        .modifier(MapImageSheetSizing(wide: wide, host: host, uprightHeight: Self.uprightSheetHeight))
         .onChange(of: wide) { _, new in
             if #available(iOS 18, *) {
                 let host = host
@@ -108,19 +128,39 @@ struct FilmSheet: View {
         let layout = twoColumns ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
         return layout {
             FilmPreview(model: model, playing: $playing)
-                .frame(height: twoColumns ? nil : uprightHeight)
+                .frame(minHeight: twoColumns ? nil : uprightHeight,
+                       maxHeight: twoColumns || roomy ? .infinity : uprightHeight)
                 .padding(twoColumns ? (sheetSize.height < 500 ? 12 : 24) : 8)
-                .frame(maxWidth: .infinity, maxHeight: twoColumns ? .infinity : nil)
-            Form {
-                Section {
+                .frame(maxWidth: .infinity)
+            VStack(spacing: 0) {
+                settings(offers, choice)
+                actions(choice)
+            }
+            .frame(width: twoColumns ? controlsWidth : nil)
+            // On an iPad upright the settings take the height they need, and
+            // the picture what is left.
+            .layoutPriority(1)
+        }
+        .background { light }
+        .task(id: Order(subject: choice.subject, trips: choice.trips.map(\.key), look: look, hideHome: hideHome)) {
+            guard let timeline = store.timeline else { return }
+            await model.show(timeline, choice: choice, hideHome: hideHome, look: look)
+            guard !Task.isCancelled else { return }
+            picked = model.film.map { Picked(scenes: $0.sceneCount, trips: $0.tripCount) }
+        }
+    }
+
+    /// Not a Form: that cuts its rows to the rounded corners of their section,
+    /// and with them the outline of the first and the last style.
+    private func settings(_ offers: [FilmChoice], _ choice: FilmChoice) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(spacing: 8) {
                     subjects(offers, choice)
                     styles
                 }
                 .disabled(model.busy)
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
-                Section {
+                VStack(alignment: .leading, spacing: 8) {
                     Toggle(isOn: $hideHome) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(L.s("film_hide_home"))
@@ -129,27 +169,41 @@ struct FilmSheet: View {
                     }
                     .disabled(model.busy)
                     .accessibilityIdentifier("filmHideHome")
-                } footer: {
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                    .background(Color(.secondarySystemGroupedBackground),
+                                in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                     VStack(alignment: .leading, spacing: 6) {
-                        if let film = model.film, film.sceneCount < film.tripCount {
-                            Text(L.f("film_picked", Fmt.grouped(film.sceneCount), Fmt.grouped(film.tripCount)))
+                        if let picked, picked.scenes < picked.trips {
+                            Text(L.f("film_picked", Fmt.grouped(picked.scenes), Fmt.grouped(picked.trips)))
                         }
                         Text(verbatim: Self.sources)
                     }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 16)
                 }
             }
-            .scrollContentBackground(.hidden)
-            .listSectionSpacing(.compact)
-            .contentMargins(.top, 8, for: .scrollContent)
-            .safeAreaInset(edge: .bottom) { actions(choice) }
-            .frame(width: twoColumns ? controlsWidth : nil)
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            // At the end of the scroll the last line is clear of the fade.
+            .padding(.bottom, Self.fade)
+            .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { settingsHeight = $0 }
         }
-        .background { light }
-        .task(id: Order(subject: choice.subject, trips: choice.trips.map(\.key), look: look, hideHome: hideHome)) {
-            guard let timeline = store.timeline else { return }
-            await model.show(timeline, choice: choice, hideHome: hideHome, look: look)
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(maxHeight: !twoColumns && roomy ? settingsHeight ?? .infinity : .infinity)
+        // What scrolls fades out above the button, which so needs no bar of
+        // its own: over the light of the page a bar was a white rectangle.
+        .mask {
+            VStack(spacing: 0) {
+                Color.black
+                LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
+                    .frame(height: Self.fade)
+            }
         }
     }
+
+    private static let fade: CGFloat = 16
 
     /// Names and licences only, so there is nothing to translate.
     private static let sources = "© GeoNames (CC BY 4.0), Natural Earth. Roboto, Noto Serif, JetBrains Mono (SIL OFL 1.1)."
@@ -182,7 +236,6 @@ struct FilmSheet: View {
         }
         .scrollIndicators(.hidden)
         .scrollClipDisabled()
-        .padding(.vertical, 4)
     }
 
     private var styles: some View {
@@ -215,7 +268,6 @@ struct FilmSheet: View {
                 .accessibilityIdentifier("filmStyle-\(style.rawValue)")
             }
         }
-        .padding(.vertical, 4)
     }
 
     /// What can be done now: record, wait, or take the finished video away.
@@ -261,7 +313,6 @@ struct FilmSheet: View {
         }
         .padding(.horizontal)
         .padding(.vertical, 10)
-        .background(.bar)
     }
 
     private func note(_ text: String, _ color: Color) -> some View {

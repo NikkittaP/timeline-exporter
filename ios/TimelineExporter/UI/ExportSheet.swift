@@ -69,27 +69,23 @@ struct ExportSheet: View {
                         EmptyView()
                     }
                     .pickerStyle(.segmented)
-                    Button {
-                        Task { await store.export(format) }
-                    } label: {
-                        Label(
-                            L.f(store.shareInstead ? "ios_export_run_share" : "ios_export_run_save", format.displayName),
-                            systemImage: store.shareInstead ? "square.and.arrow.up" : "square.and.arrow.down"
-                        )
-                        .actionLabelWidth()
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .disabled(store.exportState == .working || noTripsMarked)
-                    .accessibilityIdentifier("exportRun")
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 4)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
                 } header: {
                     StepHeader(title: L.s("ios_export_data_file"))
-                } footer: {
-                    status
+                }
+
+                // A section of its own: as the last row of the card above, the
+                // button cut the card off flat and stuck to its lower edge.
+                Section {
+                    VStack(spacing: 8) {
+                        runButton
+                        status
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 16)
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
                 }
 
                 if store.contentKind != .places {
@@ -103,6 +99,8 @@ struct ExportSheet: View {
                     }
                 }
             }
+            // The same step between the card, the button and the two entries.
+            .listSectionSpacing(16)
             .navigationTitle(store.exportTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -121,6 +119,23 @@ struct ExportSheet: View {
         .presentationDetents(filterSheetDetents(sizeClass))
         .presentationDragIndicator(sizeClass == .regular ? .hidden : .visible)
         .presentationContentInteraction(.resizes)
+    }
+
+    private var runButton: some View {
+        Button {
+            Task { await store.export(format) }
+        } label: {
+            Label(
+                L.f(store.shareInstead ? "ios_export_run_share" : "ios_export_run_save", format.displayName),
+                systemImage: store.shareInstead ? "square.and.arrow.up" : "square.and.arrow.down"
+            )
+            .actionLabelWidth()
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        .disabled(store.exportState == .working || noTripsMarked)
+        .accessibilityIdentifier("exportRun")
+        .frame(maxWidth: .infinity)
     }
 
     /// The video is of trips in every mode; which ones, its screen can change.

@@ -513,10 +513,13 @@ enum MapImagePreviewFrame {
 struct MapImageSheetSizing: ViewModifier {
     let wide: CGSize?
     let host: SheetHost
+    /// The least height to ask for where the sheet is not the wide one; nil
+    /// leaves it to the system.
+    var uprightHeight: CGFloat?
 
     func body(content: Content) -> some View {
         if #available(iOS 18, *) {
-            content.presentationSizing(MapImagePresentationSizing(wide: wide, host: host))
+            content.presentationSizing(MapImagePresentationSizing(wide: wide, host: host, uprightHeight: uprightHeight))
         } else {
             content
         }
@@ -540,10 +543,13 @@ private struct MapImagePresentationSizing: PresentationSizing {
     /// Used until the sheet is in a window: the size its page asked for.
     let wide: CGSize?
     let host: SheetHost
+    let uprightHeight: CGFloat?
 
     func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize {
         if let size = currentWide { return ProposedViewSize(size) }
-        return AutomaticPresentationSizing.automatic.proposedSize(for: root, context: context)
+        var size = AutomaticPresentationSizing.automatic.proposedSize(for: root, context: context)
+        if let uprightHeight { size.height = max(size.height ?? 0, uprightHeight) }
+        return size
     }
 
     private var currentWide: CGSize? {

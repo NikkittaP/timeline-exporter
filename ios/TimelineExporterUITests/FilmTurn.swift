@@ -69,6 +69,10 @@ final class FilmTurn: XCTestCase {
         XCTAssertTrue(make.isHittable, "the button is out of reach in \(window)")
         XCTAssertTrue(window.insetBy(dx: -1, dy: -1).contains(picture), "the picture \(picture) is cut by \(window)")
         XCTAssertGreaterThan(picture.height, window.height * (beside ? 0.5 : 0.3), "the picture is a stamp in \(window)")
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            let hideHome = app.switches["filmHideHome"].firstMatch.frame
+            XCTAssertLessThanOrEqual(hideHome.maxY, make.frame.minY, "the settings have to be scrolled in \(window)")
+        }
         if beside {
             XCTAssertLessThanOrEqual(picture.maxX, make.frame.minX, "the picture is not beside the settings in \(window)")
         }
