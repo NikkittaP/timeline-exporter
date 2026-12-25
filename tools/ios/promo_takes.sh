@@ -10,10 +10,15 @@
 #
 # Into build/ios/promo. One thing per run, each on a runner of its own.
 #
-# The app is built before the simulator boots, as in ios.yml. The first three
-# runs (2026-12-24 and 25) built it beside a simulator on its first boot, with
-# Gradle still in memory: after 70 minutes the build was not halfway and the
-# runner hardly answered.
+# The app is built before the simulator boots, as in ios.yml. Beside a
+# simulator on its first boot the build hardly moves.
+#
+# On the image xcode-27 of 2026-12-16 a simulator with iOS 27.0 never comes to
+# rest (load 400 to 750, runs 1 to 4 failed of it;
+# https://github.com/actions/runner-images/issues/15553), and 27.0 is the
+# newest that has an ordinary iPhone for Xcode 27.1. So the workflow films the
+# screen on macos-26, and the films take the simulator ios.yml tests on: they
+# do not depend on the device.
 #
 # Needs the generated ios/TimelineExporter.xcodeproj (xcodegen) and
 # Shared.xcframework, as store_screenshots.sh does. Run from the repository
@@ -25,9 +30,9 @@ set -euo pipefail
 take="${1:-}"
 # As far as tools/promo_video/build.py cuts, and a little more; 30 a second.
 case "$take" in
-  screen) scheme=StoreScreenshots; test=TimelineExporterUITests/PromoTakes; frames=0 limit=900 device=iphone ;;
-  night) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=375 limit=1500 device=iphone-small ;;
-  poster | passport) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=300 limit=1500 device=iphone-small ;;
+  screen) scheme=StoreScreenshots; test=TimelineExporterUITests/PromoTakes; frames=0 limit=1200 ;;
+  night) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=375 limit=1500 ;;
+  poster | passport) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=300 limit=1500 ;;
   *) echo "usage: $0 screen|night|poster|passport"; exit 2 ;;
 esac
 limit="${TEST_LIMIT:-$limit}"
@@ -76,8 +81,8 @@ vitals() {
   load="$(uptime | sed 's/.*load average[s]*: *//')" || true
   memory="$(memory_pressure 2>/dev/null | tail -n 1 | grep -oE '[0-9]+%')" || true
   swap="$(sysctl -n vm.swapusage 2>/dev/null | grep -oE 'used = [^ ]+')" || true
-  busy="$(ps -Aro pcpu=,rss=,comm= 2>/dev/null | head -n 6 | awk '{ n = split($0, a, "/"); printf "%s%% %d MB %s; ", $1, $2 / 1024, n > 1 ? a[n] : $3 }')" || true
-  echo "::notice title=Promo $take, $1 after $SECONDS s::load $load; memory free ${memory:-?}; swap ${swap:-?}; $busy"
+  busy="$(ps -A -r -o pcpu= -o rss= -o comm= 2>/dev/null | head -n 6 | awk '{ n = split($0, a, "/"); printf "%s%% %d MB %s; ", $1, $2 / 1024, n > 1 ? a[n] : $3 }')" || true
+  echo "::notice title=Promo $take::$1 after $SECONDS s: load $load; memory free ${memory:-?}; swap ${swap:-?}; $busy"
 }
 
 recorder=""
@@ -110,10 +115,16 @@ stop_recording() {
 }
 
 sdk="$(xcrun --sdk iphonesimulator --show-sdk-version)"
-pick="$(xcrun simctl list -j | python3 tools/ios/screenshot_device.py "$device" "$sdk")" || fail "no simulator ($device) for iOS $sdk"
-read -r devtype runtime <<< "$pick"
-udid="$(xcrun simctl create "Promo $take" "$devtype" "$runtime")" || fail "simctl create $devtype $runtime failed"
-trap 'stop_recording; xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true; xcrun simctl delete "$udid" >/dev/null 2>&1 || true' EXIT
+if [[ "$take" == screen ]]; then
+  pick="$(xcrun simctl list -j | python3 tools/ios/screenshot_device.py iphone "$sdk")" || fail "no iPhone simulator for iOS $sdk"
+  read -r devtype runtime <<< "$pick"
+  udid="$(xcrun simctl create "Promo $take" "$devtype" "$runtime")" || fail "simctl create $devtype $runtime failed"
+  trap 'stop_recording; xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true; xcrun simctl delete "$udid" >/dev/null 2>&1 || true' EXIT
+  echo "Simulator: $devtype, $runtime"
+else
+  udid="$(xcrun simctl list devices available -j | python3 tools/ios/simulator_udid.py "$sdk")" || fail "no iPhone simulator for iOS $sdk"
+  echo "Simulator: $udid"
+fi
 
 derived="$root/build/ios/promo-derived"
 log="$logs/promo-$take-build.log"
@@ -149,14 +160,17 @@ boot_retrying() {
   done
   fail "the simulator did not boot"
 }
-boot_retrying
-vitals booted
-# A first boot goes on working for a while after it says it is done.
-for ((i = 0; i < 24; i++)); do
-  sysctl -n vm.loadavg 2>/dev/null | awk '{ exit !($2 > 4) }' || break
-  sleep 10
-done
-vitals settled
+if [[ "$take" == screen ]]; then
+  boot_retrying
+  vitals booted
+  # A first boot goes on working for some ten minutes after it says it is done.
+  for ((i = 0; i < 90; i++)); do
+    sysctl -n vm.loadavg 2>/dev/null | awk '{ exit !($2 > 6) }' || break
+    sleep 10
+  done
+  vitals settled
+fi
+# For the films xcodebuild boots the simulator by itself, as in ios.yml.
 
 # What the test tells while it runs, copied to the job's log.
 told=0
@@ -208,7 +222,7 @@ if ((status)) && ((status != 124)); then
   [[ -e "$out/screen.mp4" ]] && mv "$out/screen.mp4" "$logs/screen-try-1.mp4"
   xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true
   sleep "${PAUSE:-30}"
-  boot_retrying
+  if [[ "$take" == screen ]]; then boot_retrying; fi
   status=0
   try_test 2 || status=$?
 fi

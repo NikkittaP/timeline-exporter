@@ -11,19 +11,23 @@ on:
 permissions:
   contents: read
 
-env:
-  XCODE_MAJOR: "27"
-
 jobs:
   takes:
     name: ${{ matrix.take }}
     strategy:
       fail-fast: false
       matrix:
-        take: [screen, night, poster, passport]
-    runs-on: xcode-27
+        # The screen on macos-26: see tools/ios/promo_takes.sh. Back to
+        # xcode-27 once its simulators rest again.
+        include:
+          - { take: screen, runner: macos-26, xcode: "26" }
+          - { take: night, runner: xcode-27, xcode: "27" }
+          - { take: poster, runner: xcode-27, xcode: "27" }
+          - { take: passport, runner: xcode-27, xcode: "27" }
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     env:
+      XCODE_MAJOR: ${{ matrix.xcode }}
       LOGS: ${{ github.workspace }}/build/ios/logs
     steps:
       - name: Toolchain
