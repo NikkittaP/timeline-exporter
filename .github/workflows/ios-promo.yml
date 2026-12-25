@@ -49,6 +49,9 @@ jobs:
           set -euo pipefail
           ./gradlew :shared:assembleSharedReleaseXCFramework --stacktrace 2>&1 | tee gradle.log
           ls shared/build/XCFrameworks/release/Shared.xcframework
+          # Its daemons would keep gigabytes the simulator needs.
+          ./gradlew --stop
+          pkill -f KotlinCompileDaemon || true
 
       - name: XcodeGen
         env:
@@ -74,7 +77,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload logs
-        if: failure() || cancelled()
+        if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: promo-logs-${{ matrix.take }}

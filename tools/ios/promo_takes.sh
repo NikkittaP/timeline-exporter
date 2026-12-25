@@ -8,23 +8,26 @@
 #       film-<style>.mp4   its first seconds, written by the app's recorder
 #                          (TimelineExporterTests/PromoFilms)
 #
-# Into build/ios/promo. One thing per run, each on a runner of its own: a
-# simulator draws and encodes on the processor, and all of it in one go did
-# not end within 90 minutes (run 1, 2026-12-24).
+# Into build/ios/promo. One thing per run, each on a runner of its own.
+#
+# The app is built before the simulator boots, as in ios.yml. The first three
+# runs (2026-12-24 and 25) built it beside a simulator on its first boot, with
+# Gradle still in memory: after 70 minutes the build was not halfway and the
+# runner hardly answered.
 #
 # Needs the generated ios/TimelineExporter.xcodeproj (xcodegen) and
 # Shared.xcframework, as store_screenshots.sh does. Run from the repository
 # root, on macOS. tools/promo_video/build.py cuts the clip out of it.
 #
-# TEST_LIMIT  environment: seconds one try of the test may take.
+# TEST_LIMIT, BUILD_LIMIT, BOOT_LIMIT  environment: seconds one try may take.
 set -euo pipefail
 
 take="${1:-}"
 # As far as tools/promo_video/build.py cuts, and a little more; 30 a second.
 case "$take" in
-  screen) scheme=StoreScreenshots; test=TimelineExporterUITests/PromoTakes; frames=0 limit=900 ;;
-  night) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=375 limit=3000 ;;
-  poster | passport) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=300 limit=3000 ;;
+  screen) scheme=StoreScreenshots; test=TimelineExporterUITests/PromoTakes; frames=0 limit=900 device=iphone ;;
+  night) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=375 limit=1500 device=iphone-small ;;
+  poster | passport) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=300 limit=1500 device=iphone-small ;;
   *) echo "usage: $0 screen|night|poster|passport"; exit 2 ;;
 esac
 limit="${TEST_LIMIT:-$limit}"
@@ -49,6 +52,32 @@ ends() {
     sleep 1
   done
   ! kill -0 "$1" 2>/dev/null
+}
+
+# Runs "$2..." for at most $1 seconds; 124 when that was not enough.
+within() {
+  local most="$1" pid
+  shift
+  "$@" &
+  pid=$!
+  if ends "$pid" "$most"; then
+    wait "$pid"
+    return
+  fi
+  kill -TERM "$pid" 2>/dev/null || true
+  ends "$pid" 20 || kill -KILL "$pid" 2>/dev/null || true
+  wait "$pid" 2>/dev/null || true
+  return 124
+}
+# How the machine is doing, as an annotation: those can be read without a
+# sign-in, and also when the job is cut off later.
+vitals() {
+  local load memory swap busy
+  load="$(uptime | sed 's/.*load average[s]*: *//')" || true
+  memory="$(memory_pressure 2>/dev/null | tail -n 1 | grep -oE '[0-9]+%')" || true
+  swap="$(sysctl -n vm.swapusage 2>/dev/null | grep -oE 'used = [^ ]+')" || true
+  busy="$(ps -Aro pcpu=,rss=,comm= 2>/dev/null | head -n 6 | awk '{ n = split($0, a, "/"); printf "%s%% %d MB %s; ", $1, $2 / 1024, n > 1 ? a[n] : $3 }')" || true
+  echo "::notice title=Promo $take, $1 after $SECONDS s::load $load; memory free ${memory:-?}; swap ${swap:-?}; $busy"
 }
 
 recorder=""
@@ -81,14 +110,32 @@ stop_recording() {
 }
 
 sdk="$(xcrun --sdk iphonesimulator --show-sdk-version)"
-pick="$(xcrun simctl list -j | python3 tools/ios/screenshot_device.py iphone "$sdk")" || fail "no iPhone simulator for iOS $sdk"
+pick="$(xcrun simctl list -j | python3 tools/ios/screenshot_device.py "$device" "$sdk")" || fail "no simulator ($device) for iOS $sdk"
 read -r devtype runtime <<< "$pick"
 udid="$(xcrun simctl create "Promo $take" "$devtype" "$runtime")" || fail "simctl create $devtype $runtime failed"
 trap 'stop_recording; xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true; xcrun simctl delete "$udid" >/dev/null 2>&1 || true' EXIT
 
+derived="$root/build/ios/promo-derived"
+log="$logs/promo-$take-build.log"
+build() {
+  cd ios && exec xcodebuild build-for-testing -project TimelineExporter.xcodeproj -scheme "$scheme" \
+    -configuration Debug -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
+    CODE_SIGNING_ALLOWED=NO
+}
+vitals "building"
+status=0
+within "${BUILD_LIMIT:-1500}" build > "$log" 2>&1 || status=$?
+if ((status)); then
+  vitals "build failed"
+  { grep -E "error:|\*\* " "$log" || true; } | sort -u | head -n 5 | while read -r line; do echo "::warning title=Promo $take::$line"; done
+  ((status == 124)) && fail "the build was not done in time, see $(basename "$log")"
+  fail "build-for-testing failed, see $(basename "$log")"
+fi
+vitals built
+
 # The image can lose a simulator just after it booted (store_screenshots.sh).
 boot() {
-  xcrun simctl boot "$udid" && xcrun simctl bootstatus "$udid" -b >/dev/null &&
+  xcrun simctl boot "$udid" && within "${BOOT_LIMIT:-480}" xcrun simctl bootstatus "$udid" -b >/dev/null &&
     xcrun simctl ui "$udid" appearance light &&
     xcrun simctl status_bar "$udid" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
       --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
@@ -98,22 +145,18 @@ boot_retrying() {
   for i in 1 2 3; do
     boot && return 0
     xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true
-    sleep 30
+    sleep "${PAUSE:-30}"
   done
   fail "the simulator did not boot"
 }
 boot_retrying
-
-derived="$root/build/ios/promo-derived"
-log="$logs/promo-$take-build.log"
-echo "Building"
-if ! (cd ios && xcodebuild build-for-testing -project TimelineExporter.xcodeproj -scheme "$scheme" \
-    -configuration Debug -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
-    CODE_SIGNING_ALLOWED=NO) > "$log" 2>&1; then
-  grep -E "error:|\*\* " "$log" | sort -u | head -n 20 | while read -r line; do echo "::warning title=Promo $take::$line"; done
-  fail "build-for-testing failed, see $(basename "$log")"
-fi
-echo "Built after $SECONDS s"
+vitals booted
+# A first boot goes on working for a while after it says it is done.
+for ((i = 0; i < 24; i++)); do
+  sysctl -n vm.loadavg 2>/dev/null | awk '{ exit !($2 > 4) }' || break
+  sleep 10
+done
+vitals settled
 
 # What the test tells while it runs, copied to the job's log.
 told=0
@@ -184,6 +227,7 @@ elif [[ -e "$talk/film-$take.mp4" ]] && ((status == 0)); then
 fi
 ls -l "$out"
 if ((status)); then
+  vitals failed
   { grep -oE "failed - .*|error: .*" "$log" || true; } | sort -u | head -n 8 | while read -r line; do echo "::warning title=Promo $take::$line"; done
   tail -n 15 "$log"
   ((status == 124)) && fail "out of time after $limit s; last: $(last_word)"
