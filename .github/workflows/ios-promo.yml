@@ -1,7 +1,8 @@
 # Footage for the App Store preview clip, from an iPhone simulator: the screen
 # recorded while the UI test PromoTakes uses the app, and the trip video as the
-# app saves it in every style. tools/promo_video cuts the clip out of the
-# artifact "promo-takes". Uploads nothing to App Store Connect.
+# app's recorder writes it, one job for each style. tools/promo_video cuts the
+# clip out of the artifact "promo-takes", which holds all of it. Uploads
+# nothing to App Store Connect.
 name: iOS promo footage
 
 on:
@@ -15,7 +16,11 @@ env:
 
 jobs:
   takes:
-    name: Takes (iPhone)
+    name: ${{ matrix.take }}
+    strategy:
+      fail-fast: false
+      matrix:
+        take: [screen, night, poster, passport]
     runs-on: xcode-27
     timeout-minutes: 90
     env:
@@ -55,25 +60,40 @@ jobs:
           (cd ios && xcodegen generate)
 
       - name: Takes
-        run: bash tools/ios/promo_takes.sh
+        # Ends before the job does, so that what there is gets uploaded.
+        timeout-minutes: 72
+        run: bash tools/ios/promo_takes.sh ${{ matrix.take }}
 
       - name: Upload the footage
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: promo-takes
+          name: promo-part-${{ matrix.take }}
           path: build/ios/promo/
-          retention-days: 30
+          retention-days: 7
           if-no-files-found: warn
 
       - name: Upload logs
-        if: failure()
+        if: failure() || cancelled()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: promo-logs
+          name: promo-logs-${{ matrix.take }}
           path: |
             build/ios/logs/
-            build/ios/promo.xcresult
+            build/ios/promo-*.xcresult
             gradle.log
           retention-days: 7
           if-no-files-found: ignore
+
+  collect:
+    name: One artifact
+    needs: takes
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/upload-artifact/merge@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: promo-takes
+          pattern: promo-part-*
+          retention-days: 30

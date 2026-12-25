@@ -31,5 +31,7 @@ activity `FilmLab`. `saved.png` is the page after an export.
 signature, `film-<style>.mp4`, drawn by the shared code on Android. Apple asks
 for footage of the app itself, so the final clip is to be cut from the workflow
 "iOS promo footage" (`tools/ios/promo_takes.sh`): it records the simulator's
-screen while a UI test uses the app, and keeps the films iOS saves. Then
+screen while a UI test uses the app, and the app's own recorder writes the
+films, only as many seconds as `build.py` cuts from. Take the artifact
+`promo-takes`; the `promo-part-*` ones are its pieces. Then
 replace the `still(...)` parts in `build.py` using the times in `marks.txt`.

@@ -1,26 +1,19 @@
 import XCTest
 
 /// Moving footage for the App Store preview (tools/promo_video): the app used
-/// at a readable pace on one language, while tools/ios/promo_takes.sh records
-/// the simulator's screen, and then the trip video itself, saved by the app in
-/// each of its styles.
+/// at a readable pace, in English, while tools/ios/promo_takes.sh records the
+/// simulator's screen. The trip video is not played here - a simulator is too
+/// slow for it; TimelineExporterTests/PromoFilms writes it to files.
 ///
-/// Driven through environment variables (TEST_RUNNER_<NAME>):
+/// Driven through an environment variable (TEST_RUNNER_<NAME>):
 ///   PROMO_DIR   a host folder, shared with the script. The test writes there
-///               marks.txt      "<unix time> <name>", where each take is
-///               stop           the screen recording can end
-///               film-<style>   a video is saved and waits in the app's
-///                              temporary folder; the script copies it and
-///                              deletes the file, and the test goes on.
+///               marks.txt, "<unix time> <name>": where each take is.
 ///
 /// Not a store shot and not a check: skipped without PROMO_DIR. A take that
 /// fails is reported and the others still go on.
 final class PromoTakes: XCTestCase {
     private var dir = URL(fileURLWithPath: "/")
     private var marks = ""
-
-    /// A simulator draws and encodes on the Mac's processor: slower than a phone.
-    private static let filmWait: TimeInterval = 900
 
     @MainActor
     func testTakes() throws {
@@ -33,10 +26,7 @@ final class PromoTakes: XCTestCase {
         start()
         trips()
         places()
-        styles()
         formats()
-        write("stop", "")
-        films()
     }
 
     // MARK: - Takes
@@ -102,27 +92,6 @@ final class PromoTakes: XCTestCase {
         mark("places-end")
     }
 
-    /// The trip video's page, one style after another.
-    @MainActor
-    private func styles() {
-        guard let app = openFilm("styles") else { return }
-        defer { app.terminate() }
-        sleep(1)
-        mark("style-night")
-        sleep(4)
-        for style in ["poster", "passport"] {
-            let button = app.buttons["filmStyle-\(style)"]
-            guard button.waitForExistence(timeout: 10) else { return XCTFail("styles: no \(style)") }
-            mark("style-\(style)-tap")
-            button.tap()
-            sleep(1)
-            XCTAssertTrue(app.buttons["filmPreview"].waitForExistence(timeout: 90), "styles: \(style) never played")
-            mark("style-\(style)")
-            sleep(5)
-        }
-        mark("style-end")
-    }
-
     /// The export sheet, the four formats picked in turn.
     @MainActor
     private func formats() {
@@ -146,37 +115,6 @@ final class PromoTakes: XCTestCase {
         mark("formats-end")
     }
 
-    /// The same trip saved by the app in each style.
-    @MainActor
-    private func films() {
-        for style in ["night", "poster", "passport"] {
-            guard let app = openFilm("film \(style)") else { continue }
-            defer { app.terminate() }
-            let button = app.buttons["filmStyle-\(style)"]
-            guard button.waitForExistence(timeout: 10) else {
-                XCTFail("film \(style): no style button")
-                continue
-            }
-            button.tap()
-            sleep(2)
-            guard app.buttons["filmPreview"].waitForExistence(timeout: 90) else {
-                XCTFail("film \(style): never played")
-                continue
-            }
-            app.buttons["filmMake"].tap()
-            guard app.buttons["filmSave"].waitForExistence(timeout: Self.filmWait) else {
-                XCTFail("film \(style): the recording did not end")
-                continue
-            }
-            // The app clears its temporary folder for the next video, so it waits for the copy.
-            let flag = dir.appendingPathComponent("film-\(style)")
-            write(flag.lastPathComponent, "")
-            let deadline = Date().addingTimeInterval(60)
-            while FileManager.default.fileExists(atPath: flag.path), Date() < deadline { sleep(1) }
-            XCTAssertFalse(FileManager.default.fileExists(atPath: flag.path), "film \(style): the script did not copy it")
-        }
-    }
-
     // MARK: - Steps
 
     @MainActor
@@ -184,26 +122,6 @@ final class PromoTakes: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-screenshotScene", scene, "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        return app
-    }
-
-    /// The Norway holiday's own page, and the trip video from it.
-    @MainActor
-    private func openFilm(_ take: String) -> XCUIApplication? {
-        let app = launch("trip")
-        let entry = app.buttons["filmOfTrip"]
-        guard entry.waitForExistence(timeout: 60) else {
-            XCTFail("\(take): no way into the video from the trip")
-            app.terminate()
-            return nil
-        }
-        sleep(1)
-        entry.tap()
-        guard app.buttons["filmPreview"].waitForExistence(timeout: 90) else {
-            XCTFail("\(take): the preview never played")
-            app.terminate()
-            return nil
-        }
         return app
     }
 
