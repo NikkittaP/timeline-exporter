@@ -81,19 +81,24 @@ final class FilmTests: XCTestCase {
     private func file(_ name: String) -> URL { FileManager.default.temporaryDirectory.appendingPathComponent(name) }
 
     /// Away from Swift concurrency's threads, as the app records.
-    private func record(_ film: CoreFilm, to url: URL, frames: Int, step: @escaping (Double) -> Bool) async -> FilmOutcome {
+    private func record(_ film: CoreFilm, to url: URL, frames: Int, plain: Bool = false, step: @escaping (Double) -> Bool) async -> FilmOutcome {
         await withCheckedContinuation { done in
             DispatchQueue(label: "film test").async {
-                done.resume(returning: film.record(to: url, width: 360, frames: frames, step: step))
+                done.resume(returning: film.record(to: url, width: 360, frames: frames, plain: plain, step: step))
             }
         }
     }
 
-    func testRecordsAnMp4() async throws {
+    func testRecordsAnMp4() async throws { try await checkRecording(plain: false) }
+
+    /// What a recording falls back to when the driver refuses the quick way.
+    func testRecordsTheSameWhenPicturesAreReadThePlainWay() async throws { try await checkRecording(plain: true) }
+
+    private func checkRecording(plain: Bool) async throws {
         let film = try await film(.night, trips: 1)
         let url = file("film-test.mp4")
         defer { try? FileManager.default.removeItem(at: url) }
-        let outcome = await record(film, to: url, frames: 45) { _ in true }
+        let outcome = await record(film, to: url, frames: 45, plain: plain) { _ in true }
         XCTAssertEqual(outcome, .whole)
         let asset = AVURLAsset(url: url)
         let duration = try await asset.load(.duration).seconds
@@ -111,7 +116,7 @@ final class FilmTests: XCTestCase {
         generator.requestedTimeToleranceAfter = .zero
         let decoded = try await generator.image(at: CMTime(value: 40, timescale: 30)).image
         let drawn = try XCTUnwrap(film.stills(width: 360, at: [40.0 / 30]).first?.cgImage)
-        try keep(UIImage(cgImage: decoded), name: "film-decoded")
+        try keep(UIImage(cgImage: decoded), name: plain ? "film-decoded-plain" : "film-decoded")
         XCTAssertLessThan(try distance(decoded, drawn), 12)
     }
 

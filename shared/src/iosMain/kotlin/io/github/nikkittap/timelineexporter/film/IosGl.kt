@@ -21,6 +21,7 @@ import kotlinx.cinterop.toCPointer
 import kotlinx.cinterop.toKString
 import kotlinx.cinterop.usePinned
 import kotlinx.cinterop.value
+import platform.Foundation.NSLog
 import platform.gles3.*
 
 /**
@@ -35,6 +36,7 @@ internal class IosGl : Gl {
     private val framebuffers = ArrayList<Int>()
     private val renderbuffers = ArrayList<Int>()
     private val programs = ArrayList<Int>()
+    private val logged = HashSet<Int>()
     private val anisotropic by lazy {
         glGetString(GL_EXTENSIONS.convert())?.reinterpret<ByteVar>()?.toKString().orEmpty()
             .contains("GL_EXT_texture_filter_anisotropic")
@@ -227,10 +229,31 @@ internal class IosGl : Gl {
     override fun viewport(width: Int, height: Int) = glViewport(0, 0, width, height)
     override fun scissor(x: Int, y: Int, width: Int, height: Int) = glScissor(x, y, width, height)
 
-    /** Whatever the driver complained about since the last time, as a message, or null. */
-    fun complaint(): String? {
-        val error = glGetError().toInt()
-        return if (error == GL_NO_ERROR) null else "OpenGL error $error"
+    /** What the driver complained about since the last time. It keeps each kind of error once, until asked. */
+    private fun errors(): List<Int> {
+        val found = ArrayList<Int>()
+        while (found.size < KINDS) {
+            val error = glGetError().toInt()
+            if (error == GL_NO_ERROR) break
+            found += error
+        }
+        return found
+    }
+
+    /** The same as a message, or null. */
+    fun complaint(): String? = errors().takeIf { it.isNotEmpty() }?.let { "OpenGL error " + it.joinToString() }
+
+    /**
+     * Asks after drawing [what]. A refused call leaves out a detail at worst,
+     * and the preview draws with the same calls and never asks: it is
+     * logged once. Without memory or a picture to draw into there is no film.
+     */
+    fun checkDrawing(what: () -> String) {
+        val errors = errors()
+        if (errors.isEmpty()) return
+        val message = "OpenGL error ${errors.joinToString()}, ${what()}"
+        check(errors.none { it == GL_OUT_OF_MEMORY || it == GL_INVALID_FRAMEBUFFER_OPERATION }) { message }
+        if (logged.addAll(errors)) NSLog("The trip video goes on after: $message")
     }
 
     fun close() {
@@ -248,5 +271,8 @@ internal class IosGl : Gl {
 
     private companion object {
         const val LOG = 4096
+
+        /** More than OpenGL has; a lost context may go on complaining for ever. */
+        const val KINDS = 8
     }
 }

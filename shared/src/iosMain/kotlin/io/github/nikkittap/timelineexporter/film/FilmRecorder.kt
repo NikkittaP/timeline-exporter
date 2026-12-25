@@ -65,6 +65,7 @@ import platform.Foundation.NSFileManager
 import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSThread
 import platform.Foundation.NSURL
+import platform.Foundation.NSUnderlyingErrorKey
 import platform.UIKit.UIImage
 import platform.darwin.DISPATCH_TIME_FOREVER
 import platform.darwin.dispatch_semaphore_create
@@ -98,15 +99,15 @@ object FilmRecorder {
      * encoder away meanwhile; then it starts over by itself.
      */
     fun record(film: ReadyFilm, path: String, onStep: (Float) -> Boolean): FilmEnd =
-        record(film, path, WIDTH, Int.MAX_VALUE, onStep)
+        record(film, path, WIDTH, Int.MAX_VALUE, false, onStep)
 
-    /** Smaller and shorter, for tests. */
-    fun record(film: ReadyFilm, path: String, width: Int, most: Int, onStep: (Float) -> Boolean): FilmEnd {
+    /** Smaller and shorter, for tests; [plain] reads the pictures the way every driver can. */
+    fun record(film: ReadyFilm, path: String, width: Int, most: Int, plain: Boolean, onStep: (Float) -> Boolean): FilmEnd {
         while (true) {
             val closings = FilmGate.closings
             NSFileManager.defaultManager.removeItemAtPath(path, null)
             val failure = try {
-                if (withFilmScreen { _, gl -> film(film, path, width, most, gl, onStep) }) return FilmEnd(false, null)
+                if (withFilmScreen { _, gl -> film(film, path, width, most, plain, gl, onStep) }) return FilmEnd(false, null)
                 null
             } catch (e: Exception) {
                 e.message ?: "The recording failed"
@@ -117,7 +118,9 @@ object FilmRecorder {
         }
     }
 
-    private fun film(film: ReadyFilm, path: String, width: Int, most: Int, gl: IosGl, onStep: (Float) -> Boolean): Boolean {
+    private fun film(
+        film: ReadyFilm, path: String, width: Int, most: Int, plain: Boolean, gl: IosGl, onStep: (Float) -> Boolean,
+    ): Boolean {
         val height = width * 16 / 9
         val frames = minOf(film.film.frames, most)
         var going = true
@@ -125,7 +128,8 @@ object FilmRecorder {
         val painter = FilmPainter(film.film, film.kit(), gl)
         val canvas = FilmGate.pass {
             painter.create(width, height)
-            FilmCanvas(gl, width, height)
+            gl.checkDrawing { "preparing" }
+            FilmCanvas(gl, width, height, plain).also { gl.complaint()?.let { error("$it, making room") } }
         }!!
         val encoder = Encoder(path, width, height)
         try {
@@ -135,6 +139,7 @@ object FilmRecorder {
                         // Asks now and then, so that a film can be given up in the background too.
                         FilmGate.pass(stopped = { going = going && onStep(i.toFloat() / frames); stopped() }) {
                             painter.draw(i / FILM_FPS.toFloat(), canvas.target)
+                            gl.checkDrawing { "picture $i of $frames" }
                             canvas.readBgra(bytes, bytesPerRow)
                         }
                     }
@@ -142,7 +147,6 @@ object FilmRecorder {
                 if (going) going = onStep((i + 1f) / frames)
                 if (!going) return false
             }
-            FilmGate.pass { gl.complaint().orEmpty() }?.let { check(it.isEmpty()) { it } }
             encoder.finish()
             return true
         } finally {
@@ -212,7 +216,14 @@ object FilmRecorder {
         }
 
         private fun name(key: CFStringRef?): Any? = CFBridgingRelease(CFRetain(key))
-        private fun reason(what: String) = "$what: ${writer.error?.localizedDescription ?: "status ${writer.status}"}"
+
+        /** With the numbers: the words are the same for nearly everything. */
+        private fun reason(what: String): String {
+            val error = writer.error ?: return "$what: status ${writer.status}"
+            val cause = error.userInfo[NSUnderlyingErrorKey] as? NSError
+            return "$what: ${error.localizedDescription} (${error.domain} ${error.code}" +
+                (cause?.let { ", ${it.domain} ${it.code}" } ?: "") + ")"
+        }
 
         /** Has [draw] fill the picture [index]; when it returns null, the picture is left out. */
         fun frame(index: Int, draw: (kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVar>, Int) -> Any?) = memScoped {

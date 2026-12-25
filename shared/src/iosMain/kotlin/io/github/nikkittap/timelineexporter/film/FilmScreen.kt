@@ -26,6 +26,7 @@ import platform.CoreGraphics.CGImageRelease
 import platform.CoreGraphics.kCGColorSpaceSRGB
 import platform.EAGL.EAGLContext
 import platform.EAGL.kEAGLRenderingAPIOpenGLES3
+import platform.Foundation.NSLog
 import platform.UIKit.UIImage
 import platform.gles3.*
 
@@ -48,12 +49,14 @@ internal fun <T> withFilmScreen(use: (EAGLContext, IosGl) -> T): T {
 }
 
 /** A picture in memory to draw a film into and to read back the right way up. */
-internal class FilmCanvas(private val gl: IosGl, private val width: Int, private val height: Int) {
+internal class FilmCanvas(private val gl: IosGl, private val width: Int, private val height: Int, plain: Boolean = false) {
     private val upright = picture()
 
     /** For [FilmPainter.draw]. */
     val target = picture()
-    private val readsBgra = glGetString(GL_EXTENSIONS.convert())?.reinterpret<ByteVar>()?.toKString().orEmpty()
+
+    /** Until the driver refuses: some promise the extension and then do not read that way. Never when [plain]. */
+    private var readsBgra = !plain && glGetString(GL_EXTENSIONS.convert())?.reinterpret<ByteVar>()?.toKString().orEmpty()
         .contains("GL_EXT_read_format_bgra")
 
     private fun picture(): Int {
@@ -71,15 +74,27 @@ internal class FilmCanvas(private val gl: IosGl, private val width: Int, private
         glPixelStorei(GL_PACK_ALIGNMENT.convert(), 4)
     }
 
-    /** Blue, green, red, alpha, top row first, as the encoder wants them. */
+    private fun read(format: Int, to: CPointer<ByteVar>, bytesPerRow: Int): String? {
+        glPixelStorei(GL_PACK_ROW_LENGTH.convert(), bytesPerRow / 4)
+        glReadPixels(0, 0, width, height, format.convert(), GL_UNSIGNED_BYTE.convert(), to)
+        glPixelStorei(GL_PACK_ROW_LENGTH.convert(), 0)
+        return gl.complaint()
+    }
+
+    /**
+     * Blue, green, red, alpha, top row first, as the encoder wants them.
+     * Throws when the picture cannot be had. Errors from before are to be
+     * asked for before, or they are taken for this one's.
+     */
     fun readBgra(to: CPointer<ByteVar>, bytesPerRow: Int) {
         turn(target)
-        glPixelStorei(GL_PACK_ROW_LENGTH.convert(), bytesPerRow / 4)
-        glReadPixels(
-            0, 0, width, height, (if (readsBgra) BGRA else GL_RGBA).convert(), GL_UNSIGNED_BYTE.convert(), to,
-        )
-        glPixelStorei(GL_PACK_ROW_LENGTH.convert(), 0)
-        if (readsBgra) return
+        gl.complaint()?.let { error("$it, turning the picture") }
+        if (readsBgra) {
+            val refused = read(BGRA, to, bytesPerRow) ?: return
+            NSLog("The trip video is read as RGBA after: $refused")
+            readsBgra = false
+        }
+        read(GL_RGBA, to, bytesPerRow)?.let { error("$it, reading the picture") }
         for (y in 0 until height) {
             val row = (to + y.toLong() * bytesPerRow)!!
             for (x in 0 until width) {

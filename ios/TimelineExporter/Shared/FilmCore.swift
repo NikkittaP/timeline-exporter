@@ -55,9 +55,11 @@ final class CoreFilm: @unchecked Sendable {
         })
     }
 
-    /// The same, smaller and cut short, for tests.
-    func record(to url: URL, width: Int, frames: Int, step: @escaping (Double) -> Bool) -> FilmOutcome {
-        Self.outcome(FilmRecorder.shared.record(film: ready, path: url.path, width: Int32(width), most: Int32(frames)) { part in
+    /// The same, smaller and cut short, for tests. [plain] reads the pictures
+    /// the way every driver can, as after a refusal of the quick one.
+    func record(to url: URL, width: Int, frames: Int, plain: Bool = false, step: @escaping (Double) -> Bool) -> FilmOutcome {
+        Self.outcome(FilmRecorder.shared.record(film: ready, path: url.path, width: Int32(width), most: Int32(frames),
+                                                 plain: plain) { part in
             KotlinBoolean(bool: step(part.doubleValue))
         })
     }

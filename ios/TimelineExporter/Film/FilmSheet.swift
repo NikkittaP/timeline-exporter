@@ -301,7 +301,17 @@ struct FilmSheet: View {
                 if case .noSpace(let bytes) = model.output {
                     note(L.f("film_no_space", ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)), .red)
                 }
-                if model.output == .failed { note(L.s("film_error"), .red) }
+                if case .failed(let reason) = model.output {
+                    note(L.s("film_error"), .red)
+                    // Not translated: it is there to be sent to the developer.
+                    Text(verbatim: reason)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(3)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier("filmFailure")
+                }
                 Button { model.record(choice.fileName) } label: {
                     Label(L.s("film_make"), systemImage: "film").lineLimit(1).frame(maxWidth: .infinity)
                 }

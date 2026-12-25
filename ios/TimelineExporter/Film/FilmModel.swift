@@ -22,7 +22,8 @@ final class FilmModel {
         case done(URL, Saving)
         /// So many bytes are needed.
         case noSpace(Int64)
-        case failed
+        /// Why, in the words of the system, for a report.
+        case failed(String)
     }
 
     enum Saving: Equatable {
@@ -82,8 +83,11 @@ final class FilmModel {
     func record(_ name: String) {
         guard !busy, let film else { return }
         picture = nil
-        guard let url = try? TimelineStore.freshTemporaryDirectory("Film").appendingPathComponent(name) else {
-            output = .failed
+        let url: URL
+        do {
+            url = try TimelineStore.freshTemporaryDirectory("Film").appendingPathComponent(name)
+        } catch {
+            output = .failed(TimelineStore.describe(error))
             return
         }
         let need = film.bytes + Self.spareBytes
@@ -124,7 +128,7 @@ final class FilmModel {
         case .stopped: output = .none
         case .failed(let message):
             NSLog("The trip video failed: %@", message)
-            output = .failed
+            output = .failed(message)
         }
     }
 
