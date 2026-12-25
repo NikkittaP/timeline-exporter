@@ -97,7 +97,7 @@ final class FilmTests: XCTestCase {
 
     func testRecordsAnMp4() async throws { try await checkRecording(plain: false) }
 
-    /// What a recording falls back to when the driver refuses the quick way.
+    /// What a recording falls back to when the graphics chip cannot write to the encoder.
     func testRecordsTheSameWhenPicturesAreReadThePlainWay() async throws { try await checkRecording(plain: true) }
 
     private func checkRecording(plain: Bool) async throws {

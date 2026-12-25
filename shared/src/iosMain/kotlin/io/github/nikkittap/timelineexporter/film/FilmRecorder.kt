@@ -9,7 +9,6 @@ import kotlinx.cinterop.alloc
 import kotlinx.cinterop.autoreleasepool
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.ptr
-import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.value
 import platform.AVFoundation.AVAssetWriter
 import platform.AVFoundation.AVAssetWriterInput
@@ -39,13 +38,9 @@ import platform.CoreFoundation.CFRelease
 import platform.CoreFoundation.CFStringRef
 import platform.CoreMedia.CMTimeMake
 import platform.CoreVideo.CVBufferSetAttachment
-import platform.CoreVideo.CVPixelBufferGetBaseAddress
-import platform.CoreVideo.CVPixelBufferGetBytesPerRow
-import platform.CoreVideo.CVPixelBufferLockBaseAddress
 import platform.CoreVideo.CVPixelBufferPoolCreatePixelBuffer
 import platform.CoreVideo.CVPixelBufferRef
 import platform.CoreVideo.CVPixelBufferRefVar
-import platform.CoreVideo.CVPixelBufferUnlockBaseAddress
 import platform.CoreVideo.kCVAttachmentMode_ShouldPropagate
 import platform.CoreVideo.kCVImageBufferColorPrimariesKey
 import platform.CoreVideo.kCVImageBufferColorPrimaries_ITU_R_709_2
@@ -59,9 +54,11 @@ import platform.CoreVideo.kCVPixelBufferPixelFormatTypeKey
 import platform.CoreVideo.kCVPixelBufferWidthKey
 import platform.CoreVideo.kCVPixelFormatType_32BGRA
 import platform.CoreFoundation.CFRetain
+import platform.EAGL.EAGLContext
 import platform.Foundation.CFBridgingRelease
 import platform.Foundation.NSError
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSLog
 import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSThread
 import platform.Foundation.NSURL
@@ -101,13 +98,13 @@ object FilmRecorder {
     fun record(film: ReadyFilm, path: String, onStep: (Float) -> Boolean): FilmEnd =
         record(film, path, WIDTH, Int.MAX_VALUE, false, onStep)
 
-    /** Smaller and shorter, for tests; [plain] reads the pictures the way every driver can. */
+    /** Smaller and shorter, for tests; [plain] takes the pictures out the way every driver can. */
     fun record(film: ReadyFilm, path: String, width: Int, most: Int, plain: Boolean, onStep: (Float) -> Boolean): FilmEnd {
         while (true) {
             val closings = FilmGate.closings
             NSFileManager.defaultManager.removeItemAtPath(path, null)
             val failure = try {
-                if (withFilmScreen { _, gl -> film(film, path, width, most, plain, gl, onStep) }) return FilmEnd(false, null)
+                if (withFilmScreen { context, gl -> film(film, path, width, most, plain, context, gl, onStep) }) return FilmEnd(false, null)
                 null
             } catch (e: Exception) {
                 e.message ?: "The recording failed"
@@ -119,7 +116,8 @@ object FilmRecorder {
     }
 
     private fun film(
-        film: ReadyFilm, path: String, width: Int, most: Int, plain: Boolean, gl: IosGl, onStep: (Float) -> Boolean,
+        film: ReadyFilm, path: String, width: Int, most: Int, plain: Boolean,
+        context: EAGLContext, gl: IosGl, onStep: (Float) -> Boolean,
     ): Boolean {
         val height = width * 16 / 9
         val frames = minOf(film.film.frames, most)
@@ -129,18 +127,20 @@ object FilmRecorder {
         val canvas = FilmGate.pass {
             painter.create(width, height)
             gl.checkDrawing { "preparing" }
-            FilmCanvas(gl, width, height, plain).also { gl.complaint()?.let { error("$it, making room") } }
+            FilmCanvas(gl, width, height).also { gl.complaint()?.let { error("$it, making room") } }
         }!!
         val encoder = Encoder(path, width, height)
+        val began = NSProcessInfo.processInfo.systemUptime
         try {
+            if (!plain) encoder.picture { spare -> FilmGate.pass { canvas.openDirect(context, spare) } }
             for (i in 0 until frames) {
                 autoreleasepool {
-                    encoder.frame(i) { bytes, bytesPerRow ->
+                    encoder.frame(i) { picture ->
                         // Asks now and then, so that a film can be given up in the background too.
                         FilmGate.pass(stopped = { going = going && onStep(i.toFloat() / frames); stopped() }) {
                             painter.draw(i / FILM_FPS.toFloat(), canvas.target)
                             gl.checkDrawing { "picture $i of $frames" }
-                            canvas.readBgra(bytes, bytesPerRow)
+                            canvas.copyTo(picture)
                         }
                     }
                 }
@@ -148,8 +148,10 @@ object FilmRecorder {
                 if (!going) return false
             }
             encoder.finish()
+            NSLog("The trip video: $frames pictures in ${(NSProcessInfo.processInfo.systemUptime - began).toInt()} s")
             return true
         } finally {
+            canvas.close()
             encoder.close()
         }
     }
@@ -225,27 +227,26 @@ object FilmRecorder {
                 (cause?.let { ", ${it.domain} ${it.code}" } ?: "") + ")"
         }
 
-        /** Has [draw] fill the picture [index]; when it returns null, the picture is left out. */
-        fun frame(index: Int, draw: (kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVar>, Int) -> Any?) = memScoped {
+        /** An empty picture of the encoder's own, for the time of [use]. */
+        fun picture(use: (CVPixelBufferRef) -> Unit) = memScoped {
             val made = alloc<CVPixelBufferRefVar>()
             CVPixelBufferPoolCreatePixelBuffer(null, adaptor.pixelBufferPool, made.ptr)
             val picture = checkNotNull(made.value) { reason("No picture") }
             try {
-                CVPixelBufferLockBaseAddress(picture, 0u)
-                val drawn = try {
-                    draw(CVPixelBufferGetBaseAddress(picture)!!.reinterpret(), CVPixelBufferGetBytesPerRow(picture).toInt())
-                } finally {
-                    CVPixelBufferUnlockBaseAddress(picture, 0u)
-                }
-                if (drawn != null) {
-                    describe(picture)
-                    waitForRoom()
-                    check(adaptor.appendPixelBuffer(picture, withPresentationTime = CMTimeMake(index.toLong(), FILM_FPS))) {
-                        reason("The encoder took no picture")
-                    }
-                }
+                use(picture)
             } finally {
                 CFRelease(picture)
+            }
+        }
+
+        /** Has [draw] fill the picture [index]; when it returns null, the picture is left out. */
+        fun frame(index: Int, draw: (CVPixelBufferRef) -> Any?) = picture { picture ->
+            if (draw(picture) != null) {
+                describe(picture)
+                waitForRoom()
+                check(adaptor.appendPixelBuffer(picture, withPresentationTime = CMTimeMake(index.toLong(), FILM_FPS))) {
+                    reason("The encoder took no picture")
+                }
             }
         }
 

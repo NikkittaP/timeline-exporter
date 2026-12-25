@@ -286,23 +286,28 @@ struct FilmSheet: View {
                 ProgressView(value: part)
                 note(L.s("film_making_note"), .secondary)
             case .done(let url, let saving):
-                saved(saving)
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 12) {
-                        saveButton(saving)
-                        shareButton(url)
-                    }
-                    VStack(spacing: 8) {
-                        saveButton(saving)
-                        shareButton(url)
+                result(url, saving).padding(.bottom, 4)
+                if saving == .saved {
+                    // Nothing is left to save: a grey button would only ask why.
+                    shareButton(url).buttonStyle(.borderedProminent)
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 12) {
+                            saveButton(saving)
+                            shareButton(url).buttonStyle(.bordered)
+                        }
+                        VStack(spacing: 8) {
+                            saveButton(saving)
+                            shareButton(url).buttonStyle(.bordered)
+                        }
                     }
                 }
             case .none, .noSpace, .failed:
                 if case .noSpace(let bytes) = model.output {
-                    note(L.f("film_no_space", ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)), .red)
+                    FilmResultCard(kind: .failed, title: L.f("film_no_space", ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)))
                 }
                 if case .failed(let reason) = model.output {
-                    note(L.s("film_error"), .red)
+                    FilmResultCard(kind: .failed, title: L.s("film_error"))
                     // Not translated: it is there to be sent to the developer.
                     Text(verbatim: reason)
                         .font(.caption2)
@@ -329,31 +334,41 @@ struct FilmSheet: View {
         Text(text).font(.footnote).foregroundStyle(color).frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    @ViewBuilder private func saved(_ saving: FilmModel.Saving) -> some View {
+    @ViewBuilder private func result(_ url: URL, _ saving: FilmModel.Saving) -> some View {
         switch saving {
-        case .not, .working: note(L.s("film_ready"), .green)
-        case .saved: note(L.s("film_saved"), .green)
-        case .failed: note(L.s("film_save_error"), .red)
         case .denied:
-            HStack {
-                note(L.s("ios_film_photos_denied"), .red)
-                Button {
-                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-                } label: {
-                    Image(systemName: "gear").frame(width: Design.minTarget, height: Design.minTarget)
-                }
-                .accessibilityLabel(L.s("ios_open_settings"))
+            FilmResultCard(kind: .failed, title: L.s("ios_film_photos_denied")) {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
             }
+        case .failed:
+            FilmResultCard(kind: .failed, title: L.s("film_save_error"))
+        case .not, .working, .saved:
+            // One card for both, so that its mark turns into the tick.
+            FilmResultCard(kind: saving == .saved ? .saved : .ready,
+                           title: L.s(saving == .saved ? "film_saved" : "film_ready"), detail: facts(url))
         }
+    }
+
+    /// How long the video is and what it weighs.
+    private func facts(_ url: URL) -> String {
+        let length = model.film.map { Duration.seconds($0.seconds).formatted(.time(pattern: .minuteSecond)) }
+        let bytes = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize
+        let size = bytes.map { ByteCountFormatter.string(fromByteCount: Int64($0), countStyle: .file) }
+        return [length, size].compactMap { $0 }.joined(separator: " · ")
     }
 
     private func saveButton(_ saving: FilmModel.Saving) -> some View {
         Button { Task { await model.save() } } label: {
-            Label(L.s("film_save"), systemImage: "square.and.arrow.down").lineLimit(1).frame(maxWidth: .infinity)
+            Label {
+                Text(L.s("film_save")).lineLimit(1)
+            } icon: {
+                if saving == .working { ProgressView() } else { Image(systemName: "square.and.arrow.down") }
+            }
+            .frame(maxWidth: .infinity)
         }
         .buttonStyle(.borderedProminent)
         .controlSize(.large)
-        .disabled(saving == .working || saving == .saved)
+        .disabled(saving == .working)
         .accessibilityIdentifier("filmSave")
     }
 
@@ -361,7 +376,6 @@ struct FilmSheet: View {
         Button { FileActions.present(url: url, share: true) { _ in } } label: {
             Label(L.s("film_share"), systemImage: "square.and.arrow.up").lineLimit(1).frame(maxWidth: .infinity)
         }
-        .buttonStyle(.bordered)
         .controlSize(.large)
         .accessibilityIdentifier("filmShare")
     }
