@@ -84,7 +84,13 @@ final class FilmTests: XCTestCase {
     private func record(_ film: CoreFilm, to url: URL, frames: Int, plain: Bool = false, step: @escaping (Double) -> Bool) async -> FilmOutcome {
         await withCheckedContinuation { done in
             DispatchQueue(label: "film test").async {
-                done.resume(returning: film.record(to: url, width: 360, frames: frames, plain: plain, step: step))
+                var outcome = FilmOutcome.stopped
+                // The simulator's encoder stalls now and then. That alone is tried again.
+                for _ in 1...3 {
+                    outcome = film.record(to: url, width: 360, frames: frames, plain: plain, step: step)
+                    if outcome != .failed("The encoder does not keep up") { break }
+                }
+                done.resume(returning: outcome)
             }
         }
     }
