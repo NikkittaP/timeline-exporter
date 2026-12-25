@@ -37,5 +37,3 @@ Take the artifact `promo-takes`; the `promo-part-*` ones are its pieces.
 The cuts in `build.py` are times in the recording, read off its frames. The
 marks file beside it is only a guide: it was up to eight seconds late. Leave
 out the home screen between launches, blank maps and "Loading map".
-
-`ipad` is still a draft made of `fastlane/screenshots_raw/en-US/ipad`.

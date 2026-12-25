@@ -138,16 +138,16 @@ if STORE == 'play':
         end,
     ]
 elif STORE == 'ipad':
-    # A draft from store screenshots until the workflow has filmed the iPad
-    # (take `ipad`); then cuts of ipad.mp4, as below for the iPhone.
-    still = lambda n, sec: (f'{n}.png', 0, 0, sec)
+    # Times in ipad.mp4 of the run of 2026-12-25; see below for the iPhone's.
+    take = lambda a, b, sec: ('ipad.mp4', a, b, sec)
     card, styles = C['card'], C['styles']
     jobs = [
         lambda: framed('s0', card, 'cardmask', [('film-night.mp4', 1, 12, card['x'])], [(0, .3, 4.2), (1, 4.4, 0)], 9.4),
-        lambda: phone('s1', 2, [still('06_start_empty', 1.8), still('02_overview', 2.6)], melt=.3),
-        lambda: phone('s2', 3, [still('12_trips', 1.7), still('11_trip', 2.4), still('08_places', 1.8)], melt=.3),
+        lambda: phone('s1', 2, [take(73.4, 75, 1.6), take(79.6, 80.6, 1.1), take(98, 101, 2.3)], [(1.0, 947, 985)], melt=.3),
+        lambda: phone('s2', 3, [take(117.2, 120.6, 3.2), take(136, 138, 1.9)], [(1.0, 520, 1205)], melt=.3),
         lambda: framed('s3', styles, 'stylemask', [(f'film-{s}.mp4', 5.4, 9.9, x) for s, x in zip(('poster', 'passport'), styles['x'])], [(4, .05, 0)], 3.6),
-        lambda: phone('s4', 5, [still('05_formats', 2.9)]),
+        lambda: phone('s4', 5, [take(155.2, 156.2, 1), take(159.8, 160.8, 1), take(163.6, 165.2, 1.6)],
+                      [(.4, 1250, 1318), (1.4, 1500, 1318), (2.4, 1750, 1318)]),
         end,
     ]
 else:
