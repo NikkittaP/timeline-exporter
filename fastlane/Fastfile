@@ -158,10 +158,11 @@ platform :android do
   # Listing text: fastlane/listing_android/<Play locale>/{title,
   # short_description,full_description}.txt, kept in git. supply reads text and
   # images from one folder and changes on Play only what it finds there, so a
-  # temporary folder with these texts and the rendered feature graphic leaves
-  # the icon, the promo video and the screenshots alone. A listing is public
+  # temporary folder with these texts, the promo video's address
+  # (promo_video_url.txt, one clip for every language) and the rendered feature
+  # graphic leaves the icon and the screenshots alone. A listing is public
   # and has no track: this shows on the store page whatever is on internal.
-  desc "Upload the listing text and the feature graphic to Play. " \
+  desc "Upload the listing text, the promo video and the feature graphic to Play. " \
        "Options: dry_run:true"
   lane :upload_listing do |options|
     require "tmpdir"
@@ -169,6 +170,10 @@ platform :android do
     # Lane code runs inside fastlane/, hence no "fastlane/" in front.
     locales = Dir.children("listing_android").sort
     UI.user_error!("No listing in fastlane/listing_android") if locales.empty?
+    video = File.read("promo_video_url.txt").strip
+    unless video.match?(%r{\Ahttps://www\.youtube\.com/watch\?v=[\w-]{11}\z})
+      UI.user_error!("promo_video_url.txt: not a plain YouTube watch address: #{video}")
+    end
     Dir.mktmpdir do |stage|
       locales.each do |locale|
         FileUtils.mkdir_p(File.join(stage, locale, "images"))
@@ -179,6 +184,7 @@ platform :android do
           end
           File.write(File.join(stage, locale, "#{field}.txt"), text)
         end
+        File.write(File.join(stage, locale, "video.txt"), video)
         FileUtils.cp("metadata/android/#{locale}/images/featureGraphic.png",
                      File.join(stage, locale, "images"))
       end

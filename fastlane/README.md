@@ -93,7 +93,7 @@ Dry-run the upload (validates, changes nothing on Play)
 [bundle exec] fastlane android upload_listing
 ```
 
-Upload the listing text and the feature graphic to Play. Options: dry_run:true
+Upload the listing text, the promo video and the feature graphic to Play. Options: dry_run:true
 
 ### android upload_product_listings
 
