@@ -8,6 +8,8 @@ import XCTest
 /// Driven through an environment variable (TEST_RUNNER_<NAME>):
 ///   PROMO_DIR   a host folder, shared with the script. The test writes there
 ///               marks.txt, "<unix time> <name>": where each take is.
+///   PROMO_LOOK  "ipad" for the takes on an iPad on its side, where the map is
+///               beside the lists; anything else is a phone, upright.
 ///
 /// Not a store shot and not a check: skipped without PROMO_DIR. A take that
 /// fails is reported and the others still go on.
@@ -23,10 +25,19 @@ final class PromoTakes: XCTestCase {
         dir = URL(fileURLWithPath: path)
         continueAfterFailure = true
 
-        start()
-        trips()
-        places()
-        formats()
+        if ProcessInfo.processInfo.environment["PROMO_LOOK"] == "ipad" {
+            XCUIDevice.shared.orientation = .landscapeLeft
+            start()
+            overview()
+            tripsBesideMap()
+            placesBesideMap()
+            formats()
+        } else {
+            start()
+            trips()
+            places()
+            formats()
+        }
     }
 
     // MARK: - Takes
@@ -49,6 +60,51 @@ final class PromoTakes: XCTestCase {
         mark("start-end")
     }
 
+    /// iPad: the whole track, framed on Europe.
+    @MainActor
+    private func overview() {
+        let app = launch("overview")
+        defer { app.terminate() }
+        idleMap(app)
+        mark("overview")
+        sleep(4)
+        mark("overview-end")
+    }
+
+    /// iPad: the Norway holiday picked in the list, and the map goes there.
+    /// Not from the overview scene, which holds the map on Europe.
+    @MainActor
+    private func tripsBesideMap() {
+        let app = launch("trips")
+        defer { app.terminate() }
+        let row = norwayRow(app)
+        guard row.waitForExistence(timeout: 60) else { return XCTFail("trips: no Norway row") }
+        idleMap(app)
+        mark("trips")
+        sleep(3)
+        mark("trips-tap")
+        row.tap()
+        // The map says "idle" of the old picture until the new one is begun.
+        sleep(1)
+        idleMap(app)
+        sleep(4)
+        mark("trips-end")
+    }
+
+    /// iPad: the list of places beside their dots.
+    @MainActor
+    private func placesBesideMap() {
+        let app = launch("places")
+        defer { app.terminate() }
+        guard app.descendants(matching: .any)["modeTitle"].waitForExistence(timeout: 60) else {
+            return XCTFail("places: no list")
+        }
+        idleMap(app)
+        mark("places")
+        sleep(4)
+        mark("places-end")
+    }
+
     /// The list of trips, and the Norway holiday opened on its map.
     @MainActor
     private func trips() {
@@ -60,9 +116,7 @@ final class PromoTakes: XCTestCase {
         mark("trips")
         sleep(2)
         tab.tap()
-        // The row's button carries its texts; the same trip in another year does not start a row on screen.
-        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", "May 12", "2026"))
-            .firstMatch
+        let row = norwayRow(app)
         guard row.waitForExistence(timeout: 30) else { return XCTFail("trips: no Norway row") }
         sleep(2)
         mark("trips-tap")
@@ -123,6 +177,12 @@ final class PromoTakes: XCTestCase {
         app.launchArguments = ["-screenshotScene", scene, "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         return app
+    }
+
+    /// The row's button carries its texts; the same trip in another year does not start a row on screen.
+    @MainActor
+    private func norwayRow(_ app: XCUIApplication) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", "May 12", "2026")).firstMatch
     }
 
     /// The map reports "idle" once its tiles are in; a slow one is taken anyway.

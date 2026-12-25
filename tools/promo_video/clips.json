@@ -11,7 +11,8 @@
       "w": 800,
       "h": 1778,
       "radius": 56,
-      "bezel": 14
+      "bezel": 14,
+      "of": 1080
     },
     "captions": [
       {
@@ -52,7 +53,8 @@
       "w": 680,
       "h": 1477,
       "radius": 78,
-      "bezel": 0
+      "bezel": 0,
+      "of": 1320
     },
     "captions": [
       {
@@ -60,6 +62,73 @@
       },
       {
         "text": "Your route, city&nbsp;by&nbsp;city"
+      },
+      {
+        "text": "Start with your Google&nbsp;Maps Timeline file"
+      },
+      {
+        "text": "Browse your trips and&nbsp;places"
+      },
+      {
+        "text": "Pick a style"
+      },
+      {
+        "text": "Export to GPX, KML, GeoJSON or CSV"
+      }
+    ]
+  },
+  "ipad": {
+    "w": 1600,
+    "h": 1200,
+    "captionTop": 40,
+    "captionHeight": 130,
+    "captionSize": 60,
+    "card": {
+      "x": 860,
+      "y": 40,
+      "w": 630,
+      "h": 1120,
+      "radius": 40
+    },
+    "styles": {
+      "x": [
+        215,
+        845
+      ],
+      "y": 204,
+      "w": 540,
+      "h": 960,
+      "radius": 36
+    },
+    "phone": {
+      "x": 170,
+      "y": 195,
+      "w": 1260,
+      "h": 945,
+      "of": 2752,
+      "radius": 30,
+      "bezel": 0
+    },
+    "captions": [
+      {
+        "text": "Turn your trips into&nbsp;a&nbsp;video",
+        "box": {
+          "left": 90,
+          "top": 300,
+          "w": 650,
+          "h": 600,
+          "size": 84
+        }
+      },
+      {
+        "text": "Your route, city&nbsp;by&nbsp;city",
+        "box": {
+          "left": 90,
+          "top": 300,
+          "w": 650,
+          "h": 600,
+          "size": 84
+        }
       },
       {
         "text": "Start with your Google&nbsp;Maps Timeline file"

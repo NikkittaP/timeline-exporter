@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Footage for the App Store preview from an iPhone simulator, in English.
+# Footage for the App Store previews from a simulator, in English.
 #
-#   tools/ios/promo_takes.sh screen                  the app in use:
-#       screen.mp4   the screen, recorded during TimelineExporterUITests/PromoTakes
-#       marks.txt    "<seconds into screen.mp4> <name>" for each take
+#   tools/ios/promo_takes.sh screen|ipad             the app in use, on an iPhone
+#                                                    or on an iPad on its side:
+#       <take>.mp4        the screen, recorded during TimelineExporterUITests/PromoTakes
+#       <take>-marks.txt  "<seconds> <name>" for each take. Only roughly where it
+#                         is: the recorder drops time, up to 8 s in run 6
 #   tools/ios/promo_takes.sh night|poster|passport   the trip video:
 #       film-<style>.mp4   its first seconds, written by the app's recorder
 #                          (TimelineExporterTests/PromoFilms)
@@ -28,12 +30,22 @@ set -euo pipefail
 take="${1:-}"
 # As far as tools/promo_video/build.py cuts, and a little more; 30 a second.
 case "$take" in
-  screen) scheme=StoreScreenshots; test=TimelineExporterUITests/PromoTakes; frames=0 limit=1200 ;;
+  screen | ipad) scheme=StoreScreenshots; test=TimelineExporterUITests/PromoTakes; frames=0 limit=1200 ;;
   night) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=375 limit=2700 ;;
   poster | passport) scheme=TimelineExporter; test=TimelineExporterTests/PromoFilms; frames=300 limit=2700 ;;
-  *) echo "usage: $0 screen|night|poster|passport"; exit 2 ;;
+  *) echo "usage: $0 screen|ipad|night|poster|passport"; exit 2 ;;
 esac
 limit="${TEST_LIMIT:-$limit}"
+# frames=0 is a take of the screen; the films are written by the app.
+filming=""
+((frames)) || filming=1
+device=iphone clocks=("9:41")
+if [[ "$take" == ipad ]]; then
+  device=ipad
+  # The iPad's bar shows a date too; which spelling simctl takes depends on the
+  # Xcode (store_screenshots.sh). Plain "9:41" leaves the runner's own date.
+  clocks=("2026-07-01T09:41:00.000Z" "2026-07-01T09:41:00+00:00" "2026-07-01T09:41:00" "9:41")
+fi
 
 root="$(pwd)"
 out="$root/build/ios/promo"
@@ -88,7 +100,7 @@ start_recording() {
   # A shell script's background process ignores SIGINT, the one signal that
   # makes simctl finish the file, so it is given back first.
   python3 -c 'import os, signal, sys; signal.signal(signal.SIGINT, signal.SIG_DFL); os.execvp(sys.argv[1], sys.argv[1:])' \
-    xcrun simctl io "$udid" recordVideo --codec=h264 --force "$out/screen.mp4" 2> "$talk/recorder.log" &
+    xcrun simctl io "$udid" recordVideo --codec=h264 --force "$out/$take.mp4" 2> "$talk/recorder.log" &
   recorder=$!
   local _
   for _ in $(seq 1 300); do
@@ -105,7 +117,7 @@ stop_recording() {
   [[ -n "$recorder" ]] || return 0
   kill -INT "$recorder" 2>/dev/null || true
   if ! ends "$recorder" 60; then
-    echo "::warning title=Promo $take::the screen recorder did not stop when asked; screen.mp4 may be unreadable"
+    echo "::warning title=Promo $take::the screen recorder did not stop when asked; $take.mp4 may be unreadable"
     kill -KILL "$recorder" 2>/dev/null || true
   fi
   wait "$recorder" 2>/dev/null || true
@@ -113,7 +125,7 @@ stop_recording() {
 }
 
 sdk="$(xcrun --sdk iphonesimulator --show-sdk-version)"
-pick="$(xcrun simctl list -j | python3 tools/ios/screenshot_device.py iphone "$sdk")" || fail "no iPhone simulator for iOS $sdk"
+pick="$(xcrun simctl list -j | python3 tools/ios/screenshot_device.py "$device" "$sdk")" || fail "no $device simulator for iOS $sdk"
 read -r devtype runtime <<< "$pick"
 udid="$(xcrun simctl create "Promo $take" "$devtype" "$runtime")" || fail "simctl create $devtype $runtime failed"
 trap 'stop_recording; xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true; xcrun simctl delete "$udid" >/dev/null 2>&1 || true' EXIT
@@ -137,12 +149,18 @@ if ((status)); then
 fi
 vitals built
 
+status_bar() {
+  local time
+  for time in "${clocks[@]}"; do
+    xcrun simctl status_bar "$udid" override --time "$time" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+      --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 && return 0
+  done
+  return 1
+}
 # The image can lose a simulator just after it booted (store_screenshots.sh).
 boot() {
   xcrun simctl boot "$udid" && within "${BOOT_LIMIT:-480}" xcrun simctl bootstatus "$udid" -b >/dev/null &&
-    xcrun simctl ui "$udid" appearance light &&
-    xcrun simctl status_bar "$udid" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
-      --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
+    xcrun simctl ui "$udid" appearance light && status_bar
 }
 boot_retrying() {
   local i
@@ -167,7 +185,7 @@ vitals settled
 told=0
 tell() {
   local file="$talk/progress.txt" n
-  [[ "$take" == screen ]] && file="$talk/marks.txt"
+  [[ -n "$filming" ]] && file="$talk/marks.txt"
   [[ -e "$file" ]] || return 0
   n="$(wc -l < "$file" | tr -d ' ')"
   ((n > told)) || return 0
@@ -186,7 +204,7 @@ try_test() {
   rm -f "$talk/progress.txt" "$talk/marks.txt"
   told=0
   log="$logs/promo-$take-test-$1.log"
-  [[ "$take" == screen ]] && start_recording
+  [[ -n "$filming" ]] && start_recording
   (cd ios && export TEST_RUNNER_PROMO_DIR="$talk" TEST_RUNNER_PROMO_LOOK="$take" TEST_RUNNER_PROMO_FRAMES="$frames" &&
     exec xcodebuild test-without-building -project TimelineExporter.xcodeproj -scheme "$scheme" \
       -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
@@ -212,7 +230,7 @@ status=0
 try_test 1 || status=$?
 if ((status)) && ((status != 124)); then
   echo "::warning title=Promo $take::try 1 failed after: $(last_word). Once more"
-  [[ -e "$out/screen.mp4" ]] && mv "$out/screen.mp4" "$logs/screen-try-1.mp4"
+  [[ -e "$out/$take.mp4" && -n "$filming" ]] && mv "$out/$take.mp4" "$logs/$take-try-1.mp4"
   xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true
   sleep "${PAUSE:-30}"
   boot_retrying
@@ -220,9 +238,9 @@ if ((status)) && ((status != 124)); then
   try_test 2 || status=$?
 fi
 
-if [[ "$take" == screen ]]; then
+if [[ -n "$filming" ]]; then
   if [[ -e "$talk/marks.txt" ]]; then
-    python3 - "$talk/marks.txt" "$started" > "$out/marks.txt" <<'PY'
+    python3 - "$talk/marks.txt" "$started" > "$out/$take-marks.txt" <<'PY'
 import sys
 for line in open(sys.argv[1]):
     at, name = line.split(maxsplit=1)

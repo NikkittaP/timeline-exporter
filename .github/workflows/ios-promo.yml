@@ -1,12 +1,18 @@
-# Footage for the App Store preview clip, from an iPhone simulator: the screen
-# recorded while the UI test PromoTakes uses the app, and the trip video as the
-# app's recorder writes it, one job for each style. tools/promo_video cuts the
-# clip out of the artifact "promo-takes", which holds all of it. Uploads
-# nothing to App Store Connect.
+# Footage for the App Store preview clips, from a simulator: the screen of an
+# iPhone or an iPad recorded while the UI test PromoTakes uses the app, and the
+# trip video as the app's recorder writes it, one job for each style.
+# tools/promo_video cuts the clips out of the artifact "promo-takes", which
+# holds all that was filmed. Uploads nothing to App Store Connect.
 name: iOS promo footage
 
 on:
   workflow_dispatch:
+    inputs:
+      take:
+        description: What to film
+        type: choice
+        default: ipad
+        options: [ipad, screen, films, all]
 
 permissions:
   contents: read
@@ -17,7 +23,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        take: [screen, night, poster, passport]
+        take: ${{ fromJSON(
+          inputs.take == 'all' && '["screen","ipad","night","poster","passport"]' ||
+          inputs.take == 'films' && '["night","poster","passport"]' ||
+          inputs.take == 'screen' && '["screen"]' || '["ipad"]') }}
     # Not xcode-27 for now: see tools/ios/promo_takes.sh.
     runs-on: macos-26
     timeout-minutes: 90

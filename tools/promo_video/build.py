@@ -1,5 +1,5 @@
 """Assembles a promo clip for one store. See README.md.
-usage: python build.py play|ios TAKES_DIR WORK_DIR OUT.mp4"""
+usage: python build.py play|ios|ipad TAKES_DIR WORK_DIR OUT.mp4"""
 import json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -9,7 +9,9 @@ C = json.loads((HERE / 'clips.json').read_text('utf8'))[STORE]
 W, H, P = C['w'], C['h'], C['phone']
 L = W_ / 'layers'
 X = .35  # dissolve between shots
-SC = P['w'] / 1080  # taps are in Pixel 7 pixels
+SC = P['w'] / P['of']  # taps are in pixels of the take, `of` wide
+# An iPad on its side is recorded as its panel is built, upright.
+TURN = 'transpose=2,' if STORE == 'ipad' else ''
 
 def ff(*a): subprocess.run(['ffmpeg', '-v', 'error', '-y', *map(str, a)], check=True)
 # Shots are blended in RGB and leave as BT.709, or the layers' colours drift.
@@ -47,7 +49,7 @@ def phone(name, cap, parts, taps=(), rise=False, melt=0):
             g += f"[{i}:v]"
         else:
             a += ['-i', T / f]
-            g += f"[{i}:v]fps=60,trim={s}:{e},setpts=(PTS-STARTPTS)*{sec / (e - s):.5f},"
+            g += f"[{i}:v]fps=60,trim={s}:{e},setpts=(PTS-STARTPTS)*{sec / (e - s):.5f},{TURN}"
         g += f"fps=30,settb=1/30,tpad=stop_mode=clone:stop_duration=1,trim=duration={sec},scale={P['w']}:{P['h']}:flags=lanczos,setsar=1,format=gbrp,setpts=PTS-STARTPTS[p{i}];"
     k = len(parts)
     if melt and k > 1:
@@ -88,6 +90,23 @@ def cards():
     ff(*a, '-filter_complex', g + f';[o]{TO709}[out]', '-map', '[out]', '-t', d, *ENC, W_ / 's4.mp4')
     return d
 
+def framed(name, box, mask, films, caps, d):
+    """Films (file, from, to, x) as cards on the background, y and size from box; caps: (i, in, out)."""
+    a, g, n = [], '', len(films)
+    for f, *_ in films: a += ['-i', T / f]
+    for l in ['bg', mask] + [f'cap{c[0]}' for c in caps]: a += ['-loop', 1, '-t', d, '-r', 30, '-i', L / f'{l}.png']
+    g = f"[{n + 1}:v]format=gray,split={n}" + ''.join(f'[m{i}]' for i in range(n)) + ';'
+    last = f'{n}:v'
+    for i, (_, s, e, x) in enumerate(films):
+        g += (f"[{i}:v]trim={s}:{e},setpts=(PTS-STARTPTS)*{d / (e - s):.5f},fps=30,scale={box['w']}:{box['h']}:flags=lanczos,setsar=1,format=gbrp[f{i}];"
+              f"[f{i}][m{i}]alphamerge[k{i}];[{last}][k{i}]overlay={x}:{box['y']}:format=gbrp[b{i}];")
+        last = f'b{i}'
+    for j, (i, t0, t1) in enumerate(caps):
+        g += caption(i, n + 2 + j, t0, t1, last) + ';'
+        last = f'v{i}'
+    ff(*a, '-filter_complex', g + f'[{last}]{TO709}[out]', '-map', '[out]', '-t', d, *ENC, W_ / f'{name}.mp4')
+    return d
+
 def film_styles():
     """The other two styles, one after the other: plain dissolves, as Apple asks."""
     d, melt, cw, ch = 2.1, .3, 740, 1316
@@ -118,16 +137,31 @@ if STORE == 'play':
         lambda: phone('s5', 5, [('r4.mp4', 1.95, 3.4, 1.5), ('r4.mp4', 4.3, 5.2, .9), ('saved.png', 0, 0, 1.5)], [(1.85, 190, 1647)]),
         end,
     ]
+elif STORE == 'ipad':
+    # A draft from store screenshots until the workflow has filmed the iPad
+    # (take `ipad`); then cuts of ipad.mp4, as below for the iPhone.
+    still = lambda n, sec: (f'{n}.png', 0, 0, sec)
+    card, styles = C['card'], C['styles']
+    jobs = [
+        lambda: framed('s0', card, 'cardmask', [('film-night.mp4', 1, 12, card['x'])], [(0, .3, 4.2), (1, 4.4, 0)], 9.4),
+        lambda: phone('s1', 2, [still('06_start_empty', 1.8), still('02_overview', 2.6)], melt=.3),
+        lambda: phone('s2', 3, [still('12_trips', 1.7), still('11_trip', 2.4), still('08_places', 1.8)], melt=.3),
+        lambda: framed('s3', styles, 'stylemask', [(f'film-{s}.mp4', 5.4, 9.9, x) for s, x in zip(('poster', 'passport'), styles['x'])], [(4, .05, 0)], 3.6),
+        lambda: phone('s4', 5, [still('05_formats', 2.9)]),
+        end,
+    ]
 else:
-    # Stills of the iPhone simulator (fastlane/screenshots_raw/en-US/iphone) until
-    # the footage of tools/ios/promo_takes.sh is here.
-    still = lambda n, s: (f'{n}.png', 0, 0, s)
+    # Times in screen.mp4 of run 51806067201. Look a new take up by eye:
+    # the marks run up to eight seconds late, the recorder drops time.
+    take = lambda a, b, sec: ('screen.mp4', a, b, sec)
     jobs = [
         film,
-        lambda: phone('s1', 2, [still('06_start_empty', 1.8), still('02_overview', 2.4)], melt=.3),
-        lambda: phone('s2', 3, [still('12_trips', 1.7), still('11_trip', 2.0), still('08_places', 1.7)], melt=.3),
+        lambda: phone('s1', 2, [take(53.2, 54.6, 1.6), take(57.1, 58.3, 1.2), take(77, 79, 2.2)], [(.9, 480, 1590)], melt=.3),
+        lambda: phone('s2', 3, [take(79.9, 81.7, 1.8), take(85.5, 87.35, 2.4), take(100.3, 102, 1.6)],
+                      [(.5, 660, 675), (2.05, 500, 1890)], melt=.3),
         film_styles,
-        lambda: phone('s4', 5, [still('05_formats', 2.9)]),
+        lambda: phone('s4', 5, [take(118.7, 119.7, 1), take(122.2, 123.2, 1), take(126.05, 127.7, 1.65)],
+                      [(.45, 528, 1910), (1.4, 800, 1910), (2.45, 1040, 1910)]),
         end,
     ]
 with ThreadPoolExecutor(4) as ex: ds = list(ex.map(lambda j: j(), jobs))
