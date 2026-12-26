@@ -8,6 +8,13 @@ HOW TO TEST WITHOUT A GOOGLE ACCOUNT
 5. Export the data in any supported format and save the file using Save to Files or the system share sheet.
 6. Try exporting a map image.
 
+NEW IN 1.1.0: TRIP VIDEO
+1. With the sample data loaded, tap "Trip video" under the file name.
+2. Choose a trip, a year or all years, and one of the three styles. All styles are included in the price of the app.
+3. Tap "Create video" and keep the app open while it records. This may take a minute or more, depending on the device.
+4. Tap "Save to Photos" or "Share".
+The video is made entirely on the device and nothing is uploaded.
+
 No Google account or personal Timeline history is required to review the app using the included sample data.
 
 IMPORTING REAL TIMELINE DATA
@@ -17,7 +24,7 @@ Users can open the exported file directly in Timeline Exporter through the share
 PRIVACY AND PERMISSIONS
 Timeline files are processed locally. The app does not request device location access or track the user's location.
 Map content is downloaded from OpenFreeMap (tiles.openfreemap.org). The map provider may retain limited technical logs, as described in our privacy policy.
-Add-only Photos access may be requested when the user chooses to save an exported map image.
+Add-only Photos access may be requested when the user chooses to save an exported map image or a trip video.
 
 Privacy policy:
 https://nikitapetrovapps.com/timeline-exporter/PRIVACY.html
