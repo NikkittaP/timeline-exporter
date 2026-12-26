@@ -299,12 +299,23 @@ for ((run = 1; ; run++)); do
   resume=1
 done
 
+counts=()
+most=0
 for locale in "${list[@]}"; do
   # A run that died early leaves folders missing, and pipefail must not stop
   # the script here: the reason is reported below.
   n="$({ find "$root/fastlane/screenshots_raw/$locale/$shots" -name '*.png' 2>/dev/null || true; } | wc -l | tr -d ' ')"
   echo "== $locale: $n shot(s)"
+  counts+=("$locale=$n")
+  if ((n > most)); then most="$n"; fi
 done
+# Counted, not read from the log: that is the last run's alone, and it named
+# one language when four were short of shots.
+short=""
+for pair in ${counts[@]+"${counts[@]}"}; do
+  ((${pair##*=} == most)) || short+="${pair%=*} (${pair##*=} of $most) "
+done
+[[ -z "$short" ]] || echo "::warning title=Screenshots ($kind)::short of shots: $short"
 count="$(taken)"
 echo "$count raw $shots screenshot(s)"
 vitals "$count shot(s) taken"

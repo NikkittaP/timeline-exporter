@@ -5,8 +5,18 @@ import SwiftUI
 /// sheet: half of that cut the Time of day sheet off below its two pickers,
 /// with the note about local time past the bottom edge and nothing that said
 /// the form scrolls. There they take the whole height they are given.
-func filterSheetDetents(_ sizeClass: UserInterfaceSizeClass?) -> Set<PresentationDetent> {
-    sizeClass == .regular ? [.large] : [.medium, .large]
+///
+/// [window] is the window's size class (\.windowSizeClass), not the sheet's
+/// own: inside an iPad's form sheet that is compact, as on a phone, and the
+/// Export sheet opened at half height, on iOS 26 with the Map image and the
+/// trip video past its bottom edge.
+func filterSheetDetents(_ window: UserInterfaceSizeClass?) -> Set<PresentationDetent> {
+    window == .regular ? [.large] : [.medium, .large]
+}
+
+extension EnvironmentValues {
+    /// The size class of the window, set by MainView; sheets inherit it.
+    @Entry var windowSizeClass: UserInterfaceSizeClass?
 }
 
 /// Pick the days to keep: quick presets ending on the file's last day, or two
@@ -16,7 +26,7 @@ struct DateRangeSheet: View {
     let apply: (ClosedRange<Date>?) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.windowSizeClass) private var windowClass
     @State private var start: Date
     @State private var end: Date
 
@@ -72,7 +82,7 @@ struct DateRangeSheet: View {
                 }
             }
         }
-        .presentationDetents(filterSheetDetents(sizeClass))
+        .presentationDetents(filterSheetDetents(windowClass))
     }
 
     private func finish(_ range: ClosedRange<Date>?) {
@@ -86,7 +96,7 @@ struct TimeOfDaySheet: View {
     let apply: (TimeWindow?) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.windowSizeClass) private var windowClass
     @State private var from: Date
     @State private var to: Date
 
@@ -141,7 +151,7 @@ struct TimeOfDaySheet: View {
                 }
             }
         }
-        .presentationDetents(filterSheetDetents(sizeClass))
+        .presentationDetents(filterSheetDetents(windowClass))
     }
 
     private func finish(_ window: TimeWindow?) {

@@ -38,7 +38,7 @@ extension TimelineStore {
 struct ExportSheet: View {
     @Environment(TimelineStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.windowSizeClass) private var windowClass
     @AppStorage("export_format") private var formatRaw = ExportFormatChoice.gpx.rawValue
     @State private var mapImage = false
     @State private var film: FilmSubject?
@@ -116,8 +116,8 @@ struct ExportSheet: View {
         // small iPhone or with large text the form is taller than half: a
         // swipe up first takes the sheet to full height, then scrolls it,
         // and the grabber says it can be pulled up.
-        .presentationDetents(filterSheetDetents(sizeClass))
-        .presentationDragIndicator(sizeClass == .regular ? .hidden : .visible)
+        .presentationDetents(filterSheetDetents(windowClass))
+        .presentationDragIndicator(windowClass == .regular ? .hidden : .visible)
         .presentationContentInteraction(.resizes)
     }
 

@@ -82,6 +82,7 @@ struct MainView: View {
             .onAppear(perform: showWhatsNew)
         }
         .environment(\.openFilm) { film = $0 }
+        .environment(\.windowSizeClass, sizeClass)
     }
 
     @ViewBuilder
