@@ -308,7 +308,7 @@ private struct WorkspaceHeader: View {
             HStack(spacing: 6) {
                 Image(systemName: "line.3.horizontal.decrease")
                 if titled {
-                    Text(L.s("filter_title"))
+                    Text(L.s("filter_title")).lineLimit(1).fixedSize()
                 }
                 // How many are set: quiet when none is.
                 if active > 0 {

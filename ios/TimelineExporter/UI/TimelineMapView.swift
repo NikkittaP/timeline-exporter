@@ -47,8 +47,22 @@ final class MapCameraMemory {
 /// MLNMapView answers accessibilityValue itself ("Zoom 2x."), so a value set
 /// on it never reaches the UI test. Store screenshots read "busy" / "idle"
 /// from here instead; everywhere else the map says what MapLibre says.
+/// It also tells when the map first has a size, which framing waits for.
 final class ScreenshotMapView: MLNMapView {
     var screenshotState: String?
+    /// The map has its size on the screen, and MapLibre knows it. Until then
+    /// MapLibre counts with 64 x 64 points, less than the margins of a frame.
+    private(set) var isLaidOut = false
+    /// Called once, when that has happened.
+    var onFirstLayout: (() -> Void)?
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard !isLaidOut, !bounds.isEmpty else { return }
+        isLaidOut = true
+        onFirstLayout?()
+        onFirstLayout = nil
+    }
 
     override var accessibilityValue: String? {
         get { screenshotState ?? super.accessibilityValue }
@@ -109,6 +123,9 @@ struct TimelineMapView: UIViewRepresentable {
         placeAttribution(on: map)
         // The map started loading in its initialiser, before it had a delegate.
         c.beginLoading()
+        map.onFirstLayout = { [weak c, weak map] in
+            if let c, let map { c.fitIfPending(map) }
+        }
         c.keepCamera = c.restoreCamera(for: content, on: map)
         c.show(content, on: map, fit: !c.keepCamera)
         return map
@@ -303,7 +320,7 @@ struct TimelineMapView: UIViewRepresentable {
         // Store screenshots: the UI test waits for the value "idle" (the
         // content drawn, the tiles in) instead of a fixed pause.
         func mapViewDidBecomeIdle(_ mapView: MLNMapView) {
-            guard ScreenshotMode.isActive, let shown, shown == wanted else { return }
+            guard ScreenshotMode.isActive, !fitPending, let shown, shown == wanted else { return }
             (mapView as? ScreenshotMapView)?.screenshotState = "idle"
         }
 
@@ -341,10 +358,17 @@ struct TimelineMapView: UIViewRepresentable {
             }
             keepCamera = false
             shown = wanted
-            if fitPending {
-                fitPending = false
-                fit(map)
-            }
+            fitIfPending(map)
+        }
+
+        /// Frames the content once it is drawn and the map has a size,
+        /// whichever comes last. The style can load before the first layout:
+        /// a frame asked for then found no zoom and left the whole world on
+        /// screen (5 of the iPad's 36 store shots with a map).
+        func fitIfPending(_ map: MLNMapView) {
+            guard fitPending, shown == wanted, (map as? ScreenshotMapView)?.isLaidOut ?? true else { return }
+            fitPending = false
+            fit(map)
         }
 
         private func drawLine(_ line: MapLine, style: MLNStyle) {
