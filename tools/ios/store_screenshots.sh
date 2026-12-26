@@ -18,6 +18,16 @@
 # One xcodebuild test run takes every language: a run per language spent
 # about a minute and a half each on start-up and the result bundle.
 #
+# The app is built before the simulator boots, and the test waits until the
+# simulator has come to rest: a first boot keeps the machine busy for some ten
+# minutes (promo_takes.sh). On the image xcode-27 of 2026-12-16 it never rests
+# (https://github.com/actions/runner-images/issues/15553; run 30 was cut off
+# after 150 minutes in three of four jobs), so the workflow uses macos-26.
+#
+# BUILD_LIMIT, BOOT_LIMIT, TOTAL_LIMIT  environment: seconds the build, one boot
+# and the whole script may take. TOTAL_LIMIT ends the test before the workflow
+# ends the step, so that the reason is told and the shots so far are uploaded.
+#
 # Needs the generated ios/TimelineExporter.xcodeproj (xcodegen) and
 # Shared.xcframework. Writes fastlane/screenshots_raw/<locale>/<kind>/<name>.png,
 # which `node tools/store_shots/render.mjs --platform ios` frames. Run from the
@@ -36,6 +46,40 @@ appearance="${APPEARANCE:-light}"
 fail() {
   echo "::error title=Screenshots ($kind)::$1"
   exit 1
+}
+total="${TOTAL_LIMIT:-7200}"
+
+# Waits up to $2 seconds for process $1 to end.
+ends() {
+  local i
+  for ((i = 0; i < $2; i++)); do
+    kill -0 "$1" 2>/dev/null || return 0
+    sleep 1
+  done
+  ! kill -0 "$1" 2>/dev/null
+}
+# Runs "$2..." for at most $1 seconds; 124 when that was not enough.
+within() {
+  local most="$1" pid
+  shift
+  "$@" &
+  pid=$!
+  if ends "$pid" "$most"; then
+    wait "$pid"
+    return
+  fi
+  kill -TERM "$pid" 2>/dev/null || true
+  ends "$pid" 20 || kill -KILL "$pid" 2>/dev/null || true
+  wait "$pid" 2>/dev/null || true
+  return 124
+}
+# How the machine is doing, as an annotation: those can be read without a
+# sign-in, and also when the job is cut off later.
+vitals() {
+  local load memory
+  load="$(uptime | sed 's/.*load average[s]*: *//')" || true
+  memory="$(memory_pressure 2>/dev/null | tail -n 1 | grep -oE '[0-9]+%')" || true
+  echo "::notice title=Screenshots ($kind)::$1 after $SECONDS s: load $load; memory free ${memory:-?}" >&2
 }
 
 case "${ORIENTATION:-}" in
@@ -108,7 +152,15 @@ trap 'xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true; xcrun simctl delete
 boot_simulator() {
   local out
   out="$(xcrun simctl boot "$udid" 2>&1)" || { echo "boot: $out"; return 1; }
-  out="$(xcrun simctl bootstatus "$udid" -b 2>&1 >/dev/null)" || { echo "bootstatus: $out"; return 1; }
+  out="$(within "${BOOT_LIMIT:-480}" xcrun simctl bootstatus "$udid" -b 2>&1 >/dev/null)" || { echo "bootstatus: $out"; return 1; }
+  vitals booted
+  # Up to 15 minutes; the promo footage was filmed well at a load of 13.
+  local i
+  for ((i = 0; i < 90; i++)); do
+    sysctl -n vm.loadavg 2>/dev/null | awk '{ exit !($2 > 13) }' || break
+    sleep "${SETTLE_PAUSE:-10}"
+  done
+  vitals settled
   out="$(xcrun simctl ui "$udid" appearance "$appearance" 2>&1)" || { echo "appearance: $out"; return 1; }
   # Discharging, not "charged": a charged battery is drawn green with a bolt.
   # simctl knows only charging, charged and discharging.
@@ -162,18 +214,26 @@ boot_retrying() {
   echo "$why"
   return 1
 }
-why="$(boot_retrying)" || fail "the simulator $udid did not boot: $(echo "$why" | tr '\n' ' ' | cut -c1-300)"
 
-# --- build once.
+# --- build once, before the simulator boots: beside a first boot it hardly moves.
 derived="$root/build/ios/screens-$kind"
 log="$logs/screens-build-$kind.log"
-if ! (cd ios && xcodebuild build-for-testing -project TimelineExporter.xcodeproj -scheme StoreScreenshots \
+build() {
+  cd ios && exec xcodebuild build-for-testing -project TimelineExporter.xcodeproj -scheme StoreScreenshots \
     -configuration Debug -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
-    CODE_SIGNING_ALLOWED=NO) > "$log" 2>&1; then
+    CODE_SIGNING_ALLOWED=NO
+}
+status=0
+within "${BUILD_LIMIT:-1500}" build > "$log" 2>&1 || status=$?
+if ((status)); then
+  vitals "build failed"
   grep -E "error:|\*\* " "$log" | head -n 40 || true
   tail -n 30 "$log"
+  ((status == 124)) && fail "the build was not done in time, see $(basename "$log")"
   fail "build-for-testing failed, see $(basename "$log")"
 fi
+vitals built
+why="$(boot_retrying)" || fail "the simulator $udid did not boot: $(echo "$why" | tr '\n' ' ' | cut -c1-300)"
 
 # --- run once: every language in one test.
 IFS=',' read -r -a list <<< "$locales"
@@ -200,17 +260,23 @@ taken() {
 # taking them again only costs time.
 runs=4
 resume=""
+run_test() {
+  cd ios && export TEST_RUNNER_SCREENSHOT_DIR="$root/fastlane/screenshots_raw" TEST_RUNNER_SCREENSHOT_KIND="$shots" \
+    TEST_RUNNER_SCREENSHOT_ORIENTATION="$turn" TEST_RUNNER_SCREENSHOT_RESUME="$resume" \
+    TEST_RUNNER_SCREENSHOT_LOCALES="$pairs" TEST_RUNNER_SCREENSHOT_SCENES="$scenes" &&
+    exec xcodebuild test-without-building -project TimelineExporter.xcodeproj -scheme StoreScreenshots \
+      -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
+      -only-testing:TimelineExporterUITests/StoreScreenshots \
+      -resultBundlePath "$bundle"
+}
 before=0
 for ((run = 1; ; run++)); do
   status=0
-  (cd ios && TEST_RUNNER_SCREENSHOT_DIR="$root/fastlane/screenshots_raw" TEST_RUNNER_SCREENSHOT_KIND="$shots" \
-      TEST_RUNNER_SCREENSHOT_ORIENTATION="$turn" TEST_RUNNER_SCREENSHOT_RESUME="$resume" \
-      TEST_RUNNER_SCREENSHOT_LOCALES="$pairs" TEST_RUNNER_SCREENSHOT_SCENES="$scenes" \
-      xcodebuild test-without-building -project TimelineExporter.xcodeproj -scheme StoreScreenshots \
-      -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
-      -only-testing:TimelineExporterUITests/StoreScreenshots \
-      -resultBundlePath "$bundle") > "$log" 2>&1 || status=$?
+  left=$((total - SECONDS))
+  ((left > 0)) || left=1
+  within "$left" run_test > "$log" 2>&1 || status=$?
   ((status)) || break
+  ((status != 124)) || break
   ((run < runs)) || break
   now="$(taken)"
   if grep -q "Failed to install or launch the test runner" "$log"; then
@@ -241,6 +307,7 @@ for locale in "${list[@]}"; do
 done
 count="$(taken)"
 echo "$count raw $shots screenshot(s)"
+vitals "$count shot(s) taken"
 
 if ((status)); then
   # The test's messages read "[de-DE] 03_map_fullscreen: the map never appeared".
@@ -257,5 +324,6 @@ if ((status)); then
   done
   bad="$(echo "$errors" | grep -oE '^\[[^]]+\]' | tr -d '[]' | sort -u | tr '\n' ' ' || true)"
   tail -n 15 "$log"
+  ((status == 124)) && fail "out of time after $SECONDS s with $count shot(s) taken, see $(basename "$log")"
   fail "the capture failed${bad:+ for: $bad}(see $(basename "$log"))"
 fi

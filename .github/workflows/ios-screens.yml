@@ -57,7 +57,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  XCODE_MAJOR: "27"
+  XCODE_MAJOR: "26"
 
 jobs:
   plan:
@@ -111,7 +111,8 @@ jobs:
   capture:
     name: Capture (${{ matrix.device }} ${{ matrix.shard }}/2)
     needs: plan
-    runs-on: xcode-27
+    # Not xcode-27 for now: its simulators never rest (tools/ios/store_screenshots.sh).
+    runs-on: macos-26
     timeout-minutes: 150
     strategy:
       fail-fast: false
@@ -144,6 +145,9 @@ jobs:
           set -euo pipefail
           ./gradlew :shared:assembleSharedReleaseXCFramework --stacktrace 2>&1 | tee gradle.log
           ls shared/build/XCFrameworks/release/Shared.xcframework
+          # Its daemons would keep gigabytes the simulator needs.
+          ./gradlew --stop
+          pkill -f KotlinCompileDaemon || true
 
       - name: XcodeGen
         env:
@@ -155,6 +159,9 @@ jobs:
           (cd ios && xcodegen generate)
 
       - name: Capture
+        # Ends before the job does, so that what there is gets uploaded. The
+        # script itself stops at 120 minutes and says why.
+        timeout-minutes: 128
         env:
           LOCALES: ${{ inputs.locales }}
           SHARD: ${{ matrix.shard }}/2
@@ -172,7 +179,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload logs
-        if: failure()
+        if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: logs-${{ matrix.device }}-${{ matrix.shard }}
