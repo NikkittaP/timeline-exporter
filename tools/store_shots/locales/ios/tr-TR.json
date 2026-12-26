@@ -15,7 +15,7 @@
     ]
   },
   "hero": {
-    "eyebrow": "Timeline Exporter",
+    "eyebrow": "TIMELINE EXPORTER",
     "title": "Zaman çizelgeniz {tek haritada}",
     "sub": "Google Haritalar konum geçmişinizi keşfedin ve dışa aktarın"
   },
@@ -56,7 +56,7 @@
     "sub": "Cihazda işlenir. Hesap, reklam veya analiz yok."
   },
   "ipad_hero": {
-    "eyebrow": "Timeline Exporter",
+    "eyebrow": "TIMELINE EXPORTER",
     "title": "Zaman çizelgeniz, {büyük ekranda}",
     "sub": "Konum geçmişinizi iPad’de keşfedin"
   },

@@ -20,6 +20,9 @@ enum Design {
     /// A main action's label: wide enough to read as the thing to do, never
     /// edge to edge on a phone or a long bar on an iPad.
     static let actionLabelMaxWidth: CGFloat = 280
+    /// The start screen's two buttons ask whole questions: at 280 points six
+    /// languages lost the end of one, with room to spare on both sides.
+    static let welcomeLabelMaxWidth: CGFloat = 360
     static let selectedPlaceHex = "#0072B2"
 }
 
@@ -91,8 +94,8 @@ extension View {
     /// Label in a Form row otherwise takes the list's style, which puts the
     /// icon in a column of its own and the title at the leading edge: "Share
     /// GPX" sat left of centre on its button.
-    func actionLabelWidth() -> some View {
-        labelStyle(ActionLabelStyle())
+    func actionLabelWidth(_ maxWidth: CGFloat = Design.actionLabelMaxWidth) -> some View {
+        labelStyle(ActionLabelStyle(maxWidth: maxWidth))
     }
 
     /// The one main action of a sheet: Liquid Glass where the system has it.
@@ -107,14 +110,18 @@ extension View {
 }
 
 /// Icon and title side by side, centred together, at most a comfortable width.
+/// A title too long for a narrow phone gets a little smaller, not cut.
 struct ActionLabelStyle: LabelStyle {
+    var maxWidth: CGFloat = Design.actionLabelMaxWidth
+
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 8) {
             configuration.icon
             configuration.title
                 .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.75)
         }
-        .frame(maxWidth: Design.actionLabelMaxWidth)
+        .frame(maxWidth: maxWidth)
     }
 }
 
