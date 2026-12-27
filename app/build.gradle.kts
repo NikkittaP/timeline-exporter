@@ -226,7 +226,7 @@ android {
         //       export, then finishing the rest in under a second.
         //
         //       Root-caused against Timeline.json (62 MB, one of the dev
-        //       fixtures under F:/Timeline): rawSignals - the raw-ping
+        //       fixtures in ../test_data): rawSignals - the raw-ping
         //       fallback array every phone export carries after
         //       semanticSegments - starts at byte 5,164,108 of 62,884,513
         //       (8%), matching the report almost exactly. Once

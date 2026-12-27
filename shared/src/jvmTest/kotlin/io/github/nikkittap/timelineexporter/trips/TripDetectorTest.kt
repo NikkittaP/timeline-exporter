@@ -252,7 +252,7 @@ class TripDetectorTest {
 
     @Test
     fun `the reference year has the eight trips measured by hand`() {
-        val file = Path.of("F:/Timeline/Timeline_2.json")
+        val file = Path.of("../../test_data/Timeline_2.json")
         assumeTrue("Skipped: $file not present (developer-local only).", Files.exists(file))
         val parsed = Files.newInputStream(file).use { parseTimeline(it) }
         val trips = (detectTrips(parsed, TimeZone.of("Europe/Stockholm")) as TripDetection.Found).trips
@@ -269,7 +269,7 @@ class TripDetectorTest {
 
     @Test
     fun `the merged 13-year file counts drives without activities and flights only once`() {
-        val file = Path.of("F:/Timeline/Timeline_merged_big.json")
+        val file = Path.of("../../test_data/Timeline_merged_big.json")
         assumeTrue("Skipped: $file not present (developer-local only).", Files.exists(file))
         val parsed = Files.newInputStream(file).use { parseTimeline(it) }
         val trips = (detectTrips(parsed, TimeZone.of("Europe/Stockholm")) as TripDetection.Found).trips

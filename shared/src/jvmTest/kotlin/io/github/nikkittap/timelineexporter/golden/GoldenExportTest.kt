@@ -73,7 +73,7 @@ class GoldenExportTest {
             Input("inline-minute-offset") { parseTimeline(minuteOffset) },
         )
         for (n in localFiles) {
-            val path = Path.of("F:/Timeline/$n.json")
+            val path = Path.of("../../test_data/$n.json")
             if (Files.exists(path)) {
                 list += Input(n) { BufferedInputStream(Files.newInputStream(path)).use { parseTimeline(it) } }
             }

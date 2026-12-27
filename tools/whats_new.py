@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """In-app "What's new" notes from the store's tagged changelog files.
 
-    python tools/whats_new.py ../Whats_New_v1.9.3_tagged.txt [more files...]
+    python tools/whats_new.py ../docs/whats_new/Whats_New_v1.9.3_tagged.txt [more files...]
 
 Each argument is one `Whats_New_v<versionName>_tagged.txt` (the 18-locale block
 pasted into Play Console, see RELEASE_NOTES.md). Its version is taken from the

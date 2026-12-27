@@ -30,7 +30,7 @@ import kotlin.system.measureTimeMillis
  */
 class ColorByDayRealFileTest {
 
-    private val realFile: Path = Path.of("F:/Timeline/Timeline_merged_big.json")
+    private val realFile: Path = Path.of("../../test_data/Timeline_merged_big.json")
     private val zone: TimeZone = TimeZone.of("Europe/Stockholm")
 
     @Test

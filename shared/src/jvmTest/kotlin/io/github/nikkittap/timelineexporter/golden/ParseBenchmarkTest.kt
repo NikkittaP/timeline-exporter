@@ -14,7 +14,7 @@ import java.nio.file.Path
 class ParseBenchmarkTest {
     @Test
     fun `parse big timeline`() {
-        val path = Path.of("F:/Timeline/Timeline_merged_big.json")
+        val path = Path.of("../../test_data/Timeline_merged_big.json")
         assumeTrue("Skipped: pass -Dbench=true", System.getProperty("bench") == "true")
         assumeTrue("Skipped: $path not present", Files.exists(path))
 

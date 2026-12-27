@@ -17,7 +17,7 @@ Where things go at release time:
 | Artefact | Path |
 | --- | --- |
 | Store changelog, 18 locales | `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` |
-| Same text, one tagged file | `F:\Timeline\Whats_New_v<versionName>_tagged.txt` |
+| Same text, one tagged file | `../docs/whats_new/Whats_New_v<versionName>_tagged.txt` (outside git, beside this repo; older entries below name its former place, `F:\Timeline`) |
 | In-app "What's new" popup | `python tools/whats_new.py <that tagged file>` (writes `values*/whats_new.xml`, `WhatsNewNotes.kt`) |
 | The long-form notes | this file, under *Released* |
 

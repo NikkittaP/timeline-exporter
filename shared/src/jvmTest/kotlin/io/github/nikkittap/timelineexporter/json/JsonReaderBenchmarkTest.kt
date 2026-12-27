@@ -15,7 +15,7 @@ import java.nio.file.Path
  * Skipped unless run with `-Dbench=true` and the file exists.
  */
 class JsonReaderBenchmarkTest {
-    private val path = Path.of("F:/Timeline/Timeline_merged_big.json")
+    private val path = Path.of("../../test_data/Timeline_merged_big.json")
 
     @Test
     fun `tokenize big timeline`() {

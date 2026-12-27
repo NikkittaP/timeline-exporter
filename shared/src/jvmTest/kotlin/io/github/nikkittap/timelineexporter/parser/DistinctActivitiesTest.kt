@@ -53,7 +53,7 @@ class DistinctActivitiesTest {
 
     @Test
     fun `a single real export loses nothing`() {
-        val file = Path.of("F:/Timeline/Timeline_2.json")
+        val file = Path.of("../../test_data/Timeline_2.json")
         assumeTrue("Skipped: $file not present (developer-local only).", Files.exists(file))
         val parsed = Files.newInputStream(file).use { parseTimeline(it) }
         assertEquals(parsed.activities.size, parsed.distinctActivities.size)
@@ -61,7 +61,7 @@ class DistinctActivitiesTest {
 
     @Test
     fun `the merged file drops exactly its duplicates`() {
-        val file = Path.of("F:/Timeline/Timeline_merged_big.json")
+        val file = Path.of("../../test_data/Timeline_merged_big.json")
         assumeTrue("Skipped: $file not present (developer-local only).", Files.exists(file))
         val parsed = Files.newInputStream(file).use { parseTimeline(it) }
         val before = parsed.activities.sumOf { it.distanceMeters ?: 0.0 }

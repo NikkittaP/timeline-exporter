@@ -21,7 +21,7 @@ import kotlin.system.measureTimeMillis
  */
 class TimelineParserRealFileTest {
 
-    private val realFile: Path = Path.of("F:/Timeline/Timeline.json")
+    private val realFile: Path = Path.of("../../test_data/Timeline.json")
 
     @Test
     fun `parses real Timeline json if present`() {
@@ -132,7 +132,7 @@ class TimelineParserRealFileTest {
      */
     @Test
     fun `segment extraction matches the measured baseline for Timeline_2 json`() {
-        val file = Path.of("F:/Timeline/Timeline_2.json")
+        val file = Path.of("../../test_data/Timeline_2.json")
         assumeTrue(
             "Skipped: $file not present (this test is developer-local only).",
             Files.exists(file),

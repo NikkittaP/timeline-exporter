@@ -89,7 +89,7 @@ class TransportTest {
 
     @Test
     fun `the reference trips get the icons measured in the evaluation`() {
-        val file = Path.of("F:/Timeline/Timeline_merged_big.json")
+        val file = Path.of("../../test_data/Timeline_merged_big.json")
         assumeTrue("Skipped: $file not present (developer-local only).", Files.exists(file))
         val parsed = Files.newInputStream(file).use { parseTimeline(it) }
         val trips = (detectTrips(parsed, TimeZone.of("Europe/Stockholm")) as TripDetection.Found).trips

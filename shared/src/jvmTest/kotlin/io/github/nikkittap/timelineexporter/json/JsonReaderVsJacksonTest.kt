@@ -27,7 +27,7 @@ import kotlin.io.path.readText
  *
  * Inputs: every inline JSON fixture of the parser tests (pulled out of their
  * sources, so new fixtures are covered automatically), some hand-written
- * edge cases, and the developer-local F:/Timeline/ *.json exports (skipped
+ * edge cases, and the developer-local JSON exports in ../../test_data (skipped
  * when absent). Each input is walked plainly, with skipChildren() on every
  * few containers, and (small inputs) through a source that hands out one
  * byte per read, to exercise every buffer-boundary path.
@@ -78,9 +78,9 @@ class JsonReaderVsJacksonTest {
 
     @Test
     fun `real Timeline exports match Jackson`() {
-        val dir = Path.of("F:/Timeline")
+        val dir = Path.of("../../test_data")
         val files = if (Files.isDirectory(dir)) dir.listDirectoryEntries("*.json").sorted() else emptyList()
-        assumeTrue("Skipped: no F:/Timeline/*.json present (developer-local only)", files.isNotEmpty())
+        assumeTrue("Skipped: no ../../test_data/*.json present (developer-local only)", files.isNotEmpty())
         for (file in files) {
             for (skipEvery in listOf(0, 5)) {
                 val t0 = System.nanoTime()
