@@ -1,0 +1,21 @@
+{
+  "recap": {
+    "captions": [
+      { "at": 0, "text": "{headline}" },
+      { "at": 1.7, "text": "Google Maps Timeline<br>to travel video" },
+      { "at": 5, "text": "Your trips,<br>animated on a map" },
+      { "at": 8.4, "text": "Create it right<br>on your phone" }
+    ],
+    "headline": "Where did you travel in 2026?",
+    "end": { "at": 12.1, "title": "Timeline Exporter", "cta": "Create yours for free", "note": "Requires saved Google Maps Timeline data." }
+  },
+  "export": {
+    "captions": [
+      { "at": 0, "text": "Google Maps Timeline<br>to GPX &amp; KML" },
+      { "at": 2, "text": "Open your<br>Timeline.json" },
+      { "at": 5, "text": "Preview and filter your routes" },
+      { "at": 8, "text": "GPX · KML<br>GeoJSON · CSV" }
+    ],
+    "end": { "at": 12.1, "title": "Timeline Exporter", "line": "Free GPS export. No ads.", "cta": "Download free" }
+  }
+}
