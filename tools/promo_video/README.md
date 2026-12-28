@@ -64,3 +64,11 @@ Takes, in `<root>/video/ads_2026/takes`; all of invented trips, never a real Tim
 
 New takes need new cut times and tap positions in `SHOTS`. The system file
 picker is cut out of `open` and `export`.
+
+# Picture with the numbers, for a post
+
+    node stats_card.mjs OUT.png
+
+2160x3840, in the look of the September 2026 update video. The numbers are at
+the top of the file, with where each comes from. Keep them equal to the text of
+the post.
