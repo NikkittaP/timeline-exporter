@@ -27,6 +27,7 @@ struct FilmSheet: View {
     @State private var model = FilmModel()
     @State private var subject: FilmSubject
     @State private var look = FilmLook.night
+    @State private var framing = FilmFraming.full
     @State private var hideHome = true
     // Someone who turned animations off gets a still picture and a play button.
     @State private var playing = !UIAccessibility.isReduceMotionEnabled && UIAccessibility.isVideoAutoplayEnabled
@@ -47,12 +48,13 @@ struct FilmSheet: View {
         let subject: FilmSubject
         let trips: [Int64]
         let look: FilmLook
+        let framing: FilmFraming
         let hideHome: Bool
     }
 
     /// The system's own sheet on an iPad upright is 640 high, and the settings
     /// had to be scrolled under a small picture. A lower window cuts it down.
-    private static let uprightSheetHeight: CGFloat = 860
+    private static let uprightSheetHeight: CGFloat = 950
 
     /// Beside the settings on a wide sheet, and on a phone on its side, where
     /// an upright picture over them would be a stamp.
@@ -142,9 +144,10 @@ struct FilmSheet: View {
             .layoutPriority(1)
         }
         .background { light }
-        .task(id: Order(subject: choice.subject, trips: choice.trips.map(\.key), look: look, hideHome: hideHome)) {
+        .task(id: Order(subject: choice.subject, trips: choice.trips.map(\.key), look: look,
+                        framing: framing, hideHome: hideHome)) {
             guard let timeline = store.timeline else { return }
-            await model.show(timeline, choice: choice, hideHome: hideHome, look: look)
+            await model.show(timeline, choice: choice, hideHome: hideHome, look: look, framing: framing)
             guard !Task.isCancelled else { return }
             picked = model.film.map { Picked(scenes: $0.sceneCount, trips: $0.tripCount) }
         }
@@ -160,6 +163,7 @@ struct FilmSheet: View {
                     styles
                 }
                 .disabled(model.busy)
+                framings
                 VStack(alignment: .leading, spacing: 8) {
                     Toggle(isOn: $hideHome) {
                         VStack(alignment: .leading, spacing: 2) {
@@ -267,6 +271,25 @@ struct FilmSheet: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
                 .accessibilityIdentifier("filmStyle-\(style.rawValue)")
             }
+        }
+    }
+
+    /// The line under it stays for both: coming and going it would resize the
+    /// picture above.
+    private var framings: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Picker(selection: $framing) {
+                ForEach(FilmFraming.allCases) { Text($0.title).tag($0) }
+            } label: {
+                EmptyView()
+            }
+            .pickerStyle(.segmented)
+            .disabled(model.busy)
+            .accessibilityIdentifier("filmFraming")
+            Text(L.s("film_layout_note"))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 16)
         }
     }
 

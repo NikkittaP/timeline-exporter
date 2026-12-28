@@ -58,6 +58,9 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -85,6 +88,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -112,9 +116,11 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.nikkittap.timelineexporter.R
+import io.github.nikkittap.timelineexporter.film.FilmLayout
 import io.github.nikkittap.timelineexporter.film.FilmMapState
 import io.github.nikkittap.timelineexporter.film.FilmPlayer
 import io.github.nikkittap.timelineexporter.film.FilmStyle
+import io.github.nikkittap.timelineexporter.film.SafeZone
 import io.github.nikkittap.timelineexporter.film.filmYear
 import io.github.nikkittap.timelineexporter.parser.ParsedTimeline
 import io.github.nikkittap.timelineexporter.trips.Trip
@@ -143,6 +149,12 @@ private val FilmStyle.label: Int
         FilmStyle.NIGHT -> R.string.film_night
         FilmStyle.POSTER -> R.string.film_poster
         FilmStyle.PASSPORT -> R.string.film_passport
+    }
+
+private val FilmLayout.label: Int
+    get() = when (this) {
+        FilmLayout.FULL -> R.string.film_layout_full
+        FilmLayout.SOCIAL -> R.string.film_layout_social
     }
 
 /**
@@ -230,6 +242,7 @@ private fun FilmContent(
     // "All years" of a file with a single year is that year.
     val offer = offers.firstOrNull { it.id == choice } ?: offers.first()
     var style by rememberSaveable { mutableStateOf(FilmStyle.NIGHT) }
+    var layout by rememberSaveable { mutableStateOf(FilmLayout.FULL) }
     var hideHome by rememberSaveable { mutableStateOf(true) }
     val film by model.film.collectAsStateWithLifecycle()
     val owned by model.ownership.collectAsStateWithLifecycle()
@@ -240,10 +253,10 @@ private fun FilmContent(
         model.connect()
         onPauseOrDispose { }
     }
-    LaunchedEffect(offer, style, hideHome, owned.owned) {
+    LaunchedEffect(offer, style, layout, hideHome, owned.owned) {
         model.show(
             FilmSubject(timeline, offer.trips, allYears = offer.id == FilmChoice.ALL),
-            style, hideHome, signed = !owned.owned, map.files,
+            style, layout, hideHome, signed = !owned.owned, map.files,
         )
     }
 
@@ -284,6 +297,7 @@ private fun FilmContent(
                 }
             }
         }
+        LayoutSwitch(layout, !busy) { layout = it }
         HideHome(hideHome, !busy) { hideHome = it }
         val plan = (film as? FilmState.Ready)?.film?.plan
         if (plan != null && plan.skipped > 0) {
@@ -432,6 +446,8 @@ private fun Player(ready: FilmState.Ready, still: Still, running: Boolean, playi
                 }
             },
         )
+        // Over the picture and not in it, so no recording can have them.
+        if (ready.film.layout == FilmLayout.SOCIAL) Canvas(Modifier.fillMaxSize()) { guides() }
         val action = stringResource(if (playing) R.string.film_pause else R.string.film_play)
         Box(
             contentAlignment = Alignment.Center,
@@ -472,6 +488,17 @@ private fun Player(ready: FilmState.Ready, still: Still, running: Boolean, playi
             )
         }
     }
+}
+
+/** The borders of [SafeZone]: white over a shadow, to be seen on every style. */
+private fun DrawScope.guides() {
+    val unit = size.width / SafeZone.WIDTH
+    val corner = Offset(SafeZone.LEFT * unit, SafeZone.TOP * unit)
+    val zone = Size((SafeZone.RIGHT - SafeZone.LEFT) * unit, (SafeZone.BOTTOM - SafeZone.TOP) * unit)
+    val round = CornerRadius(4.dp.toPx())
+    val dashes = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))
+    drawRoundRect(Color.Black.copy(alpha = .35f), corner, zone, round, Stroke(3.dp.toPx(), pathEffect = dashes))
+    drawRoundRect(Color.White.copy(alpha = .9f), corner, zone, round, Stroke(1.5.dp.toPx(), pathEffect = dashes))
 }
 
 // ---------- the controls ----------
@@ -554,6 +581,25 @@ private fun DrawScope.miniature(style: FilmStyle) {
                 )
             }
         }
+    }
+}
+
+/** Where the video keeps its words: over the whole picture, or clear of what social networks put on it. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LayoutSwitch(selected: FilmLayout, enabled: Boolean, onSelect: (FilmLayout) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            FilmLayout.entries.forEachIndexed { index, layout ->
+                SegmentedButton(
+                    selected = layout == selected,
+                    onClick = { onSelect(layout) },
+                    enabled = enabled,
+                    shape = SegmentedButtonDefaults.itemShape(index, FilmLayout.entries.size, MaterialTheme.shapes.small),
+                ) { Fitting(stringResource(layout.label)) }
+            }
+        }
+        Note(stringResource(R.string.film_layout_note))
     }
 }
 

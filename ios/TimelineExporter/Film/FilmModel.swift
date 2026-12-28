@@ -56,7 +56,7 @@ final class FilmModel {
     }
 
     /// Plans the video for these choices. A video already made was of others.
-    func show(_ timeline: CoreTimeline, choice: FilmChoice, hideHome: Bool, look: FilmLook) async {
+    func show(_ timeline: CoreTimeline, choice: FilmChoice, hideHome: Bool, look: FilmLook, framing: FilmFraming) async {
         cancel()
         output = .none
         plans += 1
@@ -67,7 +67,7 @@ final class FilmModel {
             if plan == plans { preview = .preparing }
         }
         let planned = await studio.plan(timeline, keys: choice.trips.map(\.key), allYears: choice.subject == .all,
-                                        hideHome: hideHome, look: look)
+                                        hideHome: hideHome, look: look, framing: framing)
         slow.cancel()
         guard plan == plans else { return }
         switch planned {

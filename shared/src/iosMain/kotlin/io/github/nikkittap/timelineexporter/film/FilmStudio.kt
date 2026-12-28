@@ -74,7 +74,7 @@ class ReadyFilm internal constructor(
 
 /**
  * Plans films from the files in [folder] and [fonts] (see FilmFiles). Keeps the names and the last plan, so
- * that another style comes at once. Call it from one thread at a time, not the
+ * that another style or layout comes at once. Call it from one thread at a time, not the
  * main one: planning takes a moment.
  */
 class FilmStudio(folder: String, fonts: String) {
@@ -91,6 +91,7 @@ class FilmStudio(folder: String, fonts: String) {
         hideHome: Boolean,
         secret: Long,
         style: FilmStyle,
+        layout: FilmLayout,
         language: String,
         texts: FilmTexts,
     ): FilmOffer = try {
@@ -104,7 +105,7 @@ class FilmStudio(folder: String, fonts: String) {
             Planned(ask, session, towns, session.planFilm(keys, towns, allYears, hideHome, secret))
         }
         last = now
-        FilmOffer(now.plan?.let { ReadyFilm(Film(it, style), files, now.towns, language, texts) }, null)
+        FilmOffer(now.plan?.let { ReadyFilm(Film(it, style, layout), files, now.towns, language, texts) }, null)
     } catch (e: Exception) {
         FilmOffer(null, e.message ?: "The film was not planned")
     }

@@ -8,6 +8,9 @@
     <string name="film_night">रात की उड़ान</string>
     <string name="film_poster">पोस्टर</string>
     <string name="film_passport">पासपोर्ट</string>
+    <string name="film_layout_full">फ़ुल स्क्रीन</string>
+    <string name="film_layout_social">सोशल मीडिया</string>
+    <string name="film_layout_note">सोशल मीडिया के लिए टेक्स्ट ऐप के बटन और कैप्शन से दूर रहता है। डैश वाला फ़्रेम वीडियो में नहीं होगा।</string>
     <string name="film_hide_home">घर छिपाएँ</string>
     <string name="film_hide_home_note">घर के पास के रास्ते नहीं दिखाए जाते</string>
     <string name="film_make">वीडियो बनाएँ</string>

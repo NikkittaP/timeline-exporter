@@ -8,6 +8,9 @@
     <string name="film_night">夜航</string>
     <string name="film_poster">海报</string>
     <string name="film_passport">护照</string>
+    <string name="film_layout_full">全屏</string>
+    <string name="film_layout_social">社交媒体</string>
+    <string name="film_layout_note">用于社交媒体时，文字会避开应用的按钮和说明。虚线框不会出现在视频中。</string>
     <string name="film_hide_home">隐藏住处</string>
     <string name="film_hide_home_note">住处附近的路线不会显示</string>
     <string name="film_make">创建视频</string>

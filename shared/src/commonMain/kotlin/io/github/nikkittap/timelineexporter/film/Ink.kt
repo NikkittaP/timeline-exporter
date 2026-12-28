@@ -49,7 +49,8 @@ private fun isEast(c: Char): Boolean = c in '\u2e80'..'\u9fff' || c in '\uac00'.
 /**
  * Words and small pictures as textures. Sizes and places are for a picture
  * 1080 wide. A right-to-left film is laid out from the right by [start] and
- * [end]; the map itself never turns around.
+ * [end]; the map itself never turns around. All of it lands where the [sheet]
+ * puts it, except what is given in pixels.
  */
 internal class Ink(private val gl: Gl, private val type: Typesetter, private val rightToLeft: Boolean) {
     class Word(val texture: Int, val w: Float, val h: Float, val side: Float, val base: Float, val advance: Float) {
@@ -64,6 +65,7 @@ internal class Ink(private val gl: Gl, private val type: Typesetter, private val
     private var turn = 0
     var u = 1f
         private set
+    var sheet = Sheet.WHOLE
 
     fun create(width: Int, height: Int) {
         this.width = width
@@ -90,7 +92,9 @@ internal class Ink(private val gl: Gl, private val type: Typesetter, private val
     private fun squeeze(text: String, face: FilmFace) = if (text.all(::standsAlone)) face.squeeze else 1f
     private fun spacing(text: String, face: FilmFace) = if (text.all(::standsAlone)) face.spacing else 0f
 
-    fun measure(text: String, face: FilmFace, size: Float): Float = widths.getOrPut("$face/$size/$text") {
+    fun measure(text: String, face: FilmFace, size: Float): Float = measured(text, face, size * sheet.scale) / sheet.scale
+
+    private fun measured(text: String, face: FilmFace, size: Float): Float = widths.getOrPut("$face/$size/$text") {
         type.measure(text, face, size * u, squeeze(text, face), spacing(text, face)) / u
     }
 
@@ -99,6 +103,10 @@ internal class Ink(private val gl: Gl, private val type: Typesetter, private val
         return if (m > width) size * width / m else size
     }
 
+    /** How far the text reaches on the sheet. */
+    private fun advance(text: String, face: FilmFace, size: Float) = word(text, face, size * sheet.scale).advance / sheet.scale
+
+    /** [size] is that on the film. */
     private fun word(text: String, face: FilmFace, size: Float): Word = words.getOrPut("$face/$size/$text") {
         val l = type.draw(text, face, size * u, squeeze(text, face), spacing(text, face))
         Word(upload(l.width, l.height, l.cover), l.width.toFloat(), l.height.toFloat(), l.left, l.base, l.advance / u)
@@ -130,12 +138,12 @@ internal class Ink(private val gl: Gl, private val type: Typesetter, private val
     /** A line of text from its left edge; [y] is the line the letters stand on. */
     fun left(text: String, face: FilmFace, size: Float, x: Float, y: Float, rgb: Int, a: Float) {
         if (a <= NOTHING || text.isEmpty()) return
-        val w = word(text, face, size)
-        stamp(w, x * u - w.side + w.w / 2, y * u - w.base + w.h / 2, 1f, 0f, rgb, a)
+        val w = word(text, face, size * sheet.scale)
+        stamp(w, sheet.x(x) * u - w.side + w.w / 2, sheet.y(y) * u - w.base + w.h / 2, 1f, 0f, rgb, a)
     }
 
     private fun right(text: String, face: FilmFace, size: Float, x: Float, y: Float, rgb: Int, a: Float) {
-        if (a > NOTHING) left(text, face, size, x - word(text, face, size).advance, y, rgb, a)
+        if (a > NOTHING) left(text, face, size, x - advance(text, face, size), y, rgb, a)
     }
 
     /** From the side reading starts at, [x] away from it. */
@@ -147,7 +155,7 @@ internal class Ink(private val gl: Gl, private val type: Typesetter, private val
         if (rightToLeft) left(text, face, size, x, y, rgb, a) else right(text, face, size, 1080 - x, y, rgb, a)
 
     fun middle(text: String, face: FilmFace, size: Float, x: Float, y: Float, rgb: Int, a: Float) {
-        if (a > NOTHING) left(text, face, size, x - word(text, face, size).advance / 2, y, rgb, a)
+        if (a > NOTHING) left(text, face, size, x - advance(text, face, size) / 2, y, rgb, a)
     }
 
     /** Any picture around its centre, in pixels. */
@@ -156,7 +164,7 @@ internal class Ink(private val gl: Gl, private val type: Typesetter, private val
 
     /** A picture pulled over a rectangle. */
     fun stretch(w: Word, x: Float, y: Float, wide: Float, high: Float, rgb: Int, a: Float) =
-        draw(w, (x + wide / 2) * u, (y + high / 2) * u, wide * u, high * u, 0f, rgb, a)
+        draw(w, sheet.x(x + wide / 2) * u, sheet.y(y + high / 2) * u, wide * sheet.scale * u, high * sheet.scale * u, 0f, rgb, a)
 
     private fun draw(word: Word, x: Float, y: Float, w: Float, h: Float, angle: Float, rgb: Int, a: Float) {
         if (a <= NOTHING) return

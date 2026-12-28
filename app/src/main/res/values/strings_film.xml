@@ -8,6 +8,9 @@
     <string name="film_night">Night flight</string>
     <string name="film_poster">Poster</string>
     <string name="film_passport">Passport</string>
+    <string name="film_layout_full">Full screen</string>
+    <string name="film_layout_social">Social media</string>
+    <string name="film_layout_note">For social media, text stays clear of the apps’ buttons and captions. The dashed frame is not in the video.</string>
     <string name="film_hide_home">Hide home</string>
     <string name="film_hide_home_note">Routes near home are left out</string>
     <string name="film_make">Create video</string>

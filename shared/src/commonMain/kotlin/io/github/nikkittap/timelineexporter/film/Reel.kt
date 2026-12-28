@@ -108,6 +108,30 @@ internal class Act(val leg: Leg, val start: Float, pace: Float, val chapter: Boo
     }
 }
 
+/**
+ * How the camera leaves room for the words of a style, in halves of the
+ * picture's height. [shift] is how far above the middle the camera's target
+ * is, [ends] the same while the whole globe is in view, [horizon] the height
+ * of the horizon on the way, and a trip's summary looks past the trip, [south]
+ * of its middle by this part of the view, which is [wide] times the trip and
+ * as wide as [tall] times its height.
+ */
+private class Stage(val shift: Double, val ends: Double, val horizon: Double, val south: Double, val wide: Double, val tall: Double)
+
+private fun stage(style: FilmStyle, layout: FilmLayout) = when (layout) {
+    FilmLayout.FULL -> when (style) {
+        FilmStyle.NIGHT -> Stage(.16, .16, .66, .05, 1.5, 1.7)
+        FilmStyle.POSTER -> Stage(-.20, -.20, .40, .45, 1.5, 1.7)
+        FilmStyle.PASSPORT -> Stage(0.0, 0.0, .60, .15, 1.75, 1.7)
+    }
+    // The words are higher here, and so is what they leave free.
+    FilmLayout.SOCIAL -> when (style) {
+        FilmStyle.NIGHT -> Stage(.31, .45, .92, .10, 1.5, 1.9)
+        FilmStyle.POSTER -> Stage(-.10, -.30, .30, .55, 1.5, 1.9)
+        FilmStyle.PASSPORT -> Stage(.15, -.05, .48, .15, 1.9, 2.2)
+    }
+}
+
 /** The camera at one moment. [eye] is relative to [target], along [east], [north] and up there. */
 internal class View(
     val target: DoubleArray,
@@ -168,7 +192,8 @@ internal class View(
  * is a function of time alone, so the preview can jump anywhere and a slow
  * phone records the same film as a fast one.
  */
-internal class Reel(val plan: FilmPlan, val style: FilmStyle) {
+internal class Reel(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLayout = FilmLayout.FULL) {
+    private val stage = stage(style, layout)
     val opening = OPENING
     val acts: List<Act>
     val outro: Float
@@ -294,14 +319,9 @@ internal class Reel(val plan: FilmPlan, val style: FilmStyle) {
         }
         if (t < act.ride) {
             val f = ((t - act.land) / (act.ride - act.land)).toDouble()
-            val horizon = when (style) {
-                FilmStyle.NIGHT -> .66
-                FilmStyle.POSTER -> .40
-                FilmStyle.PASSPORT -> .60
-            }
             return key(
                 leg.route.point(act.ridden(t + .12f)), near * (1 + .25 * sin(PI * f)),
-                lean(near / (2 * TAN_X) / EARTH_KM, horizon), turn * (14 + 30 * f),
+                lean(near / (2 * TAN_X) / EARTH_KM, stage.horizon), turn * (14 + 30 * f),
             )
         }
         val f = ((t - act.ride) / (act.end - act.ride)).toDouble()
@@ -310,14 +330,8 @@ internal class Reel(val plan: FilmPlan, val style: FilmStyle) {
 
     /** The whole trip, moved up or down to leave room for the summary. */
     private fun card(act: Act, pitch: Double, bearing: Double): DoubleArray {
-        val passport = style == FilmStyle.PASSPORT
-        val w = min(WIDEST, max(act.frame.extent * if (passport) 1.75 else 1.5, act.frame.tall * 1.7) + 110)
-        val south = when (style) {
-            FilmStyle.NIGHT -> .05
-            FilmStyle.POSTER -> .45
-            FilmStyle.PASSPORT -> .15
-        }
-        val lat = max(-85.0, act.frame.lat - min(w, 5000.0) * south / 111.2)
+        val w = min(WIDEST, max(act.frame.extent * stage.wide, act.frame.tall * stage.tall) + 110)
+        val lat = max(-85.0, act.frame.lat - min(w, 5000.0) * stage.south / 111.2)
         return key(Sphere.unit(lat, act.frame.lon), w, pitch, bearing)
     }
 
@@ -326,25 +340,24 @@ internal class Reel(val plan: FilmPlan, val style: FilmStyle) {
         var pitch = .8
         repeat(12) {
             val e = sqrt(1 + d * d + 2 * d * cos(pitch))
-            val psi = asin(1 / e) - atan((height - shift) * TAN_Y)
+            val psi = asin(1 / e) - atan((height - stage.shift) * TAN_Y)
             pitch = asin(min(.985, e * sin(psi)))
         }
         return min(74.0, degrees(pitch))
     }
 
-    private val shift: Double
-        get() = when (style) {
-            FilmStyle.NIGHT -> .16
-            FilmStyle.POSTER -> -.20
-            FilmStyle.PASSPORT -> 0.0
-        }
+    /** From the globe's place to the trips' on the first flight, and back as the camera rises at the end. */
+    private fun shift(t: Float): Double {
+        val globe = max(1 - ease((t - opening + .5f) / 2f), ease((t - outro) / 1.7f))
+        return stage.shift + (stage.ends - stage.shift) * globe
+    }
 
     fun view(t: Float): View {
         val at = (t * FILM_FPS).toDouble().coerceIn(0.0, track.size - 1.001)
         val i = at.toInt()
         val f = at - i
         val k = DoubleArray(6) { track[i][it] + (track[i + 1][it] - track[i][it]) * f }
-        return View(Sphere.normal(doubleArrayOf(k[0], k[1], k[2])), exp(k[3]), k[4], k[5], shift)
+        return View(Sphere.normal(doubleArrayOf(k[0], k[1], k[2])), exp(k[3]), k[4], k[5], shift(t))
     }
 
     private fun key(p: DoubleArray, width: Double, pitch: Double, bearing: Double) =

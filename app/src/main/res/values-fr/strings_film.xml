@@ -8,6 +8,9 @@
     <string name="film_night">Vol de nuit</string>
     <string name="film_poster">Affiche</string>
     <string name="film_passport">Passeport</string>
+    <string name="film_layout_full">Plein écran</string>
+    <string name="film_layout_social">Réseaux sociaux</string>
+    <string name="film_layout_note">Pour les réseaux sociaux, le texte reste à l’écart des boutons et des légendes des applis. Le cadre en pointillés n’est pas dans la vidéo.</string>
     <string name="film_hide_home">Masquer le domicile</string>
     <string name="film_hide_home_note">Les trajets près du domicile sont omis</string>
     <string name="film_make">Créer la vidéo</string>

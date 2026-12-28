@@ -86,6 +86,9 @@ internal class Scene(
     private val acts = reel.acts
     private val ground = Ground(gl, map)
     private val ink = Ink(gl, type, words.rightToLeft)
+    private val social = reel.layout == FilmLayout.SOCIAL
+    private val top = Sheet.top(reel.layout)
+    private val bottom = Sheet.bottom(reel.layout)
     private val texts = ArrayList<Texts>()
     private var width = 0
     private var height = 0
@@ -176,9 +179,12 @@ internal class Scene(
 
     private fun around(x: Float, y: Float, r: Float) = Box(x - r, y - r, x + r, y + r)
 
+    /** A name on the map is only made smaller where it has to fit between borders. */
+    private fun tagSize(name: String) = if (social) ink.fit(name, tag, tagSize, SafeZone.RIGHT - SafeZone.LEFT - 8) else tagSize
+
     private fun box(x: Float, y: Float, name: String, side: Int): Box {
-        val w = ink.measure(name, tag, tagSize)
-        val h = tagSize
+        val h = tagSize(name)
+        val w = ink.measure(name, tag, h)
         val left = when (side) {
             0, 1 -> x - w / 2
             2 -> x + 30
@@ -190,6 +196,17 @@ internal class Scene(
             else -> y - h / 2
         }
         return Box(left, top, left + w, top + h)
+    }
+
+    /** Names on the map stay between these heights, clear of the other words, where the words are close together. */
+    private val ceiling = when (style) {
+        FilmStyle.PASSPORT -> top.y(350f)
+        else -> top.y(110f)
+    }
+    private val floor = when (style) {
+        FilmStyle.NIGHT -> bottom.y(1480f)
+        FilmStyle.POSTER -> bottom.y(1745f)
+        FilmStyle.PASSPORT -> bottom.y(1700f)
     }
 
     /** On a picture 1080 wide: x, y and the depth. */
@@ -230,7 +247,8 @@ internal class Scene(
                     if (j < i) cost += a.over(box(at[j][0], at[j][1], leg.stops[j].name, sides[j])) * 2
                 }
                 for (p in road) if (p[0] > a.left && p[0] < a.right && p[1] > a.top && p[1] < a.bottom) cost += 5
-                if (a.left < 20 || a.right > 1060) cost += 500
+                val out = if (social) a.left < SafeZone.LEFT || a.right > SafeZone.RIGHT || a.top < ceiling || a.bottom > floor else a.left < 20 || a.right > 1060
+                if (out) cost += 500
                 if (cost < best) {
                     best = cost
                     sides[i] = side
@@ -259,6 +277,14 @@ internal class Scene(
     }
 
     // ---- One frame.
+
+    /** Writes on a [sheet]; everything outside goes straight on the film. */
+    private inline fun on(sheet: Sheet, write: () -> Unit) {
+        val before = ink.sheet
+        ink.sheet = sheet
+        write()
+        ink.sheet = before
+    }
 
     private lateinit var v: View
     private var t = 0f
@@ -599,8 +625,13 @@ internal class Scene(
                 if (q[2] < 0) continue
                 val x = q[0]
                 val y = q[1]
-                val floor = tall * if (style == FilmStyle.NIGHT) .70f else .80f
-                val edge = shown * clamp(min(x - 70, 1010 - x) / 50) * clamp((y - tall * .23f) / 90) * clamp((floor - y) / 90)
+                val edge = shown * if (social) {
+                    val half = ink.measure(n.text, tag, 29f) / 2 + 4
+                    clamp(min(x - half - SafeZone.LEFT, SafeZone.RIGHT - half - x) / 50) * clamp((y - ceiling - 40) / 90) * clamp((floor - 30 - y) / 90)
+                } else {
+                    val floor = tall * if (style == FilmStyle.NIGHT) .70f else .80f
+                    clamp(min(x - 70, 1010 - x) / 50) * clamp((y - tall * .23f) / 90) * clamp((floor - y) / 90)
+                }
                 if (halo != null) for (g in 0..3) {
                     ink.middle(n.text, tag, 29f, x + (g and 1) * 6 - 3, y + 9 + (g shr 1) * 6 - 3, halo, edge * .7f)
                 }
@@ -644,13 +675,19 @@ internal class Scene(
         }
         val b = box(x, y, s.name, side)
         // Pushed inside while its point is on the picture.
-        val left = b.left + if (x > -40 && x < 1120) max(0f, 30 - b.left) - max(0f, b.right - 1050) else 0f
-        val base = b.top + tagSize * .84f + (1 - pop) * 14
+        val low = if (social) SafeZone.LEFT + 4 else 30f
+        val high = if (social) SafeZone.RIGHT - 4 else 1050f
+        val left = b.left + if (social || x > -40 && x < 1120) max(0f, low - b.left) - max(0f, b.right - high) else 0f
+        val size = tagSize(s.name)
+        val base = b.top + size * .84f + (1 - pop) * 14
+        // A name leaves with its point when that goes under the other words or off the picture.
+        val seen = if (social) clamp((b.top - ceiling) / 20) * clamp((floor - b.bottom - 14) / 20) * clamp((min(x, 1080 - x) + 40) / 40) else 1f
+        val shade = a * pop * seen
         if (halo != null) for (g in 0..7) {
             val w = g * PI / 4
-            ink.left(s.name, tag, tagSize, left + (cos(w) * 4).toFloat(), base + (sin(w) * 4).toFloat(), halo, a * pop * .8f)
+            ink.left(s.name, tag, size, left + (cos(w) * 4).toFloat(), base + (sin(w) * 4).toFloat(), halo, shade * .8f)
         }
-        ink.left(s.name, tag, tagSize, left, base, own, a * pop)
+        ink.left(s.name, tag, size, left, base, own, shade)
     }
 
     // ---- What all styles say.
@@ -670,10 +707,10 @@ internal class Scene(
     }
 
     /** Whose map it is, in the last scene. */
-    private fun credit(face: FilmFace, rgb: Int, z: Float) {
+    private fun credit(face: FilmFace, rgb: Int, z: Float, y: Float = 1862f) {
         if (z <= 0) return
         val a = ease((z - 1) / .6f)
-        ink.start(words.sources, face, 22f, if (style == FilmStyle.POSTER) 60f else 76f, 1862f, rgb, .5f * a)
+        ink.start(words.sources, face, 22f, if (style == FilmStyle.POSTER) 60f else 76f, y, rgb, .5f * a)
     }
 
     /**
@@ -681,8 +718,8 @@ internal class Scene(
      * unless paid off. The icon is a [tile] with the [track] on it, in the
      * colours of the style.
      */
-    private fun mark(face: FilmFace, rgb: Int, tile: Int, track: Int, halo: Int? = null, strip: Int? = null) {
-        val name = words.sign ?: return
+    private fun mark(face: FilmFace, rgb: Int, tile: Int, track: Int, halo: Int? = null, strip: Int? = null) = on(top) {
+        val name = words.sign ?: return@on
         val size = ink.fit(name, face, 40f, 820f)
         val icon = if (strip == null) Ink.LOGO.toFloat() else 40f
         val wide = icon + 14 + ink.measure(name, face, size)
@@ -720,8 +757,15 @@ internal class Scene(
         val quiet = 0xbcc6ee
         val middle = ease((t - acts[0].start - .6f) / .8f) * (1 - ease((t - reel.outro + .6f) / .6f))
         val ends = max(1 - ease((t - 2.4f) / .8f), ease((t - reel.outro) / .8f))
-        ink.stretch(ink.fade("dusk", 0f, 0f, .35f, .33f, .75f, .87f, 1f, 1f), 0f, 1180f, 1080f, tall - 1180, 0x0a0d2b, .86f * max(middle, .85f * ends))
+        val dusk = if (social) ink.fade("dusk", 0f, 0f, .2f, .33f, .4f, .87f, .57f, 1f, 1f, .75f) else ink.fade("dusk", 0f, 0f, .35f, .33f, .75f, .87f, 1f, 1f)
+        val from = bottom.y(1180f)
+        ink.stretch(dusk, 0f, from, 1080f, tall - from, 0x0a0d2b, .86f * max(middle, .85f * ends))
         names(0xffffff, 0xcdd5f5, 0x17143c)
+        on(bottom) { nightWords(white, quiet) }
+        mark(FilmFace.PLAIN, white, tile = 0x1976d2, track = 0xffffff)
+    }
+
+    private fun nightWords(white: Int, quiet: Int) {
         val a = 1 - ease((t - 2.5f) / .45f)
         if (a > 0) {
             val size = words.title.minOf { ink.fit(it, FilmFace.THIN, 200f, 950f) }
@@ -755,7 +799,6 @@ internal class Scene(
             ink.start(totals(), FilmFace.PLAIN, ink.fit(totals(), FilmFace.PLAIN, 46f, 930f), 76f, 1760f, quiet, ease((z - .7f) / .5f))
         }
         credit(FilmFace.PLAIN, 0xffffff, z)
-        mark(FilmFace.PLAIN, white, tile = 0x1976d2, track = 0xffffff)
     }
 
     /** The big words of a trip's summary and the line under them. */
@@ -775,7 +818,7 @@ internal class Scene(
         return ((1 - (tan(angle) / TAN_Y + v.shift)) * tall / 2).toFloat()
     }
 
-    private fun headline() {
+    private fun headline() = on(top) {
         val heavy = FilmFace.HEAVY
         val a = 1 - ease((t - 2.6f) / .5f)
         if (a > 0) {
@@ -783,10 +826,10 @@ internal class Scene(
             val size = lines.minOf { ink.fit(it, heavy, if (lines.size > 1) 365f else 460f, 960f) }
             for ((i, s) in lines.withIndex()) {
                 val k = glide((t - .25f - i * .2f) / 1.0f)
-                ink.start(s, heavy, size, 56f, 120 + size * (.72f + .8f * i) + (1 - k) * 900 - (1 - a) * 160, OPENING_INKS.ink, 1f)
+                ink.start(s, heavy, size, 56f, 120 + size * (.72f + .8f * i) + (1 - k) * 900 - if (social) 0f else (1 - a) * 160, OPENING_INKS.ink, if (social) a else 1f)
             }
         }
-        val edge = horizon()
+        val edge = top.back(horizon())
         for ((i, act) in acts.withIndex()) {
             val c = act.clock(t)
             if (t < act.start || c > RIDE + .8f) continue
@@ -800,21 +843,37 @@ internal class Scene(
             val size = ink.fit(s, heavy, 560f, 968f)
             val cap = size * .711f
             val k = glide((c + .55f) / 1.15f)
-            val y = edge + cap * .03f + (1 - k) * cap * 1.25f - ease((c - RIDE) / .6f) * (edge + 100)
+            val gone = ease((c - RIDE) / .6f)
+            // Leaves over the top, or, where buttons may be, the way it came and never above the sign.
+            val y = if (social) max(edge, cap + 120) + cap * .03f + max(1 - k, gone) * cap * 1.25f
+            else edge + cap * .03f + (1 - k) * cap * 1.25f - gone * (edge + 100)
             ink.middle(s, heavy, size, 540f, y, inksOf(i).ink, 1f)
         }
         if (t > reel.outro + .7f) {
             val drop = (1 - glide((t - reel.outro - .8f) / 1.1f)) * 900
             val s = words.number(totalKm)
-            val size = ink.fit(s, heavy, 560f, 968f)
+            val size = ink.fit(s, heavy, if (social) 430f else 560f, 968f)
             ink.start(s, heavy, size, 56f, 110 + size * .74f + drop, OUTRO_INKS.ink, 1f)
             ink.start(words.world, FilmFace.BOLD, ink.fit(words.world, FilmFace.BOLD, 66f, 960f), 60f, 110 + size * .92f + 58 + drop, OUTRO_INKS.ink, 1f)
+            // Below the globe there is no room for the rest between borders.
+            if (social) {
+                ink.start(totals(), heavy, ink.fit(totals(), heavy, 96f, 960f), 58f, 110 + size * .92f + 160 + drop, OUTRO_INKS.ink, 1f)
+                credit(FilmFace.BOLD, OUTRO_INKS.ink, t - reel.outro - .9f, 110 + size * .92f + 204 + drop)
+            }
         }
     }
 
     private fun poster() {
         names(0xffffff, 0, inks.ink)
-        ink.start(years, FilmFace.HEAVY, ink.fit(years, FilmFace.HEAVY, 190f, 960f), 56f, 1836f, OPENING_INKS.ink, ease((t - 1.1f) / .4f) * (1 - ease((t - 2.5f) / .4f)))
+        on(bottom) { posterWords() }
+        mark(FilmFace.BOLD, inks.sky, tile = inks.sky, track = inks.ink, strip = inks.ink)
+    }
+
+    private fun posterWords() {
+        val opened = ease((t - 1.1f) / .4f) * (1 - ease((t - 2.5f) / .4f))
+        // Between borders the globe is behind it, as dark as the ink.
+        if (social) slab(years, false, 1812f, OPENING_INKS, opened, 600f)
+        else ink.start(years, FilmFace.HEAVY, ink.fit(years, FilmFace.HEAVY, 190f, 960f), 56f, 1836f, OPENING_INKS.ink, opened)
         for ((i, act) in acts.withIndex()) {
             val c = act.clock(t)
             if (t < act.start || c < -.2f || c > RIDE + CARD) continue
@@ -828,27 +887,33 @@ internal class Scene(
             val (big, line) = summary(leg)
             val s = words.upper(big)
             val size = ink.fit(s, FilmFace.HEAVY, 600f, 960f)
-            val drop = (1 - glide(d / .9f) + ease((c - RIDE - CARD + .3f) / .3f)) * 620
-            val y = (if (line != null) 1700 else 1790) + drop
-            ink.start(s, FilmFace.HEAVY, size, if (words.rightToLeft) 48f else 68f, y + 13, q.ink, 1f)
-            ink.start(s, FilmFace.HEAVY, size, 58f, y, 0xffffff, 1f)
-            if (line != null) slab(line, false, 1812 + drop, q, 1f, 940f)
+            val away = 1 - glide(d / .9f) + ease((c - RIDE - CARD + .3f) / .3f)
+            // Comes from below the picture, or out of the air where buttons may be below.
+            val drop = away * if (social) 45 else 620
+            val shown = if (social) clamp(1 - away) else 1f
+            val y = (if (line != null) 1700 else if (social) 1715 else 1790) + drop
+            ink.start(s, FilmFace.HEAVY, size, if (words.rightToLeft) 48f else 68f, y + 13, q.ink, shown)
+            ink.start(s, FilmFace.HEAVY, size, 58f, y, 0xffffff, shown)
+            if (line != null) slab(line, false, 1812 + drop, q, shown, 940f)
         }
         val z = t - reel.outro - .9f
-        if (z > 0) {
+        if (z > 0 && !social) {
             val s = totals()
             ink.start(s, FilmFace.HEAVY, ink.fit(s, FilmFace.HEAVY, 120f, 960f), 58f, 1790f, OUTRO_INKS.ink, ease((z - .4f) / .4f))
             credit(FilmFace.BOLD, OUTRO_INKS.ink, z)
         }
-        mark(FilmFace.BOLD, inks.sky, tile = inks.sky, track = inks.ink, strip = inks.ink)
     }
 
-    /** Text on a strip of ink, 60 from the side it begins at or, with [last], ends at. */
+    /**
+     * Text on a strip of ink, 60 from the side it begins at or, with [last],
+     * ends at. The strip is wider than other words, so between borders it moves in.
+     */
     private fun slab(s: String, last: Boolean, y: Float, q: Inks, a: Float, widest: Float) {
         if (a <= 0) return
-        val size = ink.fit(s, FilmFace.BOLD, 52f, widest)
+        val inset = if (social) 74f else 60f
+        val size = ink.fit(s, FilmFace.BOLD, 52f, if (social) widest * (1080 - 2 * inset) / 960 else widest)
         val w = ink.measure(s, FilmFace.BOLD, size)
-        val left = if (last != words.rightToLeft) 1020 - w else 60f
+        val left = if (last != words.rightToLeft) 1080 - inset - w else inset
         ink.stretch(ink.block(), left - 18, y - 52, w + 36, 72f, q.ink, a)
         ink.left(s, FilmFace.BOLD, size, left, y - (52 - size) * .35f, q.sky, a)
     }
@@ -865,8 +930,9 @@ internal class Scene(
             gl.scissor(0, 0, (cover * width).toInt(), height)
             val s = words.title.joinToString(" ")
             val a = ease((t - .2f) / .5f)
-            ink.middle(s, FilmFace.SERIF, ink.fit(s, FilmFace.SERIF, 128f, 900f), 540f, 300f, gold, a)
-            ink.middle(years, FilmFace.SERIF, 58f, 540f, 1690f, gold, a)
+            on(top) { ink.middle(s, FilmFace.SERIF, ink.fit(s, FilmFace.SERIF, 128f, 900f), 540f, 300f, gold, a) }
+            // Above the globe or below it, wherever the globe leaves room.
+            on(if (social) top else bottom) { ink.middle(years, FilmFace.SERIF, 58f, 540f, if (social) 388f else 1690f, gold, a) }
             mark(FilmFace.ITALIC, gold, tile = gold, track = 0x0e1b45, halo = 0x0e1b45)
             // What the turning cover has uncovered already.
             gl.scissor((cover * width).toInt(), 0, width, height)
@@ -880,20 +946,24 @@ internal class Scene(
             val news = chapter(act)
             if (news > 0) {
                 veil(news)
-                ink.start(words.years(act.leg.from.year, act.leg.from.year), FilmFace.SERIF, 190f, 60f, 262f, dark, news)
+                on(top) { ink.start(words.years(act.leg.from.year, act.leg.from.year), FilmFace.SERIF, 190f, 60f, 262f, dark, news) }
             }
             if (c < -1.2f) continue
             val leg = act.leg
             val out = 1 - ease((c - RIDE - CARD + .3f) / .3f)
             val a = ease((c + 1.2f) / .5f) * out
             veil(a)
-            ink.start(texts[i].title, FilmFace.SERIF, ink.fit(texts[i].title, FilmFace.SERIF, 150f, 940f), 68f, 232f, dark, a)
-            ink.start(texts[i].dates, FilmFace.ITALIC, ink.fit(texts[i].dates, FilmFace.ITALIC, 50f, 640f), 72f, 312f, dark, a * .9f)
-            if (leg.counts()) ink.end(words.distance(km(act)), FilmFace.ITALIC, 50f, 70f, 312f, dark, a * .9f * ease(c / .4f))
+            on(top) {
+                ink.start(texts[i].title, FilmFace.SERIF, ink.fit(texts[i].title, FilmFace.SERIF, 150f, 940f), 68f, 232f, dark, a)
+                ink.start(texts[i].dates, FilmFace.ITALIC, ink.fit(texts[i].dates, FilmFace.ITALIC, 50f, 640f), 72f, 312f, dark, a * .9f)
+                if (leg.counts()) ink.end(words.distance(km(act)), FilmFace.ITALIC, 50f, 70f, 312f, dark, a * .9f * ease(c / .4f))
+            }
             val typed = (clamp((c + .6f) / RIDE) * 62).toInt()
-            machineLines(leg).forEachIndexed { r, line ->
-                val n = (typed - r * 30).coerceIn(0, 30)
-                if (n > 0) ink.left(line.substring(0, n), FilmFace.CODE, 52.6f, 60f, 1782f + r * 74, 0x15233f, a)
+            on(bottom) {
+                machineLines(leg).forEachIndexed { r, line ->
+                    val n = (typed - r * 30).coerceIn(0, 30)
+                    if (n > 0) ink.left(line.substring(0, n), FilmFace.CODE, 52.6f, 60f, 1782f + r * 74, 0x15233f, a)
+                }
             }
             val d = c - RIDE - .55f
             if (d <= 0) continue
@@ -904,7 +974,7 @@ internal class Scene(
                 if (leg.counts()) words.distance(leg.groundKm.roundToLong()) + ", " + words.days(leg.days) else words.days(leg.days), i,
             )
             ink.stamp(
-                rubber, 684 * u, 1400 * u, 1.55f - .55f * hit * hit + shake, floatArrayOf(-.16f, .11f, -.09f)[i % 3],
+                rubber, bottom.x(684f) * u, bottom.y(1400f) * u, (1.55f - .55f * hit * hit + shake) * bottom.scale, floatArrayOf(-.16f, .11f, -.09f)[i % 3],
                 intArrayOf(0x5a2a86, 0x0b6b4f, 0x1f3f9c)[i % 3], hit * .88f * out,
             )
         }
@@ -913,15 +983,21 @@ internal class Scene(
         if (cover <= 0) mark(FilmFace.ITALIC, dark, tile = dark, track = 0xfdf1f3, halo = 0xfdf1f3)
         if (z <= 0) return
         val s = words.number(totalKm)
-        ink.start(s, FilmFace.SERIF, ink.fit(s, FilmFace.SERIF, 190f, 940f), 60f, 262f, dark, ease(z / .5f))
-        ink.start(words.world, FilmFace.ITALIC, ink.fit(words.world, FilmFace.ITALIC, 50f, 930f), 72f, 346f, dark, ease((z - .25f) / .5f))
-        ink.start(totals(), FilmFace.ITALIC, ink.fit(totals(), FilmFace.ITALIC, 50f, 930f), 72f, 1740f, dark, ease((z - .4f) / .5f))
-        credit(FilmFace.ITALIC, dark, z)
+        on(top) {
+            ink.start(s, FilmFace.SERIF, ink.fit(s, FilmFace.SERIF, 190f, 940f), 60f, 262f, dark, ease(z / .5f))
+            ink.start(words.world, FilmFace.ITALIC, ink.fit(words.world, FilmFace.ITALIC, 50f, 930f), 72f, 346f, dark, ease((z - .25f) / .5f))
+        }
+        on(bottom) { ink.start(totals(), FilmFace.ITALIC, ink.fit(totals(), FilmFace.ITALIC, 50f, 930f), 72f, 1740f, dark, ease((z - .4f) / .5f)) }
+        on(bottom) { credit(FilmFace.ITALIC, dark, z) }
     }
 
     private fun veil(a: Float) {
-        ink.stretch(ink.fade("page top", 0f, 1f, .6f, .8f, 1f, 0f), 0f, 0f, 1080f, 470f, 0xf6e4ea, a * .9f)
-        ink.stretch(ink.fade("page bottom", 0f, 0f, .3f, .93f, 1f, 1f), 0f, 1660f, 1080f, tall - 1660, 0xe4f1f0, a * .95f)
+        // The paper reaches the edges of the picture wherever the words are.
+        val above = if (social) ink.fade("page top", 0f, .8f, .35f, 1f, .72f, .8f, 1f, 0f) else ink.fade("page top", 0f, 1f, .6f, .8f, 1f, 0f)
+        val below = if (social) ink.fade("page bottom", 0f, 0f, .1f, .93f, .27f, 1f, 1f, .75f) else ink.fade("page bottom", 0f, 0f, .3f, .93f, 1f, 1f)
+        val from = bottom.y(1660f)
+        ink.stretch(above, 0f, 0f, 1080f, top.y(470f), 0xf6e4ea, a * .9f)
+        ink.stretch(below, 0f, from, 1080f, tall - from, 0xe4f1f0, a * .95f)
     }
 
     private companion object {

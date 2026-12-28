@@ -23,10 +23,26 @@ Where things go at release time:
 
 ---
 
-# Unreleased — everything since v1.12.0
+# Unreleased — everything since v1.13.0 (iOS 1.1.0)
 
-To ship as **1.13.0 (versionCode 36)**, and on the App Store as **1.1.0**:
-trip video. Minor on both: a new feature.
+## Trip video for social networks
+
+- A choice on the video page, Android and iOS: *Full screen*, as before and
+  still the first, or *Social media*. There the map still fills the picture,
+  but the title, dates, distances, final totals and the app's name stay clear
+  of what LinkedIn, Reels, TikTok and Shorts lay over a video: 200 from the
+  top, 540 from the bottom, 64 on the left and 150 on the right of 1080x1920.
+- All three styles, every scene. Long names shrink or wrap inside the zone.
+- The preview shows the zone's borders; the MP4 never has them.
+- *Full screen* videos are the same as before, pixel for pixel.
+
+---
+
+# Released
+
+## v1.13.0 (versionCode 36) — released 25 December 2026
+
+On the App Store as **1.1.0** since 27 December 2026. Trip video. Minor on both: a new feature.
 Store text, three items: `fastlane/metadata/android/<locale>/changelogs/36.txt`
 and `F:\Timeline\Whats_New_v1.13.0_tagged.txt`, 18 locales, 180–500
 characters each (Play's limit is 500); the same text is the app's own
@@ -34,7 +50,7 @@ characters each (Play's limit is 500); the same text is the app's own
 download and the purchase, which it does not have:
 `fastlane/listing_ios/<locale>/release_notes.txt` and `ios_whats_new_1_1_0`.
 
-## Trip video
+### Trip video
 
 - A vertical MP4 of a trip, the ticked trips, a year or all years: flights
   over a globe, recorded routes, cities, distances. Three styles, words and
@@ -54,10 +70,6 @@ download and the purchase, which it does not have:
 - iOS: the same planner and renderer, from the shared module; the map is
   inside the app and all three styles are open.
   `docs/Trip_film.md` has the rest.
-
----
-
-# Released
 
 ## v1.12.0 (versionCode 33) — released by 24 December 2026
 

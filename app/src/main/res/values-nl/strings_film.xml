@@ -8,6 +8,9 @@
     <string name="film_night">Nachtvlucht</string>
     <string name="film_poster">Poster</string>
     <string name="film_passport">Paspoort</string>
+    <string name="film_layout_full">Volledig scherm</string>
+    <string name="film_layout_social">Sociale media</string>
+    <string name="film_layout_note">Voor sociale media blijft de tekst vrij van knoppen en bijschriften van de apps. Het gestippelde kader staat niet in de video.</string>
     <string name="film_hide_home">Thuis verbergen</string>
     <string name="film_hide_home_note">Routes bij huis worden weggelaten</string>
     <string name="film_make">Video maken</string>

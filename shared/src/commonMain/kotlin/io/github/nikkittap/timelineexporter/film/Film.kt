@@ -3,9 +3,9 @@ package io.github.nikkittap.timelineexporter.film
 /** What an app needs to draw a film; the map, the letters and the words come from the phone. */
 class FilmKit(val towns: Towns, val map: FilmMap, val type: Typesetter, val words: FilmWords)
 
-/** A planned film in one style. Making one takes a moment; use a background thread. */
-class Film(val plan: FilmPlan, val style: FilmStyle) {
-    internal val reel = Reel(plan, style)
+/** A planned film in one style and layout. Making one takes a moment; use a background thread. */
+class Film(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLayout = FilmLayout.FULL) {
+    internal val reel = Reel(plan, style, layout)
     val seconds: Float get() = reel.length
     val frames: Int get() = reel.frames
 

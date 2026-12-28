@@ -23,10 +23,38 @@ enum FilmLook: String, CaseIterable, Identifiable {
     var title: String { L.s("film_\(rawValue)") }
 }
 
+/// Where a trip video keeps its words: over the whole picture, or clear of the
+/// buttons and captions of social networks. The map fills the picture either way.
+enum FilmFraming: String, CaseIterable, Identifiable {
+    case full, social
+
+    var id: String { rawValue }
+
+    fileprivate var core: FilmLayout {
+        switch self {
+        case .full: .full
+        case .social: .social
+        }
+    }
+
+    var title: String { L.s("film_layout_\(rawValue)") }
+
+    /// What the words keep to in a social video, as parts of the picture's
+    /// width and height.
+    static let zone: CGRect = {
+        let zone = SafeZone.shared
+        let (width, height) = (CGFloat(zone.WIDTH), CGFloat(zone.HEIGHT))
+        return CGRect(x: CGFloat(zone.LEFT) / width, y: CGFloat(zone.TOP) / height,
+                      width: CGFloat(zone.RIGHT - zone.LEFT) / width, height: CGFloat(zone.BOTTOM - zone.TOP) / height)
+    }()
+}
+
 /// A planned video. Can be played and recorded any number of times, from any
 /// thread.
 final class CoreFilm: @unchecked Sendable {
     fileprivate let ready: ReadyFilm
+
+    let framing: FilmFraming
 
     let seconds: Double
     /// The moment to show while nothing plays.
@@ -37,8 +65,9 @@ final class CoreFilm: @unchecked Sendable {
     /// What the MP4 weighs at most.
     let bytes: Int64
 
-    fileprivate init(_ ready: ReadyFilm) {
+    fileprivate init(_ ready: ReadyFilm, _ framing: FilmFraming) {
         self.ready = ready
+        self.framing = framing
         seconds = Double(ready.seconds)
         poster = Double(ready.poster)
         sceneCount = Int(ready.sceneCount)
@@ -103,13 +132,15 @@ actor FilmStudioCore {
         }
     }
 
-    func plan(_ timeline: CoreTimeline, keys: [Int64], allYears: Bool, hideHome: Bool, look: FilmLook) -> FilmPlanning {
+    func plan(_ timeline: CoreTimeline, keys: [Int64], allYears: Bool, hideHome: Bool, look: FilmLook,
+              framing: FilmFraming = .full) -> FilmPlanning {
         guard let studio else { return .failed("The film's files are not in the app") }
         let language = Bundle.main.preferredLocalizations.first ?? "en"
         let offer = studio.plan(session: timeline.session, keys: CoreTimeline.longArray(keys), allYears: allYears,
-                                hideHome: hideHome, secret: Self.secret, style: look.core, language: language,
+                                hideHome: hideHome, secret: Self.secret, style: look.core, layout: framing.core,
+                                language: language,
                                 texts: AppFilmTexts(single: keys.count == 1, language: language))
-        if let film = offer.film { return .ready(CoreFilm(film)) }
+        if let film = offer.film { return .ready(CoreFilm(film, framing)) }
         return offer.failure.map(FilmPlanning.failed) ?? .nothing
     }
 

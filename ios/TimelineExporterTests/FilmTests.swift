@@ -14,11 +14,11 @@ final class FilmTests: XCTestCase {
         return core
     }
 
-    private func film(_ look: FilmLook, trips: Int = .max) async throws -> CoreFilm {
+    private func film(_ look: FilmLook, trips: Int = .max, framing: FilmFraming = .full) async throws -> CoreFilm {
         let core = try timeline()
         let keys = core.tripList().trips.map(\.key).suffix(trips)
         XCTAssertFalse(keys.isEmpty)
-        switch await FilmStudioCore().plan(core, keys: Array(keys), allYears: trips != 1, hideHome: true, look: look) {
+        switch await FilmStudioCore().plan(core, keys: Array(keys), allYears: trips != 1, hideHome: true, look: look, framing: framing) {
         case .ready(let film): return film
         case .nothing: throw Failure(message: "nothing to show")
         case .failed(let message): throw Failure(message: message)
@@ -63,6 +63,29 @@ final class FilmTests: XCTestCase {
                 try keep(picture, name: "film-\(look)-\(Int(time * 10))")
             }
         }
+    }
+
+    /// The words stand elsewhere, over a map that still fills the picture.
+    func testASocialVideoIsAnotherPicture() async throws {
+        for look in FilmLook.allCases {
+            let full = try await film(look)
+            let social = try await film(look, framing: .social)
+            XCTAssertEqual(social.seconds, full.seconds)
+            let times = [1.6, full.poster, full.seconds * 0.55, full.seconds - 1.5]
+            let pairs = zip(times, zip(try full.stills(width: 360, at: times), try social.stills(width: 360, at: times)))
+            for (time, (a, b)) in pairs {
+                XCTAssertGreaterThan(try distance(XCTUnwrap(a.cgImage), XCTUnwrap(b.cgImage)), 1, "\(look) at \(time) s")
+                try keep(b, name: "film-social-\(look)-\(Int(time * 10))")
+            }
+        }
+    }
+
+    func testTheGuidesAreWhereTheWordsStop() {
+        let zone = FilmFraming.zone
+        XCTAssertEqual(zone.minX * 1080, 64, accuracy: 0.01)
+        XCTAssertEqual(zone.minY * 1920, 200, accuracy: 0.01)
+        XCTAssertEqual(zone.maxX * 1080, 930, accuracy: 0.01)
+        XCTAssertEqual(zone.maxY * 1920, 1380, accuracy: 0.01)
     }
 
     /// Attached to the test result, and for CI also written to a folder.

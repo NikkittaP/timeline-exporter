@@ -8,6 +8,9 @@
     <string name="film_night">رحلة ليلية</string>
     <string name="film_poster">ملصق</string>
     <string name="film_passport">جواز سفر</string>
+    <string name="film_layout_full">ملء الشاشة</string>
+    <string name="film_layout_social">شبكات اجتماعية</string>
+    <string name="film_layout_note">في وضع الشبكات الاجتماعية يبتعد النص عن أزرار التطبيقات وتعليقاتها. الإطار المتقطع لا يظهر في الفيديو.</string>
     <string name="film_hide_home">إخفاء المنزل</string>
     <string name="film_hide_home_note">لا تظهر المسارات القريبة من المنزل</string>
     <string name="film_make">إنشاء الفيديو</string>

@@ -10,6 +10,7 @@ import io.github.nikkittap.timelineexporter.film.AndroidTypesetter
 import io.github.nikkittap.timelineexporter.film.Film
 import io.github.nikkittap.timelineexporter.film.BundledFiles
 import io.github.nikkittap.timelineexporter.film.FilmKit
+import io.github.nikkittap.timelineexporter.film.FilmLayout
 import io.github.nikkittap.timelineexporter.film.FilmRecorder
 import io.github.nikkittap.timelineexporter.film.FilmStyle
 import io.github.nikkittap.timelineexporter.film.filmYear
@@ -30,7 +31,8 @@ import kotlin.concurrent.thread
  *
  * `years` is `all`, one year, or a number of latest trips as `last3`. Without
  * `times` the film is recorded. `--ez clean true` leaves the signature out, as
- * after the purchase and on iOS. Frames and films land beside the file.
+ * after the purchase and on iOS; `--ez social true` keeps the words in the safe
+ * zone. Frames and films land beside the file.
  */
 class FilmLab : Activity() {
     override fun onCreate(state: Bundle?) {
@@ -74,11 +76,12 @@ class FilmLab : Activity() {
         val plan = planFilm(timeline, trips, towns, allYears = years == "all", hideHome = !intent.getBooleanExtra("home", false))
         lap("plan of ${trips.size} trips")
         if (plan == null) return
-        val film = Film(plan, FilmStyle.entries[intent.getIntExtra("style", 0)])
+        val layout = if (intent.getBooleanExtra("social", false)) FilmLayout.SOCIAL else FilmLayout.FULL
+        val film = Film(plan, FilmStyle.entries[intent.getIntExtra("style", 0)], layout)
         lap("film of ${film.seconds} s, ${plan.sceneCount} scenes")
         val clean = intent.getBooleanExtra("clean", false)
         val kit = FilmKit(towns, files.map(), AndroidTypesetter(files, locale), AndroidFilmWords(context, trips, signed = !clean))
-        val name = "lab_${film.style}_$lang" + if (clean) "_clean" else ""
+        val name = "lab_${film.style}_$lang" + (if (layout == FilmLayout.SOCIAL) "_social" else "") + if (clean) "_clean" else ""
         val times = intent.getStringExtra("times")
         if (times == null) {
             FilmRecorder.record(film, kit, File(folder, "$name.mp4")) { true }

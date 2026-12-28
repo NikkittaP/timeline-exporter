@@ -8,6 +8,9 @@
     <string name="film_night">Nattflyg</string>
     <string name="film_poster">Affisch</string>
     <string name="film_passport">Pass</string>
+    <string name="film_layout_full">Helskärm</string>
+    <string name="film_layout_social">Sociala medier</string>
+    <string name="film_layout_note">För sociala medier hålls texten fri från apparnas knappar och bildtexter. Den streckade ramen syns inte i videon.</string>
     <string name="film_hide_home">Dölj hemmet</string>
     <string name="film_hide_home_note">Vägar nära hemmet utelämnas</string>
     <string name="film_make">Skapa video</string>

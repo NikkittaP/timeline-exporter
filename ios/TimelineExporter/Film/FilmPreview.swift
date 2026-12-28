@@ -76,6 +76,8 @@ private struct FilmScreen: View {
             } else {
                 FilmPlayerView(film: film, model: model, clock: clock, from: playing ? 0 : film.poster,
                                running: playing && phase != .background, phase: phase)
+                // Over the picture and not in it, so no recording can have them.
+                if film.framing == .social { FilmGuides() }
                 Button { playing.toggle() } label: {
                     ZStack {
                         Color.clear
@@ -110,6 +112,23 @@ private struct FilmScreen: View {
                 }
             }
         }
+    }
+}
+
+/// The borders of the part that social networks leave free: white over a
+/// shadow, to be seen on every style.
+private struct FilmGuides: View {
+    var body: some View {
+        GeometryReader { geo in
+            let zone = FilmFraming.zone
+            let border = Path(roundedRect: CGRect(x: zone.minX * geo.size.width, y: zone.minY * geo.size.height,
+                                                  width: zone.width * geo.size.width, height: zone.height * geo.size.height),
+                              cornerRadius: 4)
+            border.stroke(.black.opacity(0.35), style: StrokeStyle(lineWidth: 3, dash: [6, 4]))
+            border.stroke(.white.opacity(0.9), style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 

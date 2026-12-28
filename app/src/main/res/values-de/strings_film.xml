@@ -8,6 +8,9 @@
     <string name="film_night">Nachtflug</string>
     <string name="film_poster">Plakat</string>
     <string name="film_passport">Reisepass</string>
+    <string name="film_layout_full">Vollbild</string>
+    <string name="film_layout_social">Soziale Medien</string>
+    <string name="film_layout_note">Für soziale Medien bleibt der Text frei von Schaltflächen und Beschreibungen der Apps. Der gestrichelte Rahmen ist nicht im Video.</string>
     <string name="film_hide_home">Zuhause verbergen</string>
     <string name="film_hide_home_note">Wege in der Nähe des Zuhauses fehlen im Video</string>
     <string name="film_make">Video erstellen</string>

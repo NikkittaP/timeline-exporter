@@ -18,6 +18,7 @@ import io.github.nikkittap.timelineexporter.film.AndroidTypesetter
 import io.github.nikkittap.timelineexporter.film.Film
 import io.github.nikkittap.timelineexporter.film.FilmFiles
 import io.github.nikkittap.timelineexporter.film.FilmKit
+import io.github.nikkittap.timelineexporter.film.FilmLayout
 import io.github.nikkittap.timelineexporter.film.FilmMapSource
 import io.github.nikkittap.timelineexporter.film.FilmMapState
 import io.github.nikkittap.timelineexporter.film.FilmPlan
@@ -118,15 +119,15 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
     fun buy(activity: android.app.Activity) = purchase.buy(activity)
 
     /** Plans the film again if anything about it changed. */
-    fun show(subject: FilmSubject, style: FilmStyle, hideHome: Boolean, signed: Boolean, files: FilmFiles) {
+    fun show(subject: FilmSubject, style: FilmStyle, layout: FilmLayout, hideHome: Boolean, signed: Boolean, files: FilmFiles) {
         val context = LocaleManager.wrap(getApplication())
         val locale = context.resources.configuration.locales[0]
-        val ask = listOf(style, hideHome, signed, locale)
+        val ask = listOf(style, layout, hideHome, signed, locale)
         if (ask == asked && askedSubject?.sameAs(subject) == true) return
         // Paid off with a signed film at hand or on its way: it is made again, clean.
         val again = recordingName.takeIf {
             (_output.value is FilmOutput.Done || _output.value is FilmOutput.Recording) &&
-                asked == listOf(style, hideHome, true, locale) && !signed && askedSubject?.sameAs(subject) == true
+                asked == listOf(style, layout, hideHome, true, locale) && !signed && askedSubject?.sameAs(subject) == true
         }
         asked = ask
         askedSubject = subject
@@ -151,7 +152,7 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
                         FilmState.Nothing
                     } else {
                         val words = AndroidFilmWords(context, subject.trips, signed)
-                        FilmState.Ready(Film(now.plan, style), FilmKit(now.towns, files.map(), AndroidTypesetter(files, locale), words))
+                        FilmState.Ready(Film(now.plan, style, layout), FilmKit(now.towns, files.map(), AndroidTypesetter(files, locale), words))
                     }
                 }
             } catch (e: CancellationException) {

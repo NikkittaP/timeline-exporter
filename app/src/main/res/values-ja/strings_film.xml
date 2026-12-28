@@ -8,6 +8,9 @@
     <string name="film_night">夜間飛行</string>
     <string name="film_poster">ポスター</string>
     <string name="film_passport">パスポート</string>
+    <string name="film_layout_full">全画面</string>
+    <string name="film_layout_social">SNS</string>
+    <string name="film_layout_note">SNS用では、アプリのボタンや説明文に文字が隠れません。破線の枠は動画には入りません。</string>
     <string name="film_hide_home">自宅を隠す</string>
     <string name="film_hide_home_note">自宅付近の経路は表示されません</string>
     <string name="film_make">動画を作成</string>

@@ -8,6 +8,9 @@
     <string name="film_night">야간 비행</string>
     <string name="film_poster">포스터</string>
     <string name="film_passport">여권</string>
+    <string name="film_layout_full">전체 화면</string>
+    <string name="film_layout_social">소셜 미디어</string>
+    <string name="film_layout_note">소셜 미디어용은 글자가 앱의 버튼과 설명에 가려지지 않습니다. 점선 테두리는 동영상에 들어가지 않습니다.</string>
     <string name="film_hide_home">집 숨기기</string>
     <string name="film_hide_home_note">집 근처 경로는 표시되지 않습니다</string>
     <string name="film_make">동영상 만들기</string>

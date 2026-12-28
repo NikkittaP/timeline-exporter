@@ -8,6 +8,9 @@
     <string name="film_night">Gece uçuşu</string>
     <string name="film_poster">Afiş</string>
     <string name="film_passport">Pasaport</string>
+    <string name="film_layout_full">Tam ekran</string>
+    <string name="film_layout_social">Sosyal medya</string>
+    <string name="film_layout_note">Sosyal medya için metin, uygulamaların düğmelerinden ve açıklamalarından uzak durur. Kesikli çerçeve videoda yer almaz.</string>
     <string name="film_hide_home">Evi gizle</string>
     <string name="film_hide_home_note">Eve yakın yollar gösterilmez</string>
     <string name="film_make">Video oluştur</string>

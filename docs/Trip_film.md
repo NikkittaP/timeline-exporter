@@ -17,6 +17,30 @@ A film is a pure function of time: `Scene` draws the frame at second *t*, the
 preview calls it with the clock and the recorder with *n*/30. So a recording
 is the preview, and a dropped preview frame costs nothing.
 
+## Full screen and social media
+
+`FilmLayout` says where the words go. FULL uses the whole picture. SOCIAL
+keeps every word inside `SafeZone` (`Layout.kt`), which the buttons and
+captions of social networks leave free: on 1080x1920, 200 from the top, 540
+from the bottom, 64 on the left, 150 on the right. These are careful margins
+of our own; no network publishes them all. The map fills the picture in both.
+
+The styles have one set of numbers, for the whole picture. In SOCIAL a `Sheet`
+lays them smaller into the zone: `Sheet.top` for what belongs to the top,
+`Sheet.bottom` for the rest. `Stage` in `Reel.kt` moves the camera, so that
+the globe and the route are seen between the words. In FULL the sheet changes
+nothing.
+
+`SafeZoneTest` draws whole films of all styles with a fake `Gl` and fails when
+a word leaves the zone, so new text has to go through a sheet too. The rubber
+stamp of Passport is a drawing: it may cross the border for a moment as it lands.
+
+The borders in the preview are drawn by the page over the player (`guides()`
+in `FilmScreen.kt`, `FilmGuides` in `FilmPreview.swift`). They are no part of
+the film, so a recording cannot have them.
+
+## The preview and the recording
+
 The shaders are written for OpenGL ES 3.0, on both platforms.
 
 The page turns with the device: upright the preview is on top, on its side it
@@ -57,7 +81,7 @@ may ask to declare that service (App content, Foreground service permissions).
 `-PidSuffix=.film` installs a build beside the one from Play.
 
 To look at single frames without the app's pages, debug builds have
-`FilmLab`.
+`FilmLab`; `--ez social true` gives it the social layout.
 
 ## The purchase
 

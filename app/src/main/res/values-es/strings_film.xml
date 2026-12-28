@@ -8,6 +8,9 @@
     <string name="film_night">Vuelo nocturno</string>
     <string name="film_poster">Cartel</string>
     <string name="film_passport">Pasaporte</string>
+    <string name="film_layout_full">Pantalla completa</string>
+    <string name="film_layout_social">Redes sociales</string>
+    <string name="film_layout_note">Para redes sociales, el texto no queda bajo los botones ni las descripciones de las apps. El marco discontinuo no sale en el vídeo.</string>
     <string name="film_hide_home">Ocultar la casa</string>
     <string name="film_hide_home_note">Se omiten los trayectos cerca de casa</string>
     <string name="film_make">Crear vídeo</string>

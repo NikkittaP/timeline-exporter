@@ -8,6 +8,9 @@
     <string name="film_night">Voo noturno</string>
     <string name="film_poster">Pôster</string>
     <string name="film_passport">Passaporte</string>
+    <string name="film_layout_full">Tela cheia</string>
+    <string name="film_layout_social">Redes sociais</string>
+    <string name="film_layout_note">Para redes sociais, o texto fica longe dos botões e das legendas dos apps. A moldura tracejada não aparece no vídeo.</string>
     <string name="film_hide_home">Ocultar a casa</string>
     <string name="film_hide_home_note">Os trajetos perto de casa ficam de fora</string>
     <string name="film_make">Criar vídeo</string>

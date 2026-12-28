@@ -8,6 +8,9 @@
     <string name="film_night">Нічний рейс</string>
     <string name="film_poster">Плакат</string>
     <string name="film_passport">Паспорт</string>
+    <string name="film_layout_full">Весь екран</string>
+    <string name="film_layout_social">Для соцмереж</string>
+    <string name="film_layout_note">У відео для соцмереж кнопки й підписи застосунків не закривають текст. Пунктирної рамки у відео не буде.</string>
     <string name="film_hide_home">Приховати дім</string>
     <string name="film_hide_home_note">Дороги поблизу дому не потраплять у відео</string>
     <string name="film_make">Створити відео</string>
