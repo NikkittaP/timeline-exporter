@@ -1,6 +1,8 @@
 # Landscape trip video, 1080p and 4K: design
 
-Date: 2026-12-29. Status: awaiting the owner's review. No code yet.
+Date: 2026-12-29. Status: approved by the owner on
+2026-12-29 with two changes, both in here: two formats instead of three, and
+iOS is made together with Android.
 
 ## Goal
 
@@ -23,8 +25,8 @@ All three styles hold in 16:9. Not measured: other styles in 4K, other phones, i
 
 | Topic | Decision |
 |---|---|
-| Choice of format | The existing switch gets a third segment: Vertical, Social media, Landscape. "Full screen" is renamed to "Vertical", since landscape fills a screen too. |
-| 4K | A switch "4K" under the format, only with Landscape and only on a capable device. Off by default. |
+| Choice of format | Two segments: Vertical and Landscape. "For social media" becomes a switch under Vertical, off by default; "4K" is the switch in its place under Landscape. |
+| 4K | Only with Landscape and only on a capable device. Off by default. |
 | Price, Android | Landscape in 1080p is free, signed like other free videos. 4K belongs to Trip Video Pro, the same product and price. |
 | Price, iOS | Everything is open. |
 | Watermark | Never in Passport, not even in the preview before the purchase: the preview shows what is sold. Night and Poster are signed until Pro is bought. |
@@ -85,9 +87,10 @@ Cancelling or a lack of space is not a failure and changes nothing.
 
 - The preview shows 16:9 inside the same area, so the controls do not jump.
   It draws at most 1280 pixels across.
-- The note under the switch depends on the format: vertical has none, social
-  keeps its text, landscape says it is for a computer or a television. The
-  space for the note stays.
+- Under the format there is one row with a switch and a note. Vertical: "For
+  social media" with its present note. Landscape: "4K" with a note about a
+  computer or a television and the bigger file. Where 4K is not offered,
+  landscape has no row. Each format remembers its switch while the screen is open.
 - Without Pro the 4K switch has a lock and opens the existing offer. The offer
   gets a third point, "Landscape videos in 4K", only on devices that can do it.
   If Play cannot sell, the switch is hidden.
@@ -101,7 +104,7 @@ Cancelling or a lack of space is not a failure and changes nothing.
 - `FilmRecorder` takes the short side; the 4K switch has no lock.
 - 4K is offered from 3.5 GB of memory; the same fallback to 1080p applies.
 - CI records landscape in the simulator. That proves the picture and not the
-  speed. iOS ships only after a try on a real iPhone, expected 2027-01-11.
+  speed. The owner tries it on an iPad through TestFlight before it ships.
 
 ## 5. Checks
 
