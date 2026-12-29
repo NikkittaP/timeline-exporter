@@ -80,5 +80,6 @@
     <string name="film_preview_error">Questo dispositivo non può mostrare l’anteprima.</string>
     <string name="ios_film_photos_denied">Il salvataggio in Foto è disattivato per questa app. Attivalo in Impostazioni o usa Condividi.</string>
     <string name="ios_open_settings">Apri Impostazioni</string>
+    <string name="ios_whats_new_1_2_0">Novità: video dei viaggi in orizzontale, per computer o TV. Scegli Verticale o Orizzontale nella pagina del video.\nSui dispositivi che lo consentono, il video orizzontale si può creare in 4K.\nIl video verticale si può creare per i social: il testo non finisce sotto i pulsanti e le didascalie di quelle app.</string>
     <string name="ios_whats_new_1_1_0">Novità: video dei viaggi. Un viaggio, un anno o tutti gli anni in un video verticale: voli sul globo, i tuoi percorsi, città e distanze. Il pulsante è sotto il file aperto e in Viaggi.\nIl video si crea sul tuo dispositivo e non viene caricato nulla. I percorsi vicino a casa vengono omessi, salvo diversa impostazione.\nTre stili: Volo notturno, Manifesto e Passaporto.</string>
 </resources>

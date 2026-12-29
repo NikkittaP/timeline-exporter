@@ -27171,6 +27171,119 @@
         }
       }
     },
+    "ios_whats_new_1_2_0" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جديد: فيديوهات رحلات أفقية للكمبيوتر أو التلفزيون. اختر «عمودي» أو «أفقي» في صفحة الفيديو.\nيمكن إنشاء الفيديو الأفقي بدقة 4K على الأجهزة القادرة على ذلك.\nيمكن إنشاء الفيديو العمودي للشبكات الاجتماعية: لا يقع النص تحت أزرار تلك التطبيقات وتعليقاتها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu: Reisevideos im Querformat, für Computer oder Fernseher. Hochformat oder Querformat wählst du auf der Seite „Reisevideo“.\nAuf Geräten, die das schaffen, gibt es Videos im Querformat auch in 4K.\nVideos im Hochformat gibt es auch für soziale Medien: Der Text bleibt frei von den Knöpfen und Beschriftungen dieser Apps."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New: landscape trip videos, for a computer or a TV. Choose Vertical or Landscape on the Trip video page.\nLandscape videos can be made in 4K on devices that can handle it.\nA vertical video can be made for social media: the text keeps clear of the buttons and captions those apps lay over it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuevo: vídeos de viajes en horizontal, para ordenador o televisor. Elige Vertical u Horizontal en la página del vídeo.\nEn los dispositivos que pueden con ello, el vídeo horizontal se puede crear en 4K.\nEl vídeo vertical se puede crear para redes sociales: el texto no queda debajo de los botones ni los pies de esas apps."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau : des vidéos de voyages en paysage, pour un ordinateur ou un téléviseur. Choisissez Portrait ou Paysage sur la page de la vidéo.\nSur les appareils qui le permettent, la vidéo en paysage peut être créée en 4K.\nUne vidéo en portrait peut être prévue pour les réseaux sociaux : le texte évite les boutons et les légendes de ces applis."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नया: कंप्यूटर या टीवी के लिए हॉरिज़ॉन्टल यात्रा वीडियो। वीडियो के पेज पर वर्टिकल या हॉरिज़ॉन्टल चुनें।\nजो डिवाइस इसे संभाल सकते हैं, उन पर हॉरिज़ॉन्टल वीडियो 4K में बनाया जा सकता है।\nवर्टिकल वीडियो सोशल मीडिया के लिए बनाया जा सकता है: टेक्स्ट उन ऐप के बटन और कैप्शन के नीचे नहीं छिपता।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novità: video dei viaggi in orizzontale, per computer o TV. Scegli Verticale o Orizzontale nella pagina del video.\nSui dispositivi che lo consentono, il video orizzontale si può creare in 4K.\nIl video verticale si può creare per i social: il testo non finisce sotto i pulsanti e le didascalie di quelle app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新機能：パソコンやテレビ向けの横向きの旅行動画。動画のページで「縦向き」か「横向き」を選べます。\n対応できる端末では、横向きの動画を4Kで作成できます。\n縦向きの動画はSNS用にも作成できます。文字がSNSアプリのボタンや説明文に隠れません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 기능: 컴퓨터나 TV에서 보기 좋은 가로 여행 동영상. 동영상 페이지에서 세로 또는 가로를 선택하세요.\n성능이 충분한 기기에서는 가로 동영상을 4K로 만들 수 있습니다.\n세로 동영상은 소셜 미디어용으로도 만들 수 있습니다. 텍스트가 해당 앱의 버튼이나 설명에 가려지지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuw: liggende reisvideo’s, voor een computer of tv. Kies Staand of Liggend op de pagina van de video.\nOp apparaten die het aankunnen, kan een liggende video in 4K worden gemaakt.\nEen staande video kan voor sociale media worden gemaakt: de tekst valt niet onder de knoppen en bijschriften van die apps."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowość: poziome filmy z podróży, na komputer lub telewizor. Format, pionowy lub poziomy, wybierzesz na stronie filmu.\nNa urządzeniach, które sobie z tym poradzą, film poziomy można nagrać w 4K.\nFilm pionowy można przygotować dla mediów społecznościowych: tekst nie trafia pod przyciski i podpisy tych aplikacji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo: vídeos de viagens na horizontal, para computador ou TV. Escolha Vertical ou Horizontal na página do vídeo.\nNos aparelhos que dão conta, o vídeo horizontal pode ser criado em 4K.\nO vídeo vertical pode ser criado para redes sociais: o texto não fica embaixo dos botões e das legendas desses apps."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новое: горизонтальные видео о поездках — для компьютера или телевизора. Формат, вертикальный или горизонтальный, выбирается на странице видео.\nНа устройствах, которым это по силам, горизонтальное видео можно записать в 4K.\nВертикальное видео можно сделать для соцсетей: текст не попадает под кнопки и подписи этих приложений."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nytt: liggande resevideor, för dator eller tv. Välj Stående eller Liggande på videosidan.\nPå enheter som klarar det kan liggande videor skapas i 4K.\nEn stående video kan skapas för sociala medier: texten hamnar inte under de apparnas knappar och bildtexter."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni: Bilgisayar veya TV için yatay gezi videoları. Video sayfasında Dikey veya Yatay seçeneğini belirleyin.\nYatay videolar, buna gücü yeten cihazlarda 4K olarak oluşturulabilir.\nDikey video sosyal medya için hazırlanabilir: metin, bu uygulamaların düğmelerinin ve açıklamalarının altında kalmaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нове: горизонтальні відео про подорожі — для комп’ютера чи телевізора. Формат, вертикальний або горизонтальний, обирається на сторінці відео.\nНа пристроях, яким це до снаги, горизонтальне відео можна записати в 4K.\nВертикальне відео можна зробити для соцмереж: текст не потрапляє під кнопки й підписи цих застосунків."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新功能：横屏旅行视频，适合电脑或电视。在视频页面选择“竖屏”或“横屏”。\n在性能足够的设备上，横屏视频可制作成 4K。\n竖屏视频可以专为社交媒体制作：文字不会被这些应用的按钮和说明遮住。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新功能：橫向旅行影片，適合電腦或電視。在影片頁面選擇「直向」或「橫向」。\n在效能足夠的裝置上，橫向影片可製作成 4K。\n直向影片可以專為社群媒體製作：文字不會被這些應用程式的按鈕和說明遮住。"
+          }
+        }
+      }
+    },
     "journey_distance" : {
       "extractionState" : "manual",
       "localizations" : {

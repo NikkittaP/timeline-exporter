@@ -80,5 +80,6 @@
     <string name="film_preview_error">這部裝置無法顯示預覽。</string>
     <string name="ios_film_photos_denied">此 App 未獲准儲存到「照片」。請在「設定」中開啟，或使用「分享」。</string>
     <string name="ios_open_settings">打開「設定」</string>
+    <string name="ios_whats_new_1_2_0">新功能：橫向旅行影片，適合電腦或電視。在影片頁面選擇「直向」或「橫向」。\n在效能足夠的裝置上，橫向影片可製作成 4K。\n直向影片可以專為社群媒體製作：文字不會被這些應用程式的按鈕和說明遮住。</string>
     <string name="ios_whats_new_1_1_0">新功能：旅行影片。把一趟旅行、一年或所有年份做成直式影片：地球上空的航班、您的路線、城市與距離。「旅行影片」按鈕在已開啟的檔案下方和「旅行」中。\n影片在您的裝置上製作，不會上傳任何內容。除非您變更設定，否則不會顯示住處附近的路線。\n三種風格：夜航、海報與護照。</string>
 </resources>
