@@ -35,7 +35,8 @@ on:
         type: string
         required: false
   push:
-    branches: [master]
+    # landscape-video: for the time of the work on it, not for master.
+    branches: [master, landscape-video]
     paths:
       - "ios/**"
       - ".github/workflows/ios.yml"
