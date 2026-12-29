@@ -74,8 +74,9 @@ purchase; the next two sections are about Android.
 
 Landscape only. `BigFilm.kt` decides who is offered it: a hardware H.264 encoder
 for 3840x2160 at 30 frames, OpenGL that can draw so large, and 4 GB of memory (3.5
-as the system reports it). The encoder alone says little: a Mi 5s of 2016 with
-3 GB declares 4K too. On iOS memory decides alone (`BigFilm` in `FilmModel.swift`).
+as the system reports it). The memory limit is on the careful side: a Mi 5s of
+2016 with 3 GB is not offered 4K, yet records it when told to, the 36.6 s test
+film in 154 s against 92 s in 1080p. On iOS memory decides alone (`BigFilm` in `FilmModel.swift`).
 
 When a recording in 4K fails, the app makes the video in 1080p without asking,
 says so in the result, and does not offer 4K again until its next version.

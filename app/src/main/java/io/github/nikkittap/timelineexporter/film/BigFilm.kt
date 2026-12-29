@@ -22,8 +22,8 @@ internal object FilmSide {
 /** What decides whether a device is offered videos in 4K. */
 internal class BigFilmDevice(val encodes: Boolean, val draws: Int, val memory: Long, val lowMemory: Boolean) {
     /**
-     * The encoder alone is not enough: a Mi 5s of 2016 with 3 GB declares 4K,
-     * too. A device sold with 4 GB reports a little less.
+     * The encoder alone is not enough: frames of 4K want memory, too. A device
+     * sold with 4 GB reports a little less.
      */
     val able get() = encodes && draws >= 3840 && memory >= 3_500_000_000 && !lowMemory
 
