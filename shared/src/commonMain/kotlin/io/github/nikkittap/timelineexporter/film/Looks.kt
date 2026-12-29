@@ -21,7 +21,7 @@ internal object Looks {
     val HEAD = """
         #version 300 es
         precision highp float;
-        uniform vec3 eye,right,up,fwd,lens;uniform float c,unit,time,near;uniform vec4 base;
+        uniform vec3 eye,right,up,fwd;uniform vec4 lens;uniform float c,unit,time,near;uniform vec4 base;
         uniform vec3 winB,winM;uniform sampler2D A,M,B;uniform vec3 sun;uniform vec2 screen;
         in vec2 uv;out vec4 result;
         const float PI=3.14159265;
@@ -30,7 +30,7 @@ internal object Looks {
             return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
         vec3 dir,p,n;vec2 d,dax,day;float cover,mu,air,lat,lon;
         void find(){
-            vec2 q=uv*2.-1.;dir=normalize(fwd+right*q.x*lens.x+up*(q.y-lens.z)*lens.y);
+            vec2 q=uv*2.-1.;dir=normalize(fwd+right*(q.x-lens.w)*lens.x+up*(q.y-lens.z)*lens.y);
             vec3 e=eye+vec3(0,0,1);float b=dot(e,dir),disc=b*b-c;
             cover=clamp(disc/max(fwidth(disc),1e-9)+.5,0.,1.);if(b>0.)cover=0.;
             air=max(0.,sqrt(max(0.,dot(e,e)-b*b))-1.);
@@ -188,9 +188,9 @@ internal object Looks {
         #version 300 es
         precision highp float;
         layout(location=0) in vec3 a;layout(location=1) in vec3 b;layout(location=2) in vec2 s;
-        uniform vec3 eye,right,up,fwd,lens;uniform vec2 screen,nudge;uniform float width;
+        uniform vec3 eye,right,up,fwd;uniform vec4 lens;uniform vec2 screen,nudge;uniform float width;
         out vec2 local;out float len;out float at;out vec3 where;
-        vec4 view(vec3 q){vec3 v=q-eye;float z=dot(v,fwd);return vec4(dot(v,right)/lens.x,dot(v,up)/lens.y+lens.z*z,0.,z);}
+        vec4 view(vec3 q){vec3 v=q-eye;float z=dot(v,fwd);return vec4(dot(v,right)/lens.x+lens.w*z,dot(v,up)/lens.y+lens.z*z,0.,z);}
         void main(){
             vec4 p=view(a),q=view(b);
             if(p.w<1e-5||q.w<1e-5){gl_Position=vec4(3.,3.,3.,1.);return;}
@@ -226,7 +226,7 @@ internal object Looks {
         #version 300 es
         precision highp float;
         layout(location=0) in vec4 town;
-        uniform mat3 turn;uniform vec3 target,eye,right,up,fwd,lens,sun;uniform vec2 screen;uniform float scale,power;out vec4 tint;
+        uniform mat3 turn;uniform vec3 target,eye,right,up,fwd,sun;uniform vec4 lens;uniform vec2 screen;uniform float scale,power;out vec4 tint;
         void main(){
             vec3 q=turn*(town.xyz-target),v=q-eye,n=q+vec3(0,0,1);float z=dot(v,fwd);
             float facing=dot(n,normalize(-v));
@@ -234,7 +234,7 @@ internal object Looks {
             float e=town.w*scale/z,r=clamp(sqrt(e)*1.15,1.6,13.);
             float dark=1.-smoothstep(-.12,.20,dot(n,sun));
             tint=vec4(mix(vec3(1.,.55,.20),vec3(1.,.83,.58),clamp(town.w*.5,0.,1.)),min(1.,e*power/(r*r))*dark*smoothstep(.02,.3,facing));
-            gl_PointSize=r*2.;gl_Position=vec4(dot(v,right)/(lens.x*z),dot(v,up)/(lens.y*z)+lens.z,0.,1.);
+            gl_PointSize=r*2.;gl_Position=vec4(dot(v,right)/(lens.x*z)+lens.w,dot(v,up)/(lens.y*z)+lens.z,0.,1.);
         }
     """.trimIndent()
 

@@ -1,12 +1,22 @@
 package io.github.nikkittap.timelineexporter.film
 
-/** Where a film keeps its words, in the order the app offers it. The map always fills the picture. */
+/** The shape of a film and where it keeps its words. The map always fills the picture. */
 enum class FilmLayout {
     /** Up to the edges: for the phone, a television, a message. */
     FULL,
 
     /** Inside [SafeZone], where the buttons and captions of social networks do not reach. */
     SOCIAL,
+
+    /**
+     * A picture 1920 by 1080, for a computer or a television. The words are on
+     * the side reading starts at, the trip on the other.
+     */
+    WIDE;
+
+    /** The picture on the scale the styles are written in: its short side is 1080. */
+    val across: Float get() = if (this == WIDE) 1920f else 1080f
+    val down: Float get() = if (this == WIDE) 1080f else 1920f
 }
 
 /**
@@ -47,12 +57,26 @@ internal class Sheet(val scale: Float, val dx: Float, val dy: Float) {
         private const val SCALE = (SafeZone.RIGHT - SafeZone.LEFT) / (RIGHT - LEFT)
         private const val DX = SafeZone.LEFT - LEFT * SCALE
 
+        /** The words of a wide picture are a column beside the trip. */
+        private const val COLUMN = .84f
+        private const val MARGIN = 24f
+
+        /** How far from its side of a wide picture the column may reach. */
+        const val COLUMN_WIDTH = 900f
+        private fun column(rightToLeft: Boolean) = if (rightToLeft) 1920 - MARGIN - 1080 * COLUMN else MARGIN
+
         /** For what belongs to the top of the picture. */
-        fun top(layout: FilmLayout) =
-            if (layout == FilmLayout.FULL) WHOLE else Sheet(SCALE, DX, SafeZone.TOP - TOP * SCALE)
+        fun top(layout: FilmLayout, rightToLeft: Boolean = false) = when (layout) {
+            FilmLayout.FULL -> WHOLE
+            FilmLayout.SOCIAL -> Sheet(SCALE, DX, SafeZone.TOP - TOP * SCALE)
+            FilmLayout.WIDE -> Sheet(COLUMN, column(rightToLeft), 0f)
+        }
 
         /** For what belongs to the bottom. */
-        fun bottom(layout: FilmLayout) =
-            if (layout == FilmLayout.FULL) WHOLE else Sheet(SCALE, DX, SafeZone.BOTTOM - BOTTOM * SCALE)
+        fun bottom(layout: FilmLayout, rightToLeft: Boolean = false) = when (layout) {
+            FilmLayout.FULL -> WHOLE
+            FilmLayout.SOCIAL -> Sheet(SCALE, DX, SafeZone.BOTTOM - BOTTOM * SCALE)
+            FilmLayout.WIDE -> Sheet(COLUMN, column(rightToLeft), 1080 - 1920 * COLUMN)
+        }
     }
 }

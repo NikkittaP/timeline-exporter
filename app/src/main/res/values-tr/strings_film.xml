@@ -8,9 +8,12 @@
     <string name="film_night">Gece uçuşu</string>
     <string name="film_poster">Afiş</string>
     <string name="film_passport">Pasaport</string>
-    <string name="film_layout_full">Tam ekran</string>
-    <string name="film_layout_social">Sosyal medya</string>
-    <string name="film_layout_note">Sosyal medya için metin, uygulamaların düğmelerinden ve açıklamalarından uzak durur. Kesikli çerçeve videoda yer almaz.</string>
+    <string name="film_layout_vertical">Dikey</string>
+    <string name="film_layout_wide">Yatay</string>
+    <string name="film_social">Sosyal medya için</string>
+    <string name="film_social_note">Sosyal medya için metin, uygulamaların düğmelerinden ve açıklamalarından uzak durur. Kesikli çerçeve videoda yer almaz.</string>
+    <string name="film_uhd_note">Bilgisayar veya TV için. Dosya birkaç kat daha büyük olur.</string>
+    <string name="film_uhd_failed">Bu cihaz 4K kaydedemedi, bu yüzden video 1080p.</string>
     <string name="film_hide_home">Evi gizle</string>
     <string name="film_hide_home_note">Eve yakın yollar gösterilmez</string>
     <string name="film_make">Video oluştur</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">Gezi videosu Pro</string>
     <string name="film_pro_style">Özel Pasaport stili</string>
     <string name="film_pro_clean">Filigransız videolar</string>
+    <string name="film_pro_uhd">4K yatay videolar</string>
     <string name="film_pro_once">Bir kez öde, hep kullan.</string>
     <string name="film_unmark">Filigranı kaldır</string>
     <string name="film_pro_again">Video filigransız olarak yeniden oluşturulacak.</string>

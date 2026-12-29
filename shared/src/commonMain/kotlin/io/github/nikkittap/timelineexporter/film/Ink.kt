@@ -70,7 +70,7 @@ internal class Ink(private val gl: Gl, private val type: Typesetter, private val
     fun create(width: Int, height: Int) {
         this.width = width
         this.height = height
-        u = width / 1080f
+        u = min(width, height) / 1080f
         program = gl.program(Looks.WORD, Looks.INK)
     }
 
@@ -228,6 +228,11 @@ internal class Ink(private val gl: Gl, private val type: Typesetter, private val
     /** A vertical fade through [stops]: place and strength in turn. */
     fun fade(key: String, vararg stops: Float): Word = art(key, 4, 256, scaled = false) { w, h ->
         paint(w, h) { _, y -> ramp(y / h, stops) }
+    }
+
+    /** The same from the left to the right. */
+    fun aside(key: String, vararg stops: Float): Word = art(key, 256, 4, scaled = false) { w, h ->
+        paint(w, h) { x, _ -> ramp(x / w, stops) }
     }
 
     fun plane(): Word = art("plane", 120, 120) { w, h ->

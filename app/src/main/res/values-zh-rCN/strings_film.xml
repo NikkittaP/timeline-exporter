@@ -8,9 +8,12 @@
     <string name="film_night">夜航</string>
     <string name="film_poster">海报</string>
     <string name="film_passport">护照</string>
-    <string name="film_layout_full">全屏</string>
-    <string name="film_layout_social">社交媒体</string>
-    <string name="film_layout_note">用于社交媒体时，文字会避开应用的按钮和说明。虚线框不会出现在视频中。</string>
+    <string name="film_layout_vertical">竖屏</string>
+    <string name="film_layout_wide">横屏</string>
+    <string name="film_social">用于社交媒体</string>
+    <string name="film_social_note">用于社交媒体时，文字会避开应用的按钮和说明。虚线框不会出现在视频中。</string>
+    <string name="film_uhd_note">适合电脑或电视，文件会大几倍。</string>
+    <string name="film_uhd_failed">此设备无法录制 4K，因此视频为 1080p。</string>
     <string name="film_hide_home">隐藏住处</string>
     <string name="film_hide_home_note">住处附近的路线不会显示</string>
     <string name="film_make">创建视频</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">旅行视频 Pro</string>
     <string name="film_pro_style">专属“护照”风格</string>
     <string name="film_pro_clean">不带水印的视频</string>
+    <string name="film_pro_uhd">4K 横屏视频</string>
     <string name="film_pro_once">一次付费，永久使用。</string>
     <string name="film_unmark">去除水印</string>
     <string name="film_pro_again">视频将重新创建，不带水印。</string>

@@ -3,11 +3,23 @@ package io.github.nikkittap.timelineexporter.film
 /** What an app needs to draw a film; the map, the letters and the words come from the phone. */
 class FilmKit(val towns: Towns, val map: FilmMap, val type: Typesetter, val words: FilmWords)
 
-/** A planned film in one style and layout. Making one takes a moment; use a background thread. */
-class Film(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLayout = FilmLayout.FULL) {
-    internal val reel = Reel(plan, style, layout)
+/**
+ * A planned film in one style and layout. Making one takes a moment; use a
+ * background thread. [rightToLeft] is the direction of its words, which decides
+ * the side of the trip in a wide film.
+ */
+class Film(
+    val plan: FilmPlan,
+    val style: FilmStyle,
+    val layout: FilmLayout = FilmLayout.FULL,
+    val rightToLeft: Boolean = false,
+) {
+    internal val reel = Reel(plan, style, layout, rightToLeft)
     val seconds: Float get() = reel.length
     val frames: Int get() = reel.frames
+
+    /** Width and height of a picture whose short side is [short]. */
+    fun size(short: Int): Pair<Int, Int> = (short * layout.across / 1080).toInt() to (short * layout.down / 1080).toInt()
 
     /** The picture to show while nothing plays: the way of the first trip half drawn. */
     val poster: Float get() = reel.acts[0].let { it.land + (it.ride - it.land) * .6f }

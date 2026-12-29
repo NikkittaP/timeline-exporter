@@ -8,9 +8,12 @@
     <string name="film_night">Нічний рейс</string>
     <string name="film_poster">Плакат</string>
     <string name="film_passport">Паспорт</string>
-    <string name="film_layout_full">Весь екран</string>
-    <string name="film_layout_social">Для соцмереж</string>
-    <string name="film_layout_note">У відео для соцмереж кнопки й підписи застосунків не закривають текст. Пунктирної рамки у відео не буде.</string>
+    <string name="film_layout_vertical">Вертикальне</string>
+    <string name="film_layout_wide">Горизонтальне</string>
+    <string name="film_social">Для соцмереж</string>
+    <string name="film_social_note">У відео для соцмереж кнопки й підписи застосунків не закривають текст. Пунктирної рамки у відео не буде.</string>
+    <string name="film_uhd_note">Для комп’ютера чи телевізора. Файл у кілька разів більший.</string>
+    <string name="film_uhd_failed">Пристрій не зміг записати в 4K, тому відео в 1080p.</string>
     <string name="film_hide_home">Приховати дім</string>
     <string name="film_hide_home_note">Дороги поблизу дому не потраплять у відео</string>
     <string name="film_make">Створити відео</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">Відео про подорожі Pro</string>
     <string name="film_pro_style">Ексклюзивний стиль «Паспорт»</string>
     <string name="film_pro_clean">Відео без водяного знака</string>
+    <string name="film_pro_uhd">Горизонтальні відео в 4K</string>
     <string name="film_pro_once">Один платіж назавжди.</string>
     <string name="film_unmark">Прибрати водяний знак</string>
     <string name="film_pro_again">Відео буде створено заново, вже без водяного знака.</string>

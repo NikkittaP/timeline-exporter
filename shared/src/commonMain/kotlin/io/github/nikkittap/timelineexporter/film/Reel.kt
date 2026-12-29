@@ -24,6 +24,12 @@ enum class FilmStyle { NIGHT, POSTER, PASSPORT }
 internal val TAN_Y = tan(radians(20.0))
 internal val TAN_X = TAN_Y * 9 / 16
 
+/** The lens belongs to the short side, so a wide picture shows a globe as round as an upright one. */
+internal class Lens(val x: Double, val y: Double) {
+    val short = min(x, y)
+}
+private fun lens(layout: FilmLayout) = if (layout == FilmLayout.WIDE) Lens(TAN_Y, TAN_X) else Lens(TAN_X, TAN_Y)
+
 private const val OPENING = 3.3f
 private const val OUTRO = 5.4f
 
@@ -111,12 +117,22 @@ internal class Act(val leg: Leg, val start: Float, pace: Float, val chapter: Boo
 /**
  * How the camera leaves room for the words of a style, in halves of the
  * picture's height. [shift] is how far above the middle the camera's target
- * is, [ends] the same while the whole globe is in view, [horizon] the height
- * of the horizon on the way, and a trip's summary looks past the trip, [south]
- * of its middle by this part of the view, which is [wide] times the trip and
- * as wide as [tall] times its height.
+ * is, [rest] the same at a trip's summary and [ends] while the whole globe is
+ * in view, [horizon] the height of the horizon on the way. A trip's summary
+ * looks past the trip, [south] of its middle by this part of the view, which is
+ * [wide] times the trip and as wide as [tall] times its height.
  */
-private class Stage(val shift: Double, val ends: Double, val horizon: Double, val south: Double, val wide: Double, val tall: Double)
+private class Stage(
+    val shift: Double, val ends: Double, val horizon: Double, val south: Double, val wide: Double, val tall: Double,
+    val rest: Double = shift, val aside: Aside = Aside(0.0, 0.0, 0.0, 1.0),
+)
+
+/**
+ * How far the target of a wide picture is from its middle, in halves of the
+ * width: on the [ride], at a [summary] and with the whole [globe] in view, which
+ * is then seen from [back] times as far.
+ */
+private class Aside(val ride: Double, val summary: Double, val globe: Double, val back: Double)
 
 private fun stage(style: FilmStyle, layout: FilmLayout) = when (layout) {
     FilmLayout.FULL -> when (style) {
@@ -130,21 +146,29 @@ private fun stage(style: FilmStyle, layout: FilmLayout) = when (layout) {
         FilmStyle.POSTER -> Stage(-.10, -.30, .30, .55, 1.5, 1.9)
         FilmStyle.PASSPORT -> Stage(.15, -.05, .48, .15, 1.9, 2.2)
     }
+    // The words are beside the trip. A poster's title still goes over all of the top.
+    FilmLayout.WIDE -> when (style) {
+        FilmStyle.NIGHT -> Stage(0.0, .05, .72, 0.0, 1.2, 1.5, aside = Aside(.28, .42, .42, 1.2))
+        FilmStyle.POSTER -> Stage(-.30, .06, .06, 0.0, 1.2, 1.5, rest = 0.0, aside = Aside(0.0, .42, .42, 1.1))
+        FilmStyle.PASSPORT -> Stage(.12, .05, .74, 0.0, 1.2, 1.7, aside = Aside(.36, .42, .42, 1.3))
+    }
 }
 
-/** The camera at one moment. [eye] is relative to [target], along [east], [north] and up there. */
+/** The camera at one moment, its target [shift] above and [side] to the right of the middle. [eye] is relative to [target], along [east], [north] and up there. */
 internal class View(
     val target: DoubleArray,
     val width: Double,
     val tilt: Double,
     val turn: Double,
     val shift: Double,
+    val side: Double = 0.0,
+    val lens: Lens = Lens(TAN_X, TAN_Y),
 ) {
     val lat = radians(Sphere.lat(target))
     val lon = radians(Sphere.lon(target))
 
     /** Distance to the target in radii of the globe. */
-    val d = width / EARTH_KM / (2 * TAN_X)
+    val d = width / EARTH_KM / (2 * lens.short)
     val east = doubleArrayOf(-sin(lon), cos(lon), 0.0)
     val north = doubleArrayOf(-sin(lat) * cos(lon), -sin(lat) * sin(lon), cos(lat))
     val forward = doubleArrayOf(sin(tilt) * sin(turn), sin(tilt) * cos(turn), -cos(tilt))
@@ -180,8 +204,8 @@ internal class View(
         val disc = b * b - c
         val hidden = disc > 0 && b < 0 && c / (-b + sqrt(disc)) < len * .997
         return doubleArrayOf(
-            Sphere.dot(v, right) / (z * TAN_X),
-            Sphere.dot(v, up) / (z * TAN_Y) + shift,
+            Sphere.dot(v, right) / (z * lens.x) + side,
+            Sphere.dot(v, up) / (z * lens.y) + shift,
             if (hidden) -1.0 else z,
         )
     }
@@ -192,8 +216,14 @@ internal class View(
  * is a function of time alone, so the preview can jump anywhere and a slow
  * phone records the same film as a fast one.
  */
-internal class Reel(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLayout = FilmLayout.FULL) {
+internal class Reel(
+    val plan: FilmPlan,
+    val style: FilmStyle,
+    val layout: FilmLayout = FilmLayout.FULL,
+    val rightToLeft: Boolean = false,
+) {
     private val stage = stage(style, layout)
+    private val lens = lens(layout)
     val opening = OPENING
     val acts: List<Act>
     val outro: Float
@@ -240,6 +270,59 @@ internal class Reel(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLa
                 track[i][j] = s / m
             }
         }
+        if (layout == FilmLayout.WIDE) follow()
+    }
+
+    /**
+     * Keeps the tip of the way beside the words of a wide picture. The camera's
+     * inertia looks ahead, and on a fast ride it would leave the tip behind.
+     */
+    private fun follow() {
+        val need = DoubleArray(track.size) { i ->
+            val t = i / FILM_FPS.toFloat()
+            val act = act(t)
+            if (act == null || t < act.land || t > act.ride) return@DoubleArray 0.0
+            val tip = act.leg.route.point(act.ridden(t))
+            if (free(t, tip, track[i])) return@DoubleArray 0.0
+            // The least that is enough; at the tip itself the camera always sees it.
+            var low = 0.0
+            var high = 1.0
+            repeat(12) {
+                val m = (low + high) / 2
+                if (free(t, tip, pulled(track[i], tip, m))) high = m else low = m
+            }
+            high
+        }
+        val top = DoubleArray(need.size) { i -> (max(0, i - SOFT)..min(need.size - 1, i + SOFT)).maxOf { need[it] } }
+        for (i in track.indices) {
+            var sum = 0.0
+            var all = 0.0
+            for (q in -SOFT..SOFT) {
+                val g = 1 + cos(PI * q / (SOFT + 1))
+                sum += g * top[(i + q).coerceIn(0, top.size - 1)]
+                all += g
+            }
+            if (sum <= 0) continue
+            val act = act(i / FILM_FPS.toFloat()) ?: continue
+            track[i] = pulled(track[i], act.leg.route.point(act.ridden(i / FILM_FPS.toFloat())), sum / all)
+        }
+    }
+
+    /** The camera's [key] with its target [m] of the way to [tip]. */
+    private fun pulled(key: DoubleArray, tip: DoubleArray, m: Double): DoubleArray {
+        val p = Sphere.slerp(Sphere.normal(doubleArrayOf(key[0], key[1], key[2])), tip, m)
+        return doubleArrayOf(p[0], p[1], p[2], key[3], key[4], key[5])
+    }
+
+    /** Whether [tip] is in the part of a wide picture that its words leave. */
+    private fun free(t: Float, tip: DoubleArray, key: DoubleArray): Boolean {
+        val view = view(t, key)
+        val at = view.screen(view.local(tip, 1.0))
+        val x = (1 + if (rightToLeft) -at[0] else at[0]) * layout.across / 2
+        val y = (1 - at[1]) * layout.down / 2
+        // The words of a poster are above and below.
+        val from = if (style == FilmStyle.POSTER) 440f else Sheet.COLUMN_WIDTH + 60
+        return x > from && x < layout.across - 80 && y > 260 && y < 880
     }
 
     fun act(t: Float): Act? = acts.firstOrNull { t >= it.start && t < it.end }
@@ -254,7 +337,7 @@ internal class Reel(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLa
             val lat = Sphere.lat(h) * .7
             return key(
                 Sphere.unit(lat - 3 * f, Sphere.lon(h) - 55 + f * 34),
-                if (poster) 13600.0 else 12800 - 900 * f, 0.0, 0.0,
+                (if (poster) 13600.0 else 12800 - 900 * f) * stage.aside.back, 0.0, 0.0,
             )
         }
         if (t >= outro - .1f) {
@@ -273,7 +356,7 @@ internal class Reel(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLa
                     doubleArrayOf(a[0], a[1], a[2]),
                     Sphere.unit(Sphere.lat(home) * .75, Sphere.lon(home) + 15 + f * 22), g,
                 ),
-                if (poster) 13600.0 else 12600.0, 16 * (1 - h), 0.0,
+                (if (poster) 13600.0 else 12600.0) * stage.aside.back, 16 * (1 - h), 0.0,
             )
             b[3] = a[3] + (b[3] - a[3]) * h
             return b
@@ -321,7 +404,7 @@ internal class Reel(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLa
             val f = ((t - act.land) / (act.ride - act.land)).toDouble()
             return key(
                 leg.route.point(act.ridden(t + .12f)), near * (1 + .25 * sin(PI * f)),
-                lean(near / (2 * TAN_X) / EARTH_KM, stage.horizon), turn * (14 + 30 * f),
+                lean(near / (2 * lens.short) / EARTH_KM, stage.horizon), turn * (14 + 30 * f),
             )
         }
         val f = ((t - act.ride) / (act.end - act.ride)).toDouble()
@@ -340,16 +423,31 @@ internal class Reel(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLa
         var pitch = .8
         repeat(12) {
             val e = sqrt(1 + d * d + 2 * d * cos(pitch))
-            val psi = asin(1 / e) - atan((height - stage.shift) * TAN_Y)
+            val psi = asin(1 / e) - atan((height - stage.shift) * lens.y)
             pitch = asin(min(.985, e * sin(psi)))
         }
         return min(74.0, degrees(pitch))
     }
 
+    /** 1 while the whole globe is in view, at both ends of the film. */
+    private fun globe(t: Float) = max(1 - ease((t - opening + .5f) / 2f), ease((t - outro) / 1.7f))
+
+    /** 1 at the summary of a trip and until the camera is on its way to the next. */
+    private fun resting(t: Float): Float =
+        acts.maxOf { ease((t - it.ride + .5f) / 1.2f) * (1 - ease((t - it.end) / 1.2f)) }
+
     /** From the globe's place to the trips' on the first flight, and back as the camera rises at the end. */
     private fun shift(t: Float): Double {
-        val globe = max(1 - ease((t - opening + .5f) / 2f), ease((t - outro) / 1.7f))
-        return stage.shift + (stage.ends - stage.shift) * globe
+        val here = if (stage.rest == stage.shift) stage.shift else stage.shift + (stage.rest - stage.shift) * resting(t)
+        return here + (stage.ends - here) * globe(t)
+    }
+
+    /** The same to the side, away from the words. */
+    private fun side(t: Float): Double {
+        if (layout != FilmLayout.WIDE) return 0.0
+        val aside = stage.aside
+        val here = aside.ride + (aside.summary - aside.ride) * resting(t)
+        return (here + (aside.globe - here) * globe(t)) * if (rightToLeft) -1 else 1
     }
 
     fun view(t: Float): View {
@@ -357,8 +455,11 @@ internal class Reel(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLa
         val i = at.toInt()
         val f = at - i
         val k = DoubleArray(6) { track[i][it] + (track[i + 1][it] - track[i][it]) * f }
-        return View(Sphere.normal(doubleArrayOf(k[0], k[1], k[2])), exp(k[3]), k[4], k[5], shift(t))
+        return view(t, k)
     }
+
+    private fun view(t: Float, k: DoubleArray) =
+        View(Sphere.normal(doubleArrayOf(k[0], k[1], k[2])), exp(k[3]), k[4], k[5], shift(t), side(t), lens)
 
     private fun key(p: DoubleArray, width: Double, pitch: Double, bearing: Double) =
         doubleArrayOf(p[0], p[1], p[2], ln(width), radians(pitch), radians(bearing))
@@ -366,6 +467,9 @@ internal class Reel(val plan: FilmPlan, val style: FilmStyle, val layout: FilmLa
     private companion object {
         /** Wide enough for the whole globe, in kilometres. */
         const val WIDEST = 12600.0
+
+        /** Frames over which the camera of a wide film gives way to the tip. */
+        const val SOFT = 9
 
         /** How slowly each part of the camera answers, in seconds. */
         val INERTIA = doubleArrayOf(.42, .42, .42, .52, .6, .75)

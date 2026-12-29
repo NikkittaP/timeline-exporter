@@ -8,9 +8,12 @@
     <string name="film_night">Voo noturno</string>
     <string name="film_poster">Pôster</string>
     <string name="film_passport">Passaporte</string>
-    <string name="film_layout_full">Tela cheia</string>
-    <string name="film_layout_social">Redes sociais</string>
-    <string name="film_layout_note">Para redes sociais, o texto fica longe dos botões e das legendas dos apps. A moldura tracejada não aparece no vídeo.</string>
+    <string name="film_layout_vertical">Vertical</string>
+    <string name="film_layout_wide">Horizontal</string>
+    <string name="film_social">Para redes sociais</string>
+    <string name="film_social_note">Para redes sociais, o texto fica longe dos botões e das legendas dos apps. A moldura tracejada não aparece no vídeo.</string>
+    <string name="film_uhd_note">Para computador ou TV. O arquivo é várias vezes maior.</string>
+    <string name="film_uhd_failed">Este aparelho não conseguiu gravar em 4K, então o vídeo está em 1080p.</string>
     <string name="film_hide_home">Ocultar a casa</string>
     <string name="film_hide_home_note">Os trajetos perto de casa ficam de fora</string>
     <string name="film_make">Criar vídeo</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">Vídeo de viagens Pro</string>
     <string name="film_pro_style">O estilo exclusivo Passaporte</string>
     <string name="film_pro_clean">Vídeos sem marca d’água</string>
+    <string name="film_pro_uhd">Vídeos horizontais em 4K</string>
     <string name="film_pro_once">Pagamento único, para sempre.</string>
     <string name="film_unmark">Remover a marca d’água</string>
     <string name="film_pro_again">O vídeo será criado de novo sem a marca d’água.</string>

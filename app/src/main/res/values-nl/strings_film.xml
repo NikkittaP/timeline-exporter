@@ -8,9 +8,12 @@
     <string name="film_night">Nachtvlucht</string>
     <string name="film_poster">Poster</string>
     <string name="film_passport">Paspoort</string>
-    <string name="film_layout_full">Volledig scherm</string>
-    <string name="film_layout_social">Sociale media</string>
-    <string name="film_layout_note">Voor sociale media blijft de tekst vrij van knoppen en bijschriften van de apps. Het gestippelde kader staat niet in de video.</string>
+    <string name="film_layout_vertical">Staand</string>
+    <string name="film_layout_wide">Liggend</string>
+    <string name="film_social">Voor sociale media</string>
+    <string name="film_social_note">Voor sociale media blijft de tekst vrij van knoppen en bijschriften van de apps. Het gestippelde kader staat niet in de video.</string>
+    <string name="film_uhd_note">Voor een computer of tv. Het bestand is meerdere keren groter.</string>
+    <string name="film_uhd_failed">Dit apparaat kon niet in 4K opnemen, dus de video is in 1080p.</string>
     <string name="film_hide_home">Thuis verbergen</string>
     <string name="film_hide_home_note">Routes bij huis worden weggelaten</string>
     <string name="film_make">Video maken</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">Reisvideo Pro</string>
     <string name="film_pro_style">De exclusieve stijl Paspoort</string>
     <string name="film_pro_clean">Video’s zonder watermerk</string>
+    <string name="film_pro_uhd">Liggende video’s in 4K</string>
     <string name="film_pro_once">Eenmalig betalen, voor altijd.</string>
     <string name="film_unmark">Watermerk verwijderen</string>
     <string name="film_pro_again">De video wordt opnieuw gemaakt zonder watermerk.</string>

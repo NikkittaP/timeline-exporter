@@ -8,9 +8,12 @@
     <string name="film_night">Nachtflug</string>
     <string name="film_poster">Plakat</string>
     <string name="film_passport">Reisepass</string>
-    <string name="film_layout_full">Vollbild</string>
-    <string name="film_layout_social">Soziale Medien</string>
-    <string name="film_layout_note">Für soziale Medien bleibt der Text frei von Schaltflächen und Beschreibungen der Apps. Der gestrichelte Rahmen ist nicht im Video.</string>
+    <string name="film_layout_vertical">Hochformat</string>
+    <string name="film_layout_wide">Querformat</string>
+    <string name="film_social">Für soziale Medien</string>
+    <string name="film_social_note">Für soziale Medien bleibt der Text frei von Schaltflächen und Beschreibungen der Apps. Der gestrichelte Rahmen ist nicht im Video.</string>
+    <string name="film_uhd_note">Für Computer oder Fernseher. Die Datei ist um ein Mehrfaches größer.</string>
+    <string name="film_uhd_failed">Dieses Gerät konnte nicht in 4K aufnehmen, das Video ist daher in 1080p.</string>
     <string name="film_hide_home">Zuhause verbergen</string>
     <string name="film_hide_home_note">Wege in der Nähe des Zuhauses fehlen im Video</string>
     <string name="film_make">Video erstellen</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">Reisevideo Pro</string>
     <string name="film_pro_style">Der exklusive Stil „Reisepass“</string>
     <string name="film_pro_clean">Videos ohne Wasserzeichen</string>
+    <string name="film_pro_uhd">Videos im Querformat in 4K</string>
     <string name="film_pro_once">Einmal zahlen, immer nutzen.</string>
     <string name="film_unmark">Wasserzeichen entfernen</string>
     <string name="film_pro_again">Das Video wird ohne Wasserzeichen neu erstellt.</string>

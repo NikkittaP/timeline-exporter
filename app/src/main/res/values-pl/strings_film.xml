@@ -8,9 +8,12 @@
     <string name="film_night">Nocny lot</string>
     <string name="film_poster">Plakat</string>
     <string name="film_passport">Paszport</string>
-    <string name="film_layout_full">Pełny ekran</string>
-    <string name="film_layout_social">Media społecznościowe</string>
-    <string name="film_layout_note">W wersji dla mediów społecznościowych tekst nie chowa się pod przyciskami i opisami aplikacji. Przerywanej ramki nie ma w filmie.</string>
+    <string name="film_layout_vertical">Pionowo</string>
+    <string name="film_layout_wide">Poziomo</string>
+    <string name="film_social">Dla mediów społecznościowych</string>
+    <string name="film_social_note">W wersji dla mediów społecznościowych tekst nie chowa się pod przyciskami i opisami aplikacji. Przerywanej ramki nie ma w filmie.</string>
+    <string name="film_uhd_note">Na komputer lub telewizor. Plik jest kilka razy większy.</string>
+    <string name="film_uhd_failed">To urządzenie nie mogło nagrać w 4K, więc film jest w 1080p.</string>
     <string name="film_hide_home">Ukryj dom</string>
     <string name="film_hide_home_note">Trasy w pobliżu domu są pomijane</string>
     <string name="film_make">Utwórz film</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">Film z podróży Pro</string>
     <string name="film_pro_style">Wyjątkowy styl „Paszport”</string>
     <string name="film_pro_clean">Filmy bez znaku wodnego</string>
+    <string name="film_pro_uhd">Filmy poziome w 4K</string>
     <string name="film_pro_once">Płacisz raz, na zawsze.</string>
     <string name="film_unmark">Usuń znak wodny</string>
     <string name="film_pro_again">Film zostanie utworzony ponownie bez znaku wodnego.</string>

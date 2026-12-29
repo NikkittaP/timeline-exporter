@@ -8,9 +8,12 @@
     <string name="film_night">Volo notturno</string>
     <string name="film_poster">Manifesto</string>
     <string name="film_passport">Passaporto</string>
-    <string name="film_layout_full">Schermo intero</string>
-    <string name="film_layout_social">Social</string>
-    <string name="film_layout_note">Per i social, il testo resta lontano da pulsanti e didascalie delle app. La cornice tratteggiata non compare nel video.</string>
+    <string name="film_layout_vertical">Verticale</string>
+    <string name="film_layout_wide">Orizzontale</string>
+    <string name="film_social">Per i social</string>
+    <string name="film_social_note">Per i social, il testo resta lontano da pulsanti e didascalie delle app. La cornice tratteggiata non compare nel video.</string>
+    <string name="film_uhd_note">Per computer o TV. Il file è molte volte più grande.</string>
+    <string name="film_uhd_failed">Questo dispositivo non è riuscito a registrare in 4K, quindi il video è in 1080p.</string>
     <string name="film_hide_home">Nascondi casa</string>
     <string name="film_hide_home_note">I percorsi vicino a casa vengono omessi</string>
     <string name="film_make">Crea video</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">Video dei viaggi Pro</string>
     <string name="film_pro_style">L’esclusivo stile Passaporto</string>
     <string name="film_pro_clean">Video senza filigrana</string>
+    <string name="film_pro_uhd">Video orizzontali in 4K</string>
     <string name="film_pro_once">Paghi una volta, per sempre.</string>
     <string name="film_unmark">Rimuovi la filigrana</string>
     <string name="film_pro_again">Il video verrà creato di nuovo senza filigrana.</string>

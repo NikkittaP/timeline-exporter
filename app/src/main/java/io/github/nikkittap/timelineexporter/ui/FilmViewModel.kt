@@ -12,9 +12,12 @@ import android.util.Log
 import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.nikkittap.timelineexporter.BuildConfig
 import io.github.nikkittap.timelineexporter.LocaleManager
 import io.github.nikkittap.timelineexporter.film.AndroidFilmWords
 import io.github.nikkittap.timelineexporter.film.AndroidTypesetter
+import io.github.nikkittap.timelineexporter.film.BigFilmDevice
+import io.github.nikkittap.timelineexporter.film.BigFilmMemory
 import io.github.nikkittap.timelineexporter.film.Film
 import io.github.nikkittap.timelineexporter.film.FilmFiles
 import io.github.nikkittap.timelineexporter.film.FilmKit
@@ -23,9 +26,11 @@ import io.github.nikkittap.timelineexporter.film.FilmMapSource
 import io.github.nikkittap.timelineexporter.film.FilmMapState
 import io.github.nikkittap.timelineexporter.film.FilmPlan
 import io.github.nikkittap.timelineexporter.film.FilmRecorder
+import io.github.nikkittap.timelineexporter.film.FilmResult
 import io.github.nikkittap.timelineexporter.film.FilmStyle
 import io.github.nikkittap.timelineexporter.film.Towns
 import io.github.nikkittap.timelineexporter.film.planFilm
+import io.github.nikkittap.timelineexporter.film.recordFilm
 import io.github.nikkittap.timelineexporter.parser.ParsedTimeline
 import io.github.nikkittap.timelineexporter.trips.Trip
 import androidx.compose.ui.graphics.ImageBitmap
@@ -64,7 +69,8 @@ internal sealed interface FilmState {
 internal sealed interface FilmOutput {
     data object None : FilmOutput
     data class Recording(val part: Float) : FilmOutput
-    data class Done(val file: File, val saved: Boolean = false, val saveFailed: Boolean = false, val saving: Boolean = false) : FilmOutput
+    /** [reduced]: asked for in 4K, which this device could not do. */
+    data class Done(val file: File, val saved: Boolean = false, val saveFailed: Boolean = false, val saving: Boolean = false, val reduced: Boolean = false) : FilmOutput
     data class NoSpace(val bytes: Long) : FilmOutput
     data object Failed : FilmOutput
 }
@@ -90,6 +96,13 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
     private var recording: Job? = null
     private var recordingName: String? = null
 
+    private val prefs = application.getSharedPreferences("film", Application.MODE_PRIVATE)
+    private val bigMemory = BigFilmMemory(prefs, BuildConfig.VERSION_CODE.toLong())
+    private val _big = MutableStateFlow(false)
+
+    /** Whether this device is offered landscape videos in 4K. */
+    val big: StateFlow<Boolean> = _big.asStateFlow()
+
     private class Planned(val subject: FilmSubject, val hideHome: Boolean, val language: String, val towns: Towns, val plan: FilmPlan?)
 
     private var planned: Planned? = null
@@ -103,7 +116,6 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
      * see planFilm.
      */
     private val secret: Long by lazy {
-        val prefs = application.getSharedPreferences("film", Application.MODE_PRIVATE)
         if (!prefs.contains(KEY_SECRET)) prefs.edit { putLong(KEY_SECRET, Random.nextLong()) }
         prefs.getLong(KEY_SECRET, 0)
     }
@@ -111,6 +123,14 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
     init {
         // Films of an earlier run: nobody reads them any more, and they are large.
         viewModelScope.launch(Dispatchers.IO) { folder().listFiles()?.forEach { it.delete() } }
+        viewModelScope.launch(Dispatchers.IO) {
+            _big.value = !bigMemory.failed && try {
+                BigFilmDevice.of(application).able
+            } catch (e: Exception) {
+                Log.w(TAG, "This device did not say what it can record", e)
+                false
+            }
+        }
     }
 
     private fun folder() = File(getApplication<Application>().cacheDir, "shared/film")
@@ -152,7 +172,7 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
                         FilmState.Nothing
                     } else {
                         val words = AndroidFilmWords(context, subject.trips, signed)
-                        FilmState.Ready(Film(now.plan, style, layout), FilmKit(now.towns, files.map(), AndroidTypesetter(files, locale), words))
+                        FilmState.Ready(Film(now.plan, style, layout, words.rightToLeft), FilmKit(now.towns, files.map(), AndroidTypesetter(files, locale), words))
                     }
                 }
             } catch (e: CancellationException) {
@@ -168,7 +188,13 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
         }
     }
 
-    fun record(filename: String) {
+    /** The finished video is not what is asked for any more: it was made in the other size. */
+    fun forget() {
+        if (_output.value !is FilmOutput.Recording) _output.value = FilmOutput.None
+    }
+
+    /** Records in 4K if [big], or in 1080p where that turns out to be too much. */
+    fun record(filename: String, big: Boolean = false) {
         val ready = _film.value as? FilmState.Ready ?: return
         if (_output.value is FilmOutput.Recording) return
         _output.value = FilmOutput.Recording(0f)
@@ -179,24 +205,35 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
             before?.join()
             val folder = folder().apply { mkdirs() }
             folder.listFiles()?.forEach { it.delete() }
-            val need = FilmRecorder.size(ready.film)
-            if (folder.usableSpace < need + SPARE_BYTES) {
-                _output.value = FilmOutput.NoSpace(need + SPARE_BYTES)
+            val file = File(folder, filename)
+            val result = recordFilm(
+                file, big,
+                free = { folder.usableSpace },
+                size = { FilmRecorder.size(ready.film, it) },
+                record = { side ->
+                    FilmRecorder.record(ready.film, ready.kit, file, side) { part ->
+                        if (isActive) _output.value = FilmOutput.Recording(part)
+                        isActive
+                    }
+                },
+                onBigFailed = { e ->
+                    Log.w(TAG, "Recording in 4K failed", e)
+                    bigMemory.failed = true
+                    _big.value = false
+                },
+            )
+            if (!isActive) {
+                file.delete()
                 return@launch
             }
-            val file = File(folder, filename)
-            var whole = false
-            try {
-                whole = FilmRecorder.record(ready.film, ready.kit, file) { part ->
-                    if (isActive) _output.value = FilmOutput.Recording(part)
-                    isActive
+            _output.value = when (result) {
+                is FilmResult.Whole -> FilmOutput.Done(file, reduced = result.reduced)
+                is FilmResult.NoSpace -> FilmOutput.NoSpace(result.bytes)
+                is FilmResult.Failed -> {
+                    Log.w(TAG, "Recording failed", result.cause)
+                    FilmOutput.Failed
                 }
-                if (whole && isActive) _output.value = FilmOutput.Done(file)
-            } catch (e: Exception) {
-                Log.w(TAG, "Recording failed", e)
-                if (isActive) _output.value = FilmOutput.Failed
-            } finally {
-                if (!whole) file.delete()
+                FilmResult.Stopped -> FilmOutput.None
             }
         }
     }
@@ -270,6 +307,5 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
     private companion object {
         const val TAG = "FilmViewModel"
         const val KEY_SECRET = "secret"
-        const val SPARE_BYTES = 50L * 1024 * 1024
     }
 }

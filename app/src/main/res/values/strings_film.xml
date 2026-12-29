@@ -8,9 +8,12 @@
     <string name="film_night">Night flight</string>
     <string name="film_poster">Poster</string>
     <string name="film_passport">Passport</string>
-    <string name="film_layout_full">Full screen</string>
-    <string name="film_layout_social">Social media</string>
-    <string name="film_layout_note">For social media, text stays clear of the apps’ buttons and captions. The dashed frame is not in the video.</string>
+    <string name="film_layout_vertical">Vertical</string>
+    <string name="film_layout_wide">Landscape</string>
+    <string name="film_social">For social media</string>
+    <string name="film_social_note">For social media, text stays clear of the apps’ buttons and captions. The dashed frame is not in the video.</string>
+    <string name="film_uhd_note">For a computer or a TV. The file is several times larger.</string>
+    <string name="film_uhd_failed">This device could not record in 4K, so the video is in 1080p.</string>
     <string name="film_hide_home">Hide home</string>
     <string name="film_hide_home_note">Routes near home are left out</string>
     <string name="film_make">Create video</string>
@@ -36,6 +39,7 @@
     <string name="film_pro">Trip Video Pro</string>
     <string name="film_pro_style">The exclusive Passport style</string>
     <string name="film_pro_clean">Videos without the watermark</string>
+    <string name="film_pro_uhd">Landscape videos in 4K</string>
     <string name="film_pro_once">Pay once, keep forever.</string>
     <string name="film_unmark">Remove watermark</string>
     <string name="film_pro_again">The video will be created again without the watermark.</string>

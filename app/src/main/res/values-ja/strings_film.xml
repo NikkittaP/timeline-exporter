@@ -8,9 +8,12 @@
     <string name="film_night">夜間飛行</string>
     <string name="film_poster">ポスター</string>
     <string name="film_passport">パスポート</string>
-    <string name="film_layout_full">全画面</string>
-    <string name="film_layout_social">SNS</string>
-    <string name="film_layout_note">SNS用では、アプリのボタンや説明文に文字が隠れません。破線の枠は動画には入りません。</string>
+    <string name="film_layout_vertical">縦向き</string>
+    <string name="film_layout_wide">横向き</string>
+    <string name="film_social">SNS用</string>
+    <string name="film_social_note">SNS用では、アプリのボタンや説明文に文字が隠れません。破線の枠は動画には入りません。</string>
+    <string name="film_uhd_note">パソコンやテレビ向け。ファイルは数倍の大きさになります。</string>
+    <string name="film_uhd_failed">この端末では4Kで録画できなかったため、動画は1080pです。</string>
     <string name="film_hide_home">自宅を隠す</string>
     <string name="film_hide_home_note">自宅付近の経路は表示されません</string>
     <string name="film_make">動画を作成</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">旅行動画 Pro</string>
     <string name="film_pro_style">限定の「パスポート」スタイル</string>
     <string name="film_pro_clean">透かしのない動画</string>
+    <string name="film_pro_uhd">4Kの横向き動画</string>
     <string name="film_pro_once">一度の購入でずっと使えます。</string>
     <string name="film_unmark">透かしを消す</string>
     <string name="film_pro_again">動画は透かしなしで作り直されます。</string>

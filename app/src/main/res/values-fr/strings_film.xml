@@ -8,9 +8,12 @@
     <string name="film_night">Vol de nuit</string>
     <string name="film_poster">Affiche</string>
     <string name="film_passport">Passeport</string>
-    <string name="film_layout_full">Plein écran</string>
-    <string name="film_layout_social">Réseaux sociaux</string>
-    <string name="film_layout_note">Pour les réseaux sociaux, le texte reste à l’écart des boutons et des légendes des applis. Le cadre en pointillés n’est pas dans la vidéo.</string>
+    <string name="film_layout_vertical">Portrait</string>
+    <string name="film_layout_wide">Paysage</string>
+    <string name="film_social">Pour les réseaux sociaux</string>
+    <string name="film_social_note">Pour les réseaux sociaux, le texte reste à l’écart des boutons et des légendes des applis. Le cadre en pointillés n’est pas dans la vidéo.</string>
+    <string name="film_uhd_note">Pour un ordinateur ou un téléviseur. Le fichier est plusieurs fois plus gros.</string>
+    <string name="film_uhd_failed">Cet appareil n’a pas pu enregistrer en 4K, la vidéo est donc en 1080p.</string>
     <string name="film_hide_home">Masquer le domicile</string>
     <string name="film_hide_home_note">Les trajets près du domicile sont omis</string>
     <string name="film_make">Créer la vidéo</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">Vidéo de voyages Pro</string>
     <string name="film_pro_style">Le style exclusif Passeport</string>
     <string name="film_pro_clean">Des vidéos sans filigrane</string>
+    <string name="film_pro_uhd">Des vidéos au format paysage en 4K</string>
     <string name="film_pro_once">Un seul paiement, pour toujours.</string>
     <string name="film_unmark">Retirer le filigrane</string>
     <string name="film_pro_again">La vidéo sera recréée sans le filigrane.</string>

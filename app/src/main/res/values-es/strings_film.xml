@@ -8,9 +8,12 @@
     <string name="film_night">Vuelo nocturno</string>
     <string name="film_poster">Cartel</string>
     <string name="film_passport">Pasaporte</string>
-    <string name="film_layout_full">Pantalla completa</string>
-    <string name="film_layout_social">Redes sociales</string>
-    <string name="film_layout_note">Para redes sociales, el texto no queda bajo los botones ni las descripciones de las apps. El marco discontinuo no sale en el vídeo.</string>
+    <string name="film_layout_vertical">Vertical</string>
+    <string name="film_layout_wide">Horizontal</string>
+    <string name="film_social">Para redes sociales</string>
+    <string name="film_social_note">Para redes sociales, el texto no queda bajo los botones ni las descripciones de las apps. El marco discontinuo no sale en el vídeo.</string>
+    <string name="film_uhd_note">Para ordenador o televisor. El archivo es varias veces mayor.</string>
+    <string name="film_uhd_failed">Este dispositivo no pudo grabar en 4K, así que el vídeo está en 1080p.</string>
     <string name="film_hide_home">Ocultar la casa</string>
     <string name="film_hide_home_note">Se omiten los trayectos cerca de casa</string>
     <string name="film_make">Crear vídeo</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">Vídeo de viajes Pro</string>
     <string name="film_pro_style">El estilo exclusivo Pasaporte</string>
     <string name="film_pro_clean">Vídeos sin marca de agua</string>
+    <string name="film_pro_uhd">Vídeos horizontales en 4K</string>
     <string name="film_pro_once">Un solo pago, para siempre.</string>
     <string name="film_unmark">Quitar la marca de agua</string>
     <string name="film_pro_again">El vídeo se creará de nuevo sin la marca de agua.</string>

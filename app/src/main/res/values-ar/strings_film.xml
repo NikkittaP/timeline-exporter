@@ -8,9 +8,12 @@
     <string name="film_night">رحلة ليلية</string>
     <string name="film_poster">ملصق</string>
     <string name="film_passport">جواز سفر</string>
-    <string name="film_layout_full">ملء الشاشة</string>
-    <string name="film_layout_social">شبكات اجتماعية</string>
-    <string name="film_layout_note">في وضع الشبكات الاجتماعية يبتعد النص عن أزرار التطبيقات وتعليقاتها. الإطار المتقطع لا يظهر في الفيديو.</string>
+    <string name="film_layout_vertical">عمودي</string>
+    <string name="film_layout_wide">أفقي</string>
+    <string name="film_social">للشبكات الاجتماعية</string>
+    <string name="film_social_note">في وضع الشبكات الاجتماعية يبتعد النص عن أزرار التطبيقات وتعليقاتها. الإطار المتقطع لا يظهر في الفيديو.</string>
+    <string name="film_uhd_note">للكمبيوتر أو التلفزيون. يكون الملف أكبر بعدة مرات.</string>
+    <string name="film_uhd_failed">تعذّر على هذا الجهاز التسجيل بدقة 4K، لذا فالفيديو بدقة 1080p.</string>
     <string name="film_hide_home">إخفاء المنزل</string>
     <string name="film_hide_home_note">لا تظهر المسارات القريبة من المنزل</string>
     <string name="film_make">إنشاء الفيديو</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">فيديو الرحلات Pro</string>
     <string name="film_pro_style">نمط «جواز سفر» الحصري</string>
     <string name="film_pro_clean">فيديوهات بلا علامة مائية</string>
+    <string name="film_pro_uhd">فيديوهات أفقية بدقة 4K</string>
     <string name="film_pro_once">ادفع مرة واحدة واستخدمها دائمًا.</string>
     <string name="film_unmark">إزالة العلامة المائية</string>
     <string name="film_pro_again">سيُنشأ الفيديو من جديد بلا علامة مائية.</string>

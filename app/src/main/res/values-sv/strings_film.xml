@@ -8,9 +8,12 @@
     <string name="film_night">Nattflyg</string>
     <string name="film_poster">Affisch</string>
     <string name="film_passport">Pass</string>
-    <string name="film_layout_full">Helskärm</string>
-    <string name="film_layout_social">Sociala medier</string>
-    <string name="film_layout_note">För sociala medier hålls texten fri från apparnas knappar och bildtexter. Den streckade ramen syns inte i videon.</string>
+    <string name="film_layout_vertical">Stående</string>
+    <string name="film_layout_wide">Liggande</string>
+    <string name="film_social">För sociala medier</string>
+    <string name="film_social_note">För sociala medier hålls texten fri från apparnas knappar och bildtexter. Den streckade ramen syns inte i videon.</string>
+    <string name="film_uhd_note">För dator eller tv. Filen blir flera gånger större.</string>
+    <string name="film_uhd_failed">Enheten kunde inte spela in i 4K, så videon är i 1080p.</string>
     <string name="film_hide_home">Dölj hemmet</string>
     <string name="film_hide_home_note">Vägar nära hemmet utelämnas</string>
     <string name="film_make">Skapa video</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">Resevideo Pro</string>
     <string name="film_pro_style">Den exklusiva stilen Pass</string>
     <string name="film_pro_clean">Videor utan vattenstämpel</string>
+    <string name="film_pro_uhd">Liggande videor i 4K</string>
     <string name="film_pro_once">Betala en gång, behåll för alltid.</string>
     <string name="film_unmark">Ta bort vattenstämpeln</string>
     <string name="film_pro_again">Videon skapas på nytt utan vattenstämpel.</string>

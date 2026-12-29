@@ -19,21 +19,23 @@ import java.nio.ByteOrder
  * drawn one by one, so a slow phone takes longer and records the same film.
  */
 internal object FilmRecorder {
-    private val SIZES = listOf(1080 to 1920, 720 to 1280)
-
     /** Bits per pixel and second; fine lines and slow gradients fall apart below that. */
     private const val BITS = 5
 
     /** What an MP4 of this film weighs at most, to check for space first. */
-    fun size(film: Film): Long = (1080L * 1920 * BITS / 8 * film.seconds * 1.1).toLong()
+    fun size(film: Film, side: Int = FilmSide.HD): Long {
+        val (width, height) = film.size(side)
+        return (width.toLong() * height * BITS / 8 * film.seconds * 1.1).toLong()
+    }
 
     /**
-     * Records on the calling thread. Returns false when [onStep], which gets
+     * Records on the calling thread, [side] pixels on the short side, or 720 if
+     * the encoder does not take 1080. Returns false when [onStep], which gets
      * the finished part from 0 to 1, asked to stop by returning false; the
      * unfinished [file] is then the caller's to delete, as after an exception.
      */
-    fun record(film: Film, kit: FilmKit, file: File, onStep: (Float) -> Boolean): Boolean {
-        val encoder = Encoder(file)
+    fun record(film: Film, kit: FilmKit, file: File, side: Int = FilmSide.HD, onStep: (Float) -> Boolean): Boolean {
+        val encoder = Encoder(file, film, side)
         try {
             val (width, height) = encoder.start()
             EglScreen(encoder.surface, forVideo = true).use { screen ->
@@ -48,12 +50,13 @@ internal object FilmRecorder {
                     GLES30.glBlitFramebuffer(
                         0, 0, width, height, 0, 0, width, height, GLES20.GL_COLOR_BUFFER_BIT, GLES20.GL_NEAREST,
                     )
+                    // What is too large for the graphics chip shows at once: not after minutes.
+                    if (i == 0) confirm()
                     encoder.drain(end = false)
                     if (!screen.swap(i * 1_000_000_000L / FILM_FPS)) throw IOException("The encoder took no frame")
                     if (!onStep((i + 1f) / film.frames)) return false
                 }
-                val error = GLES20.glGetError()
-                if (error != GLES20.GL_NO_ERROR) throw IOException("OpenGL error $error")
+                confirm()
                 encoder.finish()
             }
             return true
@@ -64,9 +67,14 @@ internal object FilmRecorder {
         }
     }
 
-    /** Single frames, for tests and to look at a design. */
-    fun stills(film: Film, kit: FilmKit, width: Int, times: List<Float>, onFrame: (Float, Bitmap) -> Unit) {
-        val height = width * 16 / 9
+    private fun confirm() {
+        val error = GLES20.glGetError()
+        if (error != GLES20.GL_NO_ERROR) throw IOException("OpenGL error $error")
+    }
+
+    /** Single frames with [side] pixels on the short side, for tests and to look at a design. */
+    fun stills(film: Film, kit: FilmKit, side: Int, times: List<Float>, onFrame: (Float, Bitmap) -> Unit) {
+        val (width, height) = film.size(side)
         EglScreen(null).use {
             val gl = AndroidGl()
             val canvas = canvas(gl, width, height)
@@ -85,8 +93,7 @@ internal object FilmRecorder {
                 upright.setHasAlpha(false)
                 onFrame(t, upright)
             }
-            val error = GLES20.glGetError()
-            check(error == GLES20.GL_NO_ERROR) { "OpenGL error $error" }
+            confirm()
         }
     }
 
@@ -97,7 +104,7 @@ internal object FilmRecorder {
         return canvas
     }
 
-    private class Encoder(private val file: File) : AutoCloseable {
+    private class Encoder(private val file: File, private val film: Film, private val side: Int) : AutoCloseable {
         private var codec: MediaCodec? = null
         private var muxer: MediaMuxer? = null
         private var track = -1
@@ -107,35 +114,48 @@ internal object FilmRecorder {
         /** The size it agreed to. */
         fun start(): Pair<Int, Int> {
             var reason: Exception? = null
-            for ((width, height) in SIZES) {
-                val f = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
-                    setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
-                    setInteger(MediaFormat.KEY_BIT_RATE, width * height * BITS)
-                    setInteger(MediaFormat.KEY_FRAME_RATE, FILM_FPS)
-                    setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
-                    setInteger(MediaFormat.KEY_COLOR_STANDARD, MediaFormat.COLOR_STANDARD_BT709)
-                    setInteger(MediaFormat.KEY_COLOR_RANGE, MediaFormat.COLOR_RANGE_LIMITED)
-                    setInteger(MediaFormat.KEY_COLOR_TRANSFER, MediaFormat.COLOR_TRANSFER_SDR_VIDEO)
+            for (short in if (side == FilmSide.HD) listOf(side, 720) else listOf(side)) {
+                val (width, height) = film.size(short)
+                // Unasked, some encoders write a level that strict players refuse; some refuse to be asked.
+                for (level in listOf(level(short), null)) {
+                    val c = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
+                    try {
+                        c.configure(format(width, height, level), null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+                        surface = c.createInputSurface()
+                        c.start()
+                        codec = c
+                        muxer = MediaMuxer(file.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+                        return width to height
+                    } catch (e: IllegalStateException) {
+                        reason = e
+                    } catch (e: IllegalArgumentException) {
+                        reason = e
+                    }
+                    c.release()
+                    surface?.release()
+                    surface = null
                 }
-                val c = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
-                try {
-                    c.configure(f, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-                    surface = c.createInputSurface()
-                    c.start()
-                    codec = c
-                    muxer = MediaMuxer(file.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
-                    return width to height
-                } catch (e: IllegalStateException) {
-                    reason = e
-                } catch (e: IllegalArgumentException) {
-                    reason = e
-                }
-                c.release()
-                surface?.release()
-                surface = null
             }
             throw IOException("No encoder", reason)
         }
+
+        private fun level(short: Int) =
+            if (short > FilmSide.HD) MediaCodecInfo.CodecProfileLevel.AVCLevel51 else MediaCodecInfo.CodecProfileLevel.AVCLevel4
+
+        private fun format(width: Int, height: Int, level: Int?) =
+            MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
+                setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
+                setInteger(MediaFormat.KEY_BIT_RATE, width * height * BITS)
+                setInteger(MediaFormat.KEY_FRAME_RATE, FILM_FPS)
+                setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
+                setInteger(MediaFormat.KEY_COLOR_STANDARD, MediaFormat.COLOR_STANDARD_BT709)
+                setInteger(MediaFormat.KEY_COLOR_RANGE, MediaFormat.COLOR_RANGE_LIMITED)
+                setInteger(MediaFormat.KEY_COLOR_TRANSFER, MediaFormat.COLOR_TRANSFER_SDR_VIDEO)
+                if (level != null) {
+                    setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileHigh)
+                    setInteger(MediaFormat.KEY_LEVEL, level)
+                }
+            }
 
         fun drain(end: Boolean) {
             val codec = codec!!

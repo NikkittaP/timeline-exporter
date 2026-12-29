@@ -151,12 +151,6 @@ private val FilmStyle.label: Int
         FilmStyle.PASSPORT -> R.string.film_passport
     }
 
-private val FilmLayout.label: Int
-    get() = when (this) {
-        FilmLayout.FULL -> R.string.film_layout_full
-        FilmLayout.SOCIAL -> R.string.film_layout_social
-    }
-
 /**
  * The trip video: a live preview, what it is about, its style, and the button
  * that records it. The page is the app's own; the only thing it borrows from
@@ -242,11 +236,17 @@ private fun FilmContent(
     // "All years" of a file with a single year is that year.
     val offer = offers.firstOrNull { it.id == choice } ?: offers.first()
     var style by rememberSaveable { mutableStateOf(FilmStyle.NIGHT) }
-    var layout by rememberSaveable { mutableStateOf(FilmLayout.FULL) }
+    var wide by rememberSaveable { mutableStateOf(false) }
+    // Each format keeps its own switch while the other is chosen.
+    var social by rememberSaveable { mutableStateOf(false) }
+    var uhd by rememberSaveable { mutableStateOf(false) }
+    val layout = if (wide) FilmLayout.WIDE else if (social) FilmLayout.SOCIAL else FilmLayout.FULL
+    var offering by rememberSaveable { mutableStateOf(false) }
     var hideHome by rememberSaveable { mutableStateOf(true) }
     val film by model.film.collectAsStateWithLifecycle()
     val owned by model.ownership.collectAsStateWithLifecycle()
     val locked = style == FilmStyle.PASSPORT && !owned.owned
+    val big by model.big.collectAsStateWithLifecycle()
 
     // Again on every return: Play may have been out of reach, or paid in the meantime.
     LifecycleResumeEffect(Unit) {
@@ -272,7 +272,7 @@ private fun FilmContent(
     val glow by animateColorAsState(style.glow, tween(600), label = "glow")
     val preview = @Composable { modifier: Modifier ->
         Box(contentAlignment = Alignment.Center, modifier = modifier) {
-            FilmPreview(film, still, model.picture, recording = (output as? FilmOutput.Recording)?.part)
+            FilmPreview(film, layout, still, model.picture, recording = (output as? FilmOutput.Recording)?.part)
         }
     }
     val controls: @Composable ColumnScope.() -> Unit = {
@@ -293,12 +293,24 @@ private fun FilmContent(
             Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.medium) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.film_pro), style = MaterialTheme.typography.titleMedium)
-                    ProPoints()
+                    ProPoints(big)
                 }
             }
         }
-        LayoutSwitch(layout, !busy) { layout = it }
-        HideHome(hideHome, !busy) { hideHome = it }
+        FormatSwitch(wide, !busy) { wide = it }
+        if (!wide) {
+            SwitchRow(stringResource(R.string.film_social), stringResource(R.string.film_social_note), social, !busy) { social = it }
+        } else if (big && (owned.owned || owned.price != null)) {
+            SwitchRow("4K", stringResource(R.string.film_uhd_note), uhd && owned.owned, !busy, locked = !owned.owned) {
+                if (owned.owned) {
+                    uhd = it
+                    model.forget()
+                } else {
+                    offering = true
+                }
+            }
+        }
+        SwitchRow(stringResource(R.string.film_hide_home), stringResource(R.string.film_hide_home_note), hideHome, !busy) { hideHome = it }
         val plan = (film as? FilmState.Ready)?.film?.plan
         if (plan != null && plan.skipped > 0) {
             Note(stringResource(R.string.film_picked, formatGrouped(plan.sceneCount), formatGrouped(plan.tripCount)))
@@ -306,18 +318,24 @@ private fun FilmContent(
         Note(SOURCES)
     }
     val actions: @Composable ColumnScope.() -> Unit = {
-        FilmActions(model, film, output, locked, owned) {
+        FilmActions(model, film, output, locked, owned, onOffer = { offering = true }) {
             model.picture = still.view?.bitmap?.asImageBitmap()
-            model.record(filename)
+            model.record(filename, big = wide && uhd && big && owned.owned)
         }
+    }
+
+    val activity = LocalActivity.current
+    val price = owned.price
+    if (offering && !owned.owned && price != null) {
+        ProDialog(price, big, again = output is FilmOutput.Done, onBuy = { activity?.let(model::buy) }) { offering = false }
     }
 
     BoxWithConstraints(
         Modifier.fillMaxSize().drawBehind {
             // Behind the whole page, so that it fades out instead of ending at an edge.
-            val wide = size.width > size.height
-            val center = if (wide) Offset(size.width * .25f, size.height * .5f) else Offset(size.width * .5f, size.height * .25f)
-            val radius = if (wide) size.height * .8f else size.width * .85f
+            val aside = size.width > size.height
+            val center = if (aside) Offset(size.width * .25f, size.height * .5f) else Offset(size.width * .5f, size.height * .25f)
+            val radius = if (aside) size.height * .8f else size.width * .85f
             val light = listOf(glow.copy(alpha = .34f), glow.copy(alpha = .12f), glow.copy(alpha = 0f))
             drawCircle(Brush.radialGradient(light, center, radius), radius, center)
         },
@@ -366,7 +384,7 @@ private class Still {
 }
 
 @Composable
-private fun FilmPreview(state: FilmState, still: Still, picture: ImageBitmap?, recording: Float?) {
+private fun FilmPreview(state: FilmState, layout: FilmLayout, still: Still, picture: ImageBitmap?, recording: Float?) {
     // Someone who turned animations off gets a still picture and a play button.
     val context = LocalContext.current
     val calm = remember { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
@@ -378,8 +396,8 @@ private fun FilmPreview(state: FilmState, still: Still, picture: ImageBitmap?, r
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .fillMaxHeight()
-            .aspectRatio(9f / 16f, matchHeightConstraintsFirst = true)
+            // As large as fits: a wide picture ends at the sides, an upright one above and below.
+            .aspectRatio(layout.across / layout.down, matchHeightConstraintsFirst = true)
             .clip(RoundedCornerShape(18.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHighest),
     ) {
@@ -424,9 +442,10 @@ private fun Player(ready: FilmState.Ready, still: Still, running: Boolean, playi
                     surfaceTextureListener = object : TextureView.SurfaceTextureListener {
                         override fun onSurfaceTextureAvailable(texture: SurfaceTexture, width: Int, height: Int) {
                             // Smaller than the screen can show: a preview must be fluent first.
-                            val w = width.coerceIn(2, 720)
+                            val layout = ready.film.layout
+                            val w = width.coerceIn(2, if (layout == FilmLayout.WIDE) 1280 else 720)
                             player = FilmPlayer(
-                                texture, w, w * 16 / 9, ready.film, ready.kit, if (time >= 0) time else from, running,
+                                texture, w, (w * layout.down / layout.across).toInt(), ready.film, ready.kit, if (time >= 0) time else from, running,
                                 onTime = { t -> post { time = t } },
                                 onFail = { post { failed = true } },
                             ).also { it.start() }
@@ -584,35 +603,48 @@ private fun DrawScope.miniature(style: FilmStyle) {
     }
 }
 
-/** Where the video keeps its words: over the whole picture, or clear of what social networks put on it. */
+/** Upright for the phone, or wide for a computer and a television. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun LayoutSwitch(selected: FilmLayout, enabled: Boolean, onSelect: (FilmLayout) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            FilmLayout.entries.forEachIndexed { index, layout ->
-                SegmentedButton(
-                    selected = layout == selected,
-                    onClick = { onSelect(layout) },
-                    enabled = enabled,
-                    shape = SegmentedButtonDefaults.itemShape(index, FilmLayout.entries.size, MaterialTheme.shapes.small),
-                ) { Fitting(stringResource(layout.label)) }
-            }
+private fun FormatSwitch(wide: Boolean, enabled: Boolean, onSelect: (Boolean) -> Unit) {
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+        listOf(R.string.film_layout_vertical, R.string.film_layout_wide).forEachIndexed { index, label ->
+            SegmentedButton(
+                selected = wide == (index == 1),
+                onClick = { onSelect(index == 1) },
+                enabled = enabled,
+                shape = SegmentedButtonDefaults.itemShape(index, 2, MaterialTheme.shapes.small),
+            ) { Fitting(stringResource(label)) }
         }
-        Note(stringResource(R.string.film_layout_note))
     }
 }
 
+/** A switch with its name and what it does. A [locked] one is for sale. */
 @Composable
-private fun HideHome(checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+private fun SwitchRow(
+    title: String,
+    note: String,
+    checked: Boolean,
+    enabled: Boolean,
+    locked: Boolean = false,
+    onChange: (Boolean) -> Unit,
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxWidth().toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onChange).heightIn(min = 48.dp),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.film_hide_home), style = MaterialTheme.typography.bodyLarge)
-            Note(stringResource(R.string.film_hide_home_note))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(title, style = MaterialTheme.typography.bodyLarge)
+                if (locked) {
+                    Icon(
+                        painterResource(R.drawable.ic_lock), contentDescription = stringResource(R.string.film_pro),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp),
+                    )
+                }
+            }
+            Note(note)
         }
         Switch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
@@ -626,6 +658,7 @@ private fun ColumnScope.FilmActions(
     output: FilmOutput,
     locked: Boolean,
     owned: FilmPurchase.State,
+    onOffer: () -> Unit,
     onRecord: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -634,14 +667,10 @@ private fun ColumnScope.FilmActions(
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("video/mp4")) { uri ->
         if (uri != null) model.save(uri)
     }
-    var offering by rememberSaveable { mutableStateOf(false) }
-    if (offering && !owned.owned && owned.price != null) {
-        ProDialog(owned.price, again = output is FilmOutput.Done, onBuy = { activity?.let(model::buy) }) { offering = false }
-    }
     // Offered with every style, but quietly, and only when Play can sell it.
     val unmark = @Composable {
         if (!owned.owned && owned.price != null) {
-            TextButton(onClick = { offering = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.film_unmark)) }
+            TextButton(onClick = onOffer, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.film_unmark)) }
         }
     }
     when (output) {
@@ -663,6 +692,7 @@ private fun ColumnScope.FilmActions(
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
+            if (output.reduced) Note(stringResource(R.string.film_uhd_failed))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) model.save() else picker.launch(output.file.name) },
@@ -705,10 +735,10 @@ private fun ColumnScope.FilmActions(
     }
 }
 
-/** What Trip Video Pro gives, and that it is paid for once. */
+/** What Trip Video Pro gives, 4K only where the device can make it ([big]), and that it is paid for once. */
 @Composable
-private fun ProPoints() {
-    for (point in listOf(R.string.film_pro_style, R.string.film_pro_clean)) {
+private fun ProPoints(big: Boolean) {
+    for (point in listOfNotNull(R.string.film_pro_style, R.string.film_pro_clean, R.string.film_pro_uhd.takeIf { big })) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 painterResource(R.drawable.ic_check), contentDescription = null,
@@ -722,12 +752,12 @@ private fun ProPoints() {
 
 /** The same offer for the free styles. [again]: the finished video has to be made anew. */
 @Composable
-private fun ProDialog(price: String, again: Boolean, onBuy: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
+private fun ProDialog(price: String, big: Boolean, again: Boolean, onBuy: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
     onDismissRequest = onDismiss,
     title = { Text(stringResource(R.string.film_pro)) },
     text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            ProPoints()
+            ProPoints(big)
             if (again) Note(stringResource(R.string.film_pro_again))
         }
     },

@@ -8,9 +8,12 @@
     <string name="film_night">रात की उड़ान</string>
     <string name="film_poster">पोस्टर</string>
     <string name="film_passport">पासपोर्ट</string>
-    <string name="film_layout_full">फ़ुल स्क्रीन</string>
-    <string name="film_layout_social">सोशल मीडिया</string>
-    <string name="film_layout_note">सोशल मीडिया के लिए टेक्स्ट ऐप के बटन और कैप्शन से दूर रहता है। डैश वाला फ़्रेम वीडियो में नहीं होगा।</string>
+    <string name="film_layout_vertical">वर्टिकल</string>
+    <string name="film_layout_wide">हॉरिज़ॉन्टल</string>
+    <string name="film_social">सोशल मीडिया के लिए</string>
+    <string name="film_social_note">सोशल मीडिया के लिए टेक्स्ट ऐप के बटन और कैप्शन से दूर रहता है। डैश वाला फ़्रेम वीडियो में नहीं होगा।</string>
+    <string name="film_uhd_note">कंप्यूटर या टीवी के लिए। फ़ाइल कई गुना बड़ी होती है।</string>
+    <string name="film_uhd_failed">यह डिवाइस 4K में रिकॉर्ड नहीं कर सका, इसलिए वीडियो 1080p में है।</string>
     <string name="film_hide_home">घर छिपाएँ</string>
     <string name="film_hide_home_note">घर के पास के रास्ते नहीं दिखाए जाते</string>
     <string name="film_make">वीडियो बनाएँ</string>
@@ -34,6 +37,7 @@
     <string name="film_pro">यात्रा वीडियो Pro</string>
     <string name="film_pro_style">खास पासपोर्ट स्टाइल</string>
     <string name="film_pro_clean">बिना वॉटरमार्क के वीडियो</string>
+    <string name="film_pro_uhd">4K में हॉरिज़ॉन्टल वीडियो</string>
     <string name="film_pro_once">एक बार भुगतान, हमेशा के लिए।</string>
     <string name="film_unmark">वॉटरमार्क हटाएँ</string>
     <string name="film_pro_again">वीडियो बिना वॉटरमार्क के दोबारा बनाया जाएगा।</string>

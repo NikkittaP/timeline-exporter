@@ -8639,341 +8639,228 @@
         }
       }
     },
-    "film_layout_full" : {
+    "film_layout_vertical" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ملء الشاشة"
+            "value" : "عمودي"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vollbild"
+            "value" : "Hochformat"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Full screen"
+            "value" : "Vertical"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pantalla completa"
+            "value" : "Vertical"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plein écran"
+            "value" : "Portrait"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़ुल स्क्रीन"
+            "value" : "वर्टिकल"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schermo intero"
+            "value" : "Verticale"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "全画面"
+            "value" : "縦向き"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "전체 화면"
+            "value" : "세로"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volledig scherm"
+            "value" : "Staand"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pełny ekran"
+            "value" : "Pionowo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tela cheia"
+            "value" : "Vertical"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Весь экран"
+            "value" : "Вертикальное"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Helskärm"
+            "value" : "Stående"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tam ekran"
+            "value" : "Dikey"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Весь екран"
+            "value" : "Вертикальне"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "全屏"
+            "value" : "竖屏"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "全螢幕"
+            "value" : "直向"
           }
         }
       }
     },
-    "film_layout_note" : {
+    "film_layout_wide" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "في وضع الشبكات الاجتماعية يبتعد النص عن أزرار التطبيقات وتعليقاتها. الإطار المتقطع لا يظهر في الفيديو."
+            "value" : "أفقي"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für soziale Medien bleibt der Text frei von Schaltflächen und Beschreibungen der Apps. Der gestrichelte Rahmen ist nicht im Video."
+            "value" : "Querformat"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For social media, text stays clear of the apps’ buttons and captions. The dashed frame is not in the video."
+            "value" : "Landscape"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para redes sociales, el texto no queda bajo los botones ni las descripciones de las apps. El marco discontinuo no sale en el vídeo."
+            "value" : "Horizontal"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour les réseaux sociaux, le texte reste à l’écart des boutons et des légendes des applis. Le cadre en pointillés n’est pas dans la vidéo."
+            "value" : "Paysage"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सोशल मीडिया के लिए टेक्स्ट ऐप के बटन और कैप्शन से दूर रहता है। डैश वाला फ़्रेम वीडियो में नहीं होगा।"
+            "value" : "हॉरिज़ॉन्टल"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Per i social, il testo resta lontano da pulsanti e didascalie delle app. La cornice tratteggiata non compare nel video."
+            "value" : "Orizzontale"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SNS用では、アプリのボタンや説明文に文字が隠れません。破線の枠は動画には入りません。"
+            "value" : "横向き"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "소셜 미디어용은 글자가 앱의 버튼과 설명에 가려지지 않습니다. 점선 테두리는 동영상에 들어가지 않습니다."
+            "value" : "가로"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voor sociale media blijft de tekst vrij van knoppen en bijschriften van de apps. Het gestippelde kader staat niet in de video."
+            "value" : "Liggend"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "W wersji dla mediów społecznościowych tekst nie chowa się pod przyciskami i opisami aplikacji. Przerywanej ramki nie ma w filmie."
+            "value" : "Poziomo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para redes sociais, o texto fica longe dos botões e das legendas dos apps. A moldura tracejada não aparece no vídeo."
+            "value" : "Horizontal"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В видео для соцсетей кнопки и подписи приложений не закрывают текст. Пунктирной рамки в видео не будет."
+            "value" : "Горизонтальное"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "För sociala medier hålls texten fri från apparnas knappar och bildtexter. Den streckade ramen syns inte i videon."
+            "value" : "Liggande"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sosyal medya için metin, uygulamaların düğmelerinden ve açıklamalarından uzak durur. Kesikli çerçeve videoda yer almaz."
+            "value" : "Yatay"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У відео для соцмереж кнопки й підписи застосунків не закривають текст. Пунктирної рамки у відео не буде."
+            "value" : "Горизонтальне"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用于社交媒体时，文字会避开应用的按钮和说明。虚线框不会出现在视频中。"
+            "value" : "横屏"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用於社群媒體時，文字會避開應用程式的按鈕和說明。虛線框不會出現在影片中。"
-          }
-        }
-      }
-    },
-    "film_layout_social" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شبكات اجتماعية"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Soziale Medien"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Social media"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redes sociales"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réseaux sociaux"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सोशल मीडिया"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Social"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SNS"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "소셜 미디어"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sociale media"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Media społecznościowe"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redes sociais"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для соцсетей"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sociala medier"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sosyal medya"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для соцмереж"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "社交媒体"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "社群媒體"
+            "value" : "橫向"
           }
         }
       }
@@ -11577,6 +11464,119 @@
         }
       }
     },
+    "film_pro_uhd" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فيديوهات أفقية بدقة 4K"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videos im Querformat in 4K"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Landscape videos in 4K"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vídeos horizontales en 4K"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des vidéos au format paysage en 4K"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4K में हॉरिज़ॉन्टल वीडियो"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video orizzontali in 4K"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4Kの横向き動画"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4K 가로 동영상"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liggende video’s in 4K"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filmy poziome w 4K"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vídeos horizontais em 4K"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Горизонтальные видео в 4K"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liggande videor i 4K"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4K yatay videolar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Горизонтальні відео в 4K"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4K 横屏视频"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4K 橫向影片"
+          }
+        }
+      }
+    },
     "film_ready" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12255,6 +12255,232 @@
         }
       }
     },
+    "film_social" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للشبكات الاجتماعية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für soziale Medien"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For social media"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para redes sociales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les réseaux sociaux"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सोशल मीडिया के लिए"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per i social"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SNS用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소셜 미디어용"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor sociale media"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dla mediów społecznościowych"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para redes sociais"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для соцсетей"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "För sociala medier"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sosyal medya için"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для соцмереж"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于社交媒体"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於社群媒體"
+          }
+        }
+      }
+    },
+    "film_social_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في وضع الشبكات الاجتماعية يبتعد النص عن أزرار التطبيقات وتعليقاتها. الإطار المتقطع لا يظهر في الفيديو."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für soziale Medien bleibt der Text frei von Schaltflächen und Beschreibungen der Apps. Der gestrichelte Rahmen ist nicht im Video."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For social media, text stays clear of the apps’ buttons and captions. The dashed frame is not in the video."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para redes sociales, el texto no queda bajo los botones ni las descripciones de las apps. El marco discontinuo no sale en el vídeo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les réseaux sociaux, le texte reste à l’écart des boutons et des légendes des applis. Le cadre en pointillés n’est pas dans la vidéo."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सोशल मीडिया के लिए टेक्स्ट ऐप के बटन और कैप्शन से दूर रहता है। डैश वाला फ़्रेम वीडियो में नहीं होगा।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per i social, il testo resta lontano da pulsanti e didascalie delle app. La cornice tratteggiata non compare nel video."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SNS用では、アプリのボタンや説明文に文字が隠れません。破線の枠は動画には入りません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소셜 미디어용은 글자가 앱의 버튼과 설명에 가려지지 않습니다. 점선 테두리는 동영상에 들어가지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor sociale media blijft de tekst vrij van knoppen en bijschriften van de apps. Het gestippelde kader staat niet in de video."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W wersji dla mediów społecznościowych tekst nie chowa się pod przyciskami i opisami aplikacji. Przerywanej ramki nie ma w filmie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para redes sociais, o texto fica longe dos botões e das legendas dos apps. A moldura tracejada não aparece no vídeo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В видео для соцсетей кнопки и подписи приложений не закрывают текст. Пунктирной рамки в видео не будет."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "För sociala medier hålls texten fri från apparnas knappar och bildtexter. Den streckade ramen syns inte i videon."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sosyal medya için metin, uygulamaların düğmelerinden ve açıklamalarından uzak durur. Kesikli çerçeve videoda yer almaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У відео для соцмереж кнопки й підписи застосунків не закривають текст. Пунктирної рамки у відео не буде."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于社交媒体时，文字会避开应用的按钮和说明。虚线框不会出现在视频中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於社群媒體時，文字會避開應用程式的按鈕和說明。虛線框不會出現在影片中。"
+          }
+        }
+      }
+    },
     "film_subject_all" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12816,6 +13042,232 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@，%2$@"
+          }
+        }
+      }
+    },
+    "film_uhd_failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر على هذا الجهاز التسجيل بدقة 4K، لذا فالفيديو بدقة 1080p."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät konnte nicht in 4K aufnehmen, das Video ist daher in 1080p."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device could not record in 4K, so the video is in 1080p."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo no pudo grabar en 4K, así que el vídeo está en 1080p."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil n’a pas pu enregistrer en 4K, la vidéo est donc en 1080p."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह डिवाइस 4K में रिकॉर्ड नहीं कर सका, इसलिए वीडियो 1080p में है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo dispositivo non è riuscito a registrare in 4K, quindi il video è in 1080p."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この端末では4Kで録画できなかったため、動画は1080pです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에서 4K로 녹화할 수 없어 동영상을 1080p로 만들었습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit apparaat kon niet in 4K opnemen, dus de video is in 1080p."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To urządzenie nie mogło nagrać w 4K, więc film jest w 1080p."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este aparelho não conseguiu gravar em 4K, então o vídeo está em 1080p."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройство не смогло записать в 4K, поэтому видео в 1080p."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enheten kunde inte spela in i 4K, så videon är i 1080p."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihaz 4K kaydedemedi, bu yüzden video 1080p."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пристрій не зміг записати в 4K, тому відео в 1080p."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此设备无法录制 4K，因此视频为 1080p。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置無法錄製 4K，因此影片為 1080p。"
+          }
+        }
+      }
+    },
+    "film_uhd_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للكمبيوتر أو التلفزيون. يكون الملف أكبر بعدة مرات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Computer oder Fernseher. Die Datei ist um ein Mehrfaches größer."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For a computer or a TV. The file is several times larger."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para ordenador o televisor. El archivo es varias veces mayor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour un ordinateur ou un téléviseur. Le fichier est plusieurs fois plus gros."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कंप्यूटर या टीवी के लिए। फ़ाइल कई गुना बड़ी होती है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per computer o TV. Il file è molte volte più grande."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パソコンやテレビ向け。ファイルは数倍の大きさになります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "컴퓨터나 TV용입니다. 파일이 몇 배 더 큽니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor een computer of tv. Het bestand is meerdere keren groter."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na komputer lub telewizor. Plik jest kilka razy większy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para computador ou TV. O arquivo é várias vezes maior."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для компьютера или телевизора. Файл в несколько раз больше."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "För dator eller tv. Filen blir flera gånger större."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilgisayar veya TV için. Dosya birkaç kat daha büyük olur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для комп’ютера чи телевізора. Файл у кілька разів більший."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适合电脑或电视，文件会大几倍。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適合電腦或電視，檔案會大好幾倍。"
           }
         }
       }
