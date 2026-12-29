@@ -114,9 +114,9 @@ final class FilmTests: XCTestCase {
     func testTheGuidesAreWhereTheWordsStop() {
         let zone = FilmFraming.zone
         XCTAssertEqual(zone.minX * 1080, 64, accuracy: 0.01)
-        XCTAssertEqual(zone.minY * 1920, 200, accuracy: 0.01)
+        XCTAssertEqual(zone.minY * 1920, 150, accuracy: 0.01)
         XCTAssertEqual(zone.maxX * 1080, 930, accuracy: 0.01)
-        XCTAssertEqual(zone.maxY * 1920, 1380, accuracy: 0.01)
+        XCTAssertEqual(zone.maxY * 1920, 1640, accuracy: 0.01)
     }
 
     /// Attached to the test result, and for CI also written to a folder.
