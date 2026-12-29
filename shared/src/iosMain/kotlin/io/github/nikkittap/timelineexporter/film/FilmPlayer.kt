@@ -121,7 +121,7 @@ class FilmPlayer(
         val width = screen.bounds.useContents { size.width }
         if (quitting || width < 1) return
         // Pixel for pixel, up to what the film itself has.
-        val scale = min(UIScreen.mainScreen.scale, MOST_PIXELS / width)
+        val scale = min(UIScreen.mainScreen.scale, film.film.layout.across / width)
         screen.contentScaleFactor = scale
         if (started) {
             // New pictures take a second to prepare: not for a few pixels, nor for fewer.
@@ -232,7 +232,6 @@ class FilmPlayer(
     private fun now(): Double = NSProcessInfo.processInfo.systemUptime
 
     private companion object {
-        const val MOST_PIXELS = 1080.0
         const val WORTH_IT = 1.1
         const val SETTLED = .3
     }

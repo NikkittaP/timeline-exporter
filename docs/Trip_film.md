@@ -1,7 +1,7 @@
 # The trip video
 
-A 9:16 MP4 of the user's trips on an animated globe, drawn and encoded on the
-device. Nothing leaves it.
+An MP4 of the user's trips on an animated globe, upright or wide, drawn and
+encoded on the device. Nothing leaves it.
 
 ## Where things are
 
@@ -17,13 +17,23 @@ A film is a pure function of time: `Scene` draws the frame at second *t*, the
 preview calls it with the clock and the recorder with *n*/30. So a recording
 is the preview, and a dropped preview frame costs nothing.
 
-## Full screen and social media
+## Vertical, social media, landscape
+
+The page offers two formats. "For social media" is a switch under Vertical,
+"4K" one under Landscape.
 
 `FilmLayout` says where the words go. FULL uses the whole picture. SOCIAL
 keeps every word inside `SafeZone` (`Layout.kt`), which the buttons and
 captions of social networks leave free: on 1080x1920, 200 from the top, 540
 from the bottom, 64 on the left, 150 on the right. These are careful margins
 of our own; no network publishes them all. The map fills the picture in both.
+
+WIDE is 1920x1080. The words stand in a column, 900 wide, on the side reading
+starts at, and the globe and the trip on the other; in Arabic the picture is
+mirrored (`Film.rightToLeft`). Poster has its title over the whole width behind
+the horizon. The camera's smoothing looks ahead, which on a fast ride put the
+tip of the route under the words, so in WIDE `Reel.follow` pulls the camera to
+the tip. Names on the map near the words are left out.
 
 The styles have one set of numbers, for the whole picture. In SOCIAL a `Sheet`
 lays them smaller into the zone: `Sheet.top` for what belongs to the top,
@@ -41,21 +51,35 @@ the film, so a recording cannot have them.
 
 ## The preview and the recording
 
+Pictures are measured by their short side: 1080, or 2160 for 4K. The files ask
+for H.264 High, level 4.0 or 5.1.
+
 The shaders are written for OpenGL ES 3.0, on both platforms.
 
 The page turns with the device: upright the preview is on top, on its side it
 is on the left and the settings are on the right. A recording goes on through
-a turn. The video is vertical either way.
+a turn.
 
 On iOS four of the faces are not cut from the one variable Roboto at run time,
 as on Android: on an iPad they lost letters and digits. `tools/film_fonts.py`
 makes a font file of each; run it when `roboto.ttf` changes.
 
-The iOS preview has as many pixels as its view, up to the film's own 1080, and
+The iOS preview has as many pixels as its view, up to the film's own at 1080 lines, and
 prepares larger ones when a turn makes the view larger.
 
 On iOS the map is inside the app, all three styles are open and there is no
 purchase; the next two sections are about Android.
+
+## 4K
+
+Landscape only. `BigFilm.kt` decides who is offered it: a hardware H.264 encoder
+for 3840x2160 at 30 frames, OpenGL that can draw so large, and 4 GB of memory (3.5
+as the system reports it). The encoder alone says little: a Mi 5s of 2016 with
+3 GB declares 4K too. On iOS memory decides alone (`BigFilm` in `FilmModel.swift`).
+
+When a recording in 4K fails, the app makes the video in 1080p without asking,
+says so in the result, and does not offer 4K again until its next version.
+Cancelling or a full disk is no failure of 4K.
 
 ## How the map gets to the phone
 
@@ -81,14 +105,16 @@ may ask to declare that service (App content, Foreground service permissions).
 `-PidSuffix=.film` installs a build beside the one from Play.
 
 To look at single frames without the app's pages, debug builds have
-`FilmLab`; `--ez social true` gives it the social layout.
+`FilmLab`: `--ez social true` or `--ez wide true` for the layout, `--ei side 2160`
+for 4K, `--ez fallback true --ez broken true` for a 4K recording that fails halfway.
 
 ## The purchase
 
 One-time product `trip_video` in Play Console. It unlocks the Passport style
-and takes the app's name off the videos. Without it the app's icon and "Made with Timeline
-Exporter" are at the top of every frame, in the preview of Passport too. It is offered
-with Passport and, as "Remove watermark", under every free style and every
+and landscape videos in 4K, and takes the app's name off the videos. Without it the app's icon and "Made with Timeline
+Exporter" are in every frame, except in Passport: only those who paid can record that, so
+it is never signed, not even in the preview. It is offered
+with Passport, with 4K and, as "Remove watermark", under every free style and every
 finished video; a video finished before the purchase is then made again. Hiding home is free, always.
 
 Its name and description, 18 languages, are in

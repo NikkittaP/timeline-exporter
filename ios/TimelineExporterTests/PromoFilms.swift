@@ -68,7 +68,7 @@ final class PromoFilms: XCTestCase {
     private func record(_ film: CoreFilm, to url: URL, frames: Int, step: @escaping (Double) -> Bool) async -> FilmOutcome {
         await withCheckedContinuation { done in
             DispatchQueue(label: "promo film").async {
-                done.resume(returning: film.record(to: url, width: 900, frames: frames, step: step))
+                done.resume(returning: film.record(to: url, side: 900, frames: frames, step: step))
             }
         }
     }

@@ -23,21 +23,22 @@ enum FilmLook: String, CaseIterable, Identifiable {
     var title: String { L.s("film_\(rawValue)") }
 }
 
-/// Where a trip video keeps its words: over the whole picture, or clear of the
-/// buttons and captions of social networks. The map fills the picture either way.
-enum FilmFraming: String, CaseIterable, Identifiable {
-    case full, social
-
-    var id: String { rawValue }
+/// The shape of a trip video and where it keeps its words: upright with the
+/// words over the whole picture, upright with them clear of the buttons and
+/// captions of social networks, or wide for a computer and a television.
+enum FilmFraming: CaseIterable {
+    case full, social, wide
 
     fileprivate var core: FilmLayout {
         switch self {
         case .full: .full
         case .social: .social
+        case .wide: .wide
         }
     }
 
-    var title: String { L.s("film_layout_\(rawValue)") }
+    /// Width to height.
+    var ratio: CGFloat { CGFloat(core.across / core.down) }
 
     /// What the words keep to in a social video, as parts of the picture's
     /// width and height.
@@ -47,6 +48,12 @@ enum FilmFraming: String, CaseIterable, Identifiable {
         return CGRect(x: CGFloat(zone.LEFT) / width, y: CGFloat(zone.TOP) / height,
                       width: CGFloat(zone.RIGHT - zone.LEFT) / width, height: CGFloat(zone.BOTTOM - zone.TOP) / height)
     }()
+}
+
+/// The short sides a video is recorded with.
+enum FilmSide {
+    static let hd = 1080
+    static let uhd = 2160
 }
 
 /// A planned video. Can be played and recorded any number of times, from any
@@ -62,8 +69,6 @@ final class CoreFilm: @unchecked Sendable {
     /// Trips with a scene of their own, out of [tripCount].
     let sceneCount: Int
     let tripCount: Int
-    /// What the MP4 weighs at most.
-    let bytes: Int64
 
     fileprivate init(_ ready: ReadyFilm, _ framing: FilmFraming) {
         self.ready = ready
@@ -72,22 +77,24 @@ final class CoreFilm: @unchecked Sendable {
         poster = Double(ready.poster)
         sceneCount = Int(ready.sceneCount)
         tripCount = Int(ready.tripCount)
-        bytes = ready.size
     }
+
+    /// What an MP4 with this short side weighs at most.
+    func bytes(side: Int) -> Int64 { ready.size(side: Int32(side)) }
 
     /// Records the MP4 on the calling thread, which must not be the main one
     /// nor one of Swift concurrency's: it takes minutes. [step] gets the
     /// finished part and returns false to stop. Leaves no unfinished file.
-    func record(to url: URL, step: @escaping (Double) -> Bool) -> FilmOutcome {
-        Self.outcome(FilmRecorder.shared.record(film: ready, path: url.path) { part in
+    func record(to url: URL, side: Int, step: @escaping (Double) -> Bool) -> FilmOutcome {
+        Self.outcome(FilmRecorder.shared.record(film: ready, path: url.path, side: Int32(side)) { part in
             KotlinBoolean(bool: step(part.doubleValue))
         })
     }
 
-    /// The same, smaller and cut short, for tests. [plain] reads the pictures
+    /// The same, cut short, for tests. [plain] reads the pictures
     /// the way every driver can, as after a refusal of the quick one.
-    func record(to url: URL, width: Int, frames: Int, plain: Bool = false, step: @escaping (Double) -> Bool) -> FilmOutcome {
-        Self.outcome(FilmRecorder.shared.record(film: ready, path: url.path, width: Int32(width), most: Int32(frames),
+    func record(to url: URL, side: Int, frames: Int, plain: Bool = false, step: @escaping (Double) -> Bool) -> FilmOutcome {
+        Self.outcome(FilmRecorder.shared.record(film: ready, path: url.path, side: Int32(side), most: Int32(frames),
                                                  plain: plain) { part in
             KotlinBoolean(bool: step(part.doubleValue))
         })
@@ -100,8 +107,8 @@ final class CoreFilm: @unchecked Sendable {
     }
 
     /// Single frames, for tests and to look at a design.
-    func stills(width: Int, at times: [Double]) throws -> [UIImage] {
-        try FilmRecorder.shared.stills(film: ready, width: Int32(width), times: times.map { KotlinFloat(float: Float($0)) })
+    func stills(side: Int, at times: [Double]) throws -> [UIImage] {
+        try FilmRecorder.shared.stills(film: ready, side: Int32(side), times: times.map { KotlinFloat(float: Float($0)) })
     }
 }
 

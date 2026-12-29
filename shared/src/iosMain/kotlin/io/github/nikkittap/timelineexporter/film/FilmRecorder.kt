@@ -75,17 +75,19 @@ class FilmEnd internal constructor(val stopped: Boolean, val failure: String?) {
 }
 
 /**
- * Writes films as MP4: H.264, 1080 by 1920, 30 frames a second, no sound. The
+ * Writes films as MP4: H.264, 30 frames a second, no sound. The
  * frames are drawn one by one, so a slow phone takes longer and records the
- * same film.
+ * same film. Pictures are measured by their short side: 1080, or 2160 for 4K.
  */
 object FilmRecorder {
-    private const val WIDTH = 1080
-
     /** Bits per pixel and second; fine lines and slow gradients fall apart below that. */
     private const val BITS = 5
 
-    internal fun size(film: Film): Long = (1080L * 1920 * BITS / 8 * film.seconds * 1.1).toLong()
+    /** What an MP4 weighs at most. */
+    internal fun size(film: Film, side: Int): Long {
+        val (width, height) = film.size(side)
+        return (width.toLong() * height * BITS / 8 * film.seconds * 1.1).toLong()
+    }
 
     /**
      * Records on the calling thread, which must not be the main one, into the
@@ -95,16 +97,16 @@ object FilmRecorder {
      * While the app is in the background the recording waits. iOS may take the
      * encoder away meanwhile; then it starts over by itself.
      */
-    fun record(film: ReadyFilm, path: String, onStep: (Float) -> Boolean): FilmEnd =
-        record(film, path, WIDTH, Int.MAX_VALUE, false, onStep)
+    fun record(film: ReadyFilm, path: String, side: Int, onStep: (Float) -> Boolean): FilmEnd =
+        record(film, path, side, Int.MAX_VALUE, false, onStep)
 
-    /** Smaller and shorter, for tests; [plain] takes the pictures out the way every driver can. */
-    fun record(film: ReadyFilm, path: String, width: Int, most: Int, plain: Boolean, onStep: (Float) -> Boolean): FilmEnd {
+    /** Shorter, for tests; [plain] takes the pictures out the way every driver can. */
+    fun record(film: ReadyFilm, path: String, side: Int, most: Int, plain: Boolean, onStep: (Float) -> Boolean): FilmEnd {
         while (true) {
             val closings = FilmGate.closings
             NSFileManager.defaultManager.removeItemAtPath(path, null)
             val failure = try {
-                if (withFilmScreen { context, gl -> film(film, path, width, most, plain, context, gl, onStep) }) return FilmEnd(false, null)
+                if (withFilmScreen { context, gl -> film(film, path, side, most, plain, context, gl, onStep) }) return FilmEnd(false, null)
                 null
             } catch (e: Exception) {
                 e.message ?: "The recording failed"
@@ -116,10 +118,10 @@ object FilmRecorder {
     }
 
     private fun film(
-        film: ReadyFilm, path: String, width: Int, most: Int, plain: Boolean,
+        film: ReadyFilm, path: String, side: Int, most: Int, plain: Boolean,
         context: EAGLContext, gl: IosGl, onStep: (Float) -> Boolean,
     ): Boolean {
-        val height = width * 16 / 9
+        val (width, height) = film.film.size(side)
         val frames = minOf(film.film.frames, most)
         var going = true
         val stopped = { !going }
@@ -158,8 +160,8 @@ object FilmRecorder {
 
     /** Single frames of a film, for tests and to look at a design. */
     @Throws(Exception::class)
-    fun stills(film: ReadyFilm, width: Int, times: List<Float>): List<UIImage> = withFilmScreen { _, gl ->
-        val height = width * 16 / 9
+    fun stills(film: ReadyFilm, side: Int, times: List<Float>): List<UIImage> = withFilmScreen { _, gl ->
+        val (width, height) = film.film.size(side)
         FilmGate.pass {
             val painter = FilmPainter(film.film, film.kit(), gl)
             painter.create(width, height)

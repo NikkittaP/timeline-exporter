@@ -27,7 +27,10 @@ struct FilmSheet: View {
     @State private var model = FilmModel()
     @State private var subject: FilmSubject
     @State private var look = FilmLook.night
-    @State private var framing = FilmFraming.full
+    @State private var landscape = false
+    // Each format keeps its own switch while the other is chosen.
+    @State private var social = false
+    @State private var uhd = false
     @State private var hideHome = true
     // Someone who turned animations off gets a still picture and a play button.
     @State private var playing = !UIAccessibility.isReduceMotionEnabled && UIAccessibility.isVideoAutoplayEnabled
@@ -38,6 +41,8 @@ struct FilmSheet: View {
     /// Of the video planned last. Kept while the next one is planned: the line
     /// about it coming and going would resize the picture above.
     @State private var picked: Picked?
+
+    private var framing: FilmFraming { landscape ? .wide : social ? .social : .full }
 
     private struct Picked {
         let scenes: Int
@@ -129,7 +134,7 @@ struct FilmSheet: View {
         // row of the Form it was made anew, and the new one waited for ever.
         let layout = twoColumns ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
         return layout {
-            FilmPreview(model: model, playing: $playing)
+            FilmPreview(model: model, framing: framing, playing: $playing)
                 .frame(minHeight: twoColumns ? nil : uprightHeight,
                        maxHeight: twoColumns || roomy ? .infinity : uprightHeight)
                 .padding(twoColumns ? (sheetSize.height < 500 ? 12 : 24) : 8)
@@ -163,20 +168,9 @@ struct FilmSheet: View {
                     styles
                 }
                 .disabled(model.busy)
-                framings
+                format
                 VStack(alignment: .leading, spacing: 8) {
-                    Toggle(isOn: $hideHome) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(L.s("film_hide_home"))
-                            Text(L.s("film_hide_home_note")).font(.footnote).foregroundStyle(.secondary)
-                        }
-                    }
-                    .disabled(model.busy)
-                    .accessibilityIdentifier("filmHideHome")
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .background(Color(.secondarySystemGroupedBackground),
-                                in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    option(L.s("film_hide_home"), L.s("film_hide_home_note"), $hideHome, id: "filmHideHome")
                     VStack(alignment: .leading, spacing: 6) {
                         if let picked, picked.scenes < picked.trips {
                             Text(L.f("film_picked", Fmt.grouped(picked.scenes), Fmt.grouped(picked.trips)))
@@ -274,23 +268,40 @@ struct FilmSheet: View {
         }
     }
 
-    /// The line under it stays for both: coming and going it would resize the
-    /// picture above.
-    private var framings: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Picker(selection: $framing) {
-                ForEach(FilmFraming.allCases) { Text($0.title).tag($0) }
+    /// Upright or wide, and the switch that belongs to it.
+    private var format: some View {
+        VStack(spacing: 8) {
+            Picker(selection: $landscape) {
+                Text(L.s("film_layout_vertical")).tag(false)
+                Text(L.s("film_layout_wide")).tag(true)
             } label: {
                 EmptyView()
             }
             .pickerStyle(.segmented)
             .disabled(model.busy)
             .accessibilityIdentifier("filmFraming")
-            Text(L.s("film_layout_note"))
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 16)
+            if !landscape {
+                option(L.s("film_social"), L.s("film_social_note"), $social, id: "filmSocial")
+            } else if model.offersBig {
+                option("4K", L.s("film_uhd_note"), $uhd, id: "filmUhd")
+                    .onChange(of: uhd) { model.forget() }
+            }
         }
+    }
+
+    /// A switch with its name and what it does, on a card.
+    private func option(_ title: String, _ note: String, _ isOn: Binding<Bool>, id: String) -> some View {
+        Toggle(isOn: isOn) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                Text(note).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .disabled(model.busy)
+        .accessibilityIdentifier(id)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     /// What can be done now: record, wait, or take the finished video away.
@@ -310,6 +321,7 @@ struct FilmSheet: View {
                 note(L.s("film_making_note"), .secondary)
             case .done(let url, let saving):
                 result(url, saving).padding(.bottom, 4)
+                if model.reduced { note(L.s("film_uhd_failed"), .secondary) }
                 if saving == .saved {
                     // Nothing is left to save: a grey button would only ask why.
                     shareButton(url).buttonStyle(.borderedProminent)
@@ -340,7 +352,7 @@ struct FilmSheet: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityIdentifier("filmFailure")
                 }
-                Button { model.record(choice.fileName) } label: {
+                Button { model.record(choice.fileName, big: landscape && uhd && model.offersBig) } label: {
                     Label(L.s("film_make"), systemImage: "film").lineLimit(1).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)

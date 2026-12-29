@@ -65,8 +65,8 @@ class ReadyFilm internal constructor(
     /** Trips the film counts but does not show, because there were too many. */
     val skipped: Int get() = film.plan.skipped
 
-    /** What an MP4 of this film weighs at most, to check for space first. */
-    val size: Long get() = FilmRecorder.size(film)
+    /** What an MP4 with this short side weighs at most, to check for space first. */
+    fun size(side: Int): Long = FilmRecorder.size(film, side)
 
     /** Every drawing thread needs letters of its own. */
     internal fun kit() = FilmKit(towns, files.map(), IosTypesetter(files::font, language), IosFilmWords(texts))
@@ -105,7 +105,7 @@ class FilmStudio(folder: String, fonts: String) {
             Planned(ask, session, towns, session.planFilm(keys, towns, allYears, hideHome, secret))
         }
         last = now
-        FilmOffer(now.plan?.let { ReadyFilm(Film(it, style, layout), files, now.towns, language, texts) }, null)
+        FilmOffer(now.plan?.let { ReadyFilm(Film(it, style, layout, texts.rightToLeft), files, now.towns, language, texts) }, null)
     } catch (e: Exception) {
         FilmOffer(null, e.message ?: "The film was not planned")
     }

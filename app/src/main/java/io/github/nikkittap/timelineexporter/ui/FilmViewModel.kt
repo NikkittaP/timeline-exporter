@@ -138,8 +138,8 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
     fun connect() = purchase.connect()
     fun buy(activity: android.app.Activity) = purchase.buy(activity)
 
-    /** Plans the film again if anything about it changed. */
-    fun show(subject: FilmSubject, style: FilmStyle, layout: FilmLayout, hideHome: Boolean, signed: Boolean, files: FilmFiles) {
+    /** Plans the film again if anything about it changed. [big]: a video made again by itself is made in 4K. */
+    fun show(subject: FilmSubject, style: FilmStyle, layout: FilmLayout, hideHome: Boolean, signed: Boolean, big: Boolean, files: FilmFiles) {
         val context = LocaleManager.wrap(getApplication())
         val locale = context.resources.configuration.locales[0]
         val ask = listOf(style, layout, hideHome, signed, locale)
@@ -183,7 +183,7 @@ internal class FilmViewModel(application: Application) : AndroidViewModel(applic
             }
             if (again != null) {
                 picture = null
-                record(again)
+                record(again, big)
             }
         }
     }

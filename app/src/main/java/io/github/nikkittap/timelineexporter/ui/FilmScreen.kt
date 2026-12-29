@@ -247,6 +247,7 @@ private fun FilmContent(
     val owned by model.ownership.collectAsStateWithLifecycle()
     val locked = style == FilmStyle.PASSPORT && !owned.owned
     val big by model.big.collectAsStateWithLifecycle()
+    val inUhd = wide && uhd && big && owned.owned
 
     // Again on every return: Play may have been out of reach, or paid in the meantime.
     LifecycleResumeEffect(Unit) {
@@ -256,7 +257,7 @@ private fun FilmContent(
     LaunchedEffect(offer, style, layout, hideHome, owned.owned) {
         model.show(
             FilmSubject(timeline, offer.trips, allYears = offer.id == FilmChoice.ALL),
-            style, layout, hideHome, signed = !owned.owned, map.files,
+            style, layout, hideHome, signed = !owned.owned, big = inUhd, map.files,
         )
     }
 
@@ -302,12 +303,9 @@ private fun FilmContent(
             SwitchRow(stringResource(R.string.film_social), stringResource(R.string.film_social_note), social, !busy) { social = it }
         } else if (big && (owned.owned || owned.price != null)) {
             SwitchRow("4K", stringResource(R.string.film_uhd_note), uhd && owned.owned, !busy, locked = !owned.owned) {
-                if (owned.owned) {
-                    uhd = it
-                    model.forget()
-                } else {
-                    offering = true
-                }
+                // Asked for before the purchase, 4K is on right after it.
+                uhd = it
+                if (owned.owned) model.forget() else offering = true
             }
         }
         SwitchRow(stringResource(R.string.film_hide_home), stringResource(R.string.film_hide_home_note), hideHome, !busy) { hideHome = it }
@@ -320,7 +318,7 @@ private fun FilmContent(
     val actions: @Composable ColumnScope.() -> Unit = {
         FilmActions(model, film, output, locked, owned, onOffer = { offering = true }) {
             model.picture = still.view?.bitmap?.asImageBitmap()
-            model.record(filename, big = wide && uhd && big && owned.owned)
+            model.record(filename, big = inUhd)
         }
     }
 
@@ -393,11 +391,13 @@ private fun FilmPreview(state: FilmState, layout: FilmLayout, still: Still, pict
     LifecycleEventEffect(Lifecycle.Event.ON_START) { visible = true }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { visible = false }
 
+    // While another shape is planned, the old video keeps its own.
+    val shown = (state as? FilmState.Ready)?.film?.layout ?: layout
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             // As large as fits: a wide picture ends at the sides, an upright one above and below.
-            .aspectRatio(layout.across / layout.down, matchHeightConstraintsFirst = true)
+            .aspectRatio(shown.across / shown.down, matchHeightConstraintsFirst = true)
             .clip(RoundedCornerShape(18.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHighest),
     ) {

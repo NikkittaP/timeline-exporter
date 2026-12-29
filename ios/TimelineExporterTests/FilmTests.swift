@@ -53,7 +53,7 @@ final class FilmTests: XCTestCase {
             let film = try await film(look)
             XCTAssertGreaterThan(film.seconds, 10)
             let times = [2.4, film.poster, film.seconds * 0.55, film.seconds - 1.5]
-            let pictures = try film.stills(width: 360, at: times)
+            let pictures = try film.stills(side: 360, at: times)
             XCTAssertEqual(pictures.count, times.count)
             for (time, picture) in zip(times, pictures) {
                 XCTAssertEqual(picture.cgImage?.width, 360)
@@ -72,12 +72,43 @@ final class FilmTests: XCTestCase {
             let social = try await film(look, framing: .social)
             XCTAssertEqual(social.seconds, full.seconds)
             let times = [1.6, full.poster, full.seconds * 0.55, full.seconds - 1.5]
-            let pairs = zip(times, zip(try full.stills(width: 360, at: times), try social.stills(width: 360, at: times)))
+            let pairs = zip(times, zip(try full.stills(side: 360, at: times), try social.stills(side: 360, at: times)))
             for (time, (a, b)) in pairs {
                 XCTAssertGreaterThan(try distance(XCTUnwrap(a.cgImage), XCTUnwrap(b.cgImage)), 1, "\(look) at \(time) s")
                 try keep(b, name: "film-social-\(look)-\(Int(time * 10))")
             }
         }
+    }
+
+    func testAWideVideoIsWide() async throws {
+        for look in FilmLook.allCases {
+            let full = try await film(look)
+            let wide = try await film(look, framing: .wide)
+            XCTAssertEqual(wide.seconds, full.seconds)
+            XCTAssertEqual(wide.framing.ratio, 16 / 9, accuracy: 0.001)
+            let times = [1.6, wide.poster, wide.seconds * 0.55, wide.seconds - 1.5]
+            for (time, picture) in zip(times, try wide.stills(side: 360, at: times)) {
+                XCTAssertEqual(picture.cgImage?.width, 640)
+                XCTAssertEqual(picture.cgImage?.height, 360)
+                XCTAssertGreaterThan(try light(picture).spread, 4, "\(look) at \(time) s is one flat colour")
+                try keep(picture, name: "film-wide-\(look)-\(Int(time * 10))")
+            }
+        }
+    }
+
+    /// One picture in the full size: what the graphics chip has to hold.
+    func testDrawsIn4K() async throws {
+        let film = try await film(.poster, trips: 1, framing: .wide)
+        let picture = try XCTUnwrap(film.stills(side: FilmSide.uhd, at: [film.poster]).first)
+        XCTAssertEqual(picture.cgImage?.width, 3840)
+        XCTAssertEqual(picture.cgImage?.height, 2160)
+        XCTAssertGreaterThan(try light(picture).spread, 4)
+        XCTAssertEqual(Double(film.bytes(side: FilmSide.uhd)) / Double(film.bytes(side: FilmSide.hd)), 4, accuracy: 0.01)
+    }
+
+    func test4KNeedsMemory() {
+        XCTAssertFalse(BigFilm.enough(memory: 3_100_000_000))
+        XCTAssertTrue(BigFilm.enough(memory: 3_700_000_000))
     }
 
     func testTheGuidesAreWhereTheWordsStop() {
@@ -110,7 +141,7 @@ final class FilmTests: XCTestCase {
                 var outcome = FilmOutcome.stopped
                 // The simulator's encoder stalls now and then. That alone is tried again.
                 for _ in 1...3 {
-                    outcome = film.record(to: url, width: 360, frames: frames, plain: plain, step: step)
+                    outcome = film.record(to: url, side: 360, frames: frames, plain: plain, step: step)
                     if outcome != .failed("The encoder does not keep up") { break }
                 }
                 done.resume(returning: outcome)
@@ -120,11 +151,14 @@ final class FilmTests: XCTestCase {
 
     func testRecordsAnMp4() async throws { try await checkRecording(plain: false) }
 
+    func testRecordsAWideMp4() async throws { try await checkRecording(plain: false, framing: .wide) }
+
     /// What a recording falls back to when the graphics chip cannot write to the encoder.
     func testRecordsTheSameWhenPicturesAreReadThePlainWay() async throws { try await checkRecording(plain: true) }
 
-    private func checkRecording(plain: Bool) async throws {
-        let film = try await film(.night, trips: 1)
+    private func checkRecording(plain: Bool, framing: FilmFraming = .full) async throws {
+        let film = try await film(.night, trips: 1, framing: framing)
+        let wide = framing == .wide
         let url = file("film-test.mp4")
         defer { try? FileManager.default.removeItem(at: url) }
         let outcome = await record(film, to: url, frames: 45, plain: plain) { _ in true }
@@ -135,7 +169,7 @@ final class FilmTests: XCTestCase {
         let tracks = try await asset.load(.tracks)
         XCTAssertEqual(tracks.count, 1)
         let size = try await tracks[0].load(.naturalSize)
-        XCTAssertEqual(size, CGSize(width: 360, height: 640))
+        XCTAssertEqual(size, wide ? CGSize(width: 640, height: 360) : CGSize(width: 360, height: 640))
         let formats = try await tracks[0].load(.formatDescriptions)
         XCTAssertEqual(formats.first?.mediaSubType, .h264)
 
@@ -144,8 +178,8 @@ final class FilmTests: XCTestCase {
         generator.requestedTimeToleranceBefore = .zero
         generator.requestedTimeToleranceAfter = .zero
         let decoded = try await generator.image(at: CMTime(value: 40, timescale: 30)).image
-        let drawn = try XCTUnwrap(film.stills(width: 360, at: [40.0 / 30]).first?.cgImage)
-        try keep(UIImage(cgImage: decoded), name: plain ? "film-decoded-plain" : "film-decoded")
+        let drawn = try XCTUnwrap(film.stills(side: 360, at: [40.0 / 30]).first?.cgImage)
+        try keep(UIImage(cgImage: decoded), name: "film-decoded" + (plain ? "-plain" : "") + (wide ? "-wide" : ""))
         XCTAssertLessThan(try distance(decoded, drawn), 12)
     }
 

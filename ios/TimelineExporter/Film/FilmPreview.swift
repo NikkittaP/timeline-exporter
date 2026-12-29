@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// The preview's place, 9:16: the video playing, or what stands in its way.
+/// The preview's place, in the shape of the video: the video playing, or what stands in its way.
 struct FilmPreview: View {
     let model: FilmModel
+    /// The one chosen. While it is planned, the old video keeps its own shape.
+    let framing: FilmFraming
     /// Kept by the page: planning another style must not start a paused video.
     @Binding var playing: Bool
 
@@ -20,7 +22,7 @@ struct FilmPreview: View {
                 }
             }
         }
-        .aspectRatio(9 / 16, contentMode: .fit)
+        .aspectRatio((model.film?.framing ?? framing).ratio, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         // The slider under the picture runs as the video does, left to right.
         .environment(\.layoutDirection, .leftToRight)
