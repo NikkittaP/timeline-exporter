@@ -480,7 +480,10 @@ android {
         //       in 4K where the device can do it (part of Trip Video Pro), and
         //       a vertical layout for social networks. Minor: new features.
         //       changelogs/37.txt covers everything since 36.
-        versionCode = 37
+        //   versionCode=38, versionName="1.14.0" -> 37 is on internal testing;
+        //       smaller margins for social networks, measured on Instagram.
+        //       changelogs/38.txt is the text of 37.
+        versionCode = 38
         versionName = "1.14.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

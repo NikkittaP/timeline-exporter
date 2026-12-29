@@ -142,9 +142,9 @@ private fun stage(style: FilmStyle, layout: FilmLayout) = when (layout) {
     }
     // The words are higher here, and so is what they leave free.
     FilmLayout.SOCIAL -> when (style) {
-        FilmStyle.NIGHT -> Stage(.31, .45, .92, .10, 1.5, 1.9)
-        FilmStyle.POSTER -> Stage(-.10, -.30, .30, .55, 1.5, 1.9)
-        FilmStyle.PASSPORT -> Stage(.15, -.05, .48, .15, 1.9, 2.2)
+        FilmStyle.NIGHT -> Stage(.23, .30, .68, .075, 1.5, 1.8)
+        FilmStyle.POSTER -> Stage(-.15, -.25, .35, .50, 1.5, 1.8)
+        FilmStyle.PASSPORT -> Stage(.07, -.02, .54, .15, 1.82, 1.95)
     }
     // The words are beside the trip. A poster's title still goes over all of the top.
     FilmLayout.WIDE -> when (style) {

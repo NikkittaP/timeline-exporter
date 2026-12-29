@@ -24,9 +24,12 @@ The page offers two formats. "For social media" is a switch under Vertical,
 
 `FilmLayout` says where the words go. FULL uses the whole picture. SOCIAL
 keeps every word inside `SafeZone` (`Layout.kt`), which the buttons and
-captions of social networks leave free: on 1080x1920, 200 from the top, 540
-from the bottom, 64 on the left, 150 on the right. These are careful margins
-of our own; no network publishes them all. The map fills the picture in both.
+captions of Instagram leave free: on 1080x1920, 150 from the top, 280 from the
+bottom, 64 on the left, 150 on the right. They were measured on screenshots of
+Reels (113 at the top, 255 at the bottom with one line of caption, 147 on the
+right) and Stories (144 at the top). Instagram publishes no margins for them;
+Meta's 14% and 35% are for ads. The first margins, 200 and 540, left the words
+near the middle. The map fills the picture in both.
 
 WIDE is 1920x1080. The words stand in a column, 900 wide, on the side reading
 starts at, and the globe and the trip on the other; in Arabic the picture is

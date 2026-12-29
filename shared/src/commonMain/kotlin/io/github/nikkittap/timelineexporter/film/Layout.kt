@@ -20,18 +20,21 @@ enum class FilmLayout {
 }
 
 /**
- * The part of a picture 1080 by 1920 that LinkedIn, Reels, TikTok and Shorts
- * leave free when they show a video full screen; other sizes scale it. These
- * are careful margins of our own, not anybody's official numbers. The right
- * one is on the right in every language, because so are the buttons.
+ * The part of a picture 1080 by 1920 that Instagram leaves free in Reels and
+ * Stories; other sizes scale it. Measured on screenshots of a tall phone in
+ * December 2026: Reels lays its tabs over 113 at the top, the author and one
+ * line of caption over 255 at the bottom and the buttons over 147 on the
+ * right, and cuts 30 off both sides; Stories has 144 at the top. The numbers
+ * Meta publishes, 14% and 35%, are for ads, which have more over them. The
+ * right margin is on the right in every language, because so are the buttons.
  */
 object SafeZone {
     const val WIDTH = 1080f
     const val HEIGHT = 1920f
     const val LEFT = 64f
-    const val TOP = 200f
+    const val TOP = 150f
     const val RIGHT = WIDTH - 150f
-    const val BOTTOM = HEIGHT - 540f
+    const val BOTTOM = HEIGHT - 280f
 }
 
 /**

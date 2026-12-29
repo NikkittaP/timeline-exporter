@@ -23,7 +23,7 @@ Where things go at release time:
 
 ---
 
-# Unreleased — everything since v1.13.0 (iOS 1.1.0): v1.14.0 (37), iOS 1.2.0
+# Unreleased — everything since v1.13.0 (iOS 1.1.0): v1.14.0 (38), iOS 1.2.0
 
 ## Trip video in landscape, and in 4K
 
@@ -40,8 +40,9 @@ Where things go at release time:
 
 - *For social media*, a switch under Vertical, Android and iOS. With it the
   map still fills the picture, but the title, dates, distances, final totals
-  and the app's name stay clear of what LinkedIn, Reels, TikTok and Shorts lay over a video: 200 from the
-  top, 540 from the bottom, 64 on the left and 150 on the right of 1080x1920.
+  and the app's name stay clear of what Instagram lays over Reels and Stories:
+  150 from the top, 280 from the bottom, 64 on the left and 150 on the right of
+  1080x1920, measured on screenshots.
 - All three styles, every scene. Long names shrink or wrap inside the zone.
 - The preview shows the zone's borders; the MP4 never has them.
 - Without the switch vertical videos are the same as before.

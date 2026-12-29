@@ -796,7 +796,7 @@ internal class Scene(
         if (wide) {
             shade(ink.aside("dusk side", 0f, .95f, .3f, .82f, .7f, .3f, 1f, 0f), 1250f, 0x0a0d2b, dark)
         } else {
-            val dusk = if (social) ink.fade("dusk", 0f, 0f, .2f, .33f, .4f, .87f, .57f, 1f, 1f, .75f) else ink.fade("dusk", 0f, 0f, .35f, .33f, .75f, .87f, 1f, 1f)
+            val dusk = if (social) ink.fade("dusk", 0f, 0f, .26f, .33f, .55f, .87f, .73f, 1f, 1f, .75f) else ink.fade("dusk", 0f, 0f, .35f, .33f, .75f, .87f, 1f, 1f)
             val from = bottom.y(1180f)
             ink.stretch(dusk, 0f, from, 1080f, tall - from, 0x0a0d2b, dark)
         }
@@ -1052,8 +1052,8 @@ internal class Scene(
             ink.stretch(ink.fade("page foot", 0f, 0f, .25f, .93f, 1f, 1f), 0f, 850f, across, 230f, 0xe4f1f0, a * .97f)
             return
         }
-        val above = if (social) ink.fade("page top", 0f, .8f, .35f, 1f, .72f, .8f, 1f, 0f) else ink.fade("page top", 0f, 1f, .6f, .8f, 1f, 0f)
-        val below = if (social) ink.fade("page bottom", 0f, 0f, .1f, .93f, .27f, 1f, 1f, .75f) else ink.fade("page bottom", 0f, 0f, .3f, .93f, 1f, 1f)
+        val above = if (social) ink.fade("page top", 0f, .8f, .3f, 1f, .69f, .8f, 1f, 0f) else ink.fade("page top", 0f, 1f, .6f, .8f, 1f, 0f)
+        val below = if (social) ink.fade("page bottom", 0f, 0f, .15f, .93f, .49f, 1f, 1f, .75f) else ink.fade("page bottom", 0f, 0f, .3f, .93f, 1f, 1f)
         val from = bottom.y(1660f)
         ink.stretch(above, 0f, 0f, 1080f, top.y(470f), 0xf6e4ea, a * .9f)
         ink.stretch(below, 0f, from, 1080f, tall - from, 0xe4f1f0, a * .95f)
