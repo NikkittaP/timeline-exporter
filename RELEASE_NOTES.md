@@ -23,18 +23,28 @@ Where things go at release time:
 
 ---
 
-# Unreleased — everything since v1.13.0 (iOS 1.1.0)
+# Unreleased — everything since v1.13.0 (iOS 1.1.0): v1.14.0 (37), iOS 1.2.0
+
+## Trip video in landscape, and in 4K
+
+- Two formats on the video page, *Vertical* and *Landscape* (1920x1080). In
+  landscape the words stand on the side reading starts at and the globe on the
+  other, mirrored for Arabic.
+- *4K* (3840x2160), a switch under Landscape, on devices with a hardware
+  encoder for it and 4 GB of memory. Part of Trip Video Pro on Android, open to
+  all on iPhone and iPad. When it fails, the video is made in 1080p and says so.
+- Passport is never signed with the app's name, not even in the preview.
+- MP4 files state their H.264 level (4.0, 5.1 for 4K) on Android.
 
 ## Trip video for social networks
 
-- A choice on the video page, Android and iOS: *Full screen*, as before and
-  still the first, or *Social media*. There the map still fills the picture,
-  but the title, dates, distances, final totals and the app's name stay clear
-  of what LinkedIn, Reels, TikTok and Shorts lay over a video: 200 from the
+- *For social media*, a switch under Vertical, Android and iOS. With it the
+  map still fills the picture, but the title, dates, distances, final totals
+  and the app's name stay clear of what LinkedIn, Reels, TikTok and Shorts lay over a video: 200 from the
   top, 540 from the bottom, 64 on the left and 150 on the right of 1080x1920.
 - All three styles, every scene. Long names shrink or wrap inside the zone.
 - The preview shows the zone's borders; the MP4 never has them.
-- *Full screen* videos are the same as before, pixel for pixel.
+- Without the switch vertical videos are the same as before.
 
 ---
 

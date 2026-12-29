@@ -475,8 +475,13 @@ android {
         //   versionCode=36, versionName="1.13.0" -> 35 plus Trip Video Pro
         //       offered with every style, a lock on Passport, and the
         //       signature "Made with Timeline Exporter".
-        versionCode = 36
-        versionName = "1.13.0"
+        //   versionCode=36, versionName="1.13.0" is released.
+        //   versionCode=37, versionName="1.14.0" -> Trip video in landscape,
+        //       in 4K where the device can do it (part of Trip Video Pro), and
+        //       a vertical layout for social networks. Minor: new features.
+        //       changelogs/37.txt covers everything since 36.
+        versionCode = 37
+        versionName = "1.14.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
