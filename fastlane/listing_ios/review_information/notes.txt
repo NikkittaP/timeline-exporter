@@ -8,11 +8,12 @@ HOW TO TEST WITHOUT A GOOGLE ACCOUNT
 5. Export the data in any supported format and save the file using Save to Files or the system share sheet.
 6. Try exporting a map image.
 
-NEW IN 1.1.0: TRIP VIDEO
+TRIP VIDEO (NEW IN 1.2.0: LANDSCAPE, 4K, SOCIAL MEDIA LAYOUT)
 1. With the sample data loaded, tap "Trip video" under the file name.
 2. Choose a trip, a year or all years, and one of the three styles. All styles are included in the price of the app.
-3. Tap "Create video" and keep the app open while it records. This may take a minute or more, depending on the device.
-4. Tap "Save to Photos" or "Share".
+3. Choose "Vertical" or "Landscape". Under Vertical, the "For social media" switch keeps the text clear of the areas those apps cover. Under Landscape, the "4K" switch appears only on devices that can record in 4K.
+4. Tap "Create video" and keep the app open while it records. This may take a minute or more, depending on the device.
+5. Tap "Save to Photos" or "Share".
 The video is made entirely on the device and nothing is uploaded.
 
 No Google account or personal Timeline history is required to review the app using the included sample data.

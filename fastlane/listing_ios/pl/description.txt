@@ -16,7 +16,7 @@ PLIK W 3 KROKACH
 Aplikacja zawiera przykładowe dane i ekran Pomocy z instrukcjami krok po kroku. Przykładowe podróże służą wyłącznie do demonstracji i nie są Twoją osobistą historią lokalizacji.
 
 FILM Z PODRÓŻY
-Zamień podróże w krótki film: loty nad globusem, trasa na mapie, miasta, daty i kilometry. Potem zapisz go lub udostępnij. W zestawie trzy style: Nocny lot, Plakat i Paszport.
+Zamień podróże w krótki film: loty nad globusem, trasa na mapie, miasta, daty i kilometry. Potem zapisz go lub udostępnij. W zestawie trzy style: Nocny lot, Plakat i Paszport. Wybierz format pionowy, także z układem dla mediów społecznościowych, albo poziomy, na komputer lub telewizor, w 4K na urządzeniach, które sobie z tym poradzą.
 
 CO MOŻESZ ZROBIĆ
 • Zobaczyć swoje podróże na mapie

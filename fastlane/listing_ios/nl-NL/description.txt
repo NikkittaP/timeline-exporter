@@ -16,7 +16,7 @@ JE BESTAND IN 3 STAPPEN
 De app bevat voorbeeldgegevens en een Help-scherm met stapsgewijze uitleg. De voorbeeldritten zijn alleen een demonstratie en zijn niet je persoonlijke locatiegeschiedenis.
 
 REISVIDEO
-Maak van je reizen een korte video: vluchten over de wereldbol, je route op de kaart, steden, datums en kilometers. Daarna bewaar of deel je hem. Drie stijlen inbegrepen: Nachtvlucht, Poster en Paspoort.
+Maak van je reizen een korte video: vluchten over de wereldbol, je route op de kaart, steden, datums en kilometers. Daarna bewaar of deel je hem. Drie stijlen inbegrepen: Nachtvlucht, Poster en Paspoort. Kies staand, ook met een indeling voor sociale media, of liggend voor een computer of tv, in 4K op apparaten die het aankunnen.
 
 WAT JE KUNT DOEN
 • Je ritten op een kaart zien

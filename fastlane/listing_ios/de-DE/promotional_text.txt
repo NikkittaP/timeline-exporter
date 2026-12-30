@@ -1,1 +1,1 @@
-Prüfe vor dem Kauf deine Wege unter „Deine Zeitachse“ in Google Maps. Erfordert gespeicherte Zeitachsen-Daten. Export als GPX, KML, GeoJSON oder CSV. Neu: Reisevideos.
+Prüfe vor dem Kauf deine Wege unter „Deine Zeitachse“ in Google Maps. Erfordert gespeicherte Zeitachsen-Daten. Export: GPX, KML, GeoJSON, CSV. Neu: Videos im Querformat.

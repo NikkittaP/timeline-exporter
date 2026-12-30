@@ -16,7 +16,7 @@ DEINE DATEI IN 3 SCHRITTEN
 Die App enthält Beispieldaten und eine Hilfe mit Schritt-für-Schritt-Anleitungen. Die Beispielwege dienen nur zur Vorführung und sind nicht dein persönlicher Standortverlauf.
 
 REISEVIDEO
-Mach aus deinen Reisen ein kurzes Video: Flüge über dem Globus, deine Route auf der Karte, Städte, Daten und Kilometer. Danach kannst du es speichern oder teilen. Drei Stile sind enthalten: Nachtflug, Plakat und Reisepass.
+Mach aus deinen Reisen ein kurzes Video: Flüge über dem Globus, deine Route auf der Karte, Städte, Daten und Kilometer. Danach kannst du es speichern oder teilen. Drei Stile sind enthalten: Nachtflug, Plakat und Reisepass. Wähle Hochformat, auch mit einem Layout für soziale Medien, oder Querformat für Computer und Fernseher, in 4K auf Geräten, die das schaffen.
 
 WAS DU TUN KANNST
 • Deine Wege auf einer Karte sehen
