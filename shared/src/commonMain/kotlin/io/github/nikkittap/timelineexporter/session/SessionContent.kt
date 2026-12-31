@@ -3,6 +3,9 @@ package io.github.nikkittap.timelineexporter.session
 import io.github.nikkittap.timelineexporter.export.ExportContent
 import io.github.nikkittap.timelineexporter.export.ExportPlace
 import io.github.nikkittap.timelineexporter.export.exportTrips
+import io.github.nikkittap.timelineexporter.export.hasTripFile
+import io.github.nikkittap.timelineexporter.export.tripArchiveName
+import io.github.nikkittap.timelineexporter.export.writeTripFiles
 import io.github.nikkittap.timelineexporter.export.googleMapsUrl
 import io.github.nikkittap.timelineexporter.export.localDate
 import io.github.nikkittap.timelineexporter.export.trackDayColor
@@ -17,6 +20,9 @@ import io.github.nikkittap.timelineexporter.trips.haversineMeters
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.offsetAt
+import kotlinx.io.buffered
+import kotlinx.io.files.Path
+import kotlinx.io.files.SystemFileSystem
 
 // Trips, places and the map's geometry for the iOS app, in the same
 // plain-value style as TimelineSession.kt: epoch milliseconds, epoch days,
@@ -200,6 +206,31 @@ fun TimelineSession.exportTripsResult(
 } catch (e: Throwable) {
     ExportResult(0, e::class.simpleName ?: "Throwable", e.message)
 }
+
+/**
+ * The trips of [exportTripsResult] as a ZIP with one file per trip at [path].
+ * Returns how many files it holds; when no trip has anything to write, nothing
+ * is written and the count is 0.
+ */
+fun TimelineSession.exportTripFilesResult(
+    spec: FilterSpec,
+    keys: LongArray,
+    format: ExportFormat,
+    path: String,
+): ExportResult = try {
+    val trips = exportTrips(selectTrips(spec, keys), filteredPoints(spec), zone)
+    if (trips.none { hasTripFile(it, format.exporter) }) {
+        ExportResult(0, null, null)
+    } else {
+        val count = SystemFileSystem.sink(Path(path)).buffered().use { writeTripFiles(trips, format.exporter, it, zone) }
+        ExportResult(count, null, null)
+    }
+} catch (e: Throwable) {
+    ExportResult(0, e::class.simpleName ?: "Throwable", e.message)
+}
+
+/** The archive's file name; see [tripArchiveName]. */
+fun suggestTripArchiveName(tripCount: Int, format: ExportFormat): String = tripArchiveName(tripCount, format.exporter)
 
 /**
  * Write the places of [places] for the filter. [names] maps a place key to

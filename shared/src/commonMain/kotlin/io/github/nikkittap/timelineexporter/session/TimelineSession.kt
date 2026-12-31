@@ -6,6 +6,7 @@ import io.github.nikkittap.timelineexporter.export.Exporter
 import io.github.nikkittap.timelineexporter.export.GeoJsonExporter
 import io.github.nikkittap.timelineexporter.export.GpxExporter
 import io.github.nikkittap.timelineexporter.export.KmlExporter
+import io.github.nikkittap.timelineexporter.export.SinkAppendable
 import io.github.nikkittap.timelineexporter.export.localDate
 import io.github.nikkittap.timelineexporter.filter.TimelineFilter
 import io.github.nikkittap.timelineexporter.filter.applyFilter
@@ -25,11 +26,9 @@ import kotlinx.datetime.TimeZone
 import kotlinx.io.Buffer
 import kotlinx.io.IOException
 import kotlinx.io.RawSource
-import kotlinx.io.Sink
 import kotlinx.io.buffered
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
-import kotlinx.io.writeString
 import kotlinx.datetime.toLocalDateTime
 
 // The iOS app's door into the shared core. Swift sees Kotlin generics, sealed
@@ -382,46 +381,4 @@ private class CountingSource(private val raw: RawSource) : RawSource {
     }
 
     override fun close() = raw.close()
-}
-
-/**
- * The exporters append text; files take UTF-8 bytes. Characters are gathered
- * into a small buffer so a run of one-char appends is not a write each, and a
- * surrogate pair is never split across two writes.
- */
-internal class SinkAppendable(private val sink: Sink) : Appendable {
-    private val pending = StringBuilder(CHUNK)
-
-    override fun append(value: Char): Appendable {
-        pending.append(value)
-        if (pending.length >= CHUNK && !value.isHighSurrogate()) drain()
-        return this
-    }
-
-    override fun append(value: CharSequence?): Appendable {
-        pending.append(value ?: "null")
-        if (pending.length >= CHUNK && pending.last().isHighSurrogate().not()) drain()
-        return this
-    }
-
-    override fun append(value: CharSequence?, startIndex: Int, endIndex: Int): Appendable {
-        pending.appendRange(value ?: "null", startIndex, endIndex)
-        if (pending.length >= CHUNK && pending.last().isHighSurrogate().not()) drain()
-        return this
-    }
-
-    fun flush() {
-        drain()
-        sink.flush()
-    }
-
-    private fun drain() {
-        if (pending.isEmpty()) return
-        sink.writeString(pending.toString())
-        pending.clear()
-    }
-
-    private companion object {
-        const val CHUNK = 8 * 1024
-    }
 }

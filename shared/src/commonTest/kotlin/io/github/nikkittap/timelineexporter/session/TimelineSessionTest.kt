@@ -1,5 +1,6 @@
 package io.github.nikkittap.timelineexporter.session
 
+import io.github.nikkittap.timelineexporter.export.SinkAppendable
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
