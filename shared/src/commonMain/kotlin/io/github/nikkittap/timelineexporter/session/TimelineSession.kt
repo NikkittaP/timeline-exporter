@@ -19,6 +19,8 @@ import io.github.nikkittap.timelineexporter.parser.PathPoint
 import io.github.nikkittap.timelineexporter.parser.TimeOfDayWindow
 import io.github.nikkittap.timelineexporter.parser.findKeyOffsets
 import io.github.nikkittap.timelineexporter.parser.parseTimeline
+import io.github.nikkittap.timelineexporter.stats.TimelineStatistics
+import io.github.nikkittap.timelineexporter.stats.statisticsOf
 import io.github.nikkittap.timelineexporter.trips.TripDetection
 import io.github.nikkittap.timelineexporter.trips.detectTrips
 import kotlin.time.Instant
@@ -222,6 +224,9 @@ class TimelineSession internal constructor(
             null
         }
     }
+
+    /** Months and years of the whole of the data. Takes a moment: not for the main thread. */
+    val statistics: TimelineStatistics by lazy { statisticsOf(timeline, trips, zone) }
 
     fun filteredPoints(spec: FilterSpec): List<PathPoint> =
         applyFilter(timeline.pathPoints, spec.toFilter(), timeline.segments, zone)

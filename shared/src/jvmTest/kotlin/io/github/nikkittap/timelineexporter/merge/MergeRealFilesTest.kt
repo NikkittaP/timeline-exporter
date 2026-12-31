@@ -2,6 +2,11 @@ package io.github.nikkittap.timelineexporter.merge
 
 import io.github.nikkittap.timelineexporter.parser.ParsedTimeline
 import io.github.nikkittap.timelineexporter.parser.parseTimeline
+import io.github.nikkittap.timelineexporter.export.localDate
+import io.github.nikkittap.timelineexporter.stats.StatMetric
+import io.github.nikkittap.timelineexporter.stats.statisticsOf
+import io.github.nikkittap.timelineexporter.trips.TripDetection
+import io.github.nikkittap.timelineexporter.trips.detectTrips
 import java.io.BufferedInputStream
 import java.nio.file.Files
 import java.nio.file.Path
@@ -49,7 +54,26 @@ class MergeRealFilesTest {
                     "segments=${r.timeline.segments.size} km=${km(r.timeline).toInt()} repeated=${r.repeatedPoints} " +
                     "conflicts=${r.conflictDays.size} breaks=$gaps",
             )
+            checkStatistics(r.timeline, zone)
             assertEquals(pick.map { files.getValue(it).pathPoints.size }, pick.map { files.getValue(it).pathPoints.size })
         }
+    }
+
+    /** The periods add up to what the rest of the app says about the same data. */
+    private fun checkStatistics(t: ParsedTimeline, zone: TimeZone) {
+        val trips = detectTrips(t, zone)
+        val t0 = System.nanoTime()
+        val stats = statisticsOf(t, trips, zone)
+        val ms = (System.nanoTime() - t0) / 1_000_000
+        val months = stats.years.flatMap { stats.monthsOf(it.year) }
+        val days = t.pathPoints.map { localDate(it.timeUtc, it.tzOffsetMinutes, zone) }.distinct().size
+        assertEquals(days, stats.years.sumOf { it.daysWithData })
+        assertEquals(days, months.sumOf { it.daysWithData })
+        assertEquals(km(t), stats.years.sumOf { it.value(StatMetric.DISTANCE, true) }, 0.01)
+        assertEquals(km(t), months.sumOf { it.value(StatMetric.DISTANCE, true) }, 0.01)
+        val found = (trips as TripDetection.Found).trips.size
+        assertEquals(found, stats.years.sumOf { it.trips ?: 0 })
+        assertEquals(found, months.sumOf { it.trips ?: 0 })
+        println("BENCH statistics ms=$ms years=${stats.years.size} trips=$found days=$days")
     }
 }

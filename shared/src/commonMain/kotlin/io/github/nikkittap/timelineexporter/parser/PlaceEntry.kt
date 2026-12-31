@@ -135,7 +135,7 @@ private fun Segment.touches(window: TimeOfDayWindow, fallbackZone: TimeZone): Bo
  * by roughly five metres between visits, which at full precision would split
  * them into two rows.
  */
-private fun placeKey(place: Place): String {
+internal fun placeKey(place: Place): String {
     val id = place.placeId
     if (!id.isNullOrEmpty()) return id
     val lat = (place.latitude * 1e5).roundToLong()
