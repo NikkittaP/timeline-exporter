@@ -112,6 +112,7 @@ class TimelineViewModelSettingsTest {
             setIncludeContainers(true)
             setShareInstead(true)
             setColorByDay(true)
+            setSeparateTripFiles(true)
         }
         val next = TimelineViewModel(store)
         assertTrue(next.includeContainers.value)
