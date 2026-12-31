@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Trip files, several Timeline files and Statistics (1.15.0). -->
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">Separate file per trip</string>
+    <string name="trips_one_file">All trips in one file</string>
+    <plurals name="trips_files_zip">
+        <item quantity="one">%1$s file in one ZIP</item>
+        <item quantity="other">%1$s files in one ZIP</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">Files</string>
+    <string name="files_pick">Pick Timeline files</string>
+    <string name="files_several_hint">Several files, from an old phone or an earlier export, open as one.</string>
+    <string name="files_add">Add files</string>
+    <string name="files_replace">Replace files</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$s file</item>
+        <item quantity="other">%1$s files</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="one">%1$s repeated point skipped</item>
+        <item quantity="other">%1$s repeated points skipped</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$s file not opened</item>
+        <item quantity="other">%1$s files not opened</item>
+    </plurals>
+    <string name="files_originals">Your original files are never changed.</string>
+    <string name="files_not_timeline">Not a Timeline file</string>
+    <string name="files_unreadable">Could not be read</string>
+    <string name="files_no_memory">Too large to open together</string>
+    <string name="files_remove">Remove %1$s</string>
+    <string name="files_show">Show files</string>
+    <string name="files_hide">Hide files</string>
+    <plurals name="files_conflict_days">
+        <item quantity="one">%1$s day with conflicting data</item>
+        <item quantity="other">%1$s days with conflicting data</item>
+    </plurals>
+    <string name="files_conflict_explained">On these days the files show different places at the same time. One file was used for each of those days.</string>
+    <string name="files_kept_previous">The new files could not be opened, so the previous data stays.</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_note">All loaded data. Map filters don’t apply.</string>
+    <string name="stats_months">Months</string>
+    <string name="stats_years">Years</string>
+    <string name="stats_whole_year">Whole year</string>
+    <string name="stats_all_years">All years</string>
+    <string name="stats_coverage">Data for %1$s of %2$s days</string>
+    <string name="stats_up_to">up to %1$s</string>
+    <string name="stats_from">from %1$s</string>
+    <string name="stats_incomplete_month">Incomplete month</string>
+    <string name="stats_incomplete_year">Incomplete year</string>
+    <string name="stats_no_data">No data</string>
+    <string name="stats_show_on_map">Show on map: %1$s</string>
+    <string name="stats_export_csv">Export as CSV: %1$s</string>
+    <string name="stats_row_per_month">One row per month</string>
+    <string name="stats_row_per_year">One row per year</string>
+    <string name="stats_days_with_data">Days with data</string>
+    <string name="stats_trips_hint">Counted in the month they start</string>
+    <string name="stats_trips_hint_year">Counted in the year they start</string>
+    <string name="stats_places">Different places</string>
+    <string name="stats_places_hint">Each place counts once per period</string>
+    <string name="stats_include_flights">Include flights</string>
+    <string name="stats_distance_only">Changes distance only</string>
+    <string name="stats_previous_year">Previous year</string>
+    <string name="stats_next_year">Next year</string>
+    <string name="stats_saved">Statistics saved to %1$s</string>
+</resources>

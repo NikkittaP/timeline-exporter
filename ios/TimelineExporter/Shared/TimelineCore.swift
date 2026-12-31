@@ -398,6 +398,19 @@ extension CoreTimeline {
         return ExportOutcome(count: Int(r.count), errorClass: r.errorClass, message: r.errorMessage)
     }
 
+    /// The trips as a ZIP with one file each.
+    func exportTripFiles(_ f: FilterState, keys: [Int64], format: ExportFormatChoice, to url: URL) -> ExportOutcome {
+        let r = session.exportTripFilesResult(
+            spec: Self.spec(f), keys: Self.longArray(keys), format: format.core,
+            path: url.path(percentEncoded: false)
+        )
+        return ExportOutcome(count: Int(r.count), errorClass: r.errorClass, message: r.errorMessage)
+    }
+
+    static func tripArchiveName(count: Int, format: ExportFormatChoice) -> String {
+        SessionContentKt.suggestTripArchiveName(tripCount: Int32(count), format: format.core)
+    }
+
     func exportPlaces(_ f: FilterState, includeContainers: Bool, names: [String: String],
                       format: ExportFormatChoice, name: String, to url: URL) -> ExportOutcome {
         let r = session.exportPlacesResult(

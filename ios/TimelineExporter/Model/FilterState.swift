@@ -173,6 +173,8 @@ final class PlaceLabels {
 struct RememberedSettings: Equatable {
     var filter = FilterState()
     var colorByDay = false
+    /// "Separate file per trip": several trips leave as a ZIP.
+    var separateTripFiles = false
     var shareInstead = false
     var includeContainers = false
 
@@ -228,6 +230,7 @@ final class UserDefaultsSettingsStore: SettingsStore {
         static let timeTo = "time_to"
         static let shareInstead = "share_instead"
         static let colorByDay = "color_by_day"
+        static let separateTripFiles = "separate_trip_files"
         static let includeContainers = "include_containers"
     }
 
@@ -249,6 +252,7 @@ final class UserDefaultsSettingsStore: SettingsStore {
         }
         s.shareInstead = defaults.bool(forKey: Key.shareInstead)
         s.colorByDay = defaults.bool(forKey: Key.colorByDay)
+        s.separateTripFiles = defaults.bool(forKey: Key.separateTripFiles)
         s.includeContainers = defaults.bool(forKey: Key.includeContainers)
         return s
     }
@@ -277,6 +281,7 @@ final class UserDefaultsSettingsStore: SettingsStore {
         defaults.set(s.filter.dropRepeated, forKey: Key.dropRepeated)
         defaults.set(s.shareInstead, forKey: Key.shareInstead)
         defaults.set(s.colorByDay, forKey: Key.colorByDay)
+        defaults.set(s.separateTripFiles, forKey: Key.separateTripFiles)
         defaults.set(s.includeContainers, forKey: Key.includeContainers)
     }
 }

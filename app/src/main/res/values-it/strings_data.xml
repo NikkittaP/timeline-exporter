@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">Un file per viaggio</string>
+    <string name="trips_one_file">Tutti i viaggi in un unico file</string>
+    <plurals name="trips_files_zip">
+        <item quantity="one">%1$s file in uno ZIP</item>
+        <item quantity="many">%1$s file in uno ZIP</item>
+        <item quantity="other">%1$s file in uno ZIP</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">File</string>
+    <string name="files_pick">Scegli i file Timeline</string>
+    <string name="files_several_hint">Più file, di un vecchio telefono o di un’esportazione precedente, si aprono come uno solo.</string>
+    <string name="files_add">Aggiungi file</string>
+    <string name="files_replace">Sostituisci file</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$s file</item>
+        <item quantity="many">%1$s file</item>
+        <item quantity="other">%1$s file</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="one">%1$s punto ripetuto ignorato</item>
+        <item quantity="many">%1$s punti ripetuti ignorati</item>
+        <item quantity="other">%1$s punti ripetuti ignorati</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$s file non aperto</item>
+        <item quantity="many">%1$s file non aperti</item>
+        <item quantity="other">%1$s file non aperti</item>
+    </plurals>
+    <string name="files_originals">I file originali non vengono mai modificati.</string>
+    <string name="files_not_timeline">Non è un file Timeline</string>
+    <string name="files_unreadable">Impossibile leggerlo</string>
+    <string name="files_no_memory">Troppo grande per aprirlo insieme agli altri</string>
+    <string name="files_remove">Rimuovi %1$s</string>
+    <string name="files_show">Mostra file</string>
+    <string name="files_hide">Nascondi file</string>
+    <plurals name="files_conflict_days">
+        <item quantity="one">%1$s giorno con dati discordanti</item>
+        <item quantity="many">%1$s giorni con dati discordanti</item>
+        <item quantity="other">%1$s giorni con dati discordanti</item>
+    </plurals>
+    <string name="files_conflict_explained">In questi giorni i file mostrano luoghi diversi alla stessa ora. Per ciascuno di questi giorni è stato usato un solo file.</string>
+    <string name="files_kept_previous">Impossibile aprire i nuovi file; i dati precedenti restano.</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistiche</string>
+    <string name="stats_note">Tutti i dati caricati. I filtri della mappa non si applicano.</string>
+    <string name="stats_months">Mesi</string>
+    <string name="stats_years">Anni</string>
+    <string name="stats_whole_year">Tutto l’anno</string>
+    <string name="stats_all_years">Tutti gli anni</string>
+    <string name="stats_coverage">Dati per %1$s giorni su %2$s</string>
+    <string name="stats_up_to">fino al %1$s</string>
+    <string name="stats_from">dal %1$s</string>
+    <string name="stats_incomplete_month">Mese incompleto</string>
+    <string name="stats_incomplete_year">Anno incompleto</string>
+    <string name="stats_no_data">Nessun dato</string>
+    <string name="stats_show_on_map">Mostra sulla mappa: %1$s</string>
+    <string name="stats_export_csv">Esporta in CSV: %1$s</string>
+    <string name="stats_row_per_month">Una riga per mese</string>
+    <string name="stats_row_per_year">Una riga per anno</string>
+    <string name="stats_days_with_data">Giorni con dati</string>
+    <string name="stats_trips_hint">Contati nel mese in cui iniziano</string>
+    <string name="stats_trips_hint_year">Contati nell’anno in cui iniziano</string>
+    <string name="stats_places">Luoghi diversi</string>
+    <string name="stats_places_hint">Ogni luogo conta una volta per periodo</string>
+    <string name="stats_include_flights">Includi i voli</string>
+    <string name="stats_distance_only">Cambia solo la distanza</string>
+    <string name="stats_previous_year">Anno precedente</string>
+    <string name="stats_next_year">Anno successivo</string>
+    <string name="stats_saved">Statistiche salvate in %1$s</string>
+</resources>

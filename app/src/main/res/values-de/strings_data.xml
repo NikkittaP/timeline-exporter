@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">Eigene Datei pro Reise</string>
+    <string name="trips_one_file">Alle Reisen in einer Datei</string>
+    <plurals name="trips_files_zip">
+        <item quantity="one">%1$s Datei in einem ZIP</item>
+        <item quantity="other">%1$s Dateien in einem ZIP</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">Dateien</string>
+    <string name="files_pick">Timeline-Dateien wählen</string>
+    <string name="files_several_hint">Mehrere Dateien, etwa von einem alten Handy oder einem früheren Export, werden zusammen geöffnet.</string>
+    <string name="files_add">Dateien hinzufügen</string>
+    <string name="files_replace">Dateien ersetzen</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$s Datei</item>
+        <item quantity="other">%1$s Dateien</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="one">%1$s doppelter Punkt übersprungen</item>
+        <item quantity="other">%1$s doppelte Punkte übersprungen</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$s Datei nicht geöffnet</item>
+        <item quantity="other">%1$s Dateien nicht geöffnet</item>
+    </plurals>
+    <string name="files_originals">Deine Originaldateien werden nie verändert.</string>
+    <string name="files_not_timeline">Keine Timeline-Datei</string>
+    <string name="files_unreadable">Konnte nicht gelesen werden</string>
+    <string name="files_no_memory">Zu groß, um zusammen geöffnet zu werden</string>
+    <string name="files_remove">%1$s entfernen</string>
+    <string name="files_show">Dateien anzeigen</string>
+    <string name="files_hide">Dateien ausblenden</string>
+    <plurals name="files_conflict_days">
+        <item quantity="one">%1$s Tag mit widersprüchlichen Daten</item>
+        <item quantity="other">%1$s Tage mit widersprüchlichen Daten</item>
+    </plurals>
+    <string name="files_conflict_explained">An diesen Tagen zeigen die Dateien zur selben Zeit verschiedene Orte. Für jeden dieser Tage wurde nur eine Datei verwendet.</string>
+    <string name="files_kept_previous">Die neuen Dateien konnten nicht geöffnet werden, die bisherigen Daten bleiben erhalten.</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistik</string>
+    <string name="stats_note">Alle geladenen Daten. Kartenfilter gelten hier nicht.</string>
+    <string name="stats_months">Monate</string>
+    <string name="stats_years">Jahre</string>
+    <string name="stats_whole_year">Ganzes Jahr</string>
+    <string name="stats_all_years">Alle Jahre</string>
+    <string name="stats_coverage">Daten für %1$s von %2$s Tagen</string>
+    <string name="stats_up_to">bis %1$s</string>
+    <string name="stats_from">ab %1$s</string>
+    <string name="stats_incomplete_month">Unvollständiger Monat</string>
+    <string name="stats_incomplete_year">Unvollständiges Jahr</string>
+    <string name="stats_no_data">Keine Daten</string>
+    <string name="stats_show_on_map">Auf der Karte zeigen: %1$s</string>
+    <string name="stats_export_csv">Als CSV exportieren: %1$s</string>
+    <string name="stats_row_per_month">Eine Zeile pro Monat</string>
+    <string name="stats_row_per_year">Eine Zeile pro Jahr</string>
+    <string name="stats_days_with_data">Tage mit Daten</string>
+    <string name="stats_trips_hint">Gezählt im Monat des Beginns</string>
+    <string name="stats_trips_hint_year">Gezählt im Jahr des Beginns</string>
+    <string name="stats_places">Verschiedene Orte</string>
+    <string name="stats_places_hint">Jeder Ort zählt einmal pro Zeitraum</string>
+    <string name="stats_include_flights">Flüge einbeziehen</string>
+    <string name="stats_distance_only">Ändert nur die Distanz</string>
+    <string name="stats_previous_year">Vorheriges Jahr</string>
+    <string name="stats_next_year">Nächstes Jahr</string>
+    <string name="stats_saved">Statistik in %1$s gespeichert</string>
+</resources>

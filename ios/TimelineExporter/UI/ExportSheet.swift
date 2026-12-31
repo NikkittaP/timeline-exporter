@@ -69,6 +69,9 @@ struct ExportSheet: View {
                         EmptyView()
                     }
                     .pickerStyle(.segmented)
+                    if store.contentKind == .trips {
+                        separateFilesToggle
+                    }
                 } header: {
                     StepHeader(title: L.s("ios_export_data_file"))
                 }
@@ -121,12 +124,29 @@ struct ExportSheet: View {
         .presentationContentInteraction(.resizes)
     }
 
+    /// With one trip marked there is nothing to separate: the switch waits,
+    /// off, and keeps its setting.
+    private var separateFilesToggle: some View {
+        @Bindable var store = store
+        let separable = store.markedTripCount > 1
+        return Toggle(isOn: separable ? $store.separateTripFiles : .constant(false)) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L.s("trips_separate_files"))
+                Text(store.exportsTripFiles ? L.plural("trips_files_zip", store.markedTripCount) : L.s("trips_one_file"))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .disabled(!separable)
+        .accessibilityIdentifier("separateTripFiles")
+    }
+
     private var runButton: some View {
         Button {
             Task { await store.export(format) }
         } label: {
             Label(
-                L.f(store.shareInstead ? "ios_export_run_share" : "ios_export_run_save", format.displayName),
+                L.f(store.shareInstead ? "ios_export_run_share" : "ios_export_run_save", store.exportsTripFiles ? "\(format.displayName) (ZIP)" : format.displayName),
                 systemImage: store.shareInstead ? "square.and.arrow.up" : "square.and.arrow.down"
             )
             .actionLabelWidth()

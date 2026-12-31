@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">Separat fil per resa</string>
+    <string name="trips_one_file">Alla resor i en fil</string>
+    <plurals name="trips_files_zip">
+        <item quantity="one">%1$s fil i en ZIP</item>
+        <item quantity="other">%1$s filer i en ZIP</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">Filer</string>
+    <string name="files_pick">Välj Timeline-filer</string>
+    <string name="files_several_hint">Flera filer, från en gammal telefon eller en tidigare export, öppnas som en.</string>
+    <string name="files_add">Lägg till filer</string>
+    <string name="files_replace">Ersätt filer</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$s fil</item>
+        <item quantity="other">%1$s filer</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="one">%1$s upprepad punkt hoppades över</item>
+        <item quantity="other">%1$s upprepade punkter hoppades över</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$s fil öppnades inte</item>
+        <item quantity="other">%1$s filer öppnades inte</item>
+    </plurals>
+    <string name="files_originals">Dina originalfiler ändras aldrig.</string>
+    <string name="files_not_timeline">Ingen Timeline-fil</string>
+    <string name="files_unreadable">Kunde inte läsas</string>
+    <string name="files_no_memory">För stor för att öppnas tillsammans</string>
+    <string name="files_remove">Ta bort %1$s</string>
+    <string name="files_show">Visa filer</string>
+    <string name="files_hide">Dölj filer</string>
+    <plurals name="files_conflict_days">
+        <item quantity="one">%1$s dag med motstridiga data</item>
+        <item quantity="other">%1$s dagar med motstridiga data</item>
+    </plurals>
+    <string name="files_conflict_explained">De här dagarna visar filerna olika platser samtidigt. En fil användes för var och en av dagarna.</string>
+    <string name="files_kept_previous">De nya filerna gick inte att öppna, så tidigare data finns kvar.</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistik</string>
+    <string name="stats_note">Alla inlästa data. Kartans filter gäller inte här.</string>
+    <string name="stats_months">Månader</string>
+    <string name="stats_years">År</string>
+    <string name="stats_whole_year">Hela året</string>
+    <string name="stats_all_years">Alla år</string>
+    <string name="stats_coverage">Data för %1$s av %2$s dagar</string>
+    <string name="stats_up_to">till och med %1$s</string>
+    <string name="stats_from">från och med %1$s</string>
+    <string name="stats_incomplete_month">Ofullständig månad</string>
+    <string name="stats_incomplete_year">Ofullständigt år</string>
+    <string name="stats_no_data">Inga data</string>
+    <string name="stats_show_on_map">Visa på kartan: %1$s</string>
+    <string name="stats_export_csv">Exportera som CSV: %1$s</string>
+    <string name="stats_row_per_month">En rad per månad</string>
+    <string name="stats_row_per_year">En rad per år</string>
+    <string name="stats_days_with_data">Dagar med data</string>
+    <string name="stats_trips_hint">Räknas i månaden de börjar</string>
+    <string name="stats_trips_hint_year">Räknas i året de börjar</string>
+    <string name="stats_places">Olika platser</string>
+    <string name="stats_places_hint">Varje plats räknas en gång per period</string>
+    <string name="stats_include_flights">Ta med flyg</string>
+    <string name="stats_distance_only">Ändrar bara avståndet</string>
+    <string name="stats_previous_year">Föregående år</string>
+    <string name="stats_next_year">Nästa år</string>
+    <string name="stats_saved">Statistiken sparad i %1$s</string>
+</resources>

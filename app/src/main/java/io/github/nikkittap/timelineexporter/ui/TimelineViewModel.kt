@@ -9,7 +9,10 @@ import androidx.lifecycle.viewModelScope
 import io.github.nikkittap.timelineexporter.export.ContentKind
 import io.github.nikkittap.timelineexporter.export.ExportContent
 import io.github.nikkittap.timelineexporter.export.Exporter
+import io.github.nikkittap.timelineexporter.export.ZIP_MIME_TYPE
+import io.github.nikkittap.timelineexporter.export.hasTripFile
 import io.github.nikkittap.timelineexporter.export.localDate
+import io.github.nikkittap.timelineexporter.export.writeTripFiles
 import io.github.nikkittap.timelineexporter.filter.TimelineFilter
 import io.github.nikkittap.timelineexporter.parser.MINUTES_PER_DAY
 import io.github.nikkittap.timelineexporter.parser.MovementGroup
@@ -35,12 +38,15 @@ import kotlinx.coroutines.withContext
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.IOException
+import java.io.OutputStream
 import java.io.InputStream
 import java.time.Instant
 import java.time.ZoneId
 import kotlin.time.toJavaInstant
 import kotlinx.datetime.toJavaLocalDate
 import kotlinx.datetime.toKotlinTimeZone
+import kotlinx.io.asSink
+import kotlinx.io.buffered
 
 // ---------- UI state types ----------
 //
@@ -237,6 +243,10 @@ class TimelineViewModel(
     /** The map's Color by day switch, which KML and GeoJSON exports follow. */
     private val _colorByDay = MutableStateFlow(remembered.colorByDay)
     val colorByDay: StateFlow<Boolean> = _colorByDay.asStateFlow()
+
+    /** "Separate file per trip" in step 4: several trips leave as a ZIP. */
+    private val _separateTripFiles = MutableStateFlow(remembered.separateTripFiles)
+    val separateTripFiles: StateFlow<Boolean> = _separateTripFiles.asStateFlow()
 
     /**
      * The trips found in the loaded file, or null while none is loaded or the
@@ -449,7 +459,28 @@ class TimelineViewModel(
         persist(remembered.copy(colorByDay = enabled))
     }
 
+    fun setSeparateTripFiles(enabled: Boolean) {
+        _separateTripFiles.value = enabled
+        persist(remembered.copy(separateTripFiles = enabled))
+    }
+
     // ----- export -----
+
+    /**
+     * Write [content] to [stream], as one file or, with [asTripFiles], as a
+     * ZIP with a file per trip. Returns how many items it wrote; the stream is
+     * closed either way.
+     */
+    private fun write(stream: OutputStream, exporter: Exporter, content: ExportContent, name: String, asTripFiles: Boolean): Int {
+        if (asTripFiles && content is ExportContent.Trips) {
+            return stream.asSink().buffered().use { writeTripFiles(content.trips, exporter, it) }
+        }
+        // Straight from the exporter into the destination, through one buffer.
+        // Nothing ever holds the whole document: see Exporter.export for what
+        // the String version cost.
+        stream.writer(Charsets.UTF_8).buffered(EXPORT_BUFFER_BYTES).use { exporter.export(content, name, it) }
+        return content.size
+    }
 
     /**
      * Called after the user picked a destination URI via CreateDocument.
@@ -469,8 +500,9 @@ class TimelineViewModel(
         content: ExportContent,
         name: String,
         contentResolver: ContentResolver,
+        asTripFiles: Boolean = false,
     ) {
-        if (content.isEmpty) {
+        if (nothingToWrite(exporter, content, asTripFiles)) {
             _exportState.value = ExportState.Failure.NoPoints
             return
         }
@@ -481,14 +513,9 @@ class TimelineViewModel(
                 try {
                     val stream = contentResolver.openOutputStream(uri)
                         ?: throw IOException("openOutputStream returned null for $uri")
-                    // Straight from the exporter into the destination, through
-                    // one buffer. Nothing ever holds the whole document: see
-                    // Exporter.export for what the String version cost.
-                    stream.writer(Charsets.UTF_8).buffered(EXPORT_BUFFER_BYTES).use { out ->
-                        exporter.export(content, name, out)
-                    }
+                    val written = write(stream, exporter, content, name, asTripFiles)
                     ExportState.Success(
-                        itemCount = content.size,
+                        itemCount = written,
                         kind = content.kind,
                         displayName = queryDisplayName(uri, contentResolver),
                         folder = savedFolderName(uri.authority, documentIdOrNull(uri)),
@@ -539,8 +566,9 @@ class TimelineViewModel(
         name: String,
         filename: String,
         cacheDir: File,
+        asTripFiles: Boolean = false,
     ) {
-        if (content.isEmpty) {
+        if (nothingToWrite(exporter, content, asTripFiles)) {
             _exportState.value = ExportState.Failure.NoPoints
             return
         }
@@ -557,11 +585,9 @@ class TimelineViewModel(
                     // cache for the system to reap eventually is not polite.
                     dir.listFiles()?.forEach { it.delete() }
                     val file = File(dir, filename)
-                    file.bufferedWriter(Charsets.UTF_8, EXPORT_BUFFER_BYTES).use { out ->
-                        exporter.export(content, name, out)
-                    }
-                    _pendingShare.value = PendingShare(file, exporter.mimeType)
-                    ExportState.Shared(content.size, content.kind, exporter.displayName)
+                    val written = write(file.outputStream(), exporter, content, name, asTripFiles)
+                    _pendingShare.value = PendingShare(file, if (asTripFiles) ZIP_MIME_TYPE else exporter.mimeType)
+                    ExportState.Shared(written, content.kind, exporter.displayName)
                 } catch (e: Exception) {
                     ExportState.Failure.Generic(
                         formatName = exporter.displayName,
@@ -722,6 +748,14 @@ fun suggestFilename(
     val hours = if (window == null) "" else "_${clock(window.startMinute)}-${clock(window.endMinute)}"
     return "$stem$dates$hours.${exporter.fileExtension}"
 }
+
+/**
+ * Whether an export would come out empty. An archive is empty when none of its
+ * trips has a file in this format, even though there are trips: a ZIP with
+ * nothing in it is no use to anyone.
+ */
+internal fun nothingToWrite(exporter: Exporter, content: ExportContent, asTripFiles: Boolean): Boolean =
+    content.isEmpty || (asTripFiles && content is ExportContent.Trips && content.trips.none { hasTripFile(it, exporter) })
 
 /** A time of day as `0730`, for filenames: fixed width, ASCII, no locale. */
 private fun clock(minuteOfDay: Int): String {

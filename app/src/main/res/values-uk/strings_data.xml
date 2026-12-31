@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">Окремий файл на поїздку</string>
+    <string name="trips_one_file">Усі поїздки в одному файлі</string>
+    <plurals name="trips_files_zip">
+        <item quantity="one">%1$s файл в одному ZIP</item>
+        <item quantity="few">%1$s файли в одному ZIP</item>
+        <item quantity="many">%1$s файлів в одному ZIP</item>
+        <item quantity="other">%1$s файлу в одному ZIP</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">Файли</string>
+    <string name="files_pick">Вибрати файли Timeline</string>
+    <string name="files_several_hint">Кілька файлів, наприклад зі старого телефону чи попереднього експорту, відкриються як один.</string>
+    <string name="files_add">Додати файли</string>
+    <string name="files_replace">Замінити файли</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$s файл</item>
+        <item quantity="few">%1$s файли</item>
+        <item quantity="many">%1$s файлів</item>
+        <item quantity="other">%1$s файлу</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="one">Пропущено %1$s повторну точку</item>
+        <item quantity="few">Пропущено %1$s повторні точки</item>
+        <item quantity="many">Пропущено %1$s повторних точок</item>
+        <item quantity="other">Пропущено %1$s повторної точки</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">Не відкрито %1$s файл</item>
+        <item quantity="few">Не відкрито %1$s файли</item>
+        <item quantity="many">Не відкрито %1$s файлів</item>
+        <item quantity="other">Не відкрито %1$s файлу</item>
+    </plurals>
+    <string name="files_originals">Оригінальні файли ніколи не змінюються.</string>
+    <string name="files_not_timeline">Не файл Timeline</string>
+    <string name="files_unreadable">Не вдалося прочитати</string>
+    <string name="files_no_memory">Завеликий, щоб відкрити разом з іншими</string>
+    <string name="files_remove">Прибрати %1$s</string>
+    <string name="files_show">Показати файли</string>
+    <string name="files_hide">Сховати файли</string>
+    <plurals name="files_conflict_days">
+        <item quantity="one">%1$s день із суперечливими даними</item>
+        <item quantity="few">%1$s дні із суперечливими даними</item>
+        <item quantity="many">%1$s днів із суперечливими даними</item>
+        <item quantity="other">%1$s дня із суперечливими даними</item>
+    </plurals>
+    <string name="files_conflict_explained">У ці дні файли показують різні місця в той самий час. Для кожного такого дня взято один файл.</string>
+    <string name="files_kept_previous">Нові файли відкрити не вдалося, залишилися попередні дані.</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Статистика</string>
+    <string name="stats_note">За всіма завантаженими даними, без урахування фільтрів карти.</string>
+    <string name="stats_months">Місяці</string>
+    <string name="stats_years">Роки</string>
+    <string name="stats_whole_year">Увесь рік</string>
+    <string name="stats_all_years">Усі роки</string>
+    <string name="stats_coverage">Є дані за %1$s із %2$s дн.</string>
+    <string name="stats_up_to">до %1$s</string>
+    <string name="stats_from">з %1$s</string>
+    <string name="stats_incomplete_month">Неповний місяць</string>
+    <string name="stats_incomplete_year">Неповний рік</string>
+    <string name="stats_no_data">Немає даних</string>
+    <string name="stats_show_on_map">Показати на карті: %1$s</string>
+    <string name="stats_export_csv">Експорт у CSV: %1$s</string>
+    <string name="stats_row_per_month">Один рядок на місяць</string>
+    <string name="stats_row_per_year">Один рядок на рік</string>
+    <string name="stats_days_with_data">Дні з даними</string>
+    <string name="stats_trips_hint">Враховуються в місяці початку</string>
+    <string name="stats_trips_hint_year">Враховуються в році початку</string>
+    <string name="stats_places">Різні місця</string>
+    <string name="stats_places_hint">Кожне місце враховується один раз за період</string>
+    <string name="stats_include_flights">Враховувати перельоти</string>
+    <string name="stats_distance_only">Змінює лише відстань</string>
+    <string name="stats_previous_year">Попередній рік</string>
+    <string name="stats_next_year">Наступний рік</string>
+    <string name="stats_saved">Статистику збережено в %1$s</string>
+</resources>

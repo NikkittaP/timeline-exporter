@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">Osobny plik na podróż</string>
+    <string name="trips_one_file">Wszystkie podróże w jednym pliku</string>
+    <plurals name="trips_files_zip">
+        <item quantity="one">%1$s plik w jednym ZIP</item>
+        <item quantity="few">%1$s pliki w jednym ZIP</item>
+        <item quantity="many">%1$s plików w jednym ZIP</item>
+        <item quantity="other">%1$s pliku w jednym ZIP</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">Pliki</string>
+    <string name="files_pick">Wybierz pliki Timeline</string>
+    <string name="files_several_hint">Kilka plików, ze starego telefonu lub wcześniejszego eksportu, otworzy się jako jeden.</string>
+    <string name="files_add">Dodaj pliki</string>
+    <string name="files_replace">Zastąp pliki</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$s plik</item>
+        <item quantity="few">%1$s pliki</item>
+        <item quantity="many">%1$s plików</item>
+        <item quantity="other">%1$s pliku</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="one">Pominięto %1$s powtórzony punkt</item>
+        <item quantity="few">Pominięto %1$s powtórzone punkty</item>
+        <item quantity="many">Pominięto %1$s powtórzonych punktów</item>
+        <item quantity="other">Pominięto %1$s powtórzonego punktu</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">Nie otwarto %1$s pliku</item>
+        <item quantity="few">Nie otwarto %1$s plików</item>
+        <item quantity="many">Nie otwarto %1$s plików</item>
+        <item quantity="other">Nie otwarto %1$s pliku</item>
+    </plurals>
+    <string name="files_originals">Twoje oryginalne pliki nigdy nie są zmieniane.</string>
+    <string name="files_not_timeline">To nie jest plik Timeline</string>
+    <string name="files_unreadable">Nie udało się odczytać</string>
+    <string name="files_no_memory">Za duży, by otworzyć go razem z innymi</string>
+    <string name="files_remove">Usuń %1$s</string>
+    <string name="files_show">Pokaż pliki</string>
+    <string name="files_hide">Ukryj pliki</string>
+    <plurals name="files_conflict_days">
+        <item quantity="one">%1$s dzień ze sprzecznymi danymi</item>
+        <item quantity="few">%1$s dni ze sprzecznymi danymi</item>
+        <item quantity="many">%1$s dni ze sprzecznymi danymi</item>
+        <item quantity="other">%1$s dnia ze sprzecznymi danymi</item>
+    </plurals>
+    <string name="files_conflict_explained">W tych dniach pliki pokazują różne miejsca w tym samym czasie. Dla każdego z tych dni użyto jednego pliku.</string>
+    <string name="files_kept_previous">Nie udało się otworzyć nowych plików, więc poprzednie dane pozostają.</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statystyki</string>
+    <string name="stats_note">Wszystkie wczytane dane. Filtry mapy nie mają tu zastosowania.</string>
+    <string name="stats_months">Miesiące</string>
+    <string name="stats_years">Lata</string>
+    <string name="stats_whole_year">Cały rok</string>
+    <string name="stats_all_years">Wszystkie lata</string>
+    <string name="stats_coverage">Dane z %1$s z %2$s dni</string>
+    <string name="stats_up_to">do %1$s</string>
+    <string name="stats_from">od %1$s</string>
+    <string name="stats_incomplete_month">Niepełny miesiąc</string>
+    <string name="stats_incomplete_year">Niepełny rok</string>
+    <string name="stats_no_data">Brak danych</string>
+    <string name="stats_show_on_map">Pokaż na mapie: %1$s</string>
+    <string name="stats_export_csv">Eksportuj do CSV: %1$s</string>
+    <string name="stats_row_per_month">Jeden wiersz na miesiąc</string>
+    <string name="stats_row_per_year">Jeden wiersz na rok</string>
+    <string name="stats_days_with_data">Dni z danymi</string>
+    <string name="stats_trips_hint">Liczone w miesiącu rozpoczęcia</string>
+    <string name="stats_trips_hint_year">Liczone w roku rozpoczęcia</string>
+    <string name="stats_places">Różne miejsca</string>
+    <string name="stats_places_hint">Każde miejsce liczy się raz w okresie</string>
+    <string name="stats_include_flights">Uwzględnij loty</string>
+    <string name="stats_distance_only">Zmienia tylko dystans</string>
+    <string name="stats_previous_year">Poprzedni rok</string>
+    <string name="stats_next_year">Następny rok</string>
+    <string name="stats_saved">Statystyki zapisano w %1$s</string>
+</resources>

@@ -143,6 +143,18 @@ final class MainScreenModelTests: XCTestCase {
         store.checkAllTrips()
         XCTAssertEqual(store.markedTripCount, trips.count)
         XCTAssertTrue(store.exportTripKeys.isEmpty)
+
+        // Separate file per trip: a ZIP once there are two trips to separate.
+        store.separateTripFiles = true
+        XCTAssertEqual(store.exportsTripFiles, trips.count > 1)
+        await store.export(.csv)
+        let archive = try XCTUnwrap(store.pendingExport)
+        XCTAssertEqual(archive.count, trips.count)
+        XCTAssertEqual(archive.url.lastPathComponent, "Timeline_trips_\(trips.count)_csv.zip")
+        let head = try Data(contentsOf: archive.url).prefix(4)
+        XCTAssertEqual(Array(head), [0x50, 0x4B, 0x03, 0x04])
+        store.finishSave(savedAs: nil)
+        store.separateTripFiles = false
     }
 
     func testNoTripsNoYears() {

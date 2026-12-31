@@ -117,6 +117,7 @@ class TimelineViewModelSettingsTest {
         assertTrue(next.includeContainers.value)
         assertTrue(next.shareInstead.value)
         assertTrue(next.colorByDay.value)
+        assertTrue(next.separateTripFiles.value)
     }
 
     @Test

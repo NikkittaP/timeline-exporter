@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">旅行ごとに別ファイル</string>
+    <string name="trips_one_file">すべての旅行を1つのファイルに</string>
+    <plurals name="trips_files_zip">
+        <item quantity="other">1つのZIPに%1$s件のファイル</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">ファイル</string>
+    <string name="files_pick">Timelineファイルを選択</string>
+    <string name="files_several_hint">以前のスマートフォンや過去のエクスポートなど、複数のファイルを1つにまとめて開けます。</string>
+    <string name="files_add">ファイルを追加</string>
+    <string name="files_replace">ファイルを置き換え</string>
+    <plurals name="files_count">
+        <item quantity="other">%1$s 件のファイル</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="other">重複した %1$s 地点をスキップしました</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="other">%1$s 件のファイルを開けませんでした</item>
+    </plurals>
+    <string name="files_originals">元のファイルが変更されることはありません。</string>
+    <string name="files_not_timeline">Timelineファイルではありません</string>
+    <string name="files_unreadable">読み取れませんでした</string>
+    <string name="files_no_memory">大きすぎてまとめて開けません</string>
+    <string name="files_remove">%1$s を外す</string>
+    <string name="files_show">ファイルを表示</string>
+    <string name="files_hide">ファイルを隠す</string>
+    <plurals name="files_conflict_days">
+        <item quantity="other">データが食い違う日：%1$s 日</item>
+    </plurals>
+    <string name="files_conflict_explained">これらの日は、同じ時刻にファイルごとに異なる場所が記録されています。各日につき1つのファイルだけを使用しました。</string>
+    <string name="files_kept_previous">新しいファイルを開けなかったため、以前のデータをそのまま残しています。</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">統計</string>
+    <string name="stats_note">読み込んだすべてのデータが対象です。地図のフィルターは適用されません。</string>
+    <string name="stats_months">月</string>
+    <string name="stats_years">年</string>
+    <string name="stats_whole_year">年間すべて</string>
+    <string name="stats_all_years">すべての年</string>
+    <string name="stats_coverage">%2$s日中%1$s日分のデータ</string>
+    <string name="stats_up_to">%1$sまで</string>
+    <string name="stats_from">%1$sから</string>
+    <string name="stats_incomplete_month">データが途中までの月</string>
+    <string name="stats_incomplete_year">データが途中までの年</string>
+    <string name="stats_no_data">データなし</string>
+    <string name="stats_show_on_map">地図に表示：%1$s</string>
+    <string name="stats_export_csv">CSVでエクスポート：%1$s</string>
+    <string name="stats_row_per_month">1か月につき1行</string>
+    <string name="stats_row_per_year">1年につき1行</string>
+    <string name="stats_days_with_data">データのある日数</string>
+    <string name="stats_trips_hint">開始した月に数えます</string>
+    <string name="stats_trips_hint_year">開始した年に数えます</string>
+    <string name="stats_places">訪れた場所の数</string>
+    <string name="stats_places_hint">同じ場所は期間ごとに1回だけ数えます</string>
+    <string name="stats_include_flights">フライトを含める</string>
+    <string name="stats_distance_only">距離だけが変わります</string>
+    <string name="stats_previous_year">前の年</string>
+    <string name="stats_next_year">次の年</string>
+    <string name="stats_saved">統計を %1$s に保存しました</string>
+</resources>

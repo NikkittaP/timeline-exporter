@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">Her seyahat için ayrı dosya</string>
+    <string name="trips_one_file">Tüm seyahatler tek dosyada</string>
+    <plurals name="trips_files_zip">
+        <item quantity="one">Tek ZIP içinde %1$s dosya</item>
+        <item quantity="other">Tek ZIP içinde %1$s dosya</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">Dosyalar</string>
+    <string name="files_pick">Timeline dosyalarını seç</string>
+    <string name="files_several_hint">Eski bir telefondan veya önceki bir dışa aktarmadan gelen birden fazla dosya tek dosya gibi açılır.</string>
+    <string name="files_add">Dosya ekle</string>
+    <string name="files_replace">Dosyaları değiştir</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$s dosya</item>
+        <item quantity="other">%1$s dosya</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="one">Tekrarlanan %1$s nokta atlandı</item>
+        <item quantity="other">Tekrarlanan %1$s nokta atlandı</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$s dosya açılamadı</item>
+        <item quantity="other">%1$s dosya açılamadı</item>
+    </plurals>
+    <string name="files_originals">Orijinal dosyaların hiçbir zaman değiştirilmez.</string>
+    <string name="files_not_timeline">Timeline dosyası değil</string>
+    <string name="files_unreadable">Okunamadı</string>
+    <string name="files_no_memory">Birlikte açılamayacak kadar büyük</string>
+    <string name="files_remove">%1$s dosyasını kaldır</string>
+    <string name="files_show">Dosyaları göster</string>
+    <string name="files_hide">Dosyaları gizle</string>
+    <plurals name="files_conflict_days">
+        <item quantity="one">Çelişkili veri olan %1$s gün</item>
+        <item quantity="other">Çelişkili veri olan %1$s gün</item>
+    </plurals>
+    <string name="files_conflict_explained">Bu günlerde dosyalar aynı anda farklı yerler gösteriyor. Bu günlerin her biri için tek dosya kullanıldı.</string>
+    <string name="files_kept_previous">Yeni dosyalar açılamadı, önceki veriler korunuyor.</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">İstatistikler</string>
+    <string name="stats_note">Yüklenen tüm veriler. Harita filtreleri uygulanmaz.</string>
+    <string name="stats_months">Aylar</string>
+    <string name="stats_years">Yıllar</string>
+    <string name="stats_whole_year">Tüm yıl</string>
+    <string name="stats_all_years">Tüm yıllar</string>
+    <string name="stats_coverage">%2$s günün %1$s günü için veri var</string>
+    <string name="stats_up_to">%1$s tarihine kadar</string>
+    <string name="stats_from">%1$s tarihinden itibaren</string>
+    <string name="stats_incomplete_month">Eksik ay</string>
+    <string name="stats_incomplete_year">Eksik yıl</string>
+    <string name="stats_no_data">Veri yok</string>
+    <string name="stats_show_on_map">Haritada göster: %1$s</string>
+    <string name="stats_export_csv">CSV olarak dışa aktar: %1$s</string>
+    <string name="stats_row_per_month">Her ay için bir satır</string>
+    <string name="stats_row_per_year">Her yıl için bir satır</string>
+    <string name="stats_days_with_data">Veri olan günler</string>
+    <string name="stats_trips_hint">Başladıkları ayda sayılır</string>
+    <string name="stats_trips_hint_year">Başladıkları yılda sayılır</string>
+    <string name="stats_places">Farklı yerler</string>
+    <string name="stats_places_hint">Her yer dönem başına bir kez sayılır</string>
+    <string name="stats_include_flights">Uçuşları dahil et</string>
+    <string name="stats_distance_only">Yalnızca mesafeyi değiştirir</string>
+    <string name="stats_previous_year">Önceki yıl</string>
+    <string name="stats_next_year">Sonraki yıl</string>
+    <string name="stats_saved">İstatistikler %1$s dosyasına kaydedildi</string>
+</resources>

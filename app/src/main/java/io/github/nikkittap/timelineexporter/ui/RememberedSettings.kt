@@ -37,6 +37,7 @@ data class RememberedSettings(
     val includeContainers: Boolean = false,
     val shareInstead: Boolean = false,
     val colorByDay: Boolean = false,
+    val separateTripFiles: Boolean = false,
 ) {
     /**
      * The filter to open a file with whose points span [dataFirst]..[dataLast].
@@ -127,6 +128,7 @@ class PrefsSettingsStore(private val prefs: SharedPreferences) : SettingsStore {
             includeContainers = prefs.getBoolean(KEY_CONTAINERS, false),
             shareInstead = prefs.getBoolean(KEY_SHARE, false),
             colorByDay = prefs.getBoolean(KEY_COLOR_BY_DAY, false),
+            separateTripFiles = prefs.getBoolean(KEY_SEPARATE_TRIP_FILES, false),
         )
     }
 
@@ -158,6 +160,7 @@ class PrefsSettingsStore(private val prefs: SharedPreferences) : SettingsStore {
             putBoolean(KEY_CONTAINERS, settings.includeContainers)
             putBoolean(KEY_SHARE, settings.shareInstead)
             putBoolean(KEY_COLOR_BY_DAY, settings.colorByDay)
+            putBoolean(KEY_SEPARATE_TRIP_FILES, settings.separateTripFiles)
         }.apply()
     }
 
@@ -175,6 +178,7 @@ class PrefsSettingsStore(private val prefs: SharedPreferences) : SettingsStore {
         const val KEY_CONTAINERS = "include_containers"
         const val KEY_SHARE = "share_instead"
         const val KEY_COLOR_BY_DAY = "color_by_day"
+        const val KEY_SEPARATE_TRIP_FILES = "separate_trip_files"
     }
 }
 

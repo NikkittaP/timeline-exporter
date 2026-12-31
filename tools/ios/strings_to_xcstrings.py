@@ -28,7 +28,7 @@ ANDROID_RES = os.path.join(ROOT, "app", "src", "main", "res")
 IOS_RES = os.path.join(ROOT, "ios", "strings")
 OUT = os.path.join(ROOT, "ios", "TimelineExporter", "Resources", "Localizable.xcstrings")
 
-FILES = ["strings.xml", "strings_film.xml"]
+FILES = ["strings.xml", "strings_film.xml", "strings_data.xml"]
 
 # values-<qualifier> -> Apple language code.
 SPECIAL = {"pt-rBR": "pt-BR", "zh-rCN": "zh-Hans", "zh-rTW": "zh-Hant"}

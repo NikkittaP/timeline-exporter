@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">ملف منفصل لكل رحلة</string>
+    <string name="trips_one_file">كل الرحلات في ملف واحد</string>
+    <plurals name="trips_files_zip">
+        <item quantity="zero">%1$s ملف في ملف ZIP واحد</item>
+        <item quantity="one">ملف واحد في ملف ZIP</item>
+        <item quantity="two">ملفان في ملف ZIP واحد</item>
+        <item quantity="few">%1$s ملفات في ملف ZIP واحد</item>
+        <item quantity="many">%1$s ملفًا في ملف ZIP واحد</item>
+        <item quantity="other">%1$s ملف في ملف ZIP واحد</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">الملفات</string>
+    <string name="files_pick">اختيار ملفات Timeline</string>
+    <string name="files_several_hint">يمكن فتح عدة ملفات معًا كملف واحد، مثل ملفات هاتف قديم أو تصدير سابق.</string>
+    <string name="files_add">إضافة ملفات</string>
+    <string name="files_replace">استبدال الملفات</string>
+    <plurals name="files_count">
+        <item quantity="zero">%1$s ملف</item>
+        <item quantity="one">ملف واحد</item>
+        <item quantity="two">ملفان</item>
+        <item quantity="few">%1$s ملفات</item>
+        <item quantity="many">%1$s ملفًا</item>
+        <item quantity="other">%1$s ملف</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="zero">تم تخطي %1$s نقطة مكررة</item>
+        <item quantity="one">تم تخطي نقطة مكررة واحدة</item>
+        <item quantity="two">تم تخطي نقطتين مكررتين</item>
+        <item quantity="few">تم تخطي %1$s نقاط مكررة</item>
+        <item quantity="many">تم تخطي %1$s نقطة مكررة</item>
+        <item quantity="other">تم تخطي %1$s نقطة مكررة</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="zero">تعذر فتح %1$s ملف</item>
+        <item quantity="one">تعذر فتح ملف واحد</item>
+        <item quantity="two">تعذر فتح ملفين</item>
+        <item quantity="few">تعذر فتح %1$s ملفات</item>
+        <item quantity="many">تعذر فتح %1$s ملفًا</item>
+        <item quantity="other">تعذر فتح %1$s ملف</item>
+    </plurals>
+    <string name="files_originals">لا يتم تغيير ملفاتك الأصلية أبدًا.</string>
+    <string name="files_not_timeline">ليس ملف Timeline</string>
+    <string name="files_unreadable">تعذرت قراءته</string>
+    <string name="files_no_memory">كبير جدًا بحيث لا يمكن فتحه مع الملفات الأخرى</string>
+    <string name="files_remove">إزالة %1$s</string>
+    <string name="files_show">إظهار الملفات</string>
+    <string name="files_hide">إخفاء الملفات</string>
+    <plurals name="files_conflict_days">
+        <item quantity="zero">%1$s يوم ببيانات متعارضة</item>
+        <item quantity="one">يوم واحد ببيانات متعارضة</item>
+        <item quantity="two">يومان ببيانات متعارضة</item>
+        <item quantity="few">%1$s أيام ببيانات متعارضة</item>
+        <item quantity="many">%1$s يومًا ببيانات متعارضة</item>
+        <item quantity="other">%1$s يوم ببيانات متعارضة</item>
+    </plurals>
+    <string name="files_conflict_explained">في هذه الأيام تُظهر الملفات أماكن مختلفة في الوقت نفسه. استُخدم ملف واحد لكل يوم منها.</string>
+    <string name="files_kept_previous">تعذر فتح الملفات الجديدة، لذلك بقيت البيانات السابقة.</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">الإحصائيات</string>
+    <string name="stats_note">كل البيانات المحمّلة. لا تنطبق عوامل تصفية الخريطة.</string>
+    <string name="stats_months">الأشهر</string>
+    <string name="stats_years">السنوات</string>
+    <string name="stats_whole_year">السنة كاملة</string>
+    <string name="stats_all_years">كل السنوات</string>
+    <string name="stats_coverage">بيانات لعدد %1$s من أصل %2$s من الأيام</string>
+    <string name="stats_up_to">حتى %1$s</string>
+    <string name="stats_from">من %1$s</string>
+    <string name="stats_incomplete_month">شهر غير مكتمل</string>
+    <string name="stats_incomplete_year">سنة غير مكتملة</string>
+    <string name="stats_no_data">لا توجد بيانات</string>
+    <string name="stats_show_on_map">عرض على الخريطة: %1$s</string>
+    <string name="stats_export_csv">تصدير بتنسيق CSV: %1$s</string>
+    <string name="stats_row_per_month">صف واحد لكل شهر</string>
+    <string name="stats_row_per_year">صف واحد لكل سنة</string>
+    <string name="stats_days_with_data">أيام فيها بيانات</string>
+    <string name="stats_trips_hint">تُحتسب في شهر بدايتها</string>
+    <string name="stats_trips_hint_year">تُحتسب في سنة بدايتها</string>
+    <string name="stats_places">أماكن مختلفة</string>
+    <string name="stats_places_hint">يُحتسب كل مكان مرة واحدة لكل فترة</string>
+    <string name="stats_include_flights">تضمين الرحلات الجوية</string>
+    <string name="stats_distance_only">يغيّر المسافة فقط</string>
+    <string name="stats_previous_year">السنة السابقة</string>
+    <string name="stats_next_year">السنة التالية</string>
+    <string name="stats_saved">تم حفظ الإحصائيات في %1$s</string>
+</resources>

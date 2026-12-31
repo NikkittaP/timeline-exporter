@@ -129,6 +129,9 @@ import io.github.nikkittap.timelineexporter.export.Exporter
 import io.github.nikkittap.timelineexporter.export.GeoJsonExporter
 import io.github.nikkittap.timelineexporter.export.GpxExporter
 import io.github.nikkittap.timelineexporter.export.KmlExporter
+import io.github.nikkittap.timelineexporter.export.ZIP_MIME_TYPE
+import io.github.nikkittap.timelineexporter.export.hasTripFile
+import io.github.nikkittap.timelineexporter.export.tripArchiveName
 import io.github.nikkittap.timelineexporter.export.localDate
 import io.github.nikkittap.timelineexporter.film.FilmMapSource
 import io.github.nikkittap.timelineexporter.filter.TimelineFilter
@@ -442,6 +445,7 @@ fun MainScreen(
     // for, or hand it straight to another app. Held by the ViewModel, which
     // remembers it for the next session along with the filters.
     val shareInstead by viewModel.shareInstead.collectAsStateWithLifecycle()
+    val separateTripFiles by viewModel.separateTripFiles.collectAsStateWithLifecycle()
     var mapFullscreen by remember { mutableStateOf(false) }
     // The map image export screen, opened from the map or from step 4.
     var mapImageOpen by rememberSaveable { mutableStateOf(false) }
@@ -781,7 +785,35 @@ fun MainScreen(
         }
     }
 
-    val launchSave: (Exporter) -> Unit = { exporter ->
+    // Several trips with "Separate file per trip" on leave as one ZIP. The
+    // archive's MIME type is the same whatever is inside, so one launcher does
+    // for all four formats and the format waits here for its answer; saveable,
+    // because the save dialog can outlive this activity.
+    val asTripFiles = contentKind == ContentKind.TRIPS && separateTripFiles && tripExports.size > 1
+    var archiveFormat by rememberSaveable { mutableStateOf<String?>(null) }
+    val zipLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument(ZIP_MIME_TYPE),
+    ) { uri ->
+        val exporter = AllExporters.firstOrNull { it.fileExtension == archiveFormat }
+        if (uri != null && exporter != null) {
+            viewModel.onSaveDestinationSelected(
+                uri = uri,
+                exporter = exporter,
+                content = exportContent,
+                name = contentName,
+                contentResolver = context.contentResolver,
+                asTripFiles = true,
+            )
+        }
+    }
+    val tripFileCount: (Exporter) -> Int = { exporter -> tripExports.count { hasTripFile(it, exporter) } }
+
+    val launchSave: (Exporter) -> Unit = launchSave@{ exporter ->
+        if (asTripFiles) {
+            archiveFormat = exporter.fileExtension
+            zipLauncher.launch(tripArchiveName(tripFileCount(exporter), exporter))
+            return@launchSave
+        }
         val name = suggestFilename(filter, exporter, contentKind, checkedTrips)
         when (exporter) {
             GpxExporter -> gpxLauncher.launch(name)
@@ -797,8 +829,10 @@ fun MainScreen(
                 exporter = exporter,
                 content = exportContent,
                 name = contentName,
-                filename = suggestFilename(filter, exporter, contentKind, checkedTrips),
+                filename = if (asTripFiles) tripArchiveName(tripFileCount(exporter), exporter)
+                else suggestFilename(filter, exporter, contentKind, checkedTrips),
                 cacheDir = context.cacheDir,
+                asTripFiles = asTripFiles,
             )
         } else {
             launchSave(exporter)
@@ -1036,6 +1070,8 @@ fun MainScreen(
                         onFilm = if (canFilm) ({
                             filmOpen = if (contentKind == ContentKind.TRIPS && tripsNarrowed && tripExports.isNotEmpty()) FilmChoice.MARKED else FilmChoice.ALL
                         }) else null,
+                        separateTripFiles = if (contentKind == ContentKind.TRIPS) separateTripFiles else null,
+                        onSeparateTripFilesChange = viewModel::setSeparateTripFiles,
                         noTripsMarked = contentKind == ContentKind.TRIPS && visibleTrips.isNotEmpty() && tripExports.isEmpty(),
                     )
                 }
@@ -1874,12 +1910,13 @@ private fun ToggleRow(
     supporting: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    enabled: Boolean = true,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .clickable { onCheckedChange(!checked) }
+            .clickable(enabled = enabled) { onCheckedChange(!checked) }
             // The same 12 dp inset as the filter rows and tick boxes above, so
             // the labels share their left edge; and a gap before the switch, so
             // a long hint wraps instead of running into it.
@@ -1888,14 +1925,18 @@ private fun ToggleRow(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(label, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                label,
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (enabled) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Text(
                 text = supporting,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
     }
 }
 
@@ -2149,6 +2190,9 @@ private fun ExportStep(
     onFilm: (() -> Unit)? = null,
     /** Trips listed but every one unticked: say why the buttons are off. */
     noTripsMarked: Boolean = false,
+    /** "Separate file per trip", or null where there are no trips to separate. */
+    separateTripFiles: Boolean? = null,
+    onSeparateTripFilesChange: (Boolean) -> Unit = {},
 ) {
     val enabled = canSave && exportState !is ExportState.Working
 
@@ -2174,6 +2218,24 @@ private fun ExportStep(
         enabled = enabled,
         labelPadding = 16.dp,
     )
+
+    if (separateTripFiles != null) {
+        // With one trip there is nothing to separate. The switch keeps its
+        // place and its setting, so marking a second trip does not move the
+        // buttons under the finger.
+        val separable = itemCount > 1
+        ToggleRow(
+            label = stringResource(R.string.trips_separate_files),
+            supporting = if (separable && separateTripFiles) {
+                pluralStringResource(R.plurals.trips_files_zip, itemCount, formatGrouped(itemCount))
+            } else {
+                stringResource(R.string.trips_one_file)
+            },
+            checked = separable && separateTripFiles,
+            onCheckedChange = onSeparateTripFilesChange,
+            enabled = enabled && separable,
+        )
+    }
 
     // One row of four equal buttons, lined up with the switch above. A FlowRow
     // of content-sized buttons put three on the first line and CSV alone on the
@@ -2202,27 +2264,6 @@ private fun ExportStep(
             }
         }
     }
-
-    // The picture of the route sits apart from the four data formats: it is
-    // not a file another app reads back, and it has its own screen with its
-    // own Save and Share, so the switch above does not apply to it.
-    if (onMapImage != null) {
-        OutlinedButton(
-            onClick = onMapImage,
-            enabled = canSave,
-            shape = MaterialTheme.shapes.small,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_image),
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.map_image_export_entry))
-        }
-    }
-    if (onFilm != null) FilmEntry(onFilm)
 
     when (val s = exportState) {
         ExportState.Idle -> { /* nothing */ }
@@ -2257,7 +2298,6 @@ private fun ExportStep(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            PostExportPrompt(ask = postExportAsk, onFeedbackClick = onFeedbackClick)
         }
         is ExportState.Shared -> {
             // Deliberately not phrased as "sent": the share sheet is open and
@@ -2276,7 +2316,6 @@ private fun ExportStep(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary,
             )
-            PostExportPrompt(ask = postExportAsk, onFeedbackClick = onFeedbackClick)
         }
         ExportState.Failure.NoPoints -> Text(
             text = stringResource(
@@ -2302,6 +2341,32 @@ private fun ExportStep(
                 color = MaterialTheme.colorScheme.error,
             )
         }
+    }
+
+    // The picture of the route sits apart from the four data formats: it is
+    // not a file another app reads back, and it has its own screen with its
+    // own Save and Share, so the switch above does not apply to it.
+    if (onMapImage != null || onFilm != null) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    if (onMapImage != null) {
+        OutlinedButton(
+            onClick = onMapImage,
+            enabled = canSave,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_image),
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.map_image_export_entry))
+        }
+    }
+    if (onFilm != null) FilmEntry(onFilm)
+
+    if (exportState is ExportState.Success || exportState is ExportState.Shared) {
+        PostExportPrompt(ask = postExportAsk, onFeedbackClick = onFeedbackClick)
     }
 }
 

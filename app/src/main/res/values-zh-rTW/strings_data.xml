@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">每次旅行單獨一個檔案</string>
+    <string name="trips_one_file">所有旅行合為一個檔案</string>
+    <plurals name="trips_files_zip">
+        <item quantity="other">一個 ZIP 中包含 %1$s 個檔案</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">檔案</string>
+    <string name="files_pick">選擇 Timeline 檔案</string>
+    <string name="files_several_hint">可以同時開啟多個檔案（例如舊手機或先前匯出的檔案），並合併為一個。</string>
+    <string name="files_add">新增檔案</string>
+    <string name="files_replace">取代檔案</string>
+    <plurals name="files_count">
+        <item quantity="other">%1$s 個檔案</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="other">已略過 %1$s 個重複點</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="other">%1$s 個檔案未能開啟</item>
+    </plurals>
+    <string name="files_originals">絕不會變更你的原始檔案。</string>
+    <string name="files_not_timeline">不是 Timeline 檔案</string>
+    <string name="files_unreadable">無法讀取</string>
+    <string name="files_no_memory">檔案太大，無法一起開啟</string>
+    <string name="files_remove">移除 %1$s</string>
+    <string name="files_show">顯示檔案</string>
+    <string name="files_hide">隱藏檔案</string>
+    <plurals name="files_conflict_days">
+        <item quantity="other">%1$s 天的資料互相衝突</item>
+    </plurals>
+    <string name="files_conflict_explained">在這些日期，各檔案在同一時間顯示的地點不同。每一天只採用了其中一個檔案。</string>
+    <string name="files_kept_previous">無法開啟新檔案，已保留先前的資料。</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">統計</string>
+    <string name="stats_note">包含所有已載入的資料，不受地圖篩選條件影響。</string>
+    <string name="stats_months">按月</string>
+    <string name="stats_years">按年</string>
+    <string name="stats_whole_year">全年</string>
+    <string name="stats_all_years">所有年份</string>
+    <string name="stats_coverage">%2$s 天中有 %1$s 天的資料</string>
+    <string name="stats_up_to">截至 %1$s</string>
+    <string name="stats_from">自 %1$s 起</string>
+    <string name="stats_incomplete_month">不完整的月份</string>
+    <string name="stats_incomplete_year">不完整的年份</string>
+    <string name="stats_no_data">無資料</string>
+    <string name="stats_show_on_map">在地圖上顯示：%1$s</string>
+    <string name="stats_export_csv">匯出為 CSV：%1$s</string>
+    <string name="stats_row_per_month">每月一列</string>
+    <string name="stats_row_per_year">每年一列</string>
+    <string name="stats_days_with_data">有資料的天數</string>
+    <string name="stats_trips_hint">依出發月份統計</string>
+    <string name="stats_trips_hint_year">依出發年份統計</string>
+    <string name="stats_places">不同地點</string>
+    <string name="stats_places_hint">每個地點在每個時段只計一次</string>
+    <string name="stats_include_flights">包含航班</string>
+    <string name="stats_distance_only">僅影響距離</string>
+    <string name="stats_previous_year">上一年</string>
+    <string name="stats_next_year">下一年</string>
+    <string name="stats_saved">統計已儲存至 %1$s</string>
+</resources>

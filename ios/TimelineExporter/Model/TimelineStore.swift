@@ -93,6 +93,10 @@ final class TimelineStore {
         didSet { persist { $0.shareInstead = shareInstead } }
     }
 
+    var separateTripFiles: Bool {
+        didSet { persist { $0.separateTripFiles = separateTripFiles } }
+    }
+
     private let settings: SettingsStore
     private var remembered: RememberedSettings
     private var loadGeneration = 0
@@ -105,6 +109,7 @@ final class TimelineStore {
         remembered = r
         colorByDay = r.colorByDay
         shareInstead = r.shareInstead
+        separateTripFiles = r.separateTripFiles
         includeContainers = r.includeContainers
     }
 
@@ -455,6 +460,12 @@ final class TimelineStore {
         }
     }
 
+    /// Whether the export is a ZIP with a file per trip. With one trip there
+    /// is nothing to separate, and it stays a plain file.
+    var exportsTripFiles: Bool {
+        contentKind == .trips && separateTripFiles && markedTripCount > 1
+    }
+
     /// Write the filtered track in [format] to a temporary file, then hand it
     /// to the save dialog or the share sheet (pendingExport).
     func export(_ format: ExportFormatChoice) async {
@@ -480,6 +491,7 @@ final class TimelineStore {
         let color = colorByDay
         let share = shareInstead
         let keys = exportTripKeys
+        let archive = exportsTripFiles
         let containers = includeContainers
         var names: [String: String] = [:]
         if kind == .places {
@@ -489,11 +501,21 @@ final class TimelineStore {
         let result: Result<(URL, ExportOutcome), Error> = await Task.detached(priority: .userInitiated) {
             do {
                 let dir = try Self.exportDirectory()
-                let url = dir.appendingPathComponent(filename)
+                var url = dir.appendingPathComponent(filename)
                 let outcome: ExportOutcome
                 switch kind {
                 case .track:
                     outcome = core.exportTrack(f, format: format, colorByDay: color, name: name, to: url)
+                case .trips where archive:
+                    // The archive says how many files it holds, and that is
+                    // known once it is written: a trip the filters left
+                    // without points has no GPX, KML or GeoJSON.
+                    let part = dir.appendingPathComponent("trips.part")
+                    outcome = core.exportTripFiles(f, keys: keys, format: format, to: part)
+                    if !outcome.failed && outcome.count > 0 {
+                        url = dir.appendingPathComponent(CoreTimeline.tripArchiveName(count: outcome.count, format: format))
+                        try FileManager.default.moveItem(at: part, to: url)
+                    }
                 case .trips:
                     outcome = core.exportTrips(f, keys: keys, format: format, name: name, to: url)
                 case .places:

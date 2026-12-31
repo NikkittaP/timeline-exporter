@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Separate file per trip -->
+    <string name="trips_separate_files">Apart bestand per reis</string>
+    <string name="trips_one_file">Alle reizen in één bestand</string>
+    <plurals name="trips_files_zip">
+        <item quantity="one">%1$s bestand in één ZIP</item>
+        <item quantity="other">%1$s bestanden in één ZIP</item>
+    </plurals>
+
+    <!-- Several Timeline files -->
+    <string name="files_title">Bestanden</string>
+    <string name="files_pick">Timeline-bestanden kiezen</string>
+    <string name="files_several_hint">Meerdere bestanden, van een oude telefoon of een eerdere export, openen als één geheel.</string>
+    <string name="files_add">Bestanden toevoegen</string>
+    <string name="files_replace">Bestanden vervangen</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$s bestand</item>
+        <item quantity="other">%1$s bestanden</item>
+    </plurals>
+    <plurals name="files_repeated">
+        <item quantity="one">%1$s dubbel punt overgeslagen</item>
+        <item quantity="other">%1$s dubbele punten overgeslagen</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$s bestand niet geopend</item>
+        <item quantity="other">%1$s bestanden niet geopend</item>
+    </plurals>
+    <string name="files_originals">Je originele bestanden worden nooit gewijzigd.</string>
+    <string name="files_not_timeline">Geen Timeline-bestand</string>
+    <string name="files_unreadable">Kon niet worden gelezen</string>
+    <string name="files_no_memory">Te groot om samen te openen</string>
+    <string name="files_remove">%1$s verwijderen</string>
+    <string name="files_show">Bestanden tonen</string>
+    <string name="files_hide">Bestanden verbergen</string>
+    <plurals name="files_conflict_days">
+        <item quantity="one">%1$s dag met tegenstrijdige gegevens</item>
+        <item quantity="other">%1$s dagen met tegenstrijdige gegevens</item>
+    </plurals>
+    <string name="files_conflict_explained">Op deze dagen tonen de bestanden op hetzelfde moment verschillende plaatsen. Voor elk van die dagen is één bestand gebruikt.</string>
+    <string name="files_kept_previous">De nieuwe bestanden konden niet worden geopend; de vorige gegevens blijven staan.</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistieken</string>
+    <string name="stats_note">Alle geladen gegevens. Kaartfilters gelden hier niet.</string>
+    <string name="stats_months">Maanden</string>
+    <string name="stats_years">Jaren</string>
+    <string name="stats_whole_year">Hele jaar</string>
+    <string name="stats_all_years">Alle jaren</string>
+    <string name="stats_coverage">Gegevens voor %1$s van %2$s dagen</string>
+    <string name="stats_up_to">tot en met %1$s</string>
+    <string name="stats_from">vanaf %1$s</string>
+    <string name="stats_incomplete_month">Onvolledige maand</string>
+    <string name="stats_incomplete_year">Onvolledig jaar</string>
+    <string name="stats_no_data">Geen gegevens</string>
+    <string name="stats_show_on_map">Tonen op kaart: %1$s</string>
+    <string name="stats_export_csv">Exporteren als CSV: %1$s</string>
+    <string name="stats_row_per_month">Eén rij per maand</string>
+    <string name="stats_row_per_year">Eén rij per jaar</string>
+    <string name="stats_days_with_data">Dagen met gegevens</string>
+    <string name="stats_trips_hint">Geteld in de maand waarin ze beginnen</string>
+    <string name="stats_trips_hint_year">Geteld in het jaar waarin ze beginnen</string>
+    <string name="stats_places">Verschillende plaatsen</string>
+    <string name="stats_places_hint">Elke plaats telt één keer per periode</string>
+    <string name="stats_include_flights">Vluchten meetellen</string>
+    <string name="stats_distance_only">Verandert alleen de afstand</string>
+    <string name="stats_previous_year">Vorig jaar</string>
+    <string name="stats_next_year">Volgend jaar</string>
+    <string name="stats_saved">Statistieken opgeslagen in %1$s</string>
+</resources>
