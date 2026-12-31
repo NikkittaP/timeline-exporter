@@ -59,7 +59,7 @@
     <string name="stats_whole_year">Весь год</string>
     <string name="stats_all_years">Все годы</string>
     <string name="stats_coverage">Есть данные за %1$s из %2$s дн.</string>
-    <string name="stats_up_to">до %1$s</string>
+    <string name="stats_up_to">по %1$s</string>
     <string name="stats_from">с %1$s</string>
     <string name="stats_incomplete_month">Неполный месяц</string>
     <string name="stats_incomplete_year">Неполный год</string>

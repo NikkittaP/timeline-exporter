@@ -103,6 +103,7 @@ import java.text.FieldPosition
 import java.time.LocalDate
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.util.Date
 import java.util.Locale
@@ -322,7 +323,7 @@ private fun YearSwitch(statistics: TimelineStatistics, year: Int, onYear: (Int) 
         IconButton(onClick = { onYear(year - 1) }, enabled = year > statistics.years.first().year, colors = arrows) {
             Icon(painterResource(R.drawable.ic_chevron_left), stringResource(R.string.stats_previous_year))
         }
-        CardTitle("$year", Modifier.weight(1f), TextAlign.Center)
+        CardTitle(yearName(year), Modifier.weight(1f), TextAlign.Center)
         IconButton(onClick = { onYear(year + 1) }, enabled = year < statistics.years.last().year, colors = arrows) {
             Icon(painterResource(R.drawable.ic_chevron_right), stringResource(R.string.stats_next_year))
         }
@@ -622,41 +623,63 @@ private fun Modifier.bar(color: Color, ground: Color, hatched: Boolean): Modifie
 
 // ---------- ways of moving ----------
 
+/** Name, bar and distance in a line, or the bar under them where large text leaves it no room. */
 @Composable
 private fun MovementBars(shown: PeriodStats, includeFlights: Boolean) {
     val rows = shown.movements(includeFlights)
     val longest = rows.maxOf { it.distanceMeters }
     val labels = movementLabels()
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        rows.forEach { row ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.semantics(mergeDescendants = true) {},
-            ) {
-                Icon(
-                    painter = painterResource(movementIcon(row.group)),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp),
-                )
-                Spacer(Modifier.width(12.dp))
-                Text(labels.getValue(row.group), Modifier.weight(0.36f), style = MaterialTheme.typography.bodyMedium)
-                Box(Modifier.weight(0.34f).padding(horizontal = 8.dp)) {
-                    val share = if (longest > 0) (row.distanceMeters / longest).toFloat() else 0f
-                    Box(
-                        Modifier
-                            .fillMaxWidth(share)
-                            .widthIn(min = 3.dp)
-                            .height(5.dp)
-                            .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(3.dp)),
-                    )
+    val style = MaterialTheme.typography.bodyMedium
+    val measurer = rememberTextMeasurer()
+    val widest = @Composable { texts: List<String> ->
+        with(LocalDensity.current) { texts.maxOf { measurer.measure(it, style).size.width }.toDp() + 1.dp }
+    }
+    val labelWidth = widest(rows.map { labels.getValue(it.group) })
+    val valueWidth = widest(rows.map { formatKm(it.distanceMeters) })
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val inLine = maxWidth - labelWidth - valueWidth - 56.dp >= 48.dp
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            rows.forEach { row ->
+                val bar = @Composable { modifier: Modifier ->
+                    Box(modifier) {
+                        val share = if (longest > 0) (row.distanceMeters / longest).toFloat() else 0f
+                        Box(
+                            Modifier
+                                .fillMaxWidth(share)
+                                .widthIn(min = 3.dp)
+                                .height(5.dp)
+                                .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(3.dp)),
+                        )
+                    }
                 }
-                Text(
-                    text = formatKm(row.distanceMeters),
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.End,
-                    modifier = Modifier.weight(0.3f),
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.semantics(mergeDescendants = true) {},
+                ) {
+                    Icon(
+                        painter = painterResource(movementIcon(row.group)),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    val value = @Composable { modifier: Modifier ->
+                        Text(formatKm(row.distanceMeters), modifier, style = style, textAlign = TextAlign.End)
+                    }
+                    if (inLine) {
+                        Text(labels.getValue(row.group), Modifier.width(labelWidth), style = style)
+                        bar(Modifier.weight(1f))
+                        value(Modifier.width(valueWidth))
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Text(labels.getValue(row.group), Modifier.weight(1f), style = style)
+                                value(Modifier)
+                            }
+                            bar(Modifier.fillMaxWidth())
+                        }
+                    }
+                }
             }
         }
     }
@@ -902,16 +925,19 @@ private fun lineText(value: Double): String =
 private fun PeriodStats.noon(): Long =
     LocalDate.of(year, if (month == 0) 1 else month, 1).atTime(12, 0).toInstant(ZoneOffset.UTC).toEpochMilli()
 
+/** In the digits of the language, as every other number here. */
+private fun yearName(year: Int): String = "%d".format(year)
+
 /** "2025", "May 2026", as the language writes a month of a year. */
 private fun periodName(p: PeriodStats): String {
-    if (p.month == 0) return "${p.year}"
+    if (p.month == 0) return yearName(p.year)
     return monthFormat(DateFormat.getBestDateTimePattern(Locale.getDefault(), "yMMMM"))
         .format(Date(p.noon()))
         .replaceFirstChar { it.titlecase(Locale.getDefault()) }
 }
 
 private fun shortName(p: PeriodStats): String =
-    if (p.month == 0) "${p.year}"
+    if (p.month == 0) yearName(p.year)
     else monthFormat("LLL").format(Date(p.noon())).trimEnd('.')
 
 /**
@@ -926,12 +952,13 @@ private fun gregorianLocale(): Locale =
 
 private fun dayName(epochDay: Int): String =
     LocalDate.ofEpochDay(epochDay.toLong())
-        .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault()))
+        .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault())
+            .withDecimalStyle(DecimalStyle.of(Locale.getDefault())))
 
 /** "Aug – Dec 2026", or one period's own name. */
 private fun emptyRunName(row: PeriodRow): String {
     if (row.from === row.to) return periodName(row.from)
-    if (row.from.month == 0) return "${row.from.year} – ${row.to.year}"
+    if (row.from.month == 0) return "${yearName(row.from.year)} – ${yearName(row.to.year)}"
     val format = DateIntervalFormat.getInstance("yMMM", gregorianLocale())
     format.timeZone = TimeZone.GMT_ZONE
     return format.format(DateInterval(row.from.noon(), row.to.noon()), StringBuffer(), FieldPosition(0)).toString()

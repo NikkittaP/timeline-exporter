@@ -295,32 +295,60 @@ struct StatisticsSheet: View {
         let longest = rows.map(\.meters).max() ?? 0
         if !rows.isEmpty {
             StatCard {
-                Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 10) {
-                    ForEach(rows) { row in
-                        GridRow {
-                            Image(systemName: row.movement.symbol)
-                                .foregroundStyle(.tint)
-                                .frame(width: 24)
-                                .accessibilityHidden(true)
-                            Text(row.movement.label)
-                            GeometryReader { g in
-                                Capsule()
-                                    .fill(.tint)
-                                    .frame(width: max(3, g.size.width * (longest > 0 ? row.meters / longest : 0)), height: 5)
-                                    .frame(maxHeight: .infinity)
+                // The bar goes under its name where large text leaves it no room.
+                ViewThatFits(in: .horizontal) {
+                    Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 10) {
+                        ForEach(rows) { row in
+                            GridRow {
+                                movementIcon(row)
+                                Text(row.movement.label).fixedSize()
+                                movementBar(row, longest: longest).frame(minWidth: 48)
+                                movementValue(row).gridColumnAlignment(.trailing)
                             }
-                            .frame(minWidth: 40)
-                            .accessibilityHidden(true)
-                            Text(Fmt.km(row.meters))
-                                .monospacedDigit()
-                                .gridColumnAlignment(.trailing)
+                            .accessibilityElement(children: .combine)
                         }
-                        .accessibilityElement(children: .combine)
+                    }
+                    VStack(spacing: 10) {
+                        ForEach(rows) { row in
+                            HStack(spacing: 10) {
+                                movementIcon(row)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    HStack(alignment: .firstTextBaseline) {
+                                        Text(row.movement.label)
+                                        Spacer(minLength: 8)
+                                        movementValue(row)
+                                    }
+                                    movementBar(row, longest: longest).frame(height: 5)
+                                }
+                            }
+                            .accessibilityElement(children: .combine)
+                        }
                     }
                 }
                 .font(.subheadline)
             }
         }
+    }
+
+    private func movementIcon(_ row: MovementStat) -> some View {
+        Image(systemName: row.movement.symbol)
+            .foregroundStyle(.tint)
+            .frame(width: 24)
+            .accessibilityHidden(true)
+    }
+
+    private func movementBar(_ row: MovementStat, longest: Double) -> some View {
+        GeometryReader { g in
+            Capsule()
+                .fill(.tint)
+                .frame(width: max(3, g.size.width * (longest > 0 ? row.meters / longest : 0)), height: 5)
+                .frame(maxHeight: .infinity)
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func movementValue(_ row: MovementStat) -> some View {
+        Text(Fmt.km(row.meters)).monospacedDigit().fixedSize()
     }
 
     // MARK: The list of periods
@@ -549,9 +577,14 @@ enum StatText {
         Date.FormatStyle(locale: .autoupdatingCurrent, calendar: .gregorian(), timeZone: .current)
     }
 
+    /// In the digits of the language, as every other number here.
+    private static func name(year: Int) -> String {
+        year.formatted(.number.grouping(.never))
+    }
+
     /// "2025", "May 2026".
     static func name(_ p: StatPeriod) -> String {
-        if p.month == 0 { return String(p.year) }
+        if p.month == 0 { return name(year: p.year) }
         let name = p.nameDate.formatted(style.month(.wide).year())
         return name.prefix(1).localizedUppercase + name.dropFirst()
     }
@@ -559,14 +592,14 @@ enum StatText {
     /// "Aug – Dec 2026", or one period's own name.
     static func name(_ row: StatPeriod.Row) -> String {
         if row.from == row.to { return name(row.from) }
-        if row.from.month == 0 { return "\(row.from.year) – \(row.to.year)" }
+        if row.from.month == 0 { return "\(name(year: row.from.year)) – \(name(year: row.to.year))" }
         let interval = Date.IntervalFormatStyle(locale: .autoupdatingCurrent, calendar: .gregorian(), timeZone: .current)
         return (row.from.nameDate..<row.to.nameDate).formatted(interval.month(.abbreviated).year())
     }
 
     /// "Jan" under a bar.
     static func short(_ p: StatPeriod) -> String {
-        if p.month == 0 { return String(p.year) }
+        if p.month == 0 { return name(year: p.year) }
         let name = p.nameDate.formatted(style.month(.abbreviated))
         return name.hasSuffix(".") ? String(name.dropLast()) : name
     }

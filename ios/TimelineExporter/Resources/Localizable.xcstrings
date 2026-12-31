@@ -46585,7 +46585,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "до %1$@"
+            "value" : "по %1$@"
           }
         },
         "sv" : {
@@ -46603,7 +46603,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "до %1$@"
+            "value" : "по %1$@"
           }
         },
         "zh-Hans" : {
