@@ -68,7 +68,7 @@ object KmlExporter : Exporter {
             sb.append("</end>\n")
             sb.append("      </TimeSpan>\n")
             sb.append("      <styleUrl>#").append(dayStyleId(trip.color)).append("</styleUrl>\n")
-            appendLineString(trip.points, wholeTrack(trip.points), "      ", sb)
+            appendLines(trip.points, unbrokenSpans(trip.points), sb)
             sb.append("    </Placemark>\n")
         }
         sb.append("  </Document>\n")
@@ -89,18 +89,7 @@ object KmlExporter : Exporter {
         sb.append("    <Placemark>\n")
         sb.append("      <name>Track</name>\n")
         sb.append("      <styleUrl>#trackStyle</styleUrl>\n")
-        sb.append("      <LineString>\n")
-        sb.append("        <coordinates>\n")
-        for (p in points) {
-            // lon,lat,alt  — whitespace-separated between points.
-            sb.append("          ")
-            appendCoordinate(sb, p.longitude)
-            sb.append(',')
-            appendCoordinate(sb, p.latitude)
-            sb.append(",0\n")
-        }
-        sb.append("        </coordinates>\n")
-        sb.append("      </LineString>\n")
+        appendLines(points, unbrokenSpans(points), sb)
         sb.append("    </Placemark>\n")
         sb.append("  </Document>\n")
         sb.append("</kml>\n")
@@ -151,24 +140,31 @@ object KmlExporter : Exporter {
             sb.append("</end>\n")
             sb.append("      </TimeSpan>\n")
             sb.append("      <styleUrl>#").append(dayStyleId(day.color)).append("</styleUrl>\n")
-            if (day.runs.size == 1) {
-                appendLineString(points, day.runs.single(), "      ", sb)
-            } else {
-                sb.append("      <MultiGeometry>\n")
-                for (run in day.runs) appendLineString(points, run, "        ", sb)
-                sb.append("      </MultiGeometry>\n")
-            }
+            appendLines(points, day.runs, sb)
             sb.append("    </Placemark>\n")
         }
         sb.append("  </Document>\n")
         sb.append("</kml>\n")
     }
 
+    private fun appendLines(points: List<PathPoint>, spans: List<TrackDaySpan>, sb: Appendable) {
+        if (spans.size == 1) {
+            appendLineString(points, spans.single(), "      ", sb)
+            return
+        }
+        sb.append("      <MultiGeometry>\n")
+        for (span in spans) appendLineString(points, span, "        ", sb)
+        sb.append("      </MultiGeometry>\n")
+    }
+
     private fun appendLineString(points: List<PathPoint>, span: TrackDaySpan, indent: String, sb: Appendable) {
         sb.append(indent).append("<LineString>\n")
         sb.append(indent).append("  <coordinates>\n")
-        for (i in span.first..span.last) {
-            val p = points[i]
+        // A line needs two positions: a sample between two breaks is written twice.
+        val last = if (span.first == span.last && points.size > 1) span.last + 1 else span.last
+        for (i in span.first..last) {
+            val p = points[minOf(i, span.last)]
+            // lon,lat,alt  — whitespace-separated between points.
             sb.append(indent).append("    ")
             appendCoordinate(sb, p.longitude)
             sb.append(',')

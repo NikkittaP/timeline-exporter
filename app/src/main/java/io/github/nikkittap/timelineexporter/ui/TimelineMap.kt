@@ -302,6 +302,10 @@ private const val IMAGE_TRACK_ARROW = "track-arrow"
  */
 internal const val GAP_DISTANCE_METERS = 80_000.0
 
+/** No line between the two: too far apart, or from two files with no way recorded between them. */
+internal fun isTrackGap(from: PathPoint, to: PathPoint): Boolean =
+    to.breakBefore || haversineMeters(from, to) > GAP_DISTANCE_METERS
+
 private const val EARTH_RADIUS_METERS = 6_371_000.0
 
 /** Gap, in pixels, between the fitted track and the edges of the view. */
@@ -1161,7 +1165,7 @@ fun TimelineMap(
     // become a line; the answer is normally the first pair tested.
     val hasTrack = remember(subject) {
         subject is MapSubject.Track && subject.points.asSequence().zipWithNext()
-            .any { (a, b) -> haversineMeters(a, b) <= GAP_DISTANCE_METERS }
+            .any { (a, b) -> !isTrackGap(a, b) }
     }
 
     // MapLibre's own compass appears in the top-right corner as soon as the
@@ -1931,7 +1935,7 @@ private fun prepareTrackGeometry(
         for (i in 1 until journey.size) {
             val prev = journey[i - 1]
             val cur = journey[i]
-            if (haversineMeters(prev, cur) > GAP_DISTANCE_METERS) {
+            if (isTrackGap(prev, cur)) {
                 // Close the current run and remember the jump between the two
                 // endpoints, then start a fresh run at the far side.
                 runs += current

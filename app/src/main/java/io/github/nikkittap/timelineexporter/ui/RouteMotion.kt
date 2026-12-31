@@ -55,7 +55,7 @@ internal class RouteMotion private constructor(private val edges: List<Edge>, pr
                     val prior = previous
                     if (prior != null) {
                         val length = haversineMeters(prior, point)
-                        if (!length.isFinite() || length > GAP_DISTANCE_METERS) run++
+                        if (!length.isFinite() || length > GAP_DISTANCE_METERS || point.breakBefore) run++
                         else if (length > 0.01) {
                             edges += Edge(prior, point, total, length, run)
                             total += length

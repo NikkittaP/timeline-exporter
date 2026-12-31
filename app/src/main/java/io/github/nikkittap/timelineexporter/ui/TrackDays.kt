@@ -264,7 +264,7 @@ internal fun drawnTrackDays(
         val cur = points[i]
         val curDay = cur.trackEpochDay(sharedZone)
         if (prevDay !in days &&
-            haversineMeters(prev, cur) <= GAP_DISTANCE_METERS &&
+            !isTrackGap(prev, cur) &&
             (window == null || window.crossedBy(prev, cur))
         ) {
             days += prevDay

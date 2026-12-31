@@ -459,7 +459,7 @@ internal fun mapImageStats(
     for (journey in journeys) {
         for (i in 1 until journey.size) {
             val d = haversineMeters(journey[i - 1], journey[i])
-            if (d <= GAP_DISTANCE_METERS) meters += d
+            if (d <= GAP_DISTANCE_METERS && !journey[i].breakBefore) meters += d
         }
     }
     return MapImageStats(

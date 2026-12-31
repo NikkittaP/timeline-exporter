@@ -211,6 +211,8 @@ internal class Position(
     val latitude: Double,
     val longitude: Double,
     val offsetMinutes: Int?,
+    /** As [PathPoint.breakBefore]: no way was recorded from the position before. */
+    val breakBefore: Boolean = false,
 )
 
 /**
@@ -439,7 +441,7 @@ private fun untypedTrackMeters(
         val p = points[i]
         val free = !isCovered(p.timeUtc)
         val prev = previous
-        if (prev != null && free && previousFree) {
+        if (prev != null && free && previousFree && !p.breakBefore) {
             total += haversineMeters(prev.latitude, prev.longitude, p.latitude, p.longitude)
         }
         previous = p
@@ -457,9 +459,33 @@ internal fun positionsOf(parsed: ParsedTimeline): List<Position> {
         out += Position(seg.start, place.latitude, place.longitude, seg.tzOffsetMinutes)
         out += Position(seg.end, place.latitude, place.longitude, seg.tzOffsetMinutes)
     }
-    for (p in parsed.pathPoints) out += Position(p.timeUtc, p.latitude, p.longitude, p.tzOffsetMinutes)
-    out.sortBy { it.time }
-    return out
+    val visits = out.size
+    var broken = false
+    for (p in parsed.pathPoints) {
+        out += Position(p.timeUtc, p.latitude, p.longitude, p.tzOffsetMinutes, p.breakBefore)
+        broken = broken || p.breakBefore
+    }
+    if (!broken) {
+        out.sortBy { it.time }
+        return out
+    }
+    // The visit the new file's first point belongs to starts before the point:
+    // the break is in front of the visit then, not between the two.
+    val order = out.indices.sortedBy { out[it].time }
+    val sorted = order.mapTo(ArrayList(out.size)) { out[it] }
+    for (i in order.indices) {
+        val p = sorted[i]
+        if (!p.breakBefore || order[i] < visits) continue
+        var j = i
+        while (j > 0 && order[j - 1] < visits &&
+            haversineMeters(sorted[j - 1].latitude, sorted[j - 1].longitude, p.latitude, p.longitude) <= 1_000
+        ) j--
+        if (j == i) continue
+        sorted[i] = Position(p.time, p.latitude, p.longitude, p.offsetMinutes)
+        val v = sorted[j]
+        sorted[j] = Position(v.time, v.latitude, v.longitude, v.offsetMinutes, breakBefore = true)
+    }
+    return sorted
 }
 
 /**

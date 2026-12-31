@@ -97,7 +97,9 @@ data class TrackDaySpan(val date: LocalDate, val first: Int, val last: Int)
  * to its starting sample's local day, and neighbouring runs share their
  * boundary sample, so midnight never deletes an edge and no midnight GPS fix
  * is invented. Every run therefore has at least two samples, and fewer than
- * two samples in all give no runs.
+ * two samples in all give no runs. The exception is a merged timeline: a run
+ * also ends where the line is broken ([PathPoint.breakBefore]), and a sample
+ * with a break on both sides is a run of its own.
  *
  * A date can come back later in the list - flying west across the date line
  * lands on a local date the track has already left - and it is then a second
@@ -112,6 +114,12 @@ fun trackDaySpans(points: List<PathPoint>, fallbackZone: TimeZone): List<TrackDa
     var day = points.first().trackEpochDay(fallbackZone)
     var first = 0
     for (i in 1 until points.size) {
+        if (points[i].breakBefore) {
+            result += TrackDaySpan(LocalDate.fromEpochDays(day), first, i - 1)
+            day = points[i].trackEpochDay(fallbackZone)
+            first = i
+            continue
+        }
         val edgeDay = points[i - 1].trackEpochDay(fallbackZone)
         if (edgeDay != day) {
             result += TrackDaySpan(LocalDate.fromEpochDays(day), first, i - 1)

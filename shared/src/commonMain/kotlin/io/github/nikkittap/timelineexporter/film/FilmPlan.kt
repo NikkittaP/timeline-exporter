@@ -232,7 +232,7 @@ private class Planner(
     private val secret: Long,
     private val zone: TimeZone,
 ) {
-    private class Spot(val time: Instant, val lat: Double, val lon: Double) {
+    private class Spot(val time: Instant, val lat: Double, val lon: Double, var broken: Boolean = false) {
         val unit = Sphere.unit(lat, lon)
         var link = Link.GROUND
     }
@@ -340,7 +340,7 @@ private class Planner(
             ) {
                 raw.removeAt(raw.size - 1)
             }
-            raw += Spot(p.time, p.latitude, p.longitude)
+            raw += Spot(p.time, p.latitude, p.longitude, p.breakBefore || last?.broken == true && last !== raw.lastOrNull())
         }
 
         fun hours(a: Spot, b: Spot) = (b.time.epochSeconds - a.time.epochSeconds).coerceAtLeast(30) / 3600.0
@@ -354,7 +354,10 @@ private class Planner(
                 val back = Sphere.km(raw[i].unit, n.unit)
                 if (min(there, back) > 3 && Sphere.km(p.unit, n.unit) < .3 * min(there, back) &&
                     there / hours(p, raw[i]) > FLIGHT_MIN_KMH
-                ) continue
+                ) {
+                    n.broken = n.broken || raw[i].broken
+                    continue
+                }
             }
             clean += raw[i]
         }
@@ -387,7 +390,7 @@ private class Planner(
                     continue
                 }
             }
-            if (haversineMeters(p.lat, p.lon, s.lat, s.lon) > MAP_GAP_METERS) s.link = Link.GAP
+            if (s.broken || haversineMeters(p.lat, p.lon, s.lat, s.lon) > MAP_GAP_METERS) s.link = Link.GAP
             out += s
             i++
         }

@@ -128,7 +128,11 @@ fun applyFilter(
 
     val result = ArrayList<PathPoint>(points.size)
     var previous: PathPoint? = null
+    // A dropped point takes nothing with it: where the line was broken there,
+    // it is broken before the next point that stays.
+    var broken = false
     for (point in points) {
+        broken = broken || point.breakBefore
         if (spec.dateRange != null && point.timeUtc !in spec.dateRange) continue
 
         if (window != null) {
@@ -158,7 +162,8 @@ fun applyFilter(
             }
         }
 
-        result.add(point)
+        result.add(if (broken && !point.breakBefore) point.copy(breakBefore = true) else point)
+        broken = false
         previous = point
     }
     return result

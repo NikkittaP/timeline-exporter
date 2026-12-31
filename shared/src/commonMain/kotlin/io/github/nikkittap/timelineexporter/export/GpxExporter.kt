@@ -31,6 +31,9 @@ object GpxExporter : Exporter {
 
     private const val CREATOR = "Timeline Exporter for Android"
 
+    /** GPX has a word for "the receiver was off here": the next `<trkseg>`. */
+    private const val NEXT_SEGMENT = "    </trkseg>\n    <trkseg>\n"
+
     override fun export(content: ExportContent, name: String, out: Appendable) = when (content) {
         is ExportContent.Track -> exportTrack(content.points, name, out)
         is ExportContent.Places -> exportPlaces(content.places, name, out)
@@ -51,7 +54,8 @@ object GpxExporter : Exporter {
         sb.append("  <trk>\n")
         sb.append("    <name>").append(escapeXml(trackName)).append("</name>\n")
         sb.append("    <trkseg>\n")
-        for (p in points) {
+        for ((i, p) in points.withIndex()) {
+            if (i > 0 && p.breakBefore) sb.append(NEXT_SEGMENT)
             sb.append("      <trkpt lat=\"")
             appendCoordinate(sb, p.latitude)
             sb.append("\" lon=\"")
@@ -87,7 +91,8 @@ object GpxExporter : Exporter {
             sb.append("    <desc>").append(escapeXml(describe(trip))).append("</desc>\n")
             sb.append("    <type>trip</type>\n")
             sb.append("    <trkseg>\n")
-            for (p in trip.points) {
+            for ((i, p) in trip.points.withIndex()) {
+                if (i > 0 && p.breakBefore) sb.append(NEXT_SEGMENT)
                 sb.append("      <trkpt lat=\"")
                 appendCoordinate(sb, p.latitude)
                 sb.append("\" lon=\"")

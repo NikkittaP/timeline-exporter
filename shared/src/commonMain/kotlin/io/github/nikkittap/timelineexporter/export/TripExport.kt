@@ -89,3 +89,20 @@ internal fun movementList(trip: Trip): String = trip.movements.joinToString(";")
  * The date is never read on this path; only the indices are.
  */
 internal fun wholeTrack(points: List<PathPoint>): TrackDaySpan = TrackDaySpan(LocalDate.fromEpochDays(0), 0, points.lastIndex)
+
+/**
+ * The track as the unbroken lines it is made of: one, unless it was merged
+ * from several files and has breaks ([PathPoint.breakBefore]) inside.
+ */
+internal fun unbrokenSpans(points: List<PathPoint>): List<TrackDaySpan> {
+    if ((1 until points.size).none { points[it].breakBefore }) return listOf(wholeTrack(points))
+    val out = ArrayList<TrackDaySpan>()
+    var first = 0
+    for (i in 1..points.size) {
+        if (i == points.size || points[i].breakBefore) {
+            out += TrackDaySpan(LocalDate.fromEpochDays(0), first, i - 1)
+            first = i
+        }
+    }
+    return out
+}

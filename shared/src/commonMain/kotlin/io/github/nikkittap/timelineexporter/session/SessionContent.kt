@@ -381,7 +381,7 @@ internal fun buildMapTrack(
 }
 
 private fun isMapGap(a: PathPoint, b: PathPoint): Boolean =
-    haversineMeters(a.latitude, a.longitude, b.latitude, b.longitude) > MAP_GAP_METERS
+    b.breakBefore || haversineMeters(a.latitude, a.longitude, b.latitude, b.longitude) > MAP_GAP_METERS
 
 /**
  * Inside each journey only, so two trips that both leave from home are two
@@ -449,7 +449,7 @@ private fun TimelineSession.imageStats(runs: List<List<PathPoint>>): MapImageSta
             if (i > 0) {
                 val q = run[i - 1]
                 val d = haversineMeters(q.latitude, q.longitude, p.latitude, p.longitude)
-                if (d <= MAP_GAP_METERS) meters += d
+                if (d <= MAP_GAP_METERS && !p.breakBefore) meters += d
             }
         }
     }

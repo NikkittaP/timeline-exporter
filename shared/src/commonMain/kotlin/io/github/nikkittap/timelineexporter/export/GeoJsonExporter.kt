@@ -69,10 +69,7 @@ object GeoJsonExporter : Exporter {
             sb.append("        \"creator\": ").append(jsonString(CREATOR)).append('\n')
             sb.append("      },\n")
             sb.append("      \"geometry\": {\n")
-            sb.append("        \"type\": \"LineString\",\n")
-            sb.append("        \"coordinates\": [\n")
-            appendPositions(trip.points, wholeTrack(trip.points), "          ", sb)
-            sb.append("        ]\n")
+            appendLines(trip.points, unbrokenSpans(trip.points), sb)
             sb.append("      }\n")
             sb.append("    }")
             if (i < drawn.size - 1) sb.append(',')
@@ -95,21 +92,12 @@ object GeoJsonExporter : Exporter {
         sb.append("        \"creator\": ").append(jsonString(CREATOR)).append('\n')
         sb.append("      },\n")
         sb.append("      \"geometry\": {\n")
-        sb.append("        \"type\": \"LineString\",\n")
-        sb.append("        \"coordinates\": [")
-        if (points.isNotEmpty()) sb.append('\n')
-        for ((i, p) in points.withIndex()) {
-            // [lon, lat] per RFC 7946
-            sb.append("          [")
-            appendCoordinate(sb, p.longitude)
-            sb.append(", ")
-            appendCoordinate(sb, p.latitude)
-            sb.append(']')
-            if (i < points.size - 1) sb.append(',')
-            sb.append('\n')
+        if (points.isEmpty()) {
+            sb.append("        \"type\": \"LineString\",\n")
+            sb.append("        \"coordinates\": [ ]\n")
+        } else {
+            appendLines(points, unbrokenSpans(points), sb)
         }
-        if (points.isNotEmpty()) sb.append("        ") else sb.append(' ')
-        sb.append("]\n")
         sb.append("      }\n")
         sb.append("    }\n")
         sb.append("  ]\n")
@@ -159,23 +147,7 @@ object GeoJsonExporter : Exporter {
             sb.append("        \"creator\": ").append(jsonString(CREATOR)).append('\n')
             sb.append("      },\n")
             sb.append("      \"geometry\": {\n")
-            if (day.runs.size == 1) {
-                sb.append("        \"type\": \"LineString\",\n")
-                sb.append("        \"coordinates\": [\n")
-                appendPositions(points, day.runs.single(), "          ", sb)
-                sb.append("        ]\n")
-            } else {
-                sb.append("        \"type\": \"MultiLineString\",\n")
-                sb.append("        \"coordinates\": [\n")
-                for ((r, run) in day.runs.withIndex()) {
-                    sb.append("          [\n")
-                    appendPositions(points, run, "            ", sb)
-                    sb.append("          ]")
-                    if (r < day.runs.size - 1) sb.append(',')
-                    sb.append('\n')
-                }
-                sb.append("        ]\n")
-            }
+            appendLines(points, day.runs, sb)
             sb.append("      }\n")
             sb.append("    }")
             if (d < days.size - 1) sb.append(',')
@@ -185,16 +157,40 @@ object GeoJsonExporter : Exporter {
         sb.append("}\n")
     }
 
+    /** The geometry of one track: a line, or several where it is broken. */
+    private fun appendLines(points: List<PathPoint>, spans: List<TrackDaySpan>, sb: Appendable) {
+        if (spans.size == 1) {
+            sb.append("        \"type\": \"LineString\",\n")
+            sb.append("        \"coordinates\": [\n")
+            appendPositions(points, spans.single(), "          ", sb)
+            sb.append("        ]\n")
+        } else {
+            sb.append("        \"type\": \"MultiLineString\",\n")
+            sb.append("        \"coordinates\": [\n")
+            for ((r, run) in spans.withIndex()) {
+                sb.append("          [\n")
+                appendPositions(points, run, "            ", sb)
+                sb.append("          ]")
+                if (r < spans.size - 1) sb.append(',')
+                sb.append('\n')
+            }
+            sb.append("        ]\n")
+        }
+    }
+
     /** One `[lon, lat]` per line for the samples of [span], comma-separated. */
     private fun appendPositions(points: List<PathPoint>, span: TrackDaySpan, indent: String, sb: Appendable) {
-        for (i in span.first..span.last) {
-            val p = points[i]
+        // A line needs two positions: a sample between two breaks is written twice.
+        val last = if (span.first == span.last && points.size > 1) span.last + 1 else span.last
+        for (i in span.first..last) {
+            // [lon, lat] per RFC 7946
+            val p = points[minOf(i, span.last)]
             sb.append(indent).append('[')
             appendCoordinate(sb, p.longitude)
             sb.append(", ")
             appendCoordinate(sb, p.latitude)
             sb.append(']')
-            if (i < span.last) sb.append(',')
+            if (i < last) sb.append(',')
             sb.append('\n')
         }
     }

@@ -34,6 +34,13 @@ data class PathPoint(
     val latitude: Double,
     val longitude: Double,
     var tzOffsetMinutes: Int? = null,
+    /**
+     * The line does not run to this point from the one before it: they come
+     * from different files and nobody recorded a way between them. Set only by
+     * [io.github.nikkittap.timelineexporter.merge.mergeTimelines]; what draws
+     * or measures a line stops here.
+     */
+    val breakBefore: Boolean = false,
 )
 
 /**
