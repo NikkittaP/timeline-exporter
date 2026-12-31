@@ -20,7 +20,6 @@
     <string name="format_unknown">अज्ञात फ़ॉर्मैट</string>
 
 
-    <string name="pick_file_button">Timeline.json चुनें</string>
     <string name="idle_hint">विश्लेषण के लिए कोई Google Maps Timeline JSON फ़ाइल चुनें।</string>
     <string name="privacy_note">आपकी फ़ाइल इसी डिवाइस पर पढ़ी जाती है और कभी अपलोड नहीं होती। ऐप आपकी लोकेशन रिकॉर्ड नहीं करता और Google में साइन इन नहीं करता; इंटरनेट से सिर्फ़ मैप का बैकग्राउंड लोड होता है।</string>
     <string name="idle_help_button">Timeline डेटा कैसे प्राप्त करें?</string>
@@ -315,7 +314,6 @@
     <string name="map_days_tab_in_view">दिख रहे (%1$d)</string>
     <string name="map_days_tab_all">सभी दिन (%1$d)</string>
     <string name="map_selected_day">चुना गया दिन: %1$s. हटाने के लिए टैप करें.</string>
-    <string name="file_change_button">दूसरी फ़ाइल चुनें</string>
     <string name="metric_days">दिन</string>
     <string name="metric_distance">दूरी</string>
     <string name="filter_movement_title">आवाजाही</string>

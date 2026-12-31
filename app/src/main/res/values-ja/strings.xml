@@ -20,7 +20,6 @@
     <string name="format_unknown">不明な形式</string>
 
 
-    <string name="pick_file_button">Timeline.json を選択</string>
     <string name="idle_hint">解析する Google マップのタイムライン JSON ファイルを選択してください。</string>
     <string name="privacy_note">ファイルはこのデバイス上で読み込まれ、アップロードされることはありません。このアプリは位置情報を記録せず、Google にもログインしません。インターネットから読み込むのは地図の背景だけです。</string>
     <string name="idle_help_button">タイムラインのデータを取得するには？</string>
@@ -310,7 +309,6 @@
     <string name="map_days_tab_in_view">表示中 (%1$d)</string>
     <string name="map_days_tab_all">すべて (%1$d)</string>
     <string name="map_selected_day">選択中の日: %1$s。タップで解除します。</string>
-    <string name="file_change_button">別のファイルを選ぶ</string>
     <string name="metric_days">日数</string>
     <string name="metric_distance">距離</string>
     <string name="filter_movement_title">移動手段</string>

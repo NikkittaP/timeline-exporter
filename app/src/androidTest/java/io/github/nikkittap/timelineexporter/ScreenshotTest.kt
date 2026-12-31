@@ -341,7 +341,7 @@ class ScreenshotTest {
     fun captureEmptyStart() {
         if (!wanted("06_start_empty")) return
         ActivityScenario.launch(MainActivity::class.java)
-        waitForText(R.string.pick_file_button)
+        waitForText(R.string.files_pick)
         shoot("06_start_empty")
     }
 
@@ -354,9 +354,9 @@ class ScreenshotTest {
         }
         ActivityScenario.launch<MainActivity>(intent)
 
-        // Parse runs asynchronously; wait for step 1 to offer "Choose another
-        // file", which it only does once a file has loaded.
-        waitForText(R.string.file_change_button, timeoutMs = 20_000)
+        // Parse runs asynchronously; wait for step 1 to offer "Replace
+        // files", which it only does once a file has loaded.
+        waitForText(R.string.files_replace, timeoutMs = 20_000)
         // Pump the clock so the inline preview map applies its loaded style and
         // draws the route BEFORE we shoot (a bare sleep would not).
         settle(MAP_TILE_WAIT_MS)

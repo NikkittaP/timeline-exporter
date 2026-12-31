@@ -20,7 +20,6 @@
     <string name="format_unknown">Bilinmeyen biçim</string>
 
 
-    <string name="pick_file_button">Timeline.json seç</string>
     <string name="idle_hint">Ayrıştırmak için bir Google Maps Timeline JSON dosyası seçin.</string>
     <string name="privacy_note">Dosyanız bu cihazda okunur ve hiçbir yere yüklenmez. Uygulama konumunuzu kaydetmez ve Google\'da oturum açmaz; internetten yalnızca harita arka planı yüklenir.</string>
     <string name="idle_help_button">Timeline verilerimi nasıl alırım?</string>
@@ -315,7 +314,6 @@
     <string name="map_days_tab_in_view">Görünür (%1$d)</string>
     <string name="map_days_tab_all">Tüm günler (%1$d)</string>
     <string name="map_selected_day">Seçili gün: %1$s. Temizlemek için dokunun.</string>
-    <string name="file_change_button">Başka dosya seç</string>
     <string name="metric_days">Gün</string>
     <string name="metric_distance">Mesafe</string>
     <string name="filter_movement_title">Hareket</string>

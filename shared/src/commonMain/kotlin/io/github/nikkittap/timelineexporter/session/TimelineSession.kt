@@ -192,7 +192,7 @@ class WrongFileException(message: String?, cause: Throwable?) : Exception(messag
  * One opened Timeline file. Immutable once open: the filter is passed in on
  * every call, so Swift can call it from any thread.
  */
-class TimelineSession private constructor(
+class TimelineSession internal constructor(
     val timeline: ParsedTimeline,
     internal val zone: TimeZone,
 ) {

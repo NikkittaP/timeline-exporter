@@ -141,8 +141,7 @@ final class StoreScreenshots: XCTestCase {
             sleep(1)
         case "overview":
             // The loaded file on its Track: the header, the map, the Export bar.
-            // Any element type: the file button is a menu.
-            ok = app.descendants(matching: .any)["pickFile"].waitForExistence(timeout: 30)
+            ok = app.descendants(matching: .any)["files"].waitForExistence(timeout: 30)
             if !ok { problems.append("\(tag): the file never loaded") }
             sleep(3)
             if ok, app.descendants(matching: .any)["map"].exists {

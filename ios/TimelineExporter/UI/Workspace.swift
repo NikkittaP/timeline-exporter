@@ -13,9 +13,8 @@ struct Workspace: View {
     let mode: PageLayout.Mode
     let pageSize: CGSize
     @Binding var mapState: PreviewMapState
-    @Binding var importing: Bool
+    @Binding var filesShown: Bool
     @Binding var detail: DetailRoute?
-    let onJourney: (JourneyScene) -> Void
     @State private var filtersShown = false
     @State private var exportShown = false
     @State private var mapImageShown = false
@@ -45,9 +44,8 @@ struct Workspace: View {
                     core: core,
                     condensed: condensed,
                     showsFilm: !showsFilmCard && !store.visibleTrips.isEmpty,
-                    importing: $importing,
-                    showFilters: { filtersShown = true },
-                    onJourney: onJourney
+                    showFiles: { filesShown = true },
+                    showFilters: { filtersShown = true }
                 )
                 if showsFilmCard {
                     FilmCard { filmSeen = true }
@@ -163,17 +161,15 @@ private struct WorkspaceHeader: View {
     let condensed: Bool
     /// The way into the trip video, unless the card under the header is it.
     let showsFilm: Bool
-    @Binding var importing: Bool
+    let showFiles: () -> Void
     let showFilters: () -> Void
-    let onJourney: (JourneyScene) -> Void
     @Environment(\.openFilm) private var openFilm
-    @State private var distanceTaps = TapSequence(count: 5, window: 3)
 
     var body: some View {
         Group {
             if condensed {
                 HStack(spacing: 10) {
-                    fileMenu
+                    fileIcon
                     filtersButton(titled: false)
                     if showsFilm { filmButton(titled: false) }
                     modePicker
@@ -183,7 +179,6 @@ private struct WorkspaceHeader: View {
                     HStack(spacing: 8) {
                         fileSummary
                         Spacer(minLength: 0)
-                        fileMenu
                     }
                     // The button by its name where that leaves the dates two
                     // short lines, by its picture otherwise.
@@ -227,38 +222,61 @@ private struct WorkspaceHeader: View {
         .accessibilityIdentifier("filmOfAll")
     }
 
-    /// The file's name over its three figures.
+    /// The file's name over its three figures; a tap opens the Files sheet.
     private var fileSummary: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "doc.text.fill")
-                .font(.body)
-                .foregroundStyle(.tint)
-                .frame(width: 34, height: 34)
-                .background(
-                    Color.accentColor.opacity(Design.selectedRowOpacity),
-                    in: RoundedRectangle(cornerRadius: 9)
-                )
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(store.fileName ?? core.formatLabel)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                Text(stats)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+        Button(action: showFiles) {
+            HStack(spacing: 10) {
+                fileBadge
+                VStack(alignment: .leading, spacing: 1) {
+                    HStack(spacing: 4) {
+                        Text(title)
+                            .font(.subheadline.weight(.semibold))
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                        Image(systemName: "chevron.down")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.tint)
+                            .accessibilityHidden(true)
+                    }
+                    Text(stats)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
             }
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .contentShape(Rectangle())
-        // How many times round the Earth, after five quick taps.
-        .onTapGesture {
-            let meters = store.totalDistance
-            if distanceTaps.tap(), meters.isFinite, meters > 0 { onJourney(.distance(meters: meters)) }
-        }
+        .accessibilityHint(L.s("files_show"))
+        .accessibilityIdentifier("files")
+    }
+
+    /// The same way in, on a phone turned on its side.
+    private var fileIcon: some View {
+        Button(action: showFiles) { fileBadge }
+            .buttonStyle(.plain)
+            .accessibilityLabel(title)
+            .accessibilityHint(L.s("files_show"))
+            .accessibilityIdentifier("files")
+    }
+
+    private var fileBadge: some View {
+        Image(systemName: "doc.text.fill")
+            .font(.body)
+            .foregroundStyle(.tint)
+            .frame(width: 34, height: 34)
+            .background(
+                Color.accentColor.opacity(Design.selectedRowOpacity),
+                in: RoundedRectangle(cornerRadius: 9)
+            )
+            .accessibilityHidden(true)
+    }
+
+    private var title: String {
+        store.fileName ?? L.plural("files_count", store.files?.openedCount ?? 1)
     }
 
     private var stats: String {
@@ -269,32 +287,6 @@ private struct WorkspaceHeader: View {
             // so it is read apart from the shorter Tracked distance on a Map image.
             Fmt.km(store.totalDistance) + " " + L.s("trip_travelled_label"),
         ].joined(separator: " · ")
-    }
-
-    /// What the file is, and the way to another one.
-    private var fileMenu: some View {
-        Menu {
-            Section {
-                Text(core.formatLabel)
-                if let range = fileRange {
-                    Text(range)
-                }
-            } header: {
-                Text(store.fileName ?? core.formatLabel)
-            }
-            Button {
-                importing = true
-            } label: {
-                Label(L.s("file_change_button"), systemImage: "doc.badge.plus")
-            }
-        } label: {
-            Image(systemName: "arrow.triangle.2.circlepath")
-                .font(.body.weight(.medium))
-                .frame(width: Design.minTarget, height: 34)
-                .contentShape(Rectangle())
-        }
-        .accessibilityLabel(L.s("file_change_button"))
-        .accessibilityIdentifier("pickFile")
     }
 
     private var fileRange: String? {

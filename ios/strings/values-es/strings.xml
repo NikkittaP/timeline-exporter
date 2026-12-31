@@ -36,7 +36,6 @@
     <string name="ios_trouble_few_days">**¿Faltan días?** El archivo contiene solo lo que Google Maps guardó en este teléfono mientras la cronología estaba activada. Revisa la eliminación automática de la cronología (Tu cronología → ⋯ → Configuración de ubicación y privacidad). El icono de la nube en Tu cronología es la copia de seguridad, un ajuste aparte.</string>
     <string name="ios_trouble_android">**¿Historial en otro teléfono?** Guárdalo allí: Ajustes → Ubicación → Servicios de ubicación → Cronología → Exportar datos de Timeline. Envía el archivo a este iPhone (Google Drive, correo o un mensajero) y guárdalo en Archivos.</string>
     <string name="help_note_file_location">• El archivo suele llamarse Timeline.json; algunos iPhone lo llaman location-history.json. Ambos se abren aquí.</string>
-    <string name="pick_file_button">Elegir archivo de cronología</string>
     <string name="error_not_timeline">Esto no parece un archivo de cronología de Google Maps. Elige el archivo que guardaste desde Google Maps (normalmente Timeline.json); la Ayuda muestra los pasos.</string>
     <string name="language_settings_hint">iOS guarda el idioma de cada app en Ajustes.</string>
     <string name="ios_empty_title">Ve y guarda tu cronología</string>

@@ -20,7 +20,6 @@
     <string name="format_unknown">تنسيق غير معروف</string>
 
 
-    <string name="pick_file_button">اختيار Timeline.json</string>
     <string name="idle_hint">اختر ملف JSON الخاص بالمخطط الزمني في خرائط Google لتحليله.</string>
     <string name="privacy_note">يُقرأ ملفك على هذا الجهاز ولا يُرفع إلى أي مكان. لا يسجّل التطبيق موقعك ولا يسجّل الدخول إلى Google؛ لا يُحمَّل من الإنترنت سوى خلفية الخريطة.</string>
     <string name="idle_help_button">كيف أحصل على بيانات المخطط الزمني؟</string>
@@ -335,7 +334,6 @@
     <string name="map_days_tab_in_view">في العرض (%1$d)</string>
     <string name="map_days_tab_all">كل الأيام (%1$d)</string>
     <string name="map_selected_day">اليوم المحدد: %1$s. اضغط للمسح.</string>
-    <string name="file_change_button">اختيار ملف آخر</string>
     <string name="metric_days">الأيام</string>
     <string name="metric_distance">المسافة</string>
     <string name="filter_movement_title">التنقل</string>

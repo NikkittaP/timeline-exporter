@@ -20,7 +20,6 @@
     <string name="format_unknown">Okänt format</string>
 
 
-    <string name="pick_file_button">Välj Timeline.json</string>
     <string name="idle_hint">Välj en JSON-fil från Google Maps Timeline att tolka.</string>
     <string name="privacy_note">Filen läses på den här enheten och laddas aldrig upp. Appen registrerar inte din plats och loggar inte in på Google; bara kartbakgrunden hämtas från internet.</string>
     <string name="idle_help_button">Hur får jag Timeline-data?</string>
@@ -315,7 +314,6 @@
     <string name="map_days_tab_in_view">Synliga (%1$d)</string>
     <string name="map_days_tab_all">Alla dagar (%1$d)</string>
     <string name="map_selected_day">Vald dag: %1$s. Tryck för att rensa.</string>
-    <string name="file_change_button">Välj en annan fil</string>
     <string name="metric_days">Dagar</string>
     <string name="metric_distance">Sträcka</string>
     <string name="filter_movement_title">Färdsätt</string>

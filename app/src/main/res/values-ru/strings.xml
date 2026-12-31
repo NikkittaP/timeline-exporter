@@ -20,7 +20,6 @@
     <string name="format_unknown">Неизвестный формат</string>
 
 
-    <string name="pick_file_button">Выбрать Timeline.json</string>
     <string name="idle_hint">Выберите JSON-файл Google Maps Timeline для разбора.</string>
     <string name="privacy_note">Файл читается на этом устройстве и никуда не загружается. Приложение не записывает ваше местоположение и не входит в аккаунт Google; из интернета загружается только подложка карты.</string>
     <string name="idle_help_button">Как получить данные Timeline?</string>
@@ -325,7 +324,6 @@
     <string name="map_days_tab_in_view">На экране (%1$d)</string>
     <string name="map_days_tab_all">Все дни (%1$d)</string>
     <string name="map_selected_day">Выбранный день: %1$s. Нажмите, чтобы снять.</string>
-    <string name="file_change_button">Выбрать другой файл</string>
     <string name="metric_days">Дни</string>
     <string name="metric_distance">Расстояние</string>
     <string name="filter_movement_title">Передвижение</string>

@@ -36,7 +36,6 @@
     <string name="ios_trouble_few_days">**Faltam dias?** O arquivo tem só o que o Google Maps salvou neste telefone enquanto a Linha do tempo estava ativada. Confira a exclusão automática da Linha do tempo (Sua linha do tempo → ⋯ → Configurações de localização e privacidade). O ícone de nuvem em Sua linha do tempo é o backup, uma configuração separada.</string>
     <string name="ios_trouble_android">**Histórico em outro celular?** Salve-o lá: Configurações → Localização → Serviços de localização → Linha do tempo → Exportar dados da Linha do tempo. Envie o arquivo para este iPhone (Google Drive, e-mail ou um mensageiro) e salve-o em Arquivos.</string>
     <string name="help_note_file_location">• O arquivo geralmente se chama Timeline.json; alguns iPhones o chamam de location-history.json. Os dois abrem aqui.</string>
-    <string name="pick_file_button">Escolher arquivo da Linha do tempo</string>
     <string name="error_not_timeline">Isto não parece um arquivo da Linha do tempo do Google Maps. Escolha o arquivo que você salvou pelo Google Maps (normalmente Timeline.json); a Ajuda mostra os passos.</string>
     <string name="language_settings_hint">O iOS define o idioma de cada app nos Ajustes.</string>
     <string name="ios_empty_title">Veja e salve sua Linha do tempo</string>

@@ -36,7 +36,6 @@
     <string name="ios_trouble_few_days">**少了一些日子？** 檔案裡只有時間軸開啟期間 Google 地圖在這支手機上儲存的內容。請檢查時間軸的自動刪除（你的時間軸 → ⋯ → 位置與隱私設定）。你的時間軸中的雲朵圖示是備份，是另一項設定。</string>
     <string name="ios_trouble_android">**記錄在另一支手機上？** 在那支手機上儲存：設定 → 位置 → 定位服務 → 時間軸 → 匯出時間軸資料。把檔案傳到這支 iPhone（Google 雲端硬碟、電子郵件或通訊應用程式），並儲存到「檔案」。</string>
     <string name="help_note_file_location">• 檔案通常名為 Timeline.json；有些 iPhone 上名為 location-history.json。兩者都能在這裡開啟。</string>
-    <string name="pick_file_button">選擇時間軸檔案</string>
     <string name="error_not_timeline">這看起來不像 Google 地圖的時間軸檔案。請選擇你從 Google 地圖儲存的檔案（通常為 Timeline.json）——步驟請見「說明」。</string>
     <string name="language_settings_hint">iOS 在「設定」中為每個 App 設定語言。</string>
     <string name="ios_empty_title">查看並儲存你的時間軸</string>

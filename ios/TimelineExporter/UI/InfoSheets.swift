@@ -432,19 +432,31 @@ enum WhatsNew {
 }
 
 struct WhatsNewSheet: View {
+    @Environment(TimelineStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     let entries: [WhatsNewEntry]
     let title: String
+    @State private var versionTaps = TapSequence(count: 5, window: 3)
+    @State private var journey: JourneyScene?
 
     var body: some View {
         NavigationStack {
             List(entries, id: \.version) { entry in
-                Section(entry.version) {
+                Section {
                     ForEach(L.s(entry.key).split(separator: "\n").map(String.init), id: \.self) { line in
                         Text(line)
                     }
+                } header: {
+                    Text(entry.version)
+                        .contentShape(Rectangle())
+                        // How many times round the Earth, after five quick taps.
+                        .onTapGesture {
+                            let meters = store.totalDistance
+                            if versionTaps.tap(), meters.isFinite, meters > 0 { journey = .distance(meters: meters) }
+                        }
                 }
             }
+            .sheet(item: $journey) { JourneySheet(scene: $0) }
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

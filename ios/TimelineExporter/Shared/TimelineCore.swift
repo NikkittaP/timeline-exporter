@@ -69,7 +69,7 @@ final class CoreTimeline: @unchecked Sendable {
     let firstPoint: Date?
     let lastPoint: Date?
 
-    private init(_ session: TimelineSession) {
+    fileprivate init(_ session: TimelineSession) {
         self.session = session
         pointCount = Int(session.pointCount)
         segmentCount = Int(session.segmentCount)
@@ -89,8 +89,10 @@ final class CoreTimeline: @unchecked Sendable {
     /// Google's own distance over the whole file, metres.
     var totalDistanceMeters: Double { session.totalDistanceMeters }
 
-    var formatLabel: String {
-        switch formatName {
+    var formatLabel: String { Self.formatLabel(formatName) }
+
+    static func formatLabel(_ name: String) -> String {
+        switch name {
         case "PHONE_TAKEOUT": L.s("format_phone")
         case "PHONE_TAKEOUT_ARRAY": L.s("format_phone_ios")
         case "SEMANTIC_LOCATION_HISTORY": L.s("format_semantic")
@@ -101,53 +103,12 @@ final class CoreTimeline: @unchecked Sendable {
 
     // MARK: Opening
 
-    /// Parse the file at [url] (security-scoped or not, iCloud included:
-    /// the coordinator downloads it first). Blocks: call off the main thread.
-    /// [progress] is called on this thread, at most every 1/2 percent.
+    /// Parse the file at [url] alone. Blocks: call off the main thread.
     static func open(url: URL, progress: @escaping (LoadProgressInfo) -> Void) -> OpenOutcome {
-        let scoped = url.startAccessingSecurityScopedResource()
-        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-
-        var outcome: OpenOutcome = .failed(errorClass: "NSFileCoordinator", message: nil)
-        var coordinationError: NSError?
-        NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) { readURL in
-            outcome = open(path: readURL.path(percentEncoded: false), progress: progress)
+        switch FileSet.open(urls: [url], previous: nil, replace: true, progress: progress) {
+        case .opened(let files): .opened(files.core)
+        case .failed(let file): file.outcome
         }
-        if let error = coordinationError {
-            return .failed(errorClass: error.domain, message: error.localizedDescription)
-        }
-        return outcome
-    }
-
-    static func open(path: String, progress: @escaping (LoadProgressInfo) -> Void) -> OpenOutcome {
-        var lastFraction = -1.0
-        var lastSorting = false
-        let result = TimelineSessionKt.openTimelineFile(path: path) { p in
-            let fraction = p.fraction >= 0 ? p.fraction : nil
-            let shown = fraction ?? 0
-            // The parser reports every 100 segments; the screen needs far less.
-            if p.isSorting == lastSorting && abs(shown - lastFraction) < 0.005 && fraction != nil {
-                return
-            }
-            lastFraction = shown
-            lastSorting = p.isSorting
-            progress(LoadProgressInfo(
-                sorting: p.isSorting,
-                bytesRead: p.bytesRead,
-                totalBytes: p.totalBytes >= 0 ? p.totalBytes : nil,
-                fraction: fraction
-            ))
-        }
-        if let session = result.session {
-            return .opened(CoreTimeline(session))
-        }
-        if result.outOfMemory {
-            return .outOfMemory
-        }
-        if result.wrongFile {
-            return .wrongFile
-        }
-        return .failed(errorClass: result.errorClass ?? "Error", message: result.errorMessage)
     }
 
     // MARK: Filtering

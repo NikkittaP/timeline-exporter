@@ -27,7 +27,6 @@
     <string name="format_unknown">Unknown format</string>
 
     <!-- Pick file / Idle state -->
-    <string name="pick_file_button">Pick Timeline.json</string>
     <string name="idle_hint">Pick a Google Maps Timeline JSON file to parse.</string>
     <string name="privacy_note">Your Timeline file is read on this device and never uploaded. The app does not record your location or sign in to Google; only the map background is loaded from the internet.</string>
     <string name="idle_help_button">How do I get Timeline data?</string>
@@ -401,7 +400,6 @@
 
     <!-- Step 1 once a file is loaded: the stats under the file name, and the
          quiet way to swap it for another one. -->
-    <string name="file_change_button">Choose another file</string>
     <string name="metric_days">Days</string>
     <string name="metric_distance">Distance</string>
 

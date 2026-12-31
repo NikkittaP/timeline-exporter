@@ -57,12 +57,16 @@ struct WelcomeSections: View {
             Button {
                 importing = true
             } label: {
-                Label(L.s("pick_file_button"), systemImage: "doc.badge.plus")
+                Label(L.s("files_pick"), systemImage: "doc.badge.plus")
                     .actionLabelWidth(Design.welcomeLabelMaxWidth)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .accessibilityIdentifier("pickFile")
+            Text(L.s("files_several_hint"))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
             Button(action: showHelp) {
                 Label(L.s("ios_how_to_get_data"), systemImage: "questionmark.circle")
                     .actionLabelWidth(Design.welcomeLabelMaxWidth)

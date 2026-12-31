@@ -47,6 +47,13 @@ import kotlinx.datetime.toJavaLocalDate
 import kotlinx.datetime.toKotlinTimeZone
 import kotlinx.io.asSink
 import kotlinx.io.buffered
+import io.github.nikkittap.timelineexporter.session.FileProblem
+import io.github.nikkittap.timelineexporter.session.OpenFiles
+import io.github.nikkittap.timelineexporter.session.PickedFile
+import io.github.nikkittap.timelineexporter.session.openFiles
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
 // ---------- UI state types ----------
 //
@@ -75,12 +82,10 @@ sealed interface LoadingPhase {
 sealed interface TimelineUiState {
     data object Idle : TimelineUiState
     data class Loading(val phase: LoadingPhase) : TimelineUiState
-    /**
-     * [fileName] is what the file picker called the file, shown in step 1 so
-     * someone with several exports (Timeline_1, Timeline_merged…) can see
-     * which one is open. Null when the provider does not expose a name.
-     */
-    data class Loaded(val result: ParsedTimeline, val fileName: String? = null) : TimelineUiState
+    /** [files] names what was picked; [result] is the one timeline they make. */
+    data class Loaded(val files: OpenFiles) : TimelineUiState {
+        val result: ParsedTimeline get() = files.timeline
+    }
     /**
      * Parse failed. When [wrongFile] is true the user simply picked something
      * that isn't a Timeline export (or an unreadable/binary file); the UI shows
@@ -259,104 +264,215 @@ class TimelineViewModel(
 
     // ----- parse pipeline -----
 
-    fun onFileSelected(uri: Uri, contentResolver: ContentResolver) {
-        _uiState.value = TimelineUiState.Loading(LoadingPhase.OpeningFile)
-        _filter.value = TimelineFilter()
+    /** The files behind [TimelineUiState.Loaded], kept while others load. */
+    private var openFiles: OpenFiles? = null
+    private var loading: Job? = null
+
+    /** One file from outside the app (opened from a file manager, shared to it). */
+    fun onFileSelected(uri: Uri, contentResolver: ContentResolver) =
+        onFilesSelected(listOf(uri), replace = true, contentResolver)
+
+    /**
+     * Read [uris] and show them beside the files already open, or in their
+     * place when [replace]. The data on the screen is let go only once the new
+     * one is ready: when nothing opens, it comes back as it was.
+     */
+    fun onFilesSelected(uris: List<Uri>, replace: Boolean, contentResolver: ContentResolver) {
+        if (uris.isEmpty()) return
+        val previous = openFiles
+        load(LoadingPhase.OpeningFile) {
+            val picked = readFiles(uris, contentResolver)
+            openFiles(previous, picked, replace)
+                ?: throw NothingOpened(picked.first())
+        }
+    }
+
+    /** Take [file] out, and put the timeline together again from the rest. */
+    fun removeFile(file: PickedFile) {
+        val files = openFiles ?: return
+        if (!files.canRemove(file)) return
+        if (!file.opened) {
+            val left = files.without(file)
+            openFiles = left
+            _uiState.value = TimelineUiState.Loaded(left)
+            return
+        }
+        load(LoadingPhase.SortingPoints) { files.without(file) }
+    }
+
+    /** No file opened and there was none before; [file] says why. */
+    private class NothingOpened(val file: PickedFile) : Exception()
+
+    private fun load(phase: LoadingPhase, build: suspend () -> OpenFiles) {
+        val previous = openFiles
+        loading?.cancel()
+        _uiState.value = TimelineUiState.Loading(phase)
         _exportState.value = ExportState.Idle
         _pendingShare.value = null
-        _trips.value = null
-        // A new file is a new subject: start on the track, the way step 3 has
-        // always opened, rather than on a places list built from the old one.
-        _contentKind.value = ContentKind.TRACK
 
-        viewModelScope.launch {
+        loading = viewModelScope.launch {
             val newState = withContext(Dispatchers.IO) {
                 try {
-                    val totalBytes = queryFileSize(uri, contentResolver)
-                    // One cheap sequential scan, no JSON parsing, to find where
-                    // the (usually huge, usually near-free-to-skip) rawSignals
-                    // fallback array starts — see weightedProgress for why the
-                    // real parse below needs this before it can show a progress
-                    // bar that doesn't crawl then jump. Best-effort: any failure
-                    // here just means a plain byte-fraction bar, same as before.
-                    val splitByte = totalBytes?.let {
-                        try {
-                            contentResolver.openInputStream(uri)?.use { scan ->
-                                findKeyOffsets(scan).let { offsets ->
-                                    val content = offsets.firstContentKeyOffset
-                                    val raw = offsets.rawSignalsOffset
-                                    if (content != null && raw != null && content < raw) raw else null
-                                }
-                            }
-                        } catch (_: IOException) {
+                    val files = build()
+                    val result = files.timeline
+                    if (result !== previous?.timeline) {
+                        // A failure here must not cost the user the file: the
+                        // track, places and every export still work without trips.
+                        val found = try {
+                            detectTrips(result)
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
                             null
                         }
-                    }
-                    val input = contentResolver.openInputStream(uri)
-                        ?: throw IOException("Could not open file: $uri")
-                    // Stream straight from the file: never materialize the whole
-                    // document as a String or object tree, so memory stays
-                    // proportional to the extracted points, not to file size.
-                    val result = CountingInputStream(BufferedInputStream(input)).use { stream ->
-                        parseTimeline(stream) { stage ->
-                            _uiState.value = TimelineUiState.Loading(
-                                when (stage) {
-                                    ParserStage.DecodingJson, is ParserStage.ExtractingSegments ->
-                                        LoadingPhase.ReadingFile(
-                                            bytesRead = stream.bytesRead,
-                                            totalBytes = totalBytes,
-                                            fraction = totalBytes?.let {
-                                                weightedProgress(stream.bytesRead, it, splitByte)
-                                            },
-                                        )
-                                    ParserStage.Sorting -> LoadingPhase.SortingPoints
-                                }
-                            )
+                        ensureActive()
+                        _trips.value = found
+                        // The remembered filter goes on before the screen sees
+                        // the file, so the first count it shows is already the
+                        // filtered one rather than the whole file for a frame.
+                        _filter.value = remembered.filterFor(
+                            dataFirst = result.pathPoints.firstOrNull()?.timeUtc,
+                            dataLast = result.pathPoints.lastOrNull()?.timeUtc,
+                        )
+                        // Other files are a new subject: start on the track,
+                        // the way step 3 has always opened, rather than on a
+                        // places list built from the old one. Files added or
+                        // taken out leave the user where they were.
+                        if (previous == null || files.files.none { it in previous.files }) {
+                            _contentKind.value = ContentKind.TRACK
                         }
                     }
-                    // The remembered filter goes on before the screen sees the
-                    // file, so the first count it shows is already the filtered
-                    // one rather than the whole file for a frame.
-                    // A failure here must not cost the user the file: the track,
-                    // places and every export still work without trips.
-                    _trips.value = try {
-                        detectTrips(result)
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (_: Exception) {
-                        null
-                    }
-                    _filter.value = remembered.filterFor(
-                        dataFirst = result.pathPoints.firstOrNull()?.timeUtc,
-                        dataLast = result.pathPoints.lastOrNull()?.timeUtc,
-                    )
-                    TimelineUiState.Loaded(result, fileName = queryDisplayName(uri, contentResolver))
+                    TimelineUiState.Loaded(files)
                 } catch (e: CancellationException) {
                     throw e
-                } catch (e: NotTimelineFileException) {
-                    // User picked a non-Timeline file: friendly message, no detail.
+                } catch (e: NothingOpened) {
                     TimelineUiState.Error(
-                        wrongFile = true,
-                        exceptionClass = e::class.simpleName ?: "Exception",
-                        exceptionMessage = e.message,
+                        // Picked a non-Timeline file: friendly message, no detail.
+                        wrongFile = e.file.problem == FileProblem.NOT_TIMELINE,
+                        exceptionClass = e.file.errorClass ?: "Exception",
+                        exceptionMessage = e.file.errorMessage,
+                        outOfMemory = e.file.problem == FileProblem.OUT_OF_MEMORY,
                     )
                 } catch (e: Throwable) {
-                    // Catch-all incl. OutOfMemoryError so a huge/binary file can
-                    // never crash the app. Malformed JSON (decode failures) and
-                    // read errors land here and are shown as the friendly "wrong
-                    // file" message rather than a stack trace. Out of memory has
-                    // its own: "not a Timeline file" sent people looking for
-                    // another file when theirs was fine, only too large. Anything
-                    // truly unexpected keeps the technical detail.
-                    TimelineUiState.Error(
-                        wrongFile = e is java.io.IOException,
-                        exceptionClass = e::class.simpleName ?: "Throwable",
-                        exceptionMessage = e.message,
-                        outOfMemory = e is OutOfMemoryError,
-                    )
+                    // Catch-all incl. OutOfMemoryError so huge files can never
+                    // crash the app. What was open stays open.
+                    if (previous != null) {
+                        TimelineUiState.Loaded(previous)
+                    } else {
+                        TimelineUiState.Error(
+                            wrongFile = false,
+                            exceptionClass = e::class.simpleName ?: "Throwable",
+                            exceptionMessage = e.message,
+                            outOfMemory = e is OutOfMemoryError,
+                        )
+                    }
                 }
             }
+            openFiles = (newState as? TimelineUiState.Loaded)?.files ?: previous
             _uiState.value = newState
+        }
+    }
+
+    /**
+     * Read the files one after another, never two at once: memory stays what
+     * the largest of them needs on top of the points already kept. One that
+     * does not open is reported in its place and the rest go on.
+     */
+    private suspend fun readFiles(uris: List<Uri>, contentResolver: ContentResolver): List<PickedFile> {
+        val context = currentCoroutineContext()
+        val sizes = uris.map { queryFileSize(it, contentResolver) }
+        val total = if (sizes.all { it != null }) sizes.sumOf { it ?: 0L } else null
+        var before = 0L
+        return uris.mapIndexed { index, uri ->
+            val size = sizes[index]
+            val name = queryDisplayName(uri, contentResolver)
+            try {
+                PickedFile(
+                    name,
+                    readFile(uri, size, contentResolver) { bytesRead, fraction ->
+                        context.ensureActive()
+                        _uiState.value = TimelineUiState.Loading(
+                            if (bytesRead == null) {
+                                LoadingPhase.SortingPoints
+                            } else {
+                                LoadingPhase.ReadingFile(
+                                    bytesRead = before + bytesRead,
+                                    totalBytes = total,
+                                    fraction = if (total == null || total <= 0 || size == null || fraction == null) {
+                                        fraction.takeIf { uris.size == 1 }
+                                    } else {
+                                        ((before + fraction.toDouble() * size) / total).toFloat()
+                                    },
+                                )
+                            },
+                        )
+                    },
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                // Malformed JSON (decode failures) and read errors are
+                // IOExceptions, shown as the friendly "wrong file" message
+                // rather than a stack trace. Out of memory has its own: "not a
+                // Timeline file" sent people looking for another file when
+                // theirs was fine, only too large. Anything truly unexpected
+                // keeps the technical detail.
+                PickedFile(
+                    name = name,
+                    timeline = null,
+                    problem = when (e) {
+                        is OutOfMemoryError -> FileProblem.OUT_OF_MEMORY
+                        is NotTimelineFileException, is IOException -> FileProblem.NOT_TIMELINE
+                        else -> FileProblem.UNREADABLE
+                    },
+                    errorClass = e::class.simpleName ?: "Throwable",
+                    errorMessage = e.message,
+                )
+            }.also { before += size ?: 0L }
+        }
+    }
+
+    /**
+     * [onProgress] gets the bytes read and the bar's position (null when the
+     * size is unknown), or null bytes once only sorting is left.
+     */
+    private fun readFile(
+        uri: Uri,
+        totalBytes: Long?,
+        contentResolver: ContentResolver,
+        onProgress: (bytesRead: Long?, fraction: Float?) -> Unit,
+    ): ParsedTimeline {
+        // One cheap sequential scan, no JSON parsing, to find where the
+        // (usually huge, usually near-free-to-skip) rawSignals fallback array
+        // starts — see weightedProgress for why the real parse below needs this
+        // before it can show a progress bar that doesn't crawl then jump.
+        // Best-effort: any failure here just means a plain byte-fraction bar.
+        val splitByte = totalBytes?.let {
+            try {
+                contentResolver.openInputStream(uri)?.use { scan ->
+                    findKeyOffsets(scan).let { offsets ->
+                        val content = offsets.firstContentKeyOffset
+                        val raw = offsets.rawSignalsOffset
+                        if (content != null && raw != null && content < raw) raw else null
+                    }
+                }
+            } catch (_: IOException) {
+                null
+            }
+        }
+        val input = contentResolver.openInputStream(uri)
+            ?: throw IOException("Could not open file: $uri")
+        // Stream straight from the file: never materialize the whole document
+        // as a String or object tree, so memory stays proportional to the
+        // extracted points, not to file size.
+        return CountingInputStream(BufferedInputStream(input)).use { stream ->
+            parseTimeline(stream) { stage ->
+                when (stage) {
+                    ParserStage.DecodingJson, is ParserStage.ExtractingSegments ->
+                        onProgress(stream.bytesRead, totalBytes?.let { weightedProgress(stream.bytesRead, it, splitByte) })
+                    ParserStage.Sorting -> onProgress(null, null)
+                }
+            }
         }
     }
 

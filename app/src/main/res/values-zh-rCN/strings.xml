@@ -20,7 +20,6 @@
     <string name="format_unknown">未知格式</string>
 
 
-    <string name="pick_file_button">选择 Timeline.json</string>
     <string name="idle_hint">选择要解析的 Google 地图时间轴 JSON 文件。</string>
     <string name="privacy_note">文件只在这台设备上读取，绝不会上传。本应用不会记录你的位置，也不会登录 Google；只有地图底图需要从网络加载。</string>
     <string name="idle_help_button">如何获取时间轴数据？</string>
@@ -310,7 +309,6 @@
     <string name="map_days_tab_in_view">视野内 (%1$d)</string>
     <string name="map_days_tab_all">全部 (%1$d)</string>
     <string name="map_selected_day">已选日期：%1$s。点按可取消。</string>
-    <string name="file_change_button">选择其他文件</string>
     <string name="metric_days">天数</string>
     <string name="metric_distance">距离</string>
     <string name="filter_movement_title">出行方式</string>

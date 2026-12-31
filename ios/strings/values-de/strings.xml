@@ -36,7 +36,6 @@
     <string name="ios_trouble_few_days">**Fehlen Tage?** Die Datei enthält nur, was Google Maps auf diesem Telefon bei aktivierter Zeitachse gespeichert hat. Prüfe das automatische Löschen der Zeitachse (Deine Zeitachse → ⋯ → Einstellungen für Standort und Datenschutz). Das Wolkensymbol in „Deine Zeitachse“ ist die Sicherung, eine eigene Einstellung.</string>
     <string name="ios_trouble_android">**Verlauf auf einem anderen Telefon?** Sichere ihn dort: Einstellungen → Standort → Standortdienste → Zeitachse → Timeline-Daten exportieren. Schicke die Datei an dieses iPhone (Google Drive, E-Mail oder Messenger) und sichere sie in „Dateien“.</string>
     <string name="help_note_file_location">• Die Datei heißt meist Timeline.json; manche iPhones nennen sie location-history.json. Beide lassen sich hier öffnen.</string>
-    <string name="pick_file_button">Zeitachsen-Datei wählen</string>
     <string name="error_not_timeline">Das sieht nicht nach einer Google Maps-Zeitachsen-Datei aus. Wähle die Datei, die du aus Google Maps gesichert hast (meist Timeline.json) — die Schritte stehen in der Hilfe.</string>
     <string name="language_settings_hint">iOS legt die Sprache jeder App in den Einstellungen fest.</string>
     <string name="ios_empty_title">Zeitachse ansehen und sichern</string>

@@ -49,6 +49,65 @@ final class TimelineStoreTests: XCTestCase {
         XCTAssertNil(store.timeline)
     }
 
+    /// The sample moved by [days], as another phone's export would be.
+    private func anotherFile(_ name: String, days: Int) throws -> URL {
+        let text = try String(contentsOf: sampleURL, encoding: .utf8)
+        let day = try XCTUnwrap(text.firstMatch(of: #/(\d{4}-\d{2})-(\d{2})T/#))
+        let moved = String(format: "%02d", (Int(day.2) ?? 1) % 20 + days)
+        let url = sampleURL.deletingLastPathComponent().appendingPathComponent(name)
+        try text.replacingOccurrences(of: "\(day.1)-\(day.2)T", with: "\(day.1)-\(moved)T")
+            .write(to: url, atomically: true, encoding: .utf8)
+        return url
+    }
+
+    func testSeveralFilesOpenAsOneAndCanBeTakenOut() async throws {
+        let bad = sampleURL.deletingLastPathComponent().appendingPathComponent("other.json")
+        try Data(#"{"hello": "world"}"#.utf8).write(to: bad)
+        let second = try anotherFile("Second.json", days: 5)
+        let store = TimelineStore(settings: InMemorySettingsStore())
+        await store.open(urls: [sampleURL, second, bad], replace: true)
+        XCTAssertEqual(store.phase, .loaded)
+        let files = try XCTUnwrap(store.files)
+        XCTAssertEqual(files.openedCount, 2)
+        XCTAssertEqual(files.failedCount, 1)
+        XCTAssertNil(store.fileName)
+        XCTAssertEqual(store.timeline?.pointCount, 6)
+        XCTAssertEqual(files.files.map(\.problem), [nil, nil, .notTimeline])
+
+        await store.remove(files.files[0])
+        XCTAssertEqual(store.timeline?.pointCount, 3)
+        XCTAssertEqual(store.fileName, "Second.json")
+        let left = try XCTUnwrap(store.files)
+        XCTAssertFalse(left.canRemove(left.files[0]))
+        XCTAssertTrue(left.canRemove(left.files[1]))
+    }
+
+    func testTheSameFileAgainAddsNothing() async throws {
+        let store = TimelineStore(settings: InMemorySettingsStore())
+        await store.open(url: sampleURL)
+        await store.open(urls: [sampleURL], replace: false)
+        XCTAssertEqual(store.timeline?.pointCount, 3)
+        XCTAssertEqual(store.files?.repeatedPoints, 3)
+        XCTAssertEqual(store.files?.conflictDays, 0)
+    }
+
+    func testAFailedReplacementKeepsWhatWasOpen() async throws {
+        let bad = sampleURL.deletingLastPathComponent().appendingPathComponent("other.json")
+        try Data(#"{"hello": "world"}"#.utf8).write(to: bad)
+        let store = TimelineStore(settings: InMemorySettingsStore())
+        await store.open(url: sampleURL)
+        store.setMovingOnly(true)
+        store.setContentKind(.places)
+        let core = store.timeline
+        await store.open(urls: [bad], replace: true)
+        XCTAssertEqual(store.phase, .loaded)
+        XCTAssertTrue(store.timeline === core)
+        XCTAssertEqual(store.files?.keptPrevious, true)
+        XCTAssertEqual(store.fileName, "Timeline.json")
+        XCTAssertTrue(store.filter.movingOnly)
+        XCTAssertEqual(store.contentKind, .places)
+    }
+
     func testARangeOutsideTheDataMatchesNothing() async throws {
         let store = TimelineStore(settings: InMemorySettingsStore())
         await store.open(url: sampleURL)

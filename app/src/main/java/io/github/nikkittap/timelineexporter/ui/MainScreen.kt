@@ -5,7 +5,6 @@ import android.content.Intent
 import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
@@ -55,14 +54,12 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.SegmentedButton
@@ -142,7 +139,6 @@ import io.github.nikkittap.timelineexporter.parser.totalFor
 import io.github.nikkittap.timelineexporter.parser.ParsedTimeline
 import io.github.nikkittap.timelineexporter.parser.PlaceEntry
 import io.github.nikkittap.timelineexporter.trips.TripDetection
-import io.github.nikkittap.timelineexporter.parser.TimelineFormat
 import io.github.nikkittap.timelineexporter.parser.placeEntries
 import java.time.Instant
 import java.time.ZoneId
@@ -151,9 +147,12 @@ import java.time.format.FormatStyle
 import kotlin.time.toJavaInstant
 import kotlinx.datetime.toJavaLocalDate
 import kotlinx.datetime.toKotlinTimeZone
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.compose.foundation.combinedClickable
+import androidx.annotation.StringRes
+import io.github.nikkittap.timelineexporter.session.OpenFiles
+import io.github.nikkittap.timelineexporter.session.PickedFile
 
 /**
  * Top-level Compose entry called from MainActivity. Hosts the Scaffold with
@@ -726,11 +725,18 @@ fun MainScreen(
     val checkedTrips = if (tripsNarrowed) tripExports.map { it.trip } else emptyList()
     val contentName = buildContentName(filter, contentKind, checkedTrips)
 
-    val pickFileLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        uri?.let { viewModel.onFileSelected(it, context.contentResolver) }
+    // Replace or add, asked before the picker opens and answered after it;
+    // saveable, because the picker can outlive this activity. A cancelled
+    // picker returns no files, and nothing changes.
+    var pickReplaces by rememberSaveable { mutableStateOf(true) }
+    val pickFilesLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenMultipleDocuments(),
+    ) { uris ->
+        viewModel.onFilesSelected(uris, pickReplaces, context.contentResolver)
     }
+    // How far the kilometres would reach, behind a long press on the version.
+    var journeyMeters by remember { mutableStateOf<Double?>(null) }
+    var filesExpanded by rememberSaveable { mutableStateOf(false) }
 
     val gpxLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(GpxExporter.mimeType),
@@ -871,7 +877,10 @@ fun MainScreen(
         ) {
             // Step 1 — file picking + load/parse status.
             StepCard(step = 1, title = stringResource(R.string.step_choose_file)) {
-                val pickFile: () -> Unit = { pickFileLauncher.launch(arrayOf("*/*")) }
+                val pickFiles: (Boolean) -> Unit = { replace ->
+                    pickReplaces = replace
+                    pickFilesLauncher.launch(arrayOf("*/*"))
+                }
 
                 // The filled button is the thing to do only until a file is
                 // open. Once one is, it used to stay the loudest thing on the
@@ -880,10 +889,10 @@ fun MainScreen(
                 // action underneath (see LoadedSummary).
                 when (val state = uiState) {
                     TimelineUiState.Idle -> {
-                        PickFileButton(onClick = pickFile)
+                        PickFileButton(onClick = { pickFiles(true) })
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
-                                stringResource(R.string.idle_hint),
+                                stringResource(R.string.idle_hint) + "\n" + stringResource(R.string.files_several_hint),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             TextButton(
@@ -905,7 +914,7 @@ fun MainScreen(
                     is TimelineUiState.Loading -> LoadingDisplay(state.phase)
 
                     is TimelineUiState.Error -> {
-                        PickFileButton(onClick = pickFile)
+                        PickFileButton(onClick = { pickFiles(true) })
                         Text(
                             text = if (state.outOfMemory) {
                                 stringResource(R.string.error_out_of_memory)
@@ -925,10 +934,12 @@ fun MainScreen(
                     }
 
                     is TimelineUiState.Loaded -> LoadedSummary(
-                        result = state.result,
-                        fileName = state.fileName,
+                        files = state.files,
+                        expanded = filesExpanded,
+                        onExpandedChange = { filesExpanded = it },
+                        onRemove = viewModel::removeFile,
                         onFilm = if (canFilm) ({ filmOpen = FilmChoice.ALL }) else null,
-                        onChangeFile = pickFile,
+                        onPick = pickFiles,
                     )
                 }
             }
@@ -1079,8 +1090,18 @@ fun MainScreen(
 
             VersionFooter(
                 onClick = onVersionClick,
+                onLongClick = loadedResult?.let {
+                    {
+                        val meters = it.movementBreakdown().sumOf { row -> row.distanceMeters }
+                        if (meters.isFinite() && meters > 0) journeyMeters = meters
+                    }
+                },
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             )
+        }
+
+        journeyMeters?.let { meters ->
+            JourneyDialog(JourneyScene.DISTANCE, meters, onDismiss = { journeyMeters = null })
         }
 
         if (mapFullscreen && loadedResult != null) {
@@ -1257,15 +1278,15 @@ private fun StepBadge(number: Int) {
 @Composable
 private fun PickFileButton(onClick: () -> Unit) {
     Button(onClick = onClick, shape = MaterialTheme.shapes.small) {
-        Text(stringResource(R.string.pick_file_button))
+        Text(stringResource(R.string.files_pick))
     }
 }
 
 // ---------- step content ----------
 
 /**
- * Step 1 once a file is open: which file, what kind and what span, then the
- * three numbers that describe it, then a quiet way to swap it.
+ * Step 1 once files are open: which ones, what span, then the three numbers
+ * that describe them, then a quiet way to add to them or swap them.
  *
  * The file name leads because people keep several exports side by side
  * (Timeline_1, Timeline_merged, …) and nothing on the screen used to say
@@ -1275,14 +1296,15 @@ private fun PickFileButton(onClick: () -> Unit) {
  * badge for a state the rest of the screen already made obvious.
  */
 @Composable
-private fun LoadedSummary(result: ParsedTimeline, fileName: String?, onFilm: (() -> Unit)?, onChangeFile: () -> Unit) {
-    var showDistance by remember(result) { mutableStateOf(false) }
-    val distanceTaps = remember(result) { TapSequence(5, 3000) }
-    val formatName = formatLabel(result.format)
-    val context = LocalContext.current
-    val span = result.pathPoints.takeIf { it.isNotEmpty() }?.let {
-        formatLocalDayRange(context, it.first().timeUtc.toJavaInstant(), it.last().timeUtc.toJavaInstant())
-    }
+private fun LoadedSummary(
+    files: OpenFiles,
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
+    onRemove: (PickedFile) -> Unit,
+    onFilm: (() -> Unit)?,
+    onPick: (replace: Boolean) -> Unit,
+) {
+    val result = files.timeline
     // Days and distance both walk the whole file, so they are worked out once
     // per file and off the main thread; their cells appear when ready. Days are
     // counted the way the map's day legend counts them, so "373" here and
@@ -1295,40 +1317,7 @@ private fun LoadedSummary(result: ParsedTimeline, fileName: String?, onFilm: (()
         }
     }
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .clip(MaterialTheme.shapes.small)
-                .background(MaterialTheme.colorScheme.primaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_description),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-        }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = fileName ?: formatName,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            val details = listOfNotNull(formatName.takeIf { fileName != null }, span).joinToString(" · ")
-            if (details.isNotEmpty()) {
-                Text(
-                    text = details,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
+    FilesHeader(files, expanded, onExpandedChange, onRemove)
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -1357,33 +1346,35 @@ private fun LoadedSummary(result: ParsedTimeline, fileName: String?, onFilm: (()
                 StatCell(
                     value = formatKm(meters),
                     label = stringResource(R.string.metric_distance),
-                    modifier = Modifier.weight(1.2f).pointerInput(result) { detectTapGestures(onTap = { if (distanceTaps.tap()) showDistance = true }) },
+                    modifier = Modifier.weight(1.2f),
                 )
             }
         }
     }
 
-    if (showDistance && extras?.second?.isFinite() == true && (extras?.second ?: 0.0) > 0.0) {
-        JourneyDialog(JourneyScene.DISTANCE, extras!!.second, onDismiss = { showDistance = false })
-    }
-
     // Pulled left by its own inner padding so the icon lines up with the file
     // tile above instead of floating a step to the right of it.
     FlowRow(modifier = Modifier.offset(x = (-12).dp)) {
-        TextButton(
-            onClick = onChangeFile,
-            shape = MaterialTheme.shapes.small,
-            contentPadding = ButtonDefaults.TextButtonWithIconContentPadding,
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_folder_open),
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.file_change_button))
-        }
+        FilesButton(R.drawable.ic_add, R.string.files_add) { onPick(false) }
+        FilesButton(R.drawable.ic_folder_open, R.string.files_replace) { onPick(true) }
         if (onFilm != null) FilmTextButton(onFilm)
+    }
+}
+
+@Composable
+private fun FilesButton(@DrawableRes icon: Int, @StringRes label: Int, onClick: () -> Unit) {
+    TextButton(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.small,
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+    ) {
+        Icon(
+            painter = painterResource(icon),
+            contentDescription = null,
+            modifier = Modifier.size(18.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(label))
     }
 }
 
@@ -1421,15 +1412,6 @@ private fun StatDivider() {
         color = MaterialTheme.colorScheme.outlineVariant,
         modifier = Modifier.padding(vertical = 2.dp),
     )
-}
-
-@Composable
-private fun formatLabel(format: TimelineFormat): String = when (format) {
-    TimelineFormat.PHONE_TAKEOUT -> stringResource(R.string.format_phone)
-    TimelineFormat.PHONE_TAKEOUT_ARRAY -> stringResource(R.string.format_phone_ios)
-    TimelineFormat.SEMANTIC_LOCATION_HISTORY -> stringResource(R.string.format_semantic)
-    TimelineFormat.RECORDS -> stringResource(R.string.format_records)
-    TimelineFormat.UNKNOWN -> stringResource(R.string.format_unknown)
 }
 
 /**
@@ -2716,7 +2698,7 @@ internal fun ExpandedMap(
  * Tapping it opens the notes of this and every earlier version.
  */
 @Composable
-private fun VersionFooter(onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun VersionFooter(onClick: () -> Unit, onLongClick: (() -> Unit)?, modifier: Modifier = Modifier) {
     Text(
         text = stringResource(R.string.app_version, BuildConfig.VERSION_NAME),
         style = MaterialTheme.typography.bodySmall,
@@ -2725,9 +2707,10 @@ private fun VersionFooter(onClick: () -> Unit, modifier: Modifier = Modifier) {
         modifier = modifier
             .padding(top = 8.dp)
             .clip(RoundedCornerShape(8.dp))
-            .clickable(
+            .combinedClickable(
                 onClickLabel = stringResource(R.string.whats_new_open_history),
                 role = Role.Button,
+                onLongClick = onLongClick,
                 onClick = onClick,
             )
             // A comfortable touch target around a one-line caption.

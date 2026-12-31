@@ -36,7 +36,6 @@
     <string name="ios_trouble_few_days">**Des jours manquent ?** Le fichier ne contient que ce que Google Maps a enregistré sur ce téléphone pendant que Timeline était activé. Vérifiez la suppression automatique de Timeline (Votre Timeline → ⋯ → Paramètres de localisation et de confidentialité). L’icône de nuage dans Votre Timeline est la sauvegarde, un réglage distinct.</string>
     <string name="ios_trouble_android">**Historique sur un autre téléphone ?** Enregistrez-le là-bas : Paramètres → Localisation → Services de localisation → Timeline → Exporter les données Timeline. Envoyez le fichier sur cet iPhone (Google Drive, e-mail ou messagerie) et enregistrez-le dans Fichiers.</string>
     <string name="help_note_file_location">• Le fichier s’appelle généralement Timeline.json ; certains iPhone le nomment location-history.json. Les deux s’ouvrent ici.</string>
-    <string name="pick_file_button">Choisir le fichier Timeline</string>
     <string name="error_not_timeline">Ce fichier ne ressemble pas à une Timeline Google Maps. Choisissez le fichier enregistré depuis Google Maps (généralement Timeline.json) — l'Aide montre les étapes.</string>
     <string name="language_settings_hint">iOS règle la langue de chaque app dans Réglages.</string>
     <string name="ios_empty_title">Affichez et enregistrez votre Timeline</string>

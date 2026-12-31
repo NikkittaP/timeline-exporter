@@ -8,6 +8,7 @@ import UIKit
 struct MainView: View {
     @Environment(TimelineStore.self) private var store
     @State private var importing = false
+    @State private var filesShown = false
     @State private var info: InfoSheet?
     @AppStorage(WhatsNew.seenKey) private var whatsNewSeen: String?
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -52,10 +53,8 @@ struct MainView: View {
             }
             .navigationTitle(L.s("app_name"))
             .navigationBarTitleDisplayMode(.inline)
-            .fileImporter(isPresented: $importing, allowedContentTypes: [.json, .data]) { result in
-                if case .success(let url) = result {
-                    Task { await store.open(url: url) }
-                }
+            .timelineImporter(isPresented: $importing) { urls in
+                Task { await store.open(urls: urls, replace: true) }
             }
             .exportPresenter()
             .toolbar {
@@ -76,6 +75,11 @@ struct MainView: View {
                 }
             }
             .sheet(item: $journey) { JourneySheet(scene: $0) }
+            .sheet(isPresented: $filesShown) { FilesSheet() }
+            // A file that did not open says so, whichever way it came in.
+            .onChange(of: store.phase) { _, now in
+                if now == .loaded, let files = store.files, files.failedCount > 0 { filesShown = true }
+            }
             .sheet(item: $film) { subject in
                 FilmSheet(subject: subject, wide: MapImagePreviewFrame.wideSheet(window: windowSize, sizeClass: sizeClass))
             }
@@ -93,9 +97,9 @@ struct MainView: View {
                 mode: mode,
                 pageSize: pageSize,
                 mapState: $mapState,
-                importing: $importing,
+                filesShown: $filesShown,
                 detail: $detail
-            ) { journey = $0 }
+            )
         } else {
             Form {
                 if showsWelcome {
@@ -223,7 +227,7 @@ private enum InfoSheet: Identifiable {
 
 /// A file being read. Before that the welcome screen has the button, and
 /// after a failure it has the reason too.
-private struct LoadingRow: View {
+struct LoadingRow: View {
     let info: LoadProgressInfo?
 
     var body: some View {

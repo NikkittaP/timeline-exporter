@@ -20,7 +20,6 @@
     <string name="format_unknown">Nieznany format</string>
 
 
-    <string name="pick_file_button">Wybierz Timeline.json</string>
     <string name="idle_hint">Wybierz plik JSON Google Maps Timeline do przetworzenia.</string>
     <string name="privacy_note">Plik jest odczytywany na tym urządzeniu i nigdzie nie jest wysyłany. Aplikacja nie zapisuje Twojej lokalizacji i nie loguje się do Google; z internetu pobierany jest tylko podkład mapy.</string>
     <string name="idle_help_button">Jak uzyskać dane Timeline?</string>
@@ -325,7 +324,6 @@
     <string name="map_days_tab_in_view">Widoczne (%1$d)</string>
     <string name="map_days_tab_all">Wszystkie dni (%1$d)</string>
     <string name="map_selected_day">Wybrany dzień: %1$s. Dotknij, aby wyczyścić.</string>
-    <string name="file_change_button">Wybierz inny plik</string>
     <string name="metric_days">Dni</string>
     <string name="metric_distance">Dystans</string>
     <string name="filter_movement_title">Przemieszczanie</string>

@@ -20,7 +20,6 @@
     <string name="format_unknown">未知格式</string>
 
 
-    <string name="pick_file_button">選擇 Timeline.json</string>
     <string name="idle_hint">選擇要解析的 Google 地圖時間軸 JSON 檔案。</string>
     <string name="privacy_note">檔案只在這部裝置上讀取，絕不會上傳。本應用程式不會記錄你的位置，也不會登入 Google；只有地圖底圖需要從網路載入。</string>
     <string name="idle_help_button">如何取得時間軸資料？</string>
@@ -310,7 +309,6 @@
     <string name="map_days_tab_in_view">檢視內 (%1$d)</string>
     <string name="map_days_tab_all">全部 (%1$d)</string>
     <string name="map_selected_day">已選日期：%1$s。輕觸即可取消。</string>
-    <string name="file_change_button">選擇其他檔案</string>
     <string name="metric_days">天數</string>
     <string name="metric_distance">距離</string>
     <string name="filter_movement_title">交通方式</string>

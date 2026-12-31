@@ -42,7 +42,12 @@ final class TimelineStore {
 
     private(set) var phase: Phase = .idle
     private(set) var timeline: CoreTimeline?
-    private(set) var fileName: String?
+    /// The open files; [timeline] is what they make together.
+    private(set) var files: FileSet?
+    /// A file was taken out and the rest are being merged.
+    private(set) var merging = false
+    /// The only open file's name; nil with several.
+    var fileName: String? { files?.onlyName }
     private(set) var dayCount = 0
     private(set) var totalDistance = 0.0
 
@@ -126,20 +131,25 @@ final class TimelineStore {
         await open(url: url)
     }
 
-    /// Parse [url]. Returns when the file is loaded or has failed.
+    /// One file in place of what is open: from the Files app, or the sample.
     func open(url: URL) async {
+        await open(urls: [url], replace: true)
+    }
+
+    /// Read [urls] and show them beside the open files, or in their place when
+    /// [replace]. Returns when they are loaded or have failed. What is open is
+    /// let go only once the new data is ready: when nothing opens, it stays.
+    func open(urls: [URL], replace: Bool) async {
+        guard !urls.isEmpty else { return }
         loadGeneration += 1
         let generation = loadGeneration
+        let previous = files
         phase = .loading(nil)
-        timeline = nil
-        fileName = url.lastPathComponent
         exportState = .idle
         pendingExport = nil
-        filter = FilterState()
-        resetContent()
 
         let outcome = await Task.detached(priority: .userInitiated) {
-            CoreTimeline.open(url: url) { info in
+            FileSet.open(urls: urls, previous: previous, replace: replace) { info in
                 Task { @MainActor [weak self] in
                     guard let self, self.loadGeneration == generation, case .loading = self.phase else { return }
                     self.phase = .loading(info)
@@ -149,32 +159,63 @@ final class TimelineStore {
         guard generation == loadGeneration else { return }
 
         switch outcome {
-        case .opened(let core):
-            let summary = await Task.detached(priority: .userInitiated) {
-                (core.dayCount, core.totalDistanceMeters, core.availableMovements(), core.tripList())
-            }.value
-            guard generation == loadGeneration else { return }
-            dayCount = summary.0
-            totalDistance = summary.1
-            availableMovements = summary.2
-            tripList = summary.3
-            timeline = core
-            // The remembered filter goes on before the screen shows the file,
-            // so the first count it shows is already the filtered one.
-            filter = remembered.filter(dataFirst: core.firstPoint, dataLast: core.lastPoint)
-            filteredCount = core.pointCount
-            phase = .loaded
-            await recount()
-        case .wrongFile:
-            fileName = nil
-            phase = .failed(wrongFile: true, errorClass: "", message: nil)
-        case .outOfMemory:
-            fileName = nil
-            phase = .failed(wrongFile: false, outOfMemory: true, errorClass: "OutOfMemoryError", message: nil)
-        case .failed(let errorClass, let message):
-            fileName = nil
-            phase = .failed(wrongFile: false, errorClass: errorClass, message: message)
+        case .opened(let files):
+            await show(files, generation: generation)
+        case .failed(let file):
+            switch file.outcome {
+            case .wrongFile, .opened:
+                phase = .failed(wrongFile: true, errorClass: "", message: nil)
+            case .outOfMemory:
+                phase = .failed(wrongFile: false, outOfMemory: true, errorClass: "OutOfMemoryError", message: nil)
+            case .failed(let errorClass, let message):
+                phase = .failed(wrongFile: false, errorClass: errorClass, message: message)
+            }
         }
+    }
+
+    /// Take [file] out, and put the timeline together again from the others.
+    func remove(_ file: TimelineFile) async {
+        guard let files, files.canRemove(file), !merging else { return }
+        merging = true
+        defer { merging = false }
+        let generation = loadGeneration
+        let left = await Task.detached(priority: .userInitiated) { files.without(file) }.value
+        guard generation == loadGeneration else { return }
+        await show(left, generation: generation)
+    }
+
+    private func show(_ new: FileSet, generation: Int) async {
+        let core = new.core
+        // The same data with another list of failures: nothing to work out.
+        if core === timeline {
+            files = new
+            phase = .loaded
+            return
+        }
+        let summary = await Task.detached(priority: .userInitiated) {
+            (core.dayCount, core.totalDistanceMeters, core.availableMovements(), core.tripList())
+        }.value
+        guard generation == loadGeneration else { return }
+        // Other files are a new subject; files added or taken out leave the
+        // user where they were.
+        let before = Set((files?.files ?? []).map(\.id))
+        let related = new.files.contains { before.contains($0.id) }
+        let kind = contentKind
+        resetContent()
+        if related { contentKind = kind }
+        exportState = .idle
+        dayCount = summary.0
+        totalDistance = summary.1
+        availableMovements = summary.2
+        tripList = summary.3
+        files = new
+        timeline = core
+        // The remembered filter goes on before the screen shows the file,
+        // so the first count it shows is already the filtered one.
+        filter = remembered.filter(dataFirst: core.firstPoint, dataLast: core.lastPoint)
+        filteredCount = core.pointCount
+        phase = .loaded
+        await recount()
     }
 
     /// Back to the start screen (the file stays wherever it was).
@@ -182,7 +223,7 @@ final class TimelineStore {
         loadGeneration += 1
         phase = .idle
         timeline = nil
-        fileName = nil
+        files = nil
         exportState = .idle
         pendingExport = nil
         resetContent()
