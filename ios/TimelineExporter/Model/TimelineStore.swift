@@ -37,6 +37,8 @@ final class TimelineStore {
         let kind: ContentKind
         let format: ExportFormatChoice
         let share: Bool
+        /// The statistics' CSV: what became of it is said on their own screen.
+        var isStatistics = false
         var id: URL { url }
     }
 
@@ -55,6 +57,17 @@ final class TimelineStore {
     private(set) var filteredCount = 0
     private(set) var breakdown: [MovementStat] = []
     private(set) var availableMovements: [Movement] = []
+
+    /// Months and years of the loaded data, or nil until they are counted.
+    /// That starts once the file is on screen, so opening one takes no longer.
+    private(set) var statistics: CoreStatistics?
+
+    /// How the last export of the statistics went.
+    struct StatisticsMessage: Equatable {
+        let text: String
+        let failed: Bool
+    }
+    private(set) var statisticsMessage: StatisticsMessage?
 
     private(set) var exportState: ExportState = .idle
     var pendingExport: PendingExport?
@@ -102,6 +115,10 @@ final class TimelineStore {
         didSet { persist { $0.separateTripFiles = separateTripFiles } }
     }
 
+    var statisticsFlights: Bool {
+        didSet { persist { $0.statisticsFlights = statisticsFlights } }
+    }
+
     private let settings: SettingsStore
     private var remembered: RememberedSettings
     private var loadGeneration = 0
@@ -116,6 +133,7 @@ final class TimelineStore {
         shareInstead = r.shareInstead
         separateTripFiles = r.separateTripFiles
         includeContainers = r.includeContainers
+        statisticsFlights = r.statisticsFlights
     }
 
     // MARK: Loading
@@ -209,6 +227,8 @@ final class TimelineStore {
         availableMovements = summary.2
         tripList = summary.3
         files = new
+        statistics = nil
+        statisticsMessage = nil
         timeline = core
         // The remembered filter goes on before the screen shows the file,
         // so the first count it shows is already the filtered one.
@@ -216,6 +236,9 @@ final class TimelineStore {
         filteredCount = core.pointCount
         phase = .loaded
         await recount()
+        let counted = await Task.detached(priority: .userInitiated) { core.statistics() }.value
+        guard core === timeline else { return }
+        statistics = counted
     }
 
     /// Back to the start screen (the file stays wherever it was).
@@ -224,6 +247,8 @@ final class TimelineStore {
         phase = .idle
         timeline = nil
         files = nil
+        statistics = nil
+        statisticsMessage = nil
         exportState = .idle
         pendingExport = nil
         resetContent()
@@ -348,6 +373,44 @@ final class TimelineStore {
         if let key = selectedPlace, !places.contains(where: { $0.key == key }) {
             selectedPlace = nil
         }
+    }
+
+    // MARK: Statistics
+
+    /// The period's days as the date filter, on the Track.
+    func showOnMap(_ period: StatPeriod) {
+        setContentKind(.track)
+        setRange(period.range)
+    }
+
+    /// The months of [year], or a row for each year when it is nil, as a CSV
+    /// for the save dialog or the share sheet, whichever step 4 is set to.
+    func exportStatistics(year: Int?) async {
+        guard let statistics else { return }
+        statisticsMessage = nil
+        let share = shareInstead
+        let result: Result<URL, Error> = await Task.detached(priority: .userInitiated) {
+            Result {
+                let (name, text) = statistics.csv(year: year)
+                let url = try Self.freshTemporaryDirectory("Statistics").appendingPathComponent(name)
+                try Data(text.utf8).write(to: url)
+                return url
+            }
+        }.value
+        guard statistics === self.statistics else { return }
+        switch result {
+        case .success(let url):
+            pendingExport = PendingExport(url: url, count: 0, kind: contentKind, format: .csv, share: share,
+                                          isStatistics: true)
+        case .failure(let error):
+            statisticsMessage = StatisticsMessage(
+                text: L.f("export_error_generic", "CSV", Self.describe(error)), failed: true
+            )
+        }
+    }
+
+    func clearStatisticsMessage() {
+        statisticsMessage = nil
     }
 
     // MARK: Map image
@@ -595,6 +658,11 @@ final class TimelineStore {
     func finishSave(savedAs: String?, folder: String? = nil) {
         guard let pending = pendingExport else { return }
         pendingExport = nil
+        if pending.isStatistics {
+            statisticsMessage = savedAs.map { StatisticsMessage(text: L.f("stats_saved", $0), failed: false) }
+            try? FileManager.default.removeItem(at: pending.url)
+            return
+        }
         exportState = savedAs.map {
             .saved(kind: pending.kind, count: pending.count, fileName: $0, folder: folder)
         } ?? .idle
@@ -606,6 +674,8 @@ final class TimelineStore {
     func finishShare(completed: Bool) {
         guard let pending = pendingExport else { return }
         pendingExport = nil
+        // The share sheet has said what it did; the file is ours to say nothing of.
+        if pending.isStatistics { return }
         exportState = completed
             ? .shared(kind: pending.kind, count: pending.count, formatName: pending.format.displayName)
             : .idle

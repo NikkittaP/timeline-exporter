@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
@@ -138,6 +139,7 @@ import io.github.nikkittap.timelineexporter.parser.MovementStats
 import io.github.nikkittap.timelineexporter.parser.totalFor
 import io.github.nikkittap.timelineexporter.parser.ParsedTimeline
 import io.github.nikkittap.timelineexporter.parser.PlaceEntry
+import io.github.nikkittap.timelineexporter.stats.instants
 import io.github.nikkittap.timelineexporter.trips.TripDetection
 import io.github.nikkittap.timelineexporter.parser.placeEntries
 import java.time.Instant
@@ -454,6 +456,11 @@ fun MainScreen(
     val canFilm = remember { FilmMapSource.canFilm(appContext) } && tripDetection != null
     var placesFullscreen by remember { mutableStateOf(false) }
     var tripsFullscreen by remember { mutableStateOf(false) }
+    // Saveable: its CSV goes through the save dialog, which can outlive this.
+    var statisticsOpen by rememberSaveable { mutableStateOf(false) }
+    val statistics by viewModel.statistics.collectAsStateWithLifecycle()
+    val statisticsFlights by viewModel.statisticsFlights.collectAsStateWithLifecycle()
+    val statisticsSaved by viewModel.statisticsSaved.collectAsStateWithLifecycle()
     // The trip the map shows alone, by its start. A key rather than the trip,
     // for the same reason as the place selection below.
     var selectedTripKey by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -504,6 +511,14 @@ fun MainScreen(
         // its layout so the area brought into view includes it.
         withFrameNanos { }
         tripRevealRequester.bringIntoView()
+    }
+    // Statistics' "Show on map" comes back to the steps with the map in sight.
+    val mapRevealRequester = remember { BringIntoViewRequester() }
+    var mapReveals by remember { mutableIntStateOf(0) }
+    LaunchedEffect(mapReveals) {
+        if (mapReveals == 0) return@LaunchedEffect
+        withFrameNanos { }
+        mapRevealRequester.bringIntoView()
     }
 
     // What the user has selected, derived once at the top of the screen.
@@ -940,6 +955,7 @@ fun MainScreen(
                         onRemove = viewModel::removeFile,
                         onFilm = if (canFilm) ({ filmOpen = FilmChoice.ALL }) else null,
                         onPick = pickFiles,
+                        onStatistics = if (statistics?.isEmpty == false) ({ statisticsOpen = true }) else null,
                     )
                 }
             }
@@ -981,11 +997,13 @@ fun MainScreen(
                         onSelect = { viewModel.setContentKind(it) },
                     )
                     when (contentKind) {
-                        ContentKind.TRACK -> PreviewContent(
-                            subject = mapSubject,
-                            inlineMapActive = !mapFullscreen,
-                            mapContent = movableMap,
-                        )
+                        ContentKind.TRACK -> Column(Modifier.bringIntoViewRequester(mapRevealRequester)) {
+                            PreviewContent(
+                                subject = mapSubject,
+                                inlineMapActive = !mapFullscreen,
+                                mapContent = movableMap,
+                            )
+                        }
 
                         ContentKind.TRIPS -> {
                             // The map and the trip it is showing, as one block
@@ -1125,6 +1143,26 @@ fun MainScreen(
                 },
                 onClose = { tripsFullscreen = false },
                 onFilm = if (canFilm) ({ year -> filmOpen = FilmChoice.year(year) }) else null,
+            )
+        }
+
+        val stats = statistics
+        if (statisticsOpen && loadedResult != null && stats != null && !stats.isEmpty) {
+            BackHandler { statisticsOpen = false }
+            StatisticsScreen(
+                statistics = stats,
+                includeFlights = statisticsFlights,
+                onIncludeFlights = viewModel::setStatisticsFlights,
+                onShowOnMap = { period ->
+                    statisticsOpen = false
+                    viewModel.setContentKind(ContentKind.TRACK)
+                    viewModel.setDateRange(period.instants().toJavaRange())
+                    mapReveals++
+                },
+                onSave = { uri, year -> viewModel.saveStatistics(uri, year, context.contentResolver) },
+                saved = statisticsSaved,
+                onSavedSeen = viewModel::onStatisticsSavedSeen,
+                onClose = { statisticsOpen = false },
             )
         }
 
@@ -1303,6 +1341,8 @@ private fun LoadedSummary(
     onRemove: (PickedFile) -> Unit,
     onFilm: (() -> Unit)?,
     onPick: (replace: Boolean) -> Unit,
+    /** Null while they are being counted, or when there is nothing to count. */
+    onStatistics: (() -> Unit)?,
 ) {
     val result = files.timeline
     // Days and distance both walk the whole file, so they are worked out once
@@ -1324,29 +1364,60 @@ private fun LoadedSummary(
         shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(modifier = Modifier.height(IntrinsicSize.Min).padding(vertical = 12.dp)) {
-            // Weighted by how long each figure tends to be: "33,348" and
-            // "14,501 km" need the room, "373" does not.
-            StatCell(
-                value = formatGrouped(result.pathPoints.size),
-                label = stringResource(R.string.metric_points),
-                modifier = Modifier.weight(1f),
-            )
-            val (days, meters) = extras ?: (0 to 0.0)
-            if (days > 0) {
-                StatDivider()
+        Column {
+            Row(modifier = Modifier.height(IntrinsicSize.Min).padding(vertical = 12.dp)) {
+                // Weighted by how long each figure tends to be: "33,348" and
+                // "14,501 km" need the room, "373" does not.
                 StatCell(
-                    value = formatGrouped(days),
-                    label = stringResource(R.string.metric_days),
-                    modifier = Modifier.weight(0.8f),
+                    value = formatGrouped(result.pathPoints.size),
+                    label = stringResource(R.string.metric_points),
+                    modifier = Modifier.weight(1f),
                 )
+                val (days, meters) = extras ?: (0 to 0.0)
+                if (days > 0) {
+                    StatDivider()
+                    StatCell(
+                        value = formatGrouped(days),
+                        label = stringResource(R.string.metric_days),
+                        modifier = Modifier.weight(0.8f),
+                    )
+                }
+                if (meters > 0) {
+                    StatDivider()
+                    StatCell(
+                        value = formatKm(meters),
+                        label = stringResource(R.string.metric_distance),
+                        modifier = Modifier.weight(1.2f),
+                    )
+                }
             }
-            if (meters > 0) {
-                StatDivider()
-                StatCell(
-                    value = formatKm(meters),
-                    label = stringResource(R.string.metric_distance),
-                    modifier = Modifier.weight(1.2f),
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .clickable(enabled = onStatistics != null, role = Role.Button) { onStatistics?.invoke() }
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_bar_chart),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp),
+                )
+                Text(
+                    text = stringResource(R.string.stats_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f),
+                )
+                Icon(
+                    painter = painterResource(R.drawable.ic_chevron_right),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp),
                 )
             }
         }
@@ -1931,7 +2002,7 @@ private fun ToggleRow(
  * inside a non-inline lambda — joinToString, say — have a plain String to hand.
  */
 @Composable
-private fun movementLabels(): Map<MovementGroup, String> = mapOf(
+internal fun movementLabels(): Map<MovementGroup, String> = mapOf(
     MovementGroup.WALKING to stringResource(R.string.movement_walking),
     MovementGroup.CYCLING to stringResource(R.string.movement_cycling),
     MovementGroup.DRIVING to stringResource(R.string.movement_driving),

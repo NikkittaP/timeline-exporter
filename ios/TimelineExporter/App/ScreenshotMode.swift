@@ -34,6 +34,10 @@ enum ScreenshotMode {
         case placeSelected
         /// The Map image screen; the UI test sets the 16:9 shape.
         case mapimageLandscape
+        /// Statistics: the last year, and a month of it picked.
+        case statistics, statisticsMonth
+        /// The Files sheet, two files open.
+        case files
     }
 
     static let scene: Scene? = {
@@ -53,6 +57,15 @@ enum ScreenshotMode {
         case .formats, .mapimage, .mapimageLandscape: true
         default: false
         }
+    }
+
+    static var opensFiles: Bool { scene == .files }
+
+    static var opensStatistics: Bool { scene == .statistics || scene == .statisticsMonth }
+
+    /// The month the statistics open on; nil opens the last year.
+    static var statisticsPick: (year: Int, month: Int)? {
+        scene == .statisticsMonth ? (2026, 5) : scene == .statistics ? (2025, 0) : nil
     }
 
     /// Scenes that, on a phone, show the picked trip or place on its own page:
@@ -91,6 +104,9 @@ enum ScreenshotMode {
         try? FileManager.default.removeItem(at: url)
         guard (try? FileManager.default.copyItem(at: bundled, to: url)) != nil else { return }
         await store.open(url: url)
+        if scene == .files, let sample = Bundle.main.url(forResource: "sample-timeline", withExtension: "json") {
+            await store.open(urls: [sample], replace: false)
+        }
         guard store.phase == .loaded, let core = store.timeline else { return }
 
         // Gregorian, as focusTrip is: under ar_SA Calendar.current is Umm al-Qura,
@@ -131,7 +147,7 @@ enum ScreenshotMode {
                 store.setRange(cal.lastDays(7, endingAt: last))
             }
             store.colorByDay = true
-        case .empty, .overview, .map, .formats:
+        case .empty, .overview, .map, .formats, .statistics, .statisticsMonth, .files:
             break
         }
         await store.recount()

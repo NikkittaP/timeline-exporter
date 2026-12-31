@@ -33,7 +33,8 @@ enum class PeriodStatus {
 }
 
 /**
- * One month, or one year when [month] is 0. [firstDay]..[lastDay] is the part
+ * One month, or one year when [month] is 0, or everything when [year] is 0
+ * too. [firstDay]..[lastDay] is the part
  * of it between the first and the last day of the data; the whole period when
  * the data does not reach it at all.
  *
@@ -100,6 +101,8 @@ class PeriodRow internal constructor(val from: PeriodStats, val to: PeriodStats)
  * belongs to the month it had there.
  */
 class TimelineStatistics internal constructor(
+    /** The whole of the data as one period; null when there is none. */
+    val all: PeriodStats?,
     /** From the first year with data to the last, none left out. */
     val years: List<PeriodStats>,
     private val months: Map<Int, List<PeriodStats>>,
@@ -165,6 +168,7 @@ fun statisticsOf(
     var dayAt = Int.MIN_VALUE
     var year = Tally()
     var month = Tally()
+    val all = Tally()
 
     // Hundreds of thousands of points fall on the same day as the one before:
     // the tallies are looked up only when the day changes.
@@ -184,14 +188,13 @@ fun statisticsOf(
 
     for (p in parsed.pathPoints) {
         moveTo(p.timeUtc, p.tzOffsetMinutes)
-        year.days += dayAt
-        month.days += dayAt
+        for (t in arrayOf(all, year, month)) t.days += dayAt
     }
     val activities = parsed.distinctActivities
     for (a in activities) {
         moveTo(a.start, a.tzOffsetMinutes)
         val group = (a.movement ?: MovementGroup.OTHER).ordinal
-        for (t in arrayOf(year, month)) {
+        for (t in arrayOf(all, year, month)) {
             t.meters[group] += a.distanceMeters ?: 0.0
             t.moves[group]++
         }
@@ -204,12 +207,13 @@ fun statisticsOf(
         hasPlaces = true
         moveTo(s.start, s.tzOffsetMinutes)
         val key = placeKey(place)
-        year.places += key
-        month.places += key
+        for (t in arrayOf(all, year, month)) t.places += key
     }
-    if (first > last) return TimelineStatistics(emptyList(), emptyMap())
+    if (first > last) return TimelineStatistics(null, emptyList(), emptyMap())
 
+    all.any = true
     val found = (trips as? TripDetection.Found)?.trips
+    all.trips = found.orEmpty().size
     for (t in found.orEmpty()) {
         val date = localDate(t.start, t.startOffsetMinutes, zone)
         years[date.year]?.let { it.trips++ }
@@ -219,8 +223,9 @@ fun statisticsOf(
     val dataFirst = LocalDate.fromEpochDays(first)
     val dataLast = LocalDate.fromEpochDays(last)
     fun period(year: Int, month: Int, tally: Tally?): PeriodStats {
-        val from = LocalDate(year, if (month == 0) 1 else month, 1)
-        val to = from.plus(1, if (month == 0) DateTimeUnit.YEAR else DateTimeUnit.MONTH).minus(1, DateTimeUnit.DAY)
+        val from = if (year == 0) dataFirst else LocalDate(year, if (month == 0) 1 else month, 1)
+        val to = if (year == 0) dataLast
+        else from.plus(1, if (month == 0) DateTimeUnit.YEAR else DateTimeUnit.MONTH).minus(1, DateTimeUnit.DAY)
         val inside = from <= dataLast && to >= dataFirst
         val late = inside && dataFirst > from
         val early = inside && dataLast < to
@@ -245,6 +250,7 @@ fun statisticsOf(
     }
     val range = dataFirst.year..dataLast.year
     return TimelineStatistics(
+        all = period(0, 0, all),
         years = range.map { period(it, 0, years[it]) },
         months = range.associateWith { y -> (1..12).map { period(y, it, months[y * 12 + it - 1]) } },
     )

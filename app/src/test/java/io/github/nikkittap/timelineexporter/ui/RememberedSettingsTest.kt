@@ -113,12 +113,14 @@ class TimelineViewModelSettingsTest {
             setShareInstead(true)
             setColorByDay(true)
             setSeparateTripFiles(true)
+            setStatisticsFlights(false)
         }
         val next = TimelineViewModel(store)
         assertTrue(next.includeContainers.value)
         assertTrue(next.shareInstead.value)
         assertTrue(next.colorByDay.value)
         assertTrue(next.separateTripFiles.value)
+        assertFalse(next.statisticsFlights.value)
     }
 
     @Test

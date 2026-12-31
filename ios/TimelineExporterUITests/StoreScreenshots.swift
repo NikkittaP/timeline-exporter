@@ -44,6 +44,9 @@ final class StoreScreenshots: XCTestCase {
         ("tripPreview", "20_trip_previewed"),
         ("placeSelected", "21_place_selected"),
         ("mapimageLandscape", "22_map_image_16x9"),
+        ("statistics", "23_statistics"),
+        ("statisticsMonth", "24_statistics_month"),
+        ("files", "25_files"),
     ]
 
     /// The map draws OpenFreeMap tiles off the network; the app reports
@@ -152,6 +155,11 @@ final class StoreScreenshots: XCTestCase {
             // The app opens the Export sheet itself (ScreenshotMode.opensExport).
             ok = app.buttons["exportRun"].waitForExistence(timeout: 30)
             if !ok { problems.append("\(tag): the Export sheet never opened") }
+            sleep(2)
+        case "statistics", "statisticsMonth", "files":
+            // The app opens the sheet itself.
+            ok = app.buttons[scene == "files" ? "filesClose" : "statisticsClose"].waitForExistence(timeout: 30)
+            if !ok { problems.append("\(tag): the sheet never opened") }
             sleep(2)
         case "trips" where listOnly, "places" where listOnly:
             ok = app.descendants(matching: .any)["modeTitle"].waitForExistence(timeout: 30)

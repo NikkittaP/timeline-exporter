@@ -38,6 +38,8 @@ data class RememberedSettings(
     val shareInstead: Boolean = false,
     val colorByDay: Boolean = false,
     val separateTripFiles: Boolean = false,
+    /** Whether the distances in Statistics count flights. */
+    val statisticsFlights: Boolean = true,
 ) {
     /**
      * The filter to open a file with whose points span [dataFirst]..[dataLast].
@@ -129,6 +131,7 @@ class PrefsSettingsStore(private val prefs: SharedPreferences) : SettingsStore {
             shareInstead = prefs.getBoolean(KEY_SHARE, false),
             colorByDay = prefs.getBoolean(KEY_COLOR_BY_DAY, false),
             separateTripFiles = prefs.getBoolean(KEY_SEPARATE_TRIP_FILES, false),
+            statisticsFlights = prefs.getBoolean(KEY_STATISTICS_FLIGHTS, true),
         )
     }
 
@@ -161,6 +164,7 @@ class PrefsSettingsStore(private val prefs: SharedPreferences) : SettingsStore {
             putBoolean(KEY_SHARE, settings.shareInstead)
             putBoolean(KEY_COLOR_BY_DAY, settings.colorByDay)
             putBoolean(KEY_SEPARATE_TRIP_FILES, settings.separateTripFiles)
+            putBoolean(KEY_STATISTICS_FLIGHTS, settings.statisticsFlights)
         }.apply()
     }
 
@@ -179,6 +183,7 @@ class PrefsSettingsStore(private val prefs: SharedPreferences) : SettingsStore {
         const val KEY_SHARE = "share_instead"
         const val KEY_COLOR_BY_DAY = "color_by_day"
         const val KEY_SEPARATE_TRIP_FILES = "separate_trip_files"
+        const val KEY_STATISTICS_FLIGHTS = "statistics_flights"
     }
 }
 

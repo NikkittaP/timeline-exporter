@@ -23,6 +23,12 @@ import io.github.nikkittap.timelineexporter.parser.TimeOfDayWindow
 import io.github.nikkittap.timelineexporter.parser.findKeyOffsets
 import io.github.nikkittap.timelineexporter.parser.parseTimeline
 import io.github.nikkittap.timelineexporter.trips.Trip
+import io.github.nikkittap.timelineexporter.stats.TimelineStatistics
+import io.github.nikkittap.timelineexporter.stats.YEARS_CSV_NAME
+import io.github.nikkittap.timelineexporter.stats.monthsCsv
+import io.github.nikkittap.timelineexporter.stats.monthsCsvName
+import io.github.nikkittap.timelineexporter.stats.statisticsOf
+import io.github.nikkittap.timelineexporter.stats.yearsCsv
 import io.github.nikkittap.timelineexporter.trips.TripDetection
 import io.github.nikkittap.timelineexporter.trips.detectTrips
 import kotlinx.coroutines.CancellationException
@@ -262,6 +268,20 @@ class TimelineViewModel(
     private val _trips = MutableStateFlow<TripDetection?>(null)
     val trips: StateFlow<TripDetection?> = _trips.asStateFlow()
 
+    /**
+     * Months and years of the loaded data, or null until they are counted: that
+     * starts once the screen has the file, so opening one takes no longer.
+     */
+    private val _statistics = MutableStateFlow<TimelineStatistics?>(null)
+    val statistics: StateFlow<TimelineStatistics?> = _statistics.asStateFlow()
+
+    private val _statisticsFlights = MutableStateFlow(remembered.statisticsFlights)
+    val statisticsFlights: StateFlow<Boolean> = _statisticsFlights.asStateFlow()
+
+    /** How the last save of the statistics went, until the screen moves on. */
+    private val _statisticsSaved = MutableStateFlow<StatisticsSaved?>(null)
+    val statisticsSaved: StateFlow<StatisticsSaved?> = _statisticsSaved.asStateFlow()
+
     // ----- parse pipeline -----
 
     /** The files behind [TimelineUiState.Loaded], kept while others load. */
@@ -370,6 +390,15 @@ class TimelineViewModel(
             }
             openFiles = (newState as? TimelineUiState.Loaded)?.files ?: previous
             _uiState.value = newState
+            val timeline = openFiles?.timeline ?: return@launch
+            if (timeline !== previous?.timeline || _statistics.value == null) {
+                _statisticsSaved.value = null
+                _statistics.value = null
+                val trips = _trips.value
+                _statistics.value = withContext(Dispatchers.Default) {
+                    runCatching { statisticsOf(timeline, trips) }.getOrNull()
+                }
+            }
         }
     }
 
@@ -578,6 +607,37 @@ class TimelineViewModel(
     fun setSeparateTripFiles(enabled: Boolean) {
         _separateTripFiles.value = enabled
         persist(remembered.copy(separateTripFiles = enabled))
+    }
+
+    fun setStatisticsFlights(enabled: Boolean) {
+        _statisticsFlights.value = enabled
+        persist(remembered.copy(statisticsFlights = enabled))
+    }
+
+    // ----- statistics as CSV -----
+
+    /** The months of [year], or a row for each year when it is null. */
+    fun saveStatistics(uri: Uri, year: Int?, contentResolver: ContentResolver) {
+        val statistics = _statistics.value ?: return
+        viewModelScope.launch {
+            _statisticsSaved.value = withContext(Dispatchers.IO) {
+                try {
+                    val csv = if (year == null) yearsCsv(statistics) else monthsCsv(statistics, year)
+                    val stream = contentResolver.openOutputStream(uri)
+                        ?: throw IOException("openOutputStream returned null for $uri")
+                    stream.use { it.write(csv.toByteArray()) }
+                    StatisticsSaved.Done(
+                        queryDisplayName(uri, contentResolver) ?: if (year == null) YEARS_CSV_NAME else monthsCsvName(year)
+                    )
+                } catch (e: Exception) {
+                    StatisticsSaved.Failed(e.message ?: e::class.simpleName ?: "Exception")
+                }
+            }
+        }
+    }
+
+    fun onStatisticsSavedSeen() {
+        _statisticsSaved.value = null
     }
 
     // ----- export -----

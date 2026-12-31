@@ -124,6 +124,26 @@ class TimelineStatisticsTest {
     }
 
     @Test
+    fun allOfTheDataIsOnePeriodWithEveryPlaceOnce() {
+        visit("2024-12-30T10:00:00Z", "home")
+        visit("2025-01-02T10:00:00Z", "home")
+        visit("2025-01-03T10:00:00Z", "cafe")
+        move("2024-12-31T10:00:00Z", "WALKING", 2.0)
+        move("2025-01-01T10:00:00Z", "WALKING", 3.0)
+        point("2024-12-30T10:00:00Z")
+        point("2025-01-03T10:00:00Z")
+        val stats = statistics()
+        val all = stats.all!!
+        assertEquals(2, all.places)
+        assertEquals(3, stats.years.sumOf { it.places!! })
+        assertEquals(5, all.calendarDays)
+        assertEquals(2, all.daysWithData)
+        assertEquals(5000.0, all.meters(true))
+        assertEquals(PeriodStatus.COMPLETE, all.status)
+        assertNull(all.trips)
+    }
+
+    @Test
     fun emptyMonthsShareARowNewestFirst() {
         point("2025-01-01T10:00:00Z")
         point("2025-05-31T10:00:00Z")

@@ -108,6 +108,50 @@ final class TimelineStoreTests: XCTestCase {
         XCTAssertEqual(store.contentKind, .places)
     }
 
+    func testStatisticsAreCountedAndExported() async throws {
+        let settings = InMemorySettingsStore()
+        let store = TimelineStore(settings: settings)
+        await store.open(url: sampleURL)
+        let statistics = try XCTUnwrap(store.statistics)
+        let year = try XCTUnwrap(statistics.years.last)
+        let months = statistics.months(of: year.year)
+        XCTAssertEqual(months.count, 12)
+        XCTAssertEqual(statistics.all?.daysWithData, store.dayCount)
+        XCTAssertEqual(statistics.years.reduce(0) { $0 + $1.daysWithData }, store.dayCount)
+        XCTAssertEqual(months.reduce(0) { $0 + $1.daysWithData }, year.daysWithData)
+        // No visits in the sample: a dash, not a nought.
+        XCTAssertEqual(StatText.figure(year, .places, flights: true), "—")
+
+        // The CSV has the whole year, a row a month, under its own name.
+        await store.exportStatistics(year: year.year)
+        let pending = try XCTUnwrap(store.pendingExport)
+        XCTAssertEqual(pending.url.lastPathComponent, "Timeline_statistics_\(year.year)_months.csv")
+        let rows = try String(contentsOf: pending.url, encoding: .utf8)
+            .split(whereSeparator: \.isNewline)
+        XCTAssertEqual(rows.count, 13)
+        store.finishSave(savedAs: "a.csv")
+        XCTAssertEqual(store.statisticsMessage?.failed, false)
+        XCTAssertEqual(store.exportState, .idle, "step 4 has nothing to say about it")
+
+        // On the map: the period's days, every point of them.
+        let month = try XCTUnwrap(months.first { $0.hasData })
+        store.setContentKind(.places)
+        store.showOnMap(month)
+        await store.recount()
+        XCTAssertEqual(store.contentKind, .track)
+        XCTAssertEqual(store.filteredCount, store.timeline?.pointCount)
+
+        store.statisticsFlights = false
+        XCTAssertFalse(TimelineStore(settings: settings).statisticsFlights)
+    }
+
+    func testTheStatisticsSheetIsWideOnlyWhereTwoColumnsFit() {
+        XCTAssertNil(StatisticsSheetSizing.size(window: CGSize(width: 402, height: 874)))
+        XCTAssertNil(StatisticsSheetSizing.size(window: CGSize(width: 683, height: 1032)))
+        XCTAssertEqual(StatisticsSheetSizing.size(window: CGSize(width: 1032, height: 1376))?.width, 976)
+        XCTAssertEqual(StatisticsSheetSizing.size(window: CGSize(width: 1376, height: 1032))?.width, 1040)
+    }
+
     func testARangeOutsideTheDataMatchesNothing() async throws {
         let store = TimelineStore(settings: InMemorySettingsStore())
         await store.open(url: sampleURL)
@@ -293,6 +337,7 @@ final class SettingsTests: XCTestCase {
         s.filter.dropRepeated = true
         s.filter.timeOfDay = TimeWindow(start: 360, end: 720)
         s.shareInstead = true
+        s.statisticsFlights = false
         store.save(s)
 
         let loaded = store.load()
@@ -301,6 +346,7 @@ final class SettingsTests: XCTestCase {
         XCTAssertTrue(loaded.filter.dropRepeated)
         XCTAssertFalse(loaded.filter.movingOnly)
         XCTAssertTrue(loaded.shareInstead)
+        XCTAssertFalse(loaded.statisticsFlights)
         let range = try XCTUnwrap(loaded.filter.range)
         XCTAssertEqual(range.lowerBound.timeIntervalSince1970, s.filter.range!.lowerBound.timeIntervalSince1970, accuracy: 0.001)
 

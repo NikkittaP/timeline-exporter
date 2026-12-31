@@ -18,6 +18,7 @@ struct Workspace: View {
     @State private var filtersShown = false
     @State private var exportShown = false
     @State private var mapImageShown = false
+    @State private var statisticsShown = false
     @AppStorage(FilmCard.seenKey) private var filmSeen = false
 
     /// Said out loud until the video's page has been opened once; after that
@@ -45,6 +46,7 @@ struct Workspace: View {
                     condensed: condensed,
                     showsFilm: !showsFilmCard && !store.visibleTrips.isEmpty,
                     showFiles: { filesShown = true },
+                    showStatistics: { statisticsShown = true },
                     showFilters: { filtersShown = true }
                 )
                 if showsFilmCard {
@@ -84,6 +86,12 @@ struct Workspace: View {
         // should not hide two levels down in the Export sheet.
         .sheet(isPresented: $mapImageShown) {
             MapImageSheet(wide: MapImagePreviewFrame.wideSheet(window: pageSize, sizeClass: sizeClass))
+        }
+        .sheet(isPresented: $statisticsShown) {
+            if let statistics = store.statistics {
+                StatisticsSheet(statistics: statistics, pick: ScreenshotMode.statisticsPick)
+                    .modifier(StatisticsSheetSizing(window: pageSize))
+            }
         }
         .task {
             await stageScreenshot()
@@ -135,6 +143,15 @@ struct Workspace: View {
         if ScreenshotMode.opensExport {
             exportShown = true
         }
+        if ScreenshotMode.opensFiles {
+            filesShown = true
+        }
+        if ScreenshotMode.opensStatistics {
+            for _ in 0..<40 where store.statistics == nil {
+                try? await Task.sleep(for: .milliseconds(250))
+            }
+            statisticsShown = store.statistics != nil
+        }
         guard ScreenshotMode.opensDetail, mode == .compact else { return }
         // The scene picks its trip or place after the file has loaded.
         for _ in 0..<40 {
@@ -162,6 +179,7 @@ private struct WorkspaceHeader: View {
     /// The way into the trip video, unless the card under the header is it.
     let showsFilm: Bool
     let showFiles: () -> Void
+    let showStatistics: () -> Void
     let showFilters: () -> Void
     @Environment(\.openFilm) private var openFilm
 
@@ -170,15 +188,16 @@ private struct WorkspaceHeader: View {
             if condensed {
                 HStack(spacing: 10) {
                     fileIcon
+                    statisticsButton(titled: false)
                     filtersButton(titled: false)
                     if showsFilm { filmButton(titled: false) }
                     modePicker
                 }
             } else {
                 VStack(spacing: 10) {
-                    HStack(spacing: 8) {
-                        fileSummary
-                        Spacer(minLength: 0)
+                    ViewThatFits(in: .horizontal) {
+                        fileRow(statisticsTitled: true)
+                        fileRow(statisticsTitled: false)
                     }
                     // The button by its name where that leaves the dates two
                     // short lines, by its picture otherwise.
@@ -195,6 +214,32 @@ private struct WorkspaceHeader: View {
         .padding(.bottom, 10)
         .frame(maxWidth: ReadableColumn.maxWidth)
         .frame(maxWidth: .infinity)
+    }
+
+    private func fileRow(statisticsTitled: Bool) -> some View {
+        HStack(spacing: 8) {
+            fileSummary
+            Spacer(minLength: 0)
+            statisticsButton(titled: statisticsTitled)
+        }
+    }
+
+    /// Waits for the figures: they are counted once the file is on screen.
+    private func statisticsButton(titled: Bool) -> some View {
+        Button(action: showStatistics) {
+            HStack(spacing: 6) {
+                Image(systemName: "chart.bar.fill")
+                if titled {
+                    Text(L.s("stats_title")).lineLimit(1).fixedSize()
+                }
+            }
+            .font(.subheadline.weight(.medium))
+        }
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.capsule)
+        .disabled(store.statistics?.isEmpty ?? true)
+        .accessibilityLabel(L.s("stats_title"))
+        .accessibilityIdentifier("statistics")
     }
 
     private func filterRow(filmTitled: Bool) -> some View {

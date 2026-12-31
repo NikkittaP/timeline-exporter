@@ -72,6 +72,10 @@ class MergeRealFilesTest {
         assertEquals(km(t), stats.years.sumOf { it.value(StatMetric.DISTANCE, true) }, 0.01)
         assertEquals(km(t), months.sumOf { it.value(StatMetric.DISTANCE, true) }, 0.01)
         val found = (trips as TripDetection.Found).trips.size
+        val all = stats.all!!
+        assertEquals(days, all.daysWithData)
+        assertEquals(found, all.trips)
+        assertEquals(km(t), all.value(StatMetric.DISTANCE, true), 0.01)
         assertEquals(found, stats.years.sumOf { it.trips ?: 0 })
         assertEquals(found, months.sumOf { it.trips ?: 0 })
         println("BENCH statistics ms=$ms years=${stats.years.size} trips=$found days=$days")

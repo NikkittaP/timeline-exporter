@@ -69,7 +69,8 @@ final class CoreTimeline: @unchecked Sendable {
     let firstPoint: Date?
     let lastPoint: Date?
 
-    fileprivate init(_ session: TimelineSession) {
+    /// Also for FileSet.swift.
+    init(_ session: TimelineSession) {
         self.session = session
         pointCount = Int(session.pointCount)
         segmentCount = Int(session.segmentCount)

@@ -177,6 +177,8 @@ struct RememberedSettings: Equatable {
     var separateTripFiles = false
     var shareInstead = false
     var includeContainers = false
+    /// Whether the distances in Statistics count flights.
+    var statisticsFlights = true
 
     /// The filter to start a new file with: a remembered range that misses
     /// the file entirely is dropped, as are a movement set naming every group
@@ -232,6 +234,7 @@ final class UserDefaultsSettingsStore: SettingsStore {
         static let colorByDay = "color_by_day"
         static let separateTripFiles = "separate_trip_files"
         static let includeContainers = "include_containers"
+        static let statisticsFlights = "statistics_flights"
     }
 
     func load() -> RememberedSettings {
@@ -254,6 +257,8 @@ final class UserDefaultsSettingsStore: SettingsStore {
         s.colorByDay = defaults.bool(forKey: Key.colorByDay)
         s.separateTripFiles = defaults.bool(forKey: Key.separateTripFiles)
         s.includeContainers = defaults.bool(forKey: Key.includeContainers)
+        // On until it is switched off: bool(forKey:) reads a missing key as false.
+        s.statisticsFlights = defaults.object(forKey: Key.statisticsFlights) as? Bool ?? true
         return s
     }
 
@@ -283,6 +288,7 @@ final class UserDefaultsSettingsStore: SettingsStore {
         defaults.set(s.colorByDay, forKey: Key.colorByDay)
         defaults.set(s.separateTripFiles, forKey: Key.separateTripFiles)
         defaults.set(s.includeContainers, forKey: Key.includeContainers)
+        defaults.set(s.statisticsFlights, forKey: Key.statisticsFlights)
     }
 }
 
