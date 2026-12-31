@@ -4,6 +4,7 @@ import io.github.nikkittap.timelineexporter.export.localDate
 import io.github.nikkittap.timelineexporter.parser.MovementGroup
 import io.github.nikkittap.timelineexporter.parser.MovementStats
 import io.github.nikkittap.timelineexporter.parser.ParsedTimeline
+import io.github.nikkittap.timelineexporter.parser.PathPoint
 import io.github.nikkittap.timelineexporter.parser.SegmentKind
 import io.github.nikkittap.timelineexporter.parser.placeKey
 import io.github.nikkittap.timelineexporter.trips.TripDetection
@@ -141,6 +142,17 @@ fun chartLines(max: Double, wholeNumbers: Boolean): List<Double> {
 /** From the first moment of the period to the last, on the clock of [zone]: what "Show on map" filters by. */
 fun PeriodStats.instants(zone: TimeZone = TimeZone.currentSystemDefault()): ClosedRange<Instant> =
     firstDay.atStartOfDayIn(zone)..(lastDay.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone) - 1.nanoseconds)
+
+/**
+ * Days with at least one point, on the clock each point was recorded on: the
+ * number under the file's name, and the same one [PeriodStats.daysWithData]
+ * comes to for the whole of the data.
+ */
+fun daysWithPoints(points: List<PathPoint>, zone: TimeZone = TimeZone.currentSystemDefault()): Int {
+    val days = HashSet<LocalDate>()
+    for (p in points) days += localDate(p.timeUtc, p.tzOffsetMinutes, zone)
+    return days.size
+}
 
 private class Tally {
     val days = HashSet<Int>()

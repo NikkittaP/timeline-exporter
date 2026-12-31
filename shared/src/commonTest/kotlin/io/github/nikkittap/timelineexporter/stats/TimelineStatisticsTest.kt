@@ -144,6 +144,19 @@ class TimelineStatisticsTest {
     }
 
     @Test
+    fun theDaysUnderTheFileNameAreTheDaysOfStatistics() {
+        point("2025-01-31T23:30:00Z", 540)
+        point("2025-01-31T23:30:01Z", 0)
+        point("2025-02-01T10:00:00Z", 0)
+        // A day with one point: no line on the map, but a day with data.
+        point("2025-02-05T10:00:00Z", null)
+        // And one with a visit alone, which has nothing to show on the map.
+        visit("2025-02-08T10:00:00Z", "home")
+        assertEquals(3, daysWithPoints(points, TimeZone.UTC))
+        assertEquals(3, statistics().all!!.daysWithData)
+    }
+
+    @Test
     fun emptyMonthsShareARowNewestFirst() {
         point("2025-01-01T10:00:00Z")
         point("2025-05-31T10:00:00Z")

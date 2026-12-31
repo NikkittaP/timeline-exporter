@@ -7,7 +7,6 @@ import io.github.nikkittap.timelineexporter.export.GeoJsonExporter
 import io.github.nikkittap.timelineexporter.export.GpxExporter
 import io.github.nikkittap.timelineexporter.export.KmlExporter
 import io.github.nikkittap.timelineexporter.export.SinkAppendable
-import io.github.nikkittap.timelineexporter.export.localDate
 import io.github.nikkittap.timelineexporter.filter.TimelineFilter
 import io.github.nikkittap.timelineexporter.filter.applyFilter
 import io.github.nikkittap.timelineexporter.parser.MINUTES_PER_DAY
@@ -20,6 +19,7 @@ import io.github.nikkittap.timelineexporter.parser.TimeOfDayWindow
 import io.github.nikkittap.timelineexporter.parser.findKeyOffsets
 import io.github.nikkittap.timelineexporter.parser.parseTimeline
 import io.github.nikkittap.timelineexporter.stats.TimelineStatistics
+import io.github.nikkittap.timelineexporter.stats.daysWithPoints
 import io.github.nikkittap.timelineexporter.stats.statisticsOf
 import io.github.nikkittap.timelineexporter.trips.TripDetection
 import io.github.nikkittap.timelineexporter.trips.detectTrips
@@ -209,9 +209,7 @@ class TimelineSession internal constructor(
     val lastPointMillis: Long get() = timeline.pathPoints.lastOrNull()?.timeUtc?.toEpochMilliseconds() ?: 0
 
     /** Days with at least one point, on the clock each point was recorded on. */
-    val dayCount: Int by lazy {
-        timeline.pathPoints.asSequence().map { localDate(it.timeUtc, it.tzOffsetMinutes, zone) }.distinct().count()
-    }
+    val dayCount: Int by lazy { daysWithPoints(timeline.pathPoints, zone) }
 
     /** Google's own distance over every activity in the file, metres. */
     val totalDistanceMeters: Double by lazy { timeline.movementBreakdown().sumOf { it.distanceMeters } }

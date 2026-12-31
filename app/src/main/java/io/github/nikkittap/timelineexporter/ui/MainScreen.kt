@@ -139,6 +139,7 @@ import io.github.nikkittap.timelineexporter.parser.MovementStats
 import io.github.nikkittap.timelineexporter.parser.totalFor
 import io.github.nikkittap.timelineexporter.parser.ParsedTimeline
 import io.github.nikkittap.timelineexporter.parser.PlaceEntry
+import io.github.nikkittap.timelineexporter.stats.daysWithPoints
 import io.github.nikkittap.timelineexporter.stats.instants
 import io.github.nikkittap.timelineexporter.trips.TripDetection
 import io.github.nikkittap.timelineexporter.parser.placeEntries
@@ -1347,12 +1348,13 @@ private fun LoadedSummary(
     val result = files.timeline
     // Days and distance both walk the whole file, so they are worked out once
     // per file and off the main thread; their cells appear when ready. Days are
-    // counted the way the map's day legend counts them, so "373" here and
-    // "373 days" on the map can never disagree.
+    // counted as Statistics and the iPhone count them: every day with a point.
+    // The map's day legend can say one or two less, for it leaves out a day
+    // whose single point draws no line.
     val extras by produceState<Pair<Int, Double>?>(initialValue = null, result) {
         value = null
         value = withContext(Dispatchers.Default) {
-            drawnTrackDays(result.pathPoints, ZoneId.systemDefault()).size to
+            daysWithPoints(result.pathPoints) to
                 result.movementBreakdown().sumOf { it.distanceMeters }
         }
     }
