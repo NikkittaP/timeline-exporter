@@ -100,6 +100,15 @@ struct StatPeriod: Identifiable, Equatable {
     static func chartLines(max: Double, wholeNumbers: Bool) -> [Double] {
         TimelineStatisticsKt.chartLines(max: max, wholeNumbers: wholeNumbers).map(\.doubleValue)
     }
+
+    /// Whether their numbers go to the start of the chart, off the tall bars.
+    static func chartNumbersAtStart(values: [Double], lines: [Double], covered: Int) -> Bool {
+        TimelineStatisticsKt.chartNumbersAtStart(
+            values: values.map { KotlinDouble(double: $0) },
+            lines: lines.map { KotlinDouble(double: $0) },
+            covered: Int32(covered)
+        )
+    }
 }
 
 /// Months and years of everything that is loaded. Immutable, as the session is.

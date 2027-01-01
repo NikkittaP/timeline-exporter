@@ -97,6 +97,7 @@ import io.github.nikkittap.timelineexporter.stats.StatMetric
 import io.github.nikkittap.timelineexporter.stats.TimelineStatistics
 import io.github.nikkittap.timelineexporter.stats.YEARS_CSV_NAME
 import io.github.nikkittap.timelineexporter.stats.chartLines
+import io.github.nikkittap.timelineexporter.stats.chartNumbersAtStart
 import io.github.nikkittap.timelineexporter.stats.monthsCsvName
 import io.github.nikkittap.timelineexporter.stats.periodRows
 import java.text.FieldPosition
@@ -107,6 +108,7 @@ import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.util.Date
 import java.util.Locale
+import kotlin.math.ceil
 
 /** From this width the list of periods stands beside the figures. */
 private val TWO_COLUMNS_FROM = 720.dp
@@ -506,6 +508,11 @@ private fun PeriodChart(
         }
         val every = (1..bars.size).firstOrNull { widest + gap <= slot * it } ?: bars.size
         val barWidth = (maxWidth / bars.size * 0.78f).coerceAtMost(44.dp)
+        val numbers = lines.map { lineText(it) }
+        val numberWidth = remember(numbers, lineStyle, density) {
+            numbers.maxOfOrNull { measurer.measure(it, lineStyle).size.width } ?: 0
+        } + with(density) { 4.dp.toPx() }
+        val numbersAtStart = chartNumbersAtStart(values, lines, covered = ceil(numberWidth / slot).toInt())
 
         Column {
             Box(Modifier.fillMaxWidth()) {
@@ -558,16 +565,16 @@ private fun PeriodChart(
                         }
                     }
                 }
-                // Over the bars, on the ground of the card, so a tall bar
-                // under a label does not hide it.
-                for (line in lines) {
+                // At the edge where the bars are lower; over them all the same,
+                // on the ground of the card, for when both edges are tall.
+                lines.forEachIndexed { i, line ->
                     val y: Dp = CHART_HEIGHT * (1 - (line / max).toFloat())
                     Text(
-                        text = lineText(line),
+                        text = numbers[i],
                         style = lineStyle,
                         color = scheme.onSurfaceVariant,
                         modifier = Modifier
-                            .align(Alignment.TopEnd)
+                            .align(if (numbersAtStart) Alignment.TopStart else Alignment.TopEnd)
                             .offset(y = y - with(density) { lineStyle.lineHeight.toDp() } + 13.dp)
                             .background(scheme.surface.copy(alpha = 0.75f), RoundedCornerShape(3.dp))
                             .padding(horizontal = 2.dp)

@@ -442,6 +442,11 @@ private struct StatChart: View {
         let values = bars.map { $0.has(choice) ? $0.value(choice, flights: flights) : 0 }
         let top = values.max() ?? 0
         let lines = StatPeriod.chartLines(max: top, wholeNumbers: choice != .distance)
+        let slot = width / CGFloat(max(1, bars.count))
+        let atStart = StatPeriod.chartNumbersAtStart(
+            values: values, lines: lines,
+            covered: slot > 0 ? Int(((Self.widest(lines.map(StatText.line), .regular, typeSize) + 4) / slot).rounded(.up)) : 0
+        )
         VStack(spacing: 4) {
             HStack(alignment: .bottom, spacing: 0) {
                 ForEach(Array(bars.enumerated()), id: \.element.id) { i, p in
@@ -457,9 +462,9 @@ private struct StatChart: View {
                         .offset(y: -Self.height * line / top)
                 }
             }
-            // Over the bars, on the ground of the card, so a tall bar under a
-            // number does not hide it.
-            .overlay(alignment: .bottomTrailing) {
+            // At the edge where the bars are lower; over them all the same, on
+            // the ground of the card, for when both edges are tall.
+            .overlay(alignment: atStart ? .bottomLeading : .bottomTrailing) {
                 ForEach(lines, id: \.self) { line in
                     Text(StatText.line(line))
                         .font(.caption2)
@@ -524,12 +529,17 @@ private struct StatChart: View {
 
     /// Measured in the bold the picked one gets.
     static func step(_ names: [String], slot: CGFloat, typeSize: DynamicTypeSize) -> Int {
+        let nameWidth = widest(names, .bold, typeSize)
+        guard slot > 0, !names.isEmpty else { return 1 }
+        return min(names.count, max(1, Int(((nameWidth + 3) / slot).rounded(.up))))
+    }
+
+    /// The width of the widest of [texts] as .caption2.
+    private static func widest(_ texts: [String], _ weight: UIFont.Weight, _ typeSize: DynamicTypeSize) -> CGFloat {
         let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(typeSize))
         let size = UIFont.preferredFont(forTextStyle: .caption2, compatibleWith: traits).pointSize
-        let font = UIFont.systemFont(ofSize: size, weight: .bold)
-        let widest = names.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
-        guard slot > 0, !names.isEmpty else { return 1 }
-        return min(names.count, max(1, Int(((widest + 3) / slot).rounded(.up))))
+        let font = UIFont.systemFont(ofSize: size, weight: weight)
+        return texts.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
     }
 }
 

@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 struct FilesSheet: View {
     @Environment(TimelineStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.windowSizeClass) private var windowClass
     @State private var importing = false
     @State private var replaces = false
 
@@ -44,7 +45,9 @@ struct FilesSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        // At half height an iPad cut off Add files and Replace files.
+        .presentationDetents(filterSheetDetents(windowClass))
+        .presentationDragIndicator(windowClass == .regular ? .hidden : .visible)
     }
 
     @ViewBuilder

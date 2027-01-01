@@ -192,6 +192,19 @@ class TimelineStatisticsTest {
     }
 
     @Test
+    fun aChartsNumbersKeepOffTheTallBars() {
+        val lines = listOf(5.0, 10.0)
+        // The last bar but one is tall, and the number reaches over two.
+        assertTrue(chartNumbersAtStart(listOf(3.0, 1.0, 10.5, 9.0, 1.0), lines, 2))
+        assertFalse(chartNumbersAtStart(listOf(3.0, 1.0, 10.5, 9.0, 1.0), lines, 1))
+        // Free at the end, or no better at the start: the usual place.
+        assertFalse(chartNumbersAtStart(listOf(9.0, 1.0, 10.5, 3.0, 1.0), lines, 2))
+        assertFalse(chartNumbersAtStart(listOf(9.0, 1.0, 1.0, 9.0), lines, 2))
+        assertFalse(chartNumbersAtStart(listOf(9.0), lines, 3))
+        assertFalse(chartNumbersAtStart(emptyList(), emptyList(), 2))
+    }
+
+    @Test
     fun showOnMapCoversTheWholeOfTheLastDay() {
         point("2025-03-10T10:00:00Z")
         point("2025-06-10T10:00:00Z")

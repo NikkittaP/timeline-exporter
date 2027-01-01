@@ -139,6 +139,16 @@ fun chartLines(max: Double, wholeNumbers: Boolean): List<Double> {
     }
 }
 
+/**
+ * Whether the numbers of [lines] go to the chart's start and not to its end,
+ * where they usually are: when fewer of them run into a bar there. [covered]
+ * is how many bars the widest number reaches over from the edge.
+ */
+fun chartNumbersAtStart(values: List<Double>, lines: List<Double>, covered: Int): Boolean {
+    fun hits(bars: List<Double>) = lines.count { line -> bars.any { it > line } }
+    return hits(values.take(covered)) < hits(values.takeLast(covered))
+}
+
 /** From the first moment of the period to the last, on the clock of [zone]: what "Show on map" filters by. */
 fun PeriodStats.instants(zone: TimeZone = TimeZone.currentSystemDefault()): ClosedRange<Instant> =
     firstDay.atStartOfDayIn(zone)..(lastDay.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone) - 1.nanoseconds)
