@@ -21,11 +21,14 @@ Trasforma i tuoi viaggi in un breve video: voli sopra il globo, il percorso sull
 COSA PUOI FARE
 • Vedere i tuoi spostamenti su una mappa
 • Sfogliare i singoli spostamenti e i luoghi visitati
+• Vedere le statistiche per mese e anno: distanza, viaggi, luoghi e mezzi usati
 • Scegliere le date: ultimi 7, 30 o 90 giorni, o tutto
 • Esportare in GPX (Strava, Garmin, Komoot e app GPS compatibili), KML (Google Earth), GeoJSON (QGIS, mappe web) o CSV (Excel, Numbers)
 • Esportare i tuoi percorsi come immagini della mappa
+• Salvare più viaggi in file separati dentro un unico ZIP
 • Salvare in File o inviare con il menu Condividi
 • Aprire i vecchi file di Google: Timeline.json, Semantic Location History, Records.json
+• Aprire più file Timeline come uno solo, di un vecchio telefono o di un’esportazione precedente
 
 PRIVATA PER SCELTA
 I file originali della Timeline vengono elaborati localmente sul tuo iPhone o iPad e non vengono mai caricati sui nostri server. Nessun account, nessuna analisi, nessuna pubblicità, nessun tracciamento della posizione. La connessione a Internet serve per caricare i contenuti della mappa. Importazione ed esportazione funzionano offline. Open source.

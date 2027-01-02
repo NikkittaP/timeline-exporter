@@ -79,6 +79,7 @@
     <string name="film_preview_error">To urządzenie nie może wyświetlić podglądu.</string>
     <string name="ios_film_photos_denied">Zapisywanie w Zdjęciach jest wyłączone dla tej aplikacji. Włącz je w Ustawieniach lub użyj opcji Udostępnij.</string>
     <string name="ios_open_settings">Otwórz Ustawienia</string>
+    <string name="ios_whats_new_1_3_0">Nowość: Statystyki. Dystans, dni z danymi, podróże i miejsca według miesięcy i lat oraz sposoby przemieszczania się. Można je zapisać jako CSV.\nOtwórz kilka plików Timeline naraz, ze starego telefonu lub wcześniejszego eksportu: staną się jedną osią czasu. Oryginalne pliki nigdy nie są zmieniane.\nZapisz kilka podróży osobno: włącz „Osobny plik na podróż”, a otrzymasz je w jednym ZIP.</string>
     <string name="ios_whats_new_1_2_0">Nowość: poziome filmy z podróży, na komputer lub telewizor. Format, pionowy lub poziomy, wybierzesz na stronie filmu.\nNa urządzeniach, które sobie z tym poradzą, film poziomy można nagrać w 4K.\nFilm pionowy można przygotować dla mediów społecznościowych: tekst nie trafia pod przyciski i podpisy tych aplikacji.</string>
     <string name="ios_whats_new_1_1_0">Nowość: film z podróży. Podróż, rok albo wszystkie lata w pionowym filmie: loty nad globusem, Twoje trasy, miasta i odległości. Przycisk „Film z podróży” jest pod otwartym plikiem i w Podróżach.\nFilm powstaje na Twoim urządzeniu i nic nie jest wysyłane. Trasy w pobliżu domu są pomijane, chyba że to zmienisz.\nTrzy style: Nocny lot, Plakat i Paszport.</string>
 </resources>

@@ -5,6 +5,7 @@ import io.github.nikkittap.timelineexporter.R
 
 /** Every release with in-app notes, newest first. */
 val WHATS_NEW_NOTES: List<WhatsNewEntry> = listOf(
+    WhatsNewEntry("1.15.0", R.string.whats_new_1_15_0),
     WhatsNewEntry("1.14.0", R.string.whats_new_1_14_0),
     WhatsNewEntry("1.13.0", R.string.whats_new_1_13_0),
     WhatsNewEntry("1.12.0", R.string.whats_new_1_12_0),

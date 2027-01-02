@@ -1,3 +1,3 @@
-• Nowość: poziome filmy z podróży, na komputer lub telewizor. Format, pionowy lub poziomy, wybierzesz na stronie filmu.
-• Na urządzeniach, które sobie z tym poradzą, film poziomy można nagrać w 4K.
-• Film pionowy można przygotować dla mediów społecznościowych: tekst nie trafia pod przyciski i podpisy tych aplikacji.
+• Nowość: Statystyki. Dystans, dni z danymi, podróże i miejsca według miesięcy i lat oraz sposoby przemieszczania się. Można je zapisać jako CSV.
+• Otwórz kilka plików Timeline naraz, ze starego telefonu lub wcześniejszego eksportu: staną się jedną osią czasu. Oryginalne pliki nigdy nie są zmieniane.
+• Zapisz kilka podróży osobno: włącz „Osobny plik na podróż”, a otrzymasz je w jednym ZIP.

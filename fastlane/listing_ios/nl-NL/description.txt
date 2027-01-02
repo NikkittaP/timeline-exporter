@@ -21,11 +21,14 @@ Maak van je reizen een korte video: vluchten over de wereldbol, je route op de k
 WAT JE KUNT DOEN
 • Je ritten op een kaart zien
 • Afzonderlijke ritten en bezochte plaatsen bekijken
+• Statistieken per maand en jaar bekijken: afstand, reizen, plaatsen en hoe je je verplaatste
 • Data kiezen: laatste 7, 30 of 90 dagen, of alles
 • Exporteren naar GPX (Strava, Garmin, Komoot en compatibele gps-apps), KML (Google Earth), GeoJSON (QGIS, webkaarten) of CSV (Excel, Numbers)
 • Je routes exporteren als kaartafbeeldingen
+• Meerdere reizen als aparte bestanden in één ZIP bewaren
 • Bewaren in Bestanden of versturen via het deelmenu
 • Oudere Google-bestanden openen: Timeline.json, Semantic Location History, Records.json
+• Meerdere Timeline-bestanden als één geheel openen, van een oude telefoon of een eerdere export
 
 PRIVÉ VAN ONTWERP
 Je originele tijdlijnbestanden worden lokaal op je iPhone of iPad verwerkt en nooit naar onze servers geüpload. Geen account, geen analyse, geen advertenties, geen locatietracking. Internet wordt gebruikt om kaartinhoud te laden. Importeren en exporteren werken offline. Open source.

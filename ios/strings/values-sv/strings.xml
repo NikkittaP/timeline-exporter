@@ -79,6 +79,7 @@
     <string name="film_preview_error">Den här enheten kan inte visa förhandsvisningen.</string>
     <string name="ios_film_photos_denied">Appen får inte spara i Bilder. Slå på det i Inställningar eller använd Dela.</string>
     <string name="ios_open_settings">Öppna Inställningar</string>
+    <string name="ios_whats_new_1_3_0">Nytt: Statistik. Avstånd, dagar med data, resor och platser per månad och år, och hur du tog dig fram. Kan sparas som CSV.\nÖppna flera Timeline-filer samtidigt, från en gammal telefon eller en tidigare export: de blir en enda tidslinje. Dina originalfiler ändras aldrig.\nSpara flera resor var för sig: slå på ”Separat fil per resa” så får du dem i en ZIP.</string>
     <string name="ios_whats_new_1_2_0">Nytt: liggande resevideor, för dator eller tv. Välj Stående eller Liggande på videosidan.\nPå enheter som klarar det kan liggande videor skapas i 4K.\nEn stående video kan skapas för sociala medier: texten hamnar inte under de apparnas knappar och bildtexter.</string>
     <string name="ios_whats_new_1_1_0">Nytt: resevideo. En resa, ett år eller alla år som stående video: flyg över jordgloben, dina rutter, städer och avstånd. Knappen Resevideo finns under den öppnade filen och i Resor.\nVideon skapas på din enhet och inget laddas upp. Vägar nära hemmet utelämnas om du inte ändrar det.\nTre stilar: Nattflyg, Affisch och Pass.</string>
 </resources>

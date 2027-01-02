@@ -1,1 +1,1 @@
-Antes de comprar, veja suas viagens em “Sua linha do tempo” no Google Maps. Requer Linha do tempo salva. Exporte em GPX, KML, GeoJSON ou CSV. Novo: vídeos horizontais.
+Antes de comprar, veja suas viagens em “Sua linha do tempo” no Google Maps. Requer Linha do tempo salva. Exporte em GPX, KML, GeoJSON ou CSV. Novo: estatísticas.

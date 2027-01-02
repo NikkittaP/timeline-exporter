@@ -21,11 +21,14 @@ Convierte tus viajes en un vídeo corto: vuelos sobre el globo, tu ruta en el ma
 QUÉ PUEDES HACER
 • Ver tus viajes en un mapa
 • Explorar viajes concretos y lugares visitados
+• Ver estadísticas por mes y año: distancia, viajes, lugares y cómo te has movido
 • Elegir fechas: últimos 7, 30 o 90 días, o todo
 • Exportar a GPX (Strava, Garmin, Komoot y apps GPS compatibles), KML (Google Earth), GeoJSON (QGIS, mapas web) o CSV (Excel, Numbers)
 • Exportar tus rutas como imágenes de mapa
+• Guardar varios viajes en archivos separados dentro de un ZIP
 • Guardar en Archivos o enviar con el menú Compartir
 • Abrir archivos antiguos de Google: Timeline.json, Semantic Location History, Records.json
+• Abrir varios archivos de Timeline como uno solo, de un teléfono antiguo o de una exportación anterior
 
 PRIVADA POR DISEÑO
 Tus archivos de cronología originales se procesan localmente en tu iPhone o iPad y nunca se suben a nuestros servidores. Sin cuenta, sin analíticas, sin anuncios, sin seguimiento de ubicación. La conexión a internet se usa para cargar el contenido del mapa. La importación y la exportación funcionan sin conexión. Código abierto.

@@ -79,6 +79,7 @@
     <string name="film_preview_error">Bu aygıt önizlemeyi gösteremiyor.</string>
     <string name="ios_film_photos_denied">Bu uygulama için Fotoğraflar’a kaydetme kapalı. Ayarlar’dan açın veya Paylaş’ı kullanın.</string>
     <string name="ios_open_settings">Ayarları Aç</string>
+    <string name="ios_whats_new_1_3_0">Yeni: İstatistikler. Aylara ve yıllara göre mesafe, veri olan günler, seyahatler, yerler ve nasıl yol aldığınız. CSV olarak kaydedilebilir.\nEski bir telefondan veya önceki bir dışa aktarmadan gelen birden fazla Timeline dosyasını birlikte açın: tek bir zaman çizelgesi olur. Orijinal dosyalarınız değişmez.\nSeyahatleri ayrı ayrı kaydedin: “Her seyahat için ayrı dosya” seçeneğini açın, hepsini tek ZIP içinde alın.</string>
     <string name="ios_whats_new_1_2_0">Yeni: Bilgisayar veya TV için yatay gezi videoları. Video sayfasında Dikey veya Yatay seçeneğini belirleyin.\nYatay videolar, buna gücü yeten cihazlarda 4K olarak oluşturulabilir.\nDikey video sosyal medya için hazırlanabilir: metin, bu uygulamaların düğmelerinin ve açıklamalarının altında kalmaz.</string>
     <string name="ios_whats_new_1_1_0">Yeni: Gezi videosu. Bir gezi, bir yıl ya da tüm yıllar dikey bir videoda: küre üzerinde uçuşlar, rotalarınız, şehirler ve mesafeler. Gezi videosu düğmesi açılan dosyanın altında ve Seyahatler’de.\nVideo cihazınızda oluşturulur, hiçbir şey yüklenmez. Siz değiştirmedikçe eve yakın yollar gösterilmez.\nÜç stil: Gece uçuşu, Afiş ve Pasaport.</string>
 </resources>

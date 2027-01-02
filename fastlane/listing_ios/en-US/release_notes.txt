@@ -1,3 +1,3 @@
-• New: landscape trip videos, for a computer or a TV. Choose Vertical or Landscape on the Trip video page.
-• Landscape videos can be made in 4K on devices that can handle it.
-• A vertical video can be made for social media: the text keeps clear of the buttons and captions those apps lay over it.
+• New: Statistics. Distance, days with data, trips and places by month and year, and how you moved. Can be saved as CSV.
+• Open several Timeline files at once, from an old phone or an earlier export: they become one timeline. Your original files are never changed.
+• Save several trips as separate files: turn on “Separate file per trip” and get them in one ZIP.

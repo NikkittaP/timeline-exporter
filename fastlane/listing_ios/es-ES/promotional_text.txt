@@ -1,1 +1,1 @@
-Antes de comprar, revisa tus viajes en «Tu cronología» de Google Maps. Requiere una cronología guardada. Exporta a GPX, KML, GeoJSON o CSV. Nuevo: vídeos en horizontal.
+Antes de comprar, revisa tus viajes en «Tu cronología» de Google Maps. Requiere una cronología guardada. Exporta a GPX, KML, GeoJSON o CSV. Nuevo: estadísticas.

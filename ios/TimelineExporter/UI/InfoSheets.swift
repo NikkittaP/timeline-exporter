@@ -398,6 +398,7 @@ struct WhatsNewEntry: Equatable {
 enum WhatsNew {
     /// Newest first. 1.0.0 was the first release and has none.
     static let notes: [WhatsNewEntry] = [
+        WhatsNewEntry(version: "1.3.0", key: "ios_whats_new_1_3_0"),
         WhatsNewEntry(version: "1.2.0", key: "ios_whats_new_1_2_0"),
         WhatsNewEntry(version: "1.1.0", key: "ios_whats_new_1_1_0"),
     ]

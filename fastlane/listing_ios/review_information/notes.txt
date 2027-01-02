@@ -8,7 +8,12 @@ HOW TO TEST WITHOUT A GOOGLE ACCOUNT
 5. Export the data in any supported format and save the file using Save to Files or the system share sheet.
 6. Try exporting a map image.
 
-TRIP VIDEO (NEW IN 1.2.0: LANDSCAPE, 4K, SOCIAL MEDIA LAYOUT)
+NEW IN 1.3.0
+1. Statistics: with the sample data loaded, tap the Statistics button (bar chart) in the row with the file name. Switch between months and years, choose a figure, and save the table as CSV.
+2. Several files: tap the file name to open "Files", then "Add files" to open more Timeline files together with the first one. The files themselves are never changed.
+3. Separate file per trip: open Trips, select two or more trips and tap Export. The "Separate file per trip" switch saves them as one ZIP with a file for each trip.
+
+TRIP VIDEO
 1. With the sample data loaded, tap "Trip video" under the file name.
 2. Choose a trip, a year or all years, and one of the three styles. All styles are included in the price of the app.
 3. Choose "Vertical" or "Landscape". Under Vertical, the "For social media" switch keeps the text clear of the areas those apps cover. Under Landscape, the "4K" switch appears only on devices that can record in 4K.

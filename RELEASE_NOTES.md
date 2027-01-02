@@ -23,9 +23,52 @@ Where things go at release time:
 
 ---
 
-# Unreleased — everything since v1.13.0 (iOS 1.1.0): v1.14.0 (38), iOS 1.2.0
+# Unreleased — everything since v1.14.0 (iOS 1.2.0): v1.15.0 (39), iOS 1.3.0
 
-## Trip video in landscape, and in 4K
+Store text, three items, the same on both platforms:
+`fastlane/metadata/android/<locale>/changelogs/39.txt`,
+`../docs/whats_new/Whats_New_v1.15.0_tagged.txt` and
+`fastlane/listing_ios/<locale>/release_notes.txt`, 18 locales, at most 422
+characters for Play. The App Store descriptions name the three features too.
+
+## Statistics
+
+- Distance, days with data, trips and places for every month and year of the
+  loaded data, a chart of the chosen figure, and the ways of moving. Filters
+  do not apply. *Include flights* is remembered.
+- *Show on map* sets the dates of the period. CSV holds the whole year, a row a
+  month, or a row a year.
+- Periods the data begins or ends in are marked incomplete.
+
+## Several Timeline files as one
+
+- The picker takes several files; *Add files*, *Replace files*, and a way to
+  take one out. Each day follows the file that travelled and recorded most,
+  the others fill its gaps where that is possible in place and time.
+- Days on which the files disagree use one of them and are reported. The files
+  are never changed; a cancelled or failed replacement keeps what was open.
+
+## Separate file per trip
+
+- A switch in *Export trips*: several ticked trips become one ZIP with a GPX,
+  KML, GeoJSON or CSV file for each. Off by default, remembered.
+
+## Fixes
+
+- The card of the file on Android counts a day with a single point, as
+  Statistics and the iPhone do.
+- The journey illustration moved from the Distance figure to the version
+  number.
+
+---
+
+# Released
+
+## v1.14.0 (versionCode 38) — released by 31 December 2026
+
+iOS has it as **1.2.0**, not on the App Store yet on 2 January 2027.
+
+### Trip video in landscape, and in 4K
 
 - Two formats on the video page, *Vertical* and *Landscape* (1920x1080). In
   landscape the words stand on the side reading starts at and the globe on the
@@ -36,7 +79,7 @@ Where things go at release time:
 - Passport is never signed with the app's name, not even in the preview.
 - MP4 files state their H.264 level (4.0, 5.1 for 4K) on Android.
 
-## Trip video for social networks
+### Trip video for social networks
 
 - *For social media*, a switch under Vertical, Android and iOS. With it the
   map still fills the picture, but the title, dates, distances, final totals
@@ -46,10 +89,6 @@ Where things go at release time:
 - All three styles, every scene. Long names shrink or wrap inside the zone.
 - The preview shows the zone's borders; the MP4 never has them.
 - Without the switch vertical videos are the same as before.
-
----
-
-# Released
 
 ## v1.13.0 (versionCode 36) — released 25 December 2026
 

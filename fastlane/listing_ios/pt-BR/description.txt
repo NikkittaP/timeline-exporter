@@ -21,11 +21,14 @@ Transforme suas viagens em um vídeo curto: voos sobre o globo, a rota no mapa, 
 O QUE VOCÊ PODE FAZER
 • Ver suas viagens em um mapa
 • Navegar por viagens individuais e lugares visitados
+• Ver estatísticas por mês e ano: distância, viagens, lugares e como você se deslocou
 • Escolher datas: últimos 7, 30 ou 90 dias, ou tudo
 • Exportar para GPX (Strava, Garmin, Komoot e apps de GPS compatíveis), KML (Google Earth), GeoJSON (QGIS, mapas web) ou CSV (Excel, Numbers)
 • Exportar suas rotas como imagens de mapa
+• Salvar várias viagens em arquivos separados dentro de um ZIP
 • Salvar no app Arquivos ou enviar pelo menu Compartilhar
 • Abrir arquivos antigos do Google: Timeline.json, Semantic Location History, Records.json
+• Abrir vários arquivos do Timeline como um só, de um celular antigo ou de uma exportação anterior
 
 PRIVADO POR PADRÃO
 Seus arquivos originais da Linha do tempo são processados localmente no seu iPhone ou iPad e nunca são enviados para nossos servidores. Sem conta, sem análises, sem anúncios, sem rastreamento de localização. A internet é usada para carregar o conteúdo do mapa. A importação e a exportação funcionam offline. Código aberto.

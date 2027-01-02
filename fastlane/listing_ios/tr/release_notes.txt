@@ -1,3 +1,3 @@
-• Yeni: Bilgisayar veya TV için yatay gezi videoları. Video sayfasında Dikey veya Yatay seçeneğini belirleyin.
-• Yatay videolar, buna gücü yeten cihazlarda 4K olarak oluşturulabilir.
-• Dikey video sosyal medya için hazırlanabilir: metin, bu uygulamaların düğmelerinin ve açıklamalarının altında kalmaz.
+• Yeni: İstatistikler. Aylara ve yıllara göre mesafe, veri olan günler, seyahatler, yerler ve nasıl yol aldığınız. CSV olarak kaydedilebilir.
+• Eski bir telefondan veya önceki bir dışa aktarmadan gelen birden fazla Timeline dosyasını birlikte açın: tek bir zaman çizelgesi olur. Orijinal dosyalarınız değişmez.
+• Seyahatleri ayrı ayrı kaydedin: “Her seyahat için ayrı dosya” seçeneğini açın, hepsini tek ZIP içinde alın.

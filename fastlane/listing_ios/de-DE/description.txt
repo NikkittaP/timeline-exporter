@@ -21,11 +21,14 @@ Mach aus deinen Reisen ein kurzes Video: Flüge über dem Globus, deine Route au
 WAS DU TUN KANNST
 • Deine Wege auf einer Karte sehen
 • Einzelne Wege und besuchte Orte durchsehen
+• Statistik nach Monat und Jahr ansehen: Entfernung, Reisen, Orte und Fortbewegungsarten
 • Zeitraum wählen: letzte 7, 30 oder 90 Tage oder alles
 • Export als GPX (Strava, Garmin, Komoot und kompatible GPS-Apps), KML (Google Earth), GeoJSON (QGIS, Webkarten) oder CSV (Excel, Numbers)
 • Deine Routen als Kartenbilder exportieren
+• Mehrere Reisen als einzelne Dateien in einer ZIP-Datei sichern
 • In „Dateien“ sichern oder über das Teilen-Menü senden
 • Ältere Google-Dateien öffnen: Timeline.json, Semantic Location History, Records.json
+• Mehrere Timeline-Dateien zusammen öffnen, etwa von einem alten Handy oder einem früheren Export
 
 PRIVAT VON GRUND AUF
 Deine originalen Zeitachsen-Dateien werden lokal auf deinem iPhone oder iPad verarbeitet und nie auf unsere Server hochgeladen. Kein Konto, keine Analyse, keine Werbung, kein Standort-Tracking. Die Internetverbindung wird zum Laden der Karteninhalte genutzt. Import und Export funktionieren offline. Open Source.

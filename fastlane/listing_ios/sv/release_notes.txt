@@ -1,3 +1,3 @@
-• Nytt: liggande resevideor, för dator eller tv. Välj Stående eller Liggande på videosidan.
-• På enheter som klarar det kan liggande videor skapas i 4K.
-• En stående video kan skapas för sociala medier: texten hamnar inte under de apparnas knappar och bildtexter.
+• Nytt: Statistik. Avstånd, dagar med data, resor och platser per månad och år, och hur du tog dig fram. Kan sparas som CSV.
+• Öppna flera Timeline-filer samtidigt, från en gammal telefon eller en tidigare export: de blir en enda tidslinje. Dina originalfiler ändras aldrig.
+• Spara flera resor var för sig: slå på ”Separat fil per resa” så får du dem i en ZIP.

@@ -1,3 +1,3 @@
-• Nuevo: vídeos de viajes en horizontal, para ordenador o televisor. Elige Vertical u Horizontal en la página del vídeo.
-• En los dispositivos que pueden con ello, el vídeo horizontal se puede crear en 4K.
-• El vídeo vertical se puede crear para redes sociales: el texto no queda debajo de los botones ni los pies de esas apps.
+• Nuevo: Estadísticas. Distancia, días con datos, viajes y lugares por mes y año, y cómo te has movido. Se pueden guardar en CSV.
+• Abre varios archivos de Timeline a la vez, de un teléfono antiguo o de una exportación anterior: se unen en una sola cronología. Tus archivos originales no se modifican.
+• Guarda varios viajes por separado: activa «Un archivo por viaje» y los tendrás en un ZIP.

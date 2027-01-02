@@ -1,3 +1,3 @@
-• Novità: video dei viaggi in orizzontale, per computer o TV. Scegli Verticale o Orizzontale nella pagina del video.
-• Sui dispositivi che lo consentono, il video orizzontale si può creare in 4K.
-• Il video verticale si può creare per i social: il testo non finisce sotto i pulsanti e le didascalie di quelle app.
+• Novità: Statistiche. Distanza, giorni con dati, viaggi e luoghi per mese e anno, e come ti sei spostato. Si possono salvare in CSV.
+• Apri più file Timeline insieme, di un vecchio telefono o di un’esportazione precedente: diventano un’unica cronologia. I file originali non vengono mai modificati.
+• Salva più viaggi separatamente: attiva «Un file per viaggio» e li avrai in un unico ZIP.

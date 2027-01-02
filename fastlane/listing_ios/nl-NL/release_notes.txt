@@ -1,3 +1,3 @@
-• Nieuw: liggende reisvideo’s, voor een computer of tv. Kies Staand of Liggend op de pagina van de video.
-• Op apparaten die het aankunnen, kan een liggende video in 4K worden gemaakt.
-• Een staande video kan voor sociale media worden gemaakt: de tekst valt niet onder de knoppen en bijschriften van die apps.
+• Nieuw: Statistieken. Afstand, dagen met gegevens, reizen en plaatsen per maand en jaar, en hoe je je verplaatste. Ook op te slaan als CSV.
+• Open meerdere Timeline-bestanden tegelijk, van een oude telefoon of een eerdere export: ze worden één tijdlijn. Je originele bestanden veranderen nooit.
+• Sla meerdere reizen apart op: zet ‘Apart bestand per reis’ aan en je krijgt ze in één ZIP.

@@ -21,11 +21,14 @@ Turn your trips into a short video: flights over the globe, your route across th
 WHAT YOU CAN DO
 • See your trips on a map
 • Browse individual trips and visited places
+• See statistics by month and year: distance, trips, places and how you moved
 • Pick dates: last 7, 30 or 90 days, or everything
 • Export to GPX (Strava, Garmin, Komoot and compatible GPS apps), KML (Google Earth), GeoJSON (QGIS, web maps) or CSV (Excel, Numbers)
 • Export your routes as map images
+• Save several trips as separate files in one ZIP
 • Save to Files or send with the share sheet
 • Open older Google files: Timeline.json, Semantic Location History, Records.json
+• Open several Timeline files as one, from an old phone or an earlier export
 
 PRIVATE BY DESIGN
 Your original Timeline files are processed locally on your iPhone or iPad and never uploaded to our servers. No account, no analytics, no ads, no location tracking. Internet access is used to load map content. Import and export work offline. Open source.

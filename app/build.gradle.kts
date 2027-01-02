@@ -483,8 +483,13 @@ android {
         //   versionCode=38, versionName="1.14.0" -> 37 is on internal testing;
         //       smaller margins for social networks, measured on Instagram.
         //       changelogs/38.txt is the text of 37.
-        versionCode = 38
-        versionName = "1.14.0"
+        //   versionCode=38, versionName="1.14.0" is released.
+        //   versionCode=39, versionName="1.15.0" -> Statistics by month and
+        //       year, several Timeline files opened as one, a separate file per
+        //       trip in a ZIP. Minor: new features. changelogs/39.txt covers
+        //       everything since 38.
+        versionCode = 39
+        versionName = "1.15.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

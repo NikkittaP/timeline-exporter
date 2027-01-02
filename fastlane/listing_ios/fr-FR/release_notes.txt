@@ -1,3 +1,3 @@
-• Nouveau : des vidéos de voyages en paysage, pour un ordinateur ou un téléviseur. Choisissez Portrait ou Paysage sur la page de la vidéo.
-• Sur les appareils qui le permettent, la vidéo en paysage peut être créée en 4K.
-• Une vidéo en portrait peut être prévue pour les réseaux sociaux : le texte évite les boutons et les légendes de ces applis.
+• Nouveau : Statistiques. Distance, jours avec données, voyages et lieux par mois et par année, et vos modes de déplacement. Export CSV possible.
+• Ouvrez plusieurs fichiers Timeline à la fois, d’un ancien téléphone ou d’un export précédent : ils n’en font plus qu’un. Vos fichiers d’origine ne sont jamais modifiés.
+• Enregistrez vos voyages séparément : activez « Un fichier par voyage » et recevez-les dans un ZIP.

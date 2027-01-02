@@ -30309,6 +30309,119 @@
         }
       }
     },
+    "ios_whats_new_1_3_0" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جديد: الإحصائيات. المسافة والأيام التي بها بيانات والرحلات والأماكن حسب الشهر والسنة، ووسائل التنقل. ويمكن حفظها بصيغة CSV.\nافتح عدة ملفات Timeline معًا، من هاتف قديم أو تصدير سابق، لتصبح مخططًا زمنيًا واحدًا. لا تتغير ملفاتك الأصلية أبدًا.\nاحفظ عدة رحلات في ملفات منفصلة: فعّل «ملف منفصل لكل رحلة» لتحصل عليها في ملف ZIP واحد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu: Statistik. Entfernung, Tage mit Daten, Reisen und Orte nach Monat und Jahr, dazu die Fortbewegungsarten. Auch als CSV.\nMehrere Timeline-Dateien auf einmal öffnen, etwa von einem alten Handy oder einem früheren Export: Sie werden zu einer Zeitachse. Deine Originaldateien bleiben unverändert.\nMehrere Reisen einzeln speichern: „Eigene Datei pro Reise“ einschalten, und du bekommst sie in einer ZIP-Datei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New: Statistics. Distance, days with data, trips and places by month and year, and how you moved. Can be saved as CSV.\nOpen several Timeline files at once, from an old phone or an earlier export: they become one timeline. Your original files are never changed.\nSave several trips as separate files: turn on “Separate file per trip” and get them in one ZIP."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuevo: Estadísticas. Distancia, días con datos, viajes y lugares por mes y año, y cómo te has movido. Se pueden guardar en CSV.\nAbre varios archivos de Timeline a la vez, de un teléfono antiguo o de una exportación anterior: se unen en una sola cronología. Tus archivos originales no se modifican.\nGuarda varios viajes por separado: activa «Un archivo por viaje» y los tendrás en un ZIP."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau : Statistiques. Distance, jours avec données, voyages et lieux par mois et par année, et vos modes de déplacement. Export CSV possible.\nOuvrez plusieurs fichiers Timeline à la fois, d’un ancien téléphone ou d’un export précédent : ils n’en font plus qu’un. Vos fichiers d’origine ne sont jamais modifiés.\nEnregistrez vos voyages séparément : activez « Un fichier par voyage » et recevez-les dans un ZIP."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नया: आँकड़े। महीने और साल के हिसाब से दूरी, डेटा वाले दिन, यात्राएँ, जगहें और आने-जाने के तरीके। CSV में भी सहेज सकते हैं।\nपुराने फ़ोन या पहले के एक्सपोर्ट की कई Timeline फ़ाइलें एक साथ खोलें: वे एक ही टाइमलाइन बन जाती हैं। आपकी मूल फ़ाइलें कभी नहीं बदलतीं।\nकई यात्राएँ अलग-अलग सहेजें: “हर यात्रा की अलग फ़ाइल” चालू करें और सब एक ZIP में पाएँ।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novità: Statistiche. Distanza, giorni con dati, viaggi e luoghi per mese e anno, e come ti sei spostato. Si possono salvare in CSV.\nApri più file Timeline insieme, di un vecchio telefono o di un’esportazione precedente: diventano un’unica cronologia. I file originali non vengono mai modificati.\nSalva più viaggi separatamente: attiva «Un file per viaggio» e li avrai in un unico ZIP."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新機能：「統計」。距離、データのある日数、旅行、場所、移動手段を月ごと・年ごとに確認できます。CSVでも保存できます。\n以前のスマートフォンや過去のエクスポートなど、複数のTimelineファイルをまとめて開き、1つのタイムラインにできます。元のファイルは変更されません。\n複数の旅行を別々のファイルで保存できます。「旅行ごとに別ファイル」をオンにすると、1つのZIPにまとまります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 기능: 통계. 거리, 데이터가 있는 날, 여행, 장소와 이동 수단을 월별·연도별로 볼 수 있습니다. CSV로도 저장할 수 있습니다.\n이전 휴대전화나 예전에 내보낸 파일 등 여러 Timeline 파일을 한 번에 열어 하나의 타임라인으로 볼 수 있습니다. 원본 파일은 변경되지 않습니다.\n여러 여행을 따로 저장할 수 있습니다. ‘여행별로 파일 분리’를 켜면 ZIP 하나로 받습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuw: Statistieken. Afstand, dagen met gegevens, reizen en plaatsen per maand en jaar, en hoe je je verplaatste. Ook op te slaan als CSV.\nOpen meerdere Timeline-bestanden tegelijk, van een oude telefoon of een eerdere export: ze worden één tijdlijn. Je originele bestanden veranderen nooit.\nSla meerdere reizen apart op: zet ‘Apart bestand per reis’ aan en je krijgt ze in één ZIP."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowość: Statystyki. Dystans, dni z danymi, podróże i miejsca według miesięcy i lat oraz sposoby przemieszczania się. Można je zapisać jako CSV.\nOtwórz kilka plików Timeline naraz, ze starego telefonu lub wcześniejszego eksportu: staną się jedną osią czasu. Oryginalne pliki nigdy nie są zmieniane.\nZapisz kilka podróży osobno: włącz „Osobny plik na podróż”, a otrzymasz je w jednym ZIP."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo: Estatísticas. Distância, dias com dados, viagens e lugares por mês e ano, e como você se deslocou. Dá para salvar em CSV.\nAbra vários arquivos do Timeline de uma vez, de um celular antigo ou de uma exportação anterior: eles viram uma só linha do tempo. Seus arquivos originais nunca são alterados.\nSalve várias viagens separadamente: ative “Um arquivo por viagem” e receba tudo em um ZIP."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новое: «Статистика». Расстояние, дни с данными, поездки и места по месяцам и годам, а также способы передвижения. Можно сохранить в CSV.\nМожно открыть сразу несколько файлов Timeline, например со старого телефона или из прошлого экспорта: они станут одной историей. Исходные файлы не меняются.\nНесколько поездок можно сохранить отдельными файлами: включите «Отдельный файл на поездку» и получите один ZIP."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nytt: Statistik. Avstånd, dagar med data, resor och platser per månad och år, och hur du tog dig fram. Kan sparas som CSV.\nÖppna flera Timeline-filer samtidigt, från en gammal telefon eller en tidigare export: de blir en enda tidslinje. Dina originalfiler ändras aldrig.\nSpara flera resor var för sig: slå på ”Separat fil per resa” så får du dem i en ZIP."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni: İstatistikler. Aylara ve yıllara göre mesafe, veri olan günler, seyahatler, yerler ve nasıl yol aldığınız. CSV olarak kaydedilebilir.\nEski bir telefondan veya önceki bir dışa aktarmadan gelen birden fazla Timeline dosyasını birlikte açın: tek bir zaman çizelgesi olur. Orijinal dosyalarınız değişmez.\nSeyahatleri ayrı ayrı kaydedin: “Her seyahat için ayrı dosya” seçeneğini açın, hepsini tek ZIP içinde alın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нове: «Статистика». Відстань, дні з даними, поїздки й місця за місяцями та роками, а також способи пересування. Можна зберегти в CSV.\nМожна відкрити одразу кілька файлів Timeline, наприклад зі старого телефону чи попереднього експорту: вони стануть однією історією. Вихідні файли не змінюються.\nКілька поїздок можна зберегти окремими файлами: увімкніть «Окремий файл на поїздку» й отримайте один ZIP."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新功能：统计。按月和按年查看距离、有数据的天数、旅行、地点和出行方式，并可保存为 CSV。\n可同时打开多个 Timeline 文件（例如旧手机或之前导出的文件），合并为一条时间轴。原始文件不会被更改。\n可将多次旅行分别保存：开启“每次旅行单独一个文件”，即可得到一个 ZIP。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新功能：統計。按月和按年查看距離、有資料的天數、旅行、地點和移動方式，並可儲存為 CSV。\n可同時開啟多個 Timeline 檔案（例如舊手機或先前匯出的檔案），合併為一條時間軸。原始檔案不會被更改。\n可將多次旅行分別儲存：開啟「每次旅行單獨一個檔案」，即可得到一個 ZIP。"
+          }
+        }
+      }
+    },
     "journey_distance" : {
       "extractionState" : "manual",
       "localizations" : {
